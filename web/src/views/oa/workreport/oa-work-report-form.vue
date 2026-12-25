@@ -383,9 +383,9 @@ defineExpose({ open })
     <!-- 表单操作 -->
     <template #footer>
       <ElButton v-if="!readonly" :disabled="formLoading" type="primary" @click="submitForm">
-        保 存
+        保存
       </ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

@@ -73,8 +73,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="会员用户、标签、分组" url="https://doc.iocoder.cn/member/user/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

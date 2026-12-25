@@ -233,7 +233,6 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <DocAlert title="AI 知识库" url="https://doc.iocoder.cn/ai/knowledge/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

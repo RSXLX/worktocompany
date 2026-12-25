@@ -23,8 +23,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="接口文档" url="https://doc.iocoder.cn/api-doc/" />
-
   <ContentWrap :bodyStyle="{ padding: '0px' }" class="!mb-0">
     <IFrame v-if="!loading" v-loading="loading" :src="src" />
   </ContentWrap>

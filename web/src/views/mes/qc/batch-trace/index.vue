@@ -63,11 +63,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【仓库】批次管理、库存现有量、库存事务"
-    url="https://doc.iocoder.cn/mes/wm/stock/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -122,19 +117,19 @@ onMounted(handleRefresh)
 
   <!-- 列表 -->
   <ContentWrap>
-    <ElTable v-loading="loading" :data="list">
-      <ElTableColumn label="批次编号" align="center" prop="code" />
-      <ElTableColumn label="产品物料编码" align="center" prop="itemCode" />
-      <ElTableColumn label="产品物料名称" align="center" prop="itemName" />
-      <ElTableColumn label="规格型号" align="center" prop="itemSpecification" />
-      <ElTableColumn label="单位" align="center" prop="unitName" />
-      <ElTableColumn label="供应商编码" align="center" prop="vendorCode" />
-      <ElTableColumn label="供应商名称" align="center" prop="vendorName" />
-      <ElTableColumn label="客户编码" align="center" prop="clientCode" />
-      <ElTableColumn label="客户名称" align="center" prop="clientName" />
-      <ElTableColumn label="销售订单编号" align="center" prop="salesOrderCode" />
-      <ElTableColumn label="采购订单编号" align="center" prop="purchaseOrderCode" />
-      <ElTableColumn label="操作" align="center" class-name="small-padding fixed-width">
+    <ElTable v-loading="loading" :data="list" show-overflow-tooltip>
+      <ElTableColumn label="批次编号" min-width="140" prop="code" />
+      <ElTableColumn label="产品物料编码" min-width="140" prop="itemCode" />
+      <ElTableColumn label="产品物料名称" min-width="160" prop="itemName" />
+      <ElTableColumn label="规格型号" min-width="180" prop="itemSpecification" />
+      <ElTableColumn label="单位" min-width="80" prop="unitName" />
+      <ElTableColumn label="供应商编码" min-width="140" prop="vendorCode" />
+      <ElTableColumn label="供应商名称" min-width="160" prop="vendorName" />
+      <ElTableColumn label="客户编码" min-width="140" prop="clientCode" />
+      <ElTableColumn label="客户名称" min-width="160" prop="clientName" />
+      <ElTableColumn label="销售订单编号" min-width="140" prop="salesOrderCode" />
+      <ElTableColumn label="采购订单编号" min-width="140" prop="purchaseOrderCode" />
+      <ElTableColumn label="操作" fixed="right" width="110">
         <template #default="scope">
           <ElButton
             link

@@ -59,8 +59,7 @@ const trendChartOptions = computed<EChartsOption>(() => ({
       symbol: 'circle',
       symbolSize: 6,
       data: overview.value.completedTrends.map((point) => point.count),
-      lineStyle: { width: 2, color: '#409eff' },
-      itemStyle: { color: '#409eff' }
+      lineStyle: { width: 2 }
     }
   ]
 })) // 近 14 日完成工作项折线图
@@ -159,9 +158,7 @@ onMounted(loadOverview)
       <template v-else>
         <div class="min-h-178px rounded-4px bg-[var(--el-fill-color-light)] p-18px">
           <div class="flex items-center gap-12px">
-            <ElAvatar :size="40">
-              {{ latestAnnouncement.creatorUserName?.slice(0, 1) }}
-            </ElAvatar>
+            <UserAvatar :name="latestAnnouncement.creatorUserName" :size="40" />
             <div>
               <div class="font-600">{{ latestAnnouncement.creatorUserName }}</div>
               <div class="mt-4px text-12px text-[var(--el-text-color-secondary)]">

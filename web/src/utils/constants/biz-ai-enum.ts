@@ -376,7 +376,8 @@ export const AI_WRITE_EXAMPLES = {
     sceneParams: { mode: '润色' }
   },
   [AiWriteTypeEnum.TRANSLATE]: {
-    originalContent: '芋道是一个开源的快速开发平台。\n\n- 支持多租户\n- 支持工作流',
+    originalContent:
+      'WorkToCompany 是一个开源的协同办公系统。\n\n- 审批、考勤、任务\n- 网页端和移动端',
     sceneParams: {
       sourceLanguage: AiWriteOptionEnum.AUTO,
       targetLanguage: 3,

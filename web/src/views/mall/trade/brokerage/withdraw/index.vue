@@ -112,8 +112,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【交易】分销返佣" url="https://doc.iocoder.cn/mall/trade-brokerage/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -224,12 +222,12 @@ onMounted(handleRefresh)
           <div>手续费：￥{{ formatFenToYuan(scope.row.feePrice) }}</div>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="提现方式" align="left" prop="type" min-width="80px">
+      <ElTableColumn label="提现方式" align="left" prop="type" min-width="120px">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.BROKERAGE_WITHDRAW_TYPE" :value="scope.row.type" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="提现信息" align="left" min-width="120px">
+      <ElTableColumn label="提现信息" align="left" min-width="220px">
         <template #default="scope">
           <div v-if="scope.row.type === BrokerageWithdrawTypeEnum.WALLET.type">-</div>
           <div v-else>
@@ -261,7 +259,13 @@ onMounted(handleRefresh)
         :formatter="dateTimeColumnFormatter"
         width="180px"
       />
-      <ElTableColumn label="备注" align="left" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="left"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="状态" align="left" prop="status" min-width="120px">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.BROKERAGE_WITHDRAW_STATUS" :value="scope.row.status" />

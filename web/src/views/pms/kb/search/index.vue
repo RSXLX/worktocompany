@@ -88,8 +88,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【PMS】文档与协作" url="https://doc.iocoder.cn/pms/kb/document/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm ref="queryFormRef" :inline="true" :model="queryParams" label-width="68px">

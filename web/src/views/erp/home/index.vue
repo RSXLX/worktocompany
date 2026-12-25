@@ -44,8 +44,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="ERP 手册（功能开启）" url="https://doc.iocoder.cn/erp/build/" />
-
   <div class="flex flex-col">
     <!-- 销售/采购的全局统计 -->
     <ElRow :gutter="16" class="row">

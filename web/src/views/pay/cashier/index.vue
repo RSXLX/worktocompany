@@ -470,7 +470,7 @@ onBeforeUnmount(clearQueryInterval)
       >
         确认支付
       </ElButton>
-      <ElButton @click="barCode.visible = false">取 消</ElButton>
+      <ElButton @click="barCode.visible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>
@@ -487,7 +487,7 @@ onBeforeUnmount(clearQueryInterval)
     margin-right: 10px;
     text-align: center;
     cursor: pointer;
-    border: 1px solid #e6ebf5;
+    border: 1px solid var(--el-border-color-light);
 
     img {
       width: 40px;

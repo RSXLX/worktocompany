@@ -46,11 +46,6 @@ const echartsOption = reactive<EChartsOption>({
       type: 'pie',
       radius: ['40%', '70%'],
       avoidLabelOverlap: false,
-      itemStyle: {
-        borderRadius: 10,
-        borderColor: '#fff',
-        borderWidth: 2
-      },
       label: {
         show: false,
         position: 'center'
@@ -93,11 +88,6 @@ const echartsOption2 = reactive<EChartsOption>({
       type: 'pie',
       radius: ['40%', '70%'],
       avoidLabelOverlap: false,
-      itemStyle: {
-        borderRadius: 10,
-        borderColor: '#fff',
-        borderWidth: 2
-      },
       label: {
         show: false,
         position: 'center'

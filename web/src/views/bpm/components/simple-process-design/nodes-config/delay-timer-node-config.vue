@@ -186,8 +186,8 @@ defineExpose({ openDrawer, showDelayTimerNodeConfig })
     <template #footer>
       <ElDivider />
       <div>
-        <ElButton type="primary" @click="saveConfig">确 定</ElButton>
-        <ElButton @click="closeDrawer">取 消</ElButton>
+        <ElButton type="primary" @click="saveConfig">确定</ElButton>
+        <ElButton @click="closeDrawer">取消</ElButton>
       </div>
     </template>
   </ElDrawer>

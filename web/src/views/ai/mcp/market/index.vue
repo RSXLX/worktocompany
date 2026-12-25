@@ -63,7 +63,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="MCP 工具" url="https://doc.iocoder.cn/ai/mcp-client/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm
@@ -133,7 +132,7 @@ onMounted(handleRefresh)
   <Dialog :title="detail?.name || 'MCP Tool'" v-model="detailVisible" width="720px">
     <McpToolTable :tools="detail?.toolSchemas" :max-height="420" />
     <template #footer>
-      <ElButton @click="detailVisible = false">关 闭</ElButton>
+      <ElButton @click="detailVisible = false">关闭</ElButton>
     </template>
   </Dialog>
 </template>

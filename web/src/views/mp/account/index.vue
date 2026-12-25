@@ -104,8 +104,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="公众号接入" url="https://doc.iocoder.cn/mp/account/" />
-
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm
@@ -163,8 +161,14 @@ onMounted(handleRefresh)
           </ElButton>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" />
-      <ElTableColumn label="操作" align="center">
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
+      <ElTableColumn label="操作" align="center" width="280">
         <template #default="scope">
           <ElButton
             link

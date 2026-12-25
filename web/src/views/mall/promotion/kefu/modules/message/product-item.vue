@@ -13,7 +13,7 @@ withDefaults(
   }>(),
   {
     spuId: 0,
-    picUrl: 'https://img1.baidu.com/it/u=1601695551,235775011&fm=26&fmt=auto',
+    picUrl: '/mall/product.svg',
     title: '',
     price: '',
     salesCount: '',
@@ -63,7 +63,7 @@ function openDetail(spuId: number) {
   padding: 5px 10px;
   color: white;
   cursor: pointer;
-  background-color: #007bff;
+  background-color: var(--app-chart-1);
   border: none;
 }
 
@@ -101,7 +101,7 @@ function openDetail(spuId: number) {
     }
 
     .price {
-      color: #ff3000;
+      color: var(--el-color-danger);
     }
   }
 }

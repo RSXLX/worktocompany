@@ -686,8 +686,8 @@ defineExpose({ open })
     </div>
     <template #footer>
       <div class="dialog-footer">
-        <ElButton @click="visible = false">取 消</ElButton>
-        <ElButton type="primary" v-print="printObj"> 打 印</ElButton>
+        <ElButton @click="visible = false">取消</ElButton>
+        <ElButton type="primary" v-print="printObj"> 打印</ElButton>
       </div>
     </template>
   </ElDialog>

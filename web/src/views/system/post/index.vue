@@ -198,7 +198,13 @@ onMounted(handleQuery)
       <ElTableColumn label="岗位名称" align="center" prop="name" />
       <ElTableColumn label="岗位编码" align="center" prop="code" />
       <ElTableColumn label="显示顺序" align="center" prop="sort" />
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="状态" align="center" prop="status">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />

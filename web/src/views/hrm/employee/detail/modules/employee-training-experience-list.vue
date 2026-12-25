@@ -72,7 +72,7 @@ onMounted(handleRefresh)
     <ElTableColumn label="培训时长" prop="duration" min-width="100" />
     <ElTableColumn label="培训成绩" prop="result" min-width="100" />
     <ElTableColumn label="证书名称" prop="certificateName" min-width="140" />
-    <ElTableColumn label="备注" prop="remark" min-width="160" />
+    <ElTableColumn label="备注" prop="remark" min-width="160" show-overflow-tooltip />
     <ElTableColumn label="操作" fixed="right" width="120">
       <template #default="{ row }">
         <ElButton v-hasPermi="['hrm:employee:update']" link type="primary" @click="handleForm(row)">

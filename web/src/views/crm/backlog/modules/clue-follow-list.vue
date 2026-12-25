@@ -84,7 +84,7 @@ onMounted(handleRefresh)
   <!-- 列表 -->
   <ContentWrap>
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <ElTableColumn label="线索名称" align="center" prop="name" fixed="left" width="160">
+      <ElTableColumn label="线索名称" align="center" prop="name" fixed="left" width="200">
         <template #default="scope">
           <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -117,7 +117,13 @@ onMounted(handleRefresh)
         prop="contactNextTime"
         width="180px"
       />
-      <ElTableColumn align="center" label="备注" prop="remark" width="200" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="最后跟进时间"
         align="center"

@@ -261,7 +261,7 @@ onMounted(handleRefresh)
             @command="(command) => handleCommand(command, scope.row)"
             v-hasPermi="['report:aj:share:delay', 'report:aj:share:delete']"
           >
-            <ElButton type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</ElButton>
+            <ElButton type="primary" link>更多</ElButton>
             <template #dropdown>
               <ElDropdownMenu>
                 <template v-if="checkPermi(['report:aj:share:delay'])">

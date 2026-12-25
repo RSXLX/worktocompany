@@ -129,8 +129,6 @@ defineExpose({
 </script>
 
 <template>
-  <DocAlert title="公众号粉丝" url="https://doc.iocoder.cn/mp/user/" />
-
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm
@@ -185,11 +183,17 @@ defineExpose({
       <ElTableColumn label="用户标识" align="center" prop="openid" width="260" />
       <ElTableColumn label="用户头像" min-width="80px" prop="headImageUrl">
         <template #default="scope">
-          <ElAvatar :src="scope.row.headImageUrl" />
+          <UserAvatar :name="scope.row.nickname" :size="36" :src="scope.row.headImageUrl" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="昵称" align="center" prop="nickname" />
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="标签" align="center" prop="tagIds" width="200">
         <template #default="scope">
           <span v-for="(tagId, index) in scope.row.tagIds" :key="index">

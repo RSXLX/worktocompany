@@ -904,7 +904,7 @@ async function handleDelete() {
         class="flex gap-2 items-center px-3.5 py-2 text-sm rounded-lg cursor-pointer"
         :class="
           message.selfSend
-            ? 'text-black bg-[#95ec69]'
+            ? 'text-white bg-[var(--app-chart-1)]'
             : 'text-[var(--el-text-color-primary)] bg-[var(--el-fill-color-light)]'
         "
         @click="handleRtcCallBubbleClick"
@@ -937,7 +937,7 @@ async function handleDelete() {
       class="flex flex-shrink-0 items-center justify-center mt-3 w-5 h-5 rounded-full transition-colors"
       :class="
         isMessageChecked
-          ? 'bg-[#07c160]'
+          ? 'bg-[var(--app-chart-1)]'
           : 'border border-solid border-[var(--el-border-color)] bg-[var(--el-bg-color)]'
       "
     >
@@ -996,7 +996,7 @@ async function handleDelete() {
               <Icon
                 v-else-if="message.status === ImMessageStatus.FAILED"
                 icon="ant-design:warning-filled"
-                color="#f56c6c"
+                color="var(--el-color-danger)"
                 class="cursor-pointer"
                 title="发送失败，点击重试"
                 @click="handleResend"
@@ -1007,7 +1007,7 @@ async function handleDelete() {
                 class="text-12px whitespace-nowrap"
                 :class="
                   message.receiptStatus === ImMessageReceiptStatus.DONE
-                    ? 'text-[#409eff]'
+                    ? 'text-[var(--app-blue-color)]'
                     : 'text-[var(--el-text-color-secondary)]'
                 "
               >

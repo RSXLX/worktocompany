@@ -75,8 +75,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【基础】车间设置、工作站设置" url="https://doc.iocoder.cn/mes/md/workshop/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -147,7 +145,13 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="操作" align="center" width="150">
         <template #default="scope">
           <ElButton

@@ -144,7 +144,13 @@ watch(
       <ElTableColumn label="岗位编号" align="center" prop="postId" />
       <ElTableColumn label="岗位名称" align="center" prop="postName" />
       <ElTableColumn label="数量" align="center" prop="quantity" width="100" />
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="操作" align="center" width="120" v-if="!isDetail">
         <template #default="scope">
           <ElButton link type="primary" @click="handleForm(scope.row)">编辑</ElButton>
@@ -178,8 +184,8 @@ watch(
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
+        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确定</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
       </template>
     </Dialog>
   </div>

@@ -148,14 +148,14 @@ defineExpose({ open })
       </div>
     </div>
     <template #footer>
-      <ElButton @click="visible = false">取 消</ElButton>
+      <ElButton @click="visible = false">取消</ElButton>
       <ElButton
         type="primary"
         :disabled="validating || errors.length > 0 || unchanged"
         :loading="submitting"
         @click="handleSubmit"
       >
-        发 布
+        发布
       </ElButton>
     </template>
   </Dialog>

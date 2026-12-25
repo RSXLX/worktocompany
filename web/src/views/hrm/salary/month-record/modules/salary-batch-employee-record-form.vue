@@ -182,7 +182,7 @@ defineExpose({ open })
         type="primary"
         @click="submitForm"
       >
-        保 存
+        保存
       </ElButton>
       <ElButton @click="handleCancel">放弃编辑</ElButton>
     </template>

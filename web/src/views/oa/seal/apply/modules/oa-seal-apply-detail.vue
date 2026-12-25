@@ -20,7 +20,7 @@ defineExpose({ open })
   <Dialog v-model="dialogVisible" title="用印申请详情" width="1000px">
     <SealApplyDetail v-if="dialogVisible && detailId" :key="detailId" :id="detailId" />
     <template #footer>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
   </Dialog>
 </template>

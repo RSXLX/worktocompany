@@ -119,7 +119,7 @@ function selectMaterial(item: Pick<Reply, 'mediaId' | 'name' | 'url'>) {
 .select-item2 {
   padding: 10px;
   margin: 0 auto 10px;
-  border: 1px solid #eaeaea;
+  border: 1px solid var(--el-border-color-light);
 
   .item-name {
     overflow: hidden;

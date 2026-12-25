@@ -142,8 +142,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【销售】销售订单、出库、退货" url="https://doc.iocoder.cn/erp/sale/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -285,7 +283,7 @@ onMounted(handleRefresh)
         prop="receiptPrice"
         :formatter="yuanFormatter"
       />
-      <ElTableColumn label="未收金额" align="center">
+      <ElTableColumn label="未收金额" min-width="120" align="center">
         <template #default="scope">
           <span v-if="scope.row.receiptPrice === scope.row.totalPrice">0</span>
           <ElTag type="danger" v-else>

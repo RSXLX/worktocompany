@@ -50,14 +50,13 @@ const emit = defineEmits<{
         >
           <!-- 第一组：头像与标题，优先可见 -->
           <div class="ai-home-session__main flex min-w-0 flex-1 items-center gap-12px">
-            <ElAvatar
-              :size="34"
-              :src="session.agentAvatar || undefined"
+            <UserAvatar
+              class="shrink-0 font-600"
               :style="getAvatarStyle(session.agentId, session.agentAvatar)"
-              class="shrink-0 !text-14px font-600"
-            >
-              {{ formatAgentAvatarText(session.agentName) }}
-            </ElAvatar>
+              :name="formatAgentAvatarText(session.agentName)"
+              :size="34"
+              :src="session.agentAvatar"
+            />
             <div class="min-w-0 flex-1">
               <div class="flex min-w-0 items-center gap-8px">
                 <span

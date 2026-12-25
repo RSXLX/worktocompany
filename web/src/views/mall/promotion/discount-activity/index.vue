@@ -97,8 +97,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【营销】限时折扣" url="https://doc.iocoder.cn/mall/promotion-discount/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm

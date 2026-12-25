@@ -1144,7 +1144,7 @@ onBeforeUnmount(() => {
           @click="handleSend()"
           @command="handleSendCommand"
         >
-          发 送
+          发送
           <template #dropdown>
             <ElDropdownMenu>
               <ElDropdownItem command="receipt">发送回执消息</ElDropdownItem>
@@ -1152,9 +1152,7 @@ onBeforeUnmount(() => {
           </template>
         </ElDropdown>
         <!-- 私聊或群已读关闭：普通发送按钮（无群回执入口） -->
-        <ElButton v-else type="primary" :disabled="!canSend" @click="handleSend()">
-          发 送
-        </ElButton>
+        <ElButton v-else type="primary" :disabled="!canSend" @click="handleSend()"> 发送 </ElButton>
 
         <!-- 表情面板：bottom-full 让 picker 下沿贴工具栏顶部，向上弹出（对齐工具栏左侧首图标） -->
         <FacePicker

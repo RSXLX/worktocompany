@@ -49,8 +49,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="会员等级、积分、签到" url="https://doc.iocoder.cn/member/level/" />
-
   <!-- 操作栏 -->
   <ContentWrap>
     <ElButton

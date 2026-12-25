@@ -100,8 +100,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【交易】快递发货" url="https://doc.iocoder.cn/mall/trade-delivery-express/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

@@ -57,8 +57,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【交易】分销返佣" url="https://doc.iocoder.cn/mall/trade-brokerage/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -127,11 +125,11 @@ onMounted(handleRefresh)
       <ElTableColumn label="用户编号" align="center" prop="userId" min-width="80" />
       <ElTableColumn label="头像" align="center" prop="userAvatar" width="70px">
         <template #default="scope">
-          <ElAvatar :src="scope.row.userAvatar" />
+          <UserAvatar :name="scope.row.userNickname" :size="36" :src="scope.row.userAvatar" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="昵称" align="center" prop="userNickname" min-width="80px" />
-      <ElTableColumn label="业务类型" align="center" prop="bizType" min-width="85">
+      <ElTableColumn label="业务类型" align="center" prop="bizType" min-width="100">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.BROKERAGE_RECORD_BIZ_TYPE" :value="scope.row.bizType" />
         </template>

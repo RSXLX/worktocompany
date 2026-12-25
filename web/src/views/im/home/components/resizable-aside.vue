@@ -110,6 +110,6 @@ onBeforeUnmount(() => {
 .im-resizable-aside__handle:hover .im-resizable-aside__line,
 .im-resizable-aside__handle.is-resizing .im-resizable-aside__line {
   width: 3px;
-  background-color: #d0d4db;
+  background-color: var(--el-text-color-placeholder);
 }
 </style>

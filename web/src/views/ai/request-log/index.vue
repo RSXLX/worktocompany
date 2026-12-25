@@ -81,9 +81,6 @@ onMounted(() => {
 </script>
 
 <template>
-  <DocAlert title="AI 手册" url="https://doc.iocoder.cn/ai/build/" />
-  <DocAlert title="AI 请求日志" url="https://doc.iocoder.cn/ai/model-config/#_5-1-请求日志" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

@@ -1987,7 +1987,6 @@ onBeforeUnmount(() => {
 
     <!-- 右侧：会话 -->
     <ElContainer class="min-w-0 flex-col bg-[var(--el-bg-color)]">
-      <DocAlert title="Agent 对话" url="https://doc.iocoder.cn/ai/session/" />
       <ElHeader
         class="flex flex-row items-center gap-8px border-b border-b-[var(--el-border-color-lighter)] border-b-solid !h-52px !px-16px"
       >

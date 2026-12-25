@@ -102,8 +102,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="SaaS 多租户" url="https://doc.iocoder.cn/saas-tenant/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -180,7 +178,13 @@ onMounted(handleQuery)
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="创建时间"
         align="center"

@@ -329,7 +329,7 @@ export function getGenderColor(sex?: number): string {
   return ''
 }
 
-const AVATAR_BG_COLORS = ['#07C160', '#1A95FF', '#FA9D3B', '#9163E0', '#F76760', '#1ABC9C'] // 头像色卡底色调色板（参考微信）
+const AVATAR_BG_COLORS = ['#4456d9', '#b8552a', '#127565', '#7d4bb8', '#916209', '#ad4272'] // 群头像拼图的底色，白字在上面能看清
 
 /** 头像色卡文字：中文取首字、英文取前 2 字母大写、其他取首字大写、空名返回空串 */
 export function getAvatarText(name?: string): string {
@@ -352,7 +352,7 @@ export function getAvatarText(name?: string): string {
 /** 头像色卡底色：按 name charCode 之和取调色板色，空名走默认灰 */
 export function getAvatarBgColor(name?: string): string {
   if (!name) {
-    return '#909399'
+    return '#636f84'
   }
   let hash = 0
   for (let i = 0; i < name.length; i++) {

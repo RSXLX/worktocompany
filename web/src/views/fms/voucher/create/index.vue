@@ -1141,8 +1141,6 @@ onBeforeUnmount(removePageShortcutListener)
 </script>
 
 <template>
-  <DocAlert title="【凭证】凭证管理" url="https://doc.iocoder.cn/fms/voucher/" />
-
   <!-- 凭证操作 -->
   <ContentWrap>
     <div class="flex items-center justify-between">

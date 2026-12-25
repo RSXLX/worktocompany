@@ -1,1 +1,1 @@
-export { default as UserInfo } from './user-info.vue'
+export { default as LockScreen } from './lock-screen.vue'

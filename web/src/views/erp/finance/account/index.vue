@@ -116,11 +116,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert
-    title="【财务】采购付款、销售收款"
-    url="https://doc.iocoder.cn/sale/finance-payment-receipt/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -181,7 +176,13 @@ onMounted(handleQuery)
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <ElTableColumn label="名称" align="center" prop="name" />
       <ElTableColumn label="编码" align="center" prop="no" />
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="状态" align="center" prop="status">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />

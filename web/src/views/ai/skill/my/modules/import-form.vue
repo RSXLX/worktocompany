@@ -222,7 +222,7 @@ defineExpose({ open })
           <ElFormItem label="仓库地址" prop="url">
             <ElInput
               v-model="gitForm.url"
-              placeholder="https://github.com/yudaocode/ai-skills.git"
+              placeholder="https://github.com/your-team/skills.git"
               maxlength="500"
               clearable
             />
@@ -277,9 +277,9 @@ defineExpose({ open })
         :disabled="activeTab === 'zip' && !preview"
         @click="submit"
       >
-        导 入
+        导入
       </ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

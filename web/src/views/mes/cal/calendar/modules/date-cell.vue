@@ -63,42 +63,47 @@ const hasFestivalDay = computed(() => {
   <div class="h-full p-4px flex flex-col overflow-hidden">
     <!-- 顶部：日期数字 + 上班/休息标签 -->
     <div class="flex justify-between items-center shrink-0">
-      <span class="text-16px font-500" :class="{ 'text-#f56c6c': isWeekend }">
+      <span class="text-14px font-500" :class="{ 'text-[var(--el-color-danger)]': isWeekend }">
         {{ dayNumber }}
       </span>
-      <ElTag v-if="isHoliday" size="small" effect="dark" type="success">休</ElTag>
-      <ElTag v-else size="small" effect="dark"> 班 </ElTag>
+      <span v-if="isHoliday" class="text-12px text-[var(--el-color-success)]">休</span>
     </div>
     <!-- 农历 / 节气 / 节日显示 -->
     <div
-      class="text-11px text-#909399 mt-1px shrink-0 truncate"
-      :class="{ 'text-#67c23a': hasFestivalDay }"
+      class="text-11px text-[var(--el-text-color-secondary)] mt-1px shrink-0 truncate"
+      :class="{ 'text-[var(--el-color-success)]': hasFestivalDay }"
     >
       {{ lunarDisplay }}
     </div>
     <!-- 班次列表：节假日不显示排班 -->
     <!--
       配色规则（sort 对应轮班方式中的班次顺序）：
-        sort=1  白班  → 绿色（#95d475）
-        sort=2  中班  → 三班倒用橙色（#f0a020），两班倒用灰色（#909399）
-        sort=3  夜班  → 灰色（#909399）
+        sort=1  白班  → 绿色
+        sort=2  中班  → 三班倒用橙色，两班倒用灰色
+        sort=3  夜班  → 灰色
     -->
     <div v-if="!isHoliday" class="mt-2px flex flex-col gap-1px overflow-hidden">
       <div v-for="item in teamShifts" :key="item.sort">
         <!-- sort=1 白班：绿色 -->
-        <div v-if="item.sort === 1" class="shift-tag bg-#95d475">
+        <div
+          v-if="item.sort === 1"
+          class="shift-tag"
+          :style="{ '--shift-color': 'var(--app-tone-3)' }"
+        >
           {{ item.shiftName }} · {{ item.teamName }}
         </div>
         <!-- sort=2 中班：三班倒时橙色，两班倒时灰色 -->
         <div
           v-else-if="item.sort === 2"
           class="shift-tag"
-          :class="shiftType === MesCalShiftTypeEnum.THREE ? 'bg-#f0a020' : 'bg-#909399'"
+          :style="
+            shiftType === MesCalShiftTypeEnum.THREE ? '--shift-color: var(--app-tone-2)' : undefined
+          "
         >
           {{ item.shiftName }} · {{ item.teamName }}
         </div>
         <!-- sort=3 夜班：灰色 -->
-        <div v-else-if="item.sort === 3" class="shift-tag bg-#909399">
+        <div v-else-if="item.sort === 3" class="shift-tag">
           {{ item.shiftName }} · {{ item.teamName }}
         </div>
       </div>
@@ -110,13 +115,18 @@ const hasFestivalDay = computed(() => {
 /* 紧凑的班次标签：替代 el-button，减少纵向占用 */
 .shift-tag {
   width: 100%;
-  padding: 1px 4px;
+  padding: 1px 6px;
   overflow: hidden;
   font-size: 11px;
   line-height: 1.5;
-  color: #fff;
+  color: var(--shift-color, var(--el-text-color-secondary));
   text-overflow: ellipsis;
   white-space: nowrap;
-  border-radius: 3px;
+  background: color-mix(
+    in srgb,
+    var(--shift-color, var(--el-text-color-secondary)) 14%,
+    transparent
+  );
+  border-radius: 5px;
 }
 </style>

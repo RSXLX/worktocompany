@@ -5,8 +5,6 @@ import type { FmsHomeMetricDetailRespVO, FmsHomeRespVO } from '@/api/fms/home'
 
 import { formatFmsAmount } from '@/views/fms/utils'
 
-const FMS_HOME_METRIC_COLORS = ['#4e80ee', '#f6bd16', '#5ad8a6', '#e8684a', '#9270ca'] // 首页指标颜色
-
 defineOptions({ name: 'FmsHomeMetricCharts' })
 
 const props = defineProps<{
@@ -18,7 +16,6 @@ const props = defineProps<{
 
 const trendChartOptions = computed<EChartsOption>(() => {
   const commonOptions: EChartsOption = {
-    color: FMS_HOME_METRIC_COLORS,
     grid: { left: 16, right: 24, top: 48, bottom: 12, containLabel: true },
     legend: { top: 0 },
     tooltip: { trigger: 'axis', valueFormatter: formatTooltipAmount },
@@ -65,7 +62,6 @@ const trendChartOptions = computed<EChartsOption>(() => {
 })
 const structureChartData = computed(() => buildStructureChartData()) // 科目构成图数据
 const structureChartOptions = computed<EChartsOption>(() => ({
-  color: FMS_HOME_METRIC_COLORS,
   tooltip: { trigger: 'item', valueFormatter: formatTooltipAmount },
   legend: { bottom: 0 },
   series: [

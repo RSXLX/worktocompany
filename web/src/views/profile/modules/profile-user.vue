@@ -31,6 +31,28 @@ watch(
 /** 初始化 */
 onMounted(getUserInfo)
 
+const rows = computed(() => [
+  { icon: 'lucide:user', label: t('profile.user.username'), value: userInfo.value.username },
+  { icon: 'lucide:phone', label: t('profile.user.mobile'), value: userInfo.value.mobile },
+  { icon: 'lucide:mail', label: t('profile.user.email'), value: userInfo.value.email },
+  { icon: 'lucide:network', label: t('profile.user.dept'), value: userInfo.value.dept?.name },
+  {
+    icon: 'lucide:briefcase',
+    label: t('profile.user.posts'),
+    value: userInfo.value.posts?.map((post) => post.name).join('、')
+  },
+  {
+    icon: 'lucide:shield',
+    label: t('profile.user.roles'),
+    value: userInfo.value.roles?.map((role) => role.name).join('、')
+  },
+  {
+    icon: 'lucide:calendar',
+    label: t('profile.user.createTime'),
+    value: formatDateTime(userInfo.value.createTime)
+  }
+]) // 资料行
+
 defineExpose({
   refresh: getUserInfo
 })
@@ -38,82 +60,46 @@ defineExpose({
 
 <template>
   <div>
-    <div class="text-center">
-      <UserAvatar :img="userInfo?.avatar" />
+    <div class="mb-20px flex items-center gap-16px">
+      <UserAvatar :img="userInfo?.avatar" :name="userInfo?.nickname" />
+      <div class="min-w-0">
+        <div class="truncate text-18px font-600">{{ userInfo?.nickname }}</div>
+        <div class="mt-4px truncate text-13px text-[var(--el-text-color-secondary)]">
+          {{ userInfo?.dept?.name }}
+        </div>
+      </div>
     </div>
-    <ul class="list-group list-group-striped">
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="ep:user" />
-        {{ t('profile.user.username') }}
-        <div class="pull-right">{{ userInfo?.username }}</div>
-      </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="ep:phone" />
-        {{ t('profile.user.mobile') }}
-        <div class="pull-right">{{ userInfo?.mobile }}</div>
-      </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="fontisto:email" />
-        {{ t('profile.user.email') }}
-        <div class="pull-right">{{ userInfo?.email }}</div>
-      </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="carbon:tree-view-alt" />
-        {{ t('profile.user.dept') }}
-        <div v-if="userInfo?.dept" class="pull-right">{{ userInfo?.dept.name }}</div>
-      </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="ep:suitcase" />
-        {{ t('profile.user.posts') }}
-        <div v-if="userInfo?.posts" class="pull-right">
-          {{ userInfo?.posts.map((post) => post.name).join(',') }}
-        </div>
-      </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="icon-park-outline:peoples" />
-        {{ t('profile.user.roles') }}
-        <div v-if="userInfo?.roles" class="pull-right">
-          {{ userInfo?.roles.map((role) => role.name).join(',') }}
-        </div>
-      </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="ep:calendar" />
-        {{ t('profile.user.createTime') }}
-        <div class="pull-right">{{ formatDateTime(userInfo.createTime) }}</div>
-      </li>
-    </ul>
+    <dl class="m-0">
+      <div v-for="row in rows" :key="row.icon" class="profile-row">
+        <dt><Icon :icon="row.icon" :size="15" />{{ row.label }}</dt>
+        <dd>{{ row.value || '—' }}</dd>
+      </div>
+    </dl>
   </div>
 </template>
 
-<style scoped>
-.text-center {
-  position: relative;
-  height: 120px;
-  text-align: center;
-}
-
-.list-group-striped > .list-group-item {
-  padding-right: 0;
-  padding-left: 0;
-  border-right: 0;
-  border-left: 0;
-  border-radius: 0;
-}
-
-.list-group {
-  padding-left: 0;
-  list-style: none;
-}
-
-.list-group-item {
+<style lang="scss" scoped>
+.profile-row {
+  display: flex;
+  gap: 16px;
   padding: 11px 0;
-  margin-bottom: -1px;
   font-size: 13px;
-  border-top: 1px solid #e7eaec;
-  border-bottom: 1px solid #e7eaec;
-}
+  border-top: 1px solid var(--el-border-color-lighter);
+  justify-content: space-between;
 
-.pull-right {
-  float: right !important;
+  dt {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    color: var(--el-text-color-secondary);
+  }
+
+  dd {
+    min-width: 0;
+    margin: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
 }
 </style>

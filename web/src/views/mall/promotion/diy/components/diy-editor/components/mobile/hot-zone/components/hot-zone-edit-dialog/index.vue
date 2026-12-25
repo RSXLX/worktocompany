@@ -238,7 +238,7 @@ defineExpose({ open })
     right: 0;
     display: none;
     padding: 2px 2px 6px 6px;
-    color: #fff;
+    color: var(--app-on-primary);
     text-align: right;
     cursor: pointer;
     background-color: var(--el-color-primary);

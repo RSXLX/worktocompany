@@ -124,11 +124,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【仓库】批次管理、库存现有量、库存事务"
-    url="https://doc.iocoder.cn/mes/wm/stock/"
-  />
-
   <ElRow :gutter="20">
     <!-- 左侧分类树 -->
     <ElCol :span="4" :xs="24">

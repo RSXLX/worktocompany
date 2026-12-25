@@ -70,9 +70,7 @@ onMounted(handleRefresh)
       <ElTableColumn label="成员" min-width="200">
         <template #default="scope">
           <div class="flex items-center">
-            <ElAvatar :size="30" :src="scope.row.avatar">
-              {{ scope.row.nickname?.slice(0, 1) }}
-            </ElAvatar>
+            <UserAvatar :name="scope.row.nickname" :size="30" :src="scope.row.avatar" />
             <span class="ml-8px">{{ scope.row.nickname || `用户 #${scope.row.userId}` }}</span>
             <ElTag v-if="scope.row.creatorStatus" class="ml-8px" effect="plain" type="success">
               创建人

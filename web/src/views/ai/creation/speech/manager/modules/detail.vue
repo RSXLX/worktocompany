@@ -128,7 +128,7 @@ defineExpose({ open })
       </ElDescriptionsItem>
     </ElDescriptions>
     <template #footer>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
     <audio ref="audioRef" class="hidden" @play="playing = true" @pause="playing = false"></audio>
   </Dialog>

@@ -91,7 +91,7 @@ function isSelected(member: GroupMemberLite): boolean {
 /** 圆形勾选指示器的 class */
 function getCheckClass(member: GroupMemberLite): string {
   if (isLocked(member) || isSelected(member)) {
-    return 'bg-[#07c160] border border-solid border-[#07c160]'
+    return 'bg-[var(--app-chart-3)] border border-solid border-[var(--el-color-success)]'
   }
   if (isDisabled(member)) {
     return 'bg-[var(--el-fill-color)] border border-solid border-[var(--el-border-color)]'

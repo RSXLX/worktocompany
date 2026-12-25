@@ -92,11 +92,7 @@ defineExpose({ open })
       </ElFormItem>
       <template v-if="expressType === 'express'">
         <ElFormItem label="物流公司" prop="logisticsId">
-          <ExpressSelect
-            v-model="formData.logisticsId"
-            placeholder="请选择"
-            style="width: 100%"
-          />
+          <ExpressSelect v-model="formData.logisticsId" placeholder="请选择" style="width: 100%" />
         </ElFormItem>
         <ElFormItem label="物流单号">
           <ElInput v-model="formData.logisticsNo" />
@@ -104,8 +100,8 @@ defineExpose({ open })
       </template>
     </ElForm>
     <template #footer>
-      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

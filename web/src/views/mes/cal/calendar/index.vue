@@ -10,8 +10,6 @@ const activeTab = ref('type')
 </script>
 
 <template>
-  <DocAlert title="【排班】排班计划、排班日历" url="https://doc.iocoder.cn/mes/cal/calendar/" />
-
   <ContentWrap>
     <ElTabs v-model="activeTab" type="border-card">
       <ElTabPane label="按分类" name="type">

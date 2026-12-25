@@ -121,7 +121,6 @@ onMounted(init)
 </script>
 
 <template>
-  <DocAlert title="【账簿】账簿管理" url="https://doc.iocoder.cn/fms/ledger/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <FmsLedgerSearchBar
@@ -149,7 +148,7 @@ onMounted(init)
       :row-class-name="getRowClassName"
       border
       stripe
-      height="calc(100vh - 245px)"
+      height="max(360px, calc(var(--app-page-height) - 62px))"
     >
       <ElTableColumn align="center" label="日期" prop="accountDate" width="110" fixed="left" />
       <ElTableColumn align="center" label="凭证字号" width="110" fixed="left">

@@ -47,11 +47,18 @@ export interface AuthQrcodePollRespVO {
 export interface AuthSmsSendReqVO {
   mobile: string
   scene: number
+  captchaVerification?: string // 图形验证码的校验结果，重置密码时需要
 }
 
 export interface AuthSmsLoginReqVO {
   mobile: string
   code: string
+}
+
+export interface AuthResetPasswordReqVO {
+  mobile: string
+  code: string
+  password: string
 }
 
 /** 登录 */
@@ -154,6 +161,6 @@ export const reqCheck = (data: any) => {
 }
 
 /** 通过短信重置密码 */
-export const smsResetPassword = (data: any) => {
+export const smsResetPassword = (data: AuthResetPasswordReqVO) => {
   return request.post<boolean>({ url: '/system/auth/reset-password', data })
 }

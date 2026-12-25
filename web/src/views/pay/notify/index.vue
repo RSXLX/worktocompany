@@ -71,8 +71,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="支付功能开启" url="https://doc.iocoder.cn/pay/build/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -176,7 +174,7 @@ onMounted(async () => {
     <ElTable v-loading="loading" :data="list">
       <ElTableColumn label="任务编号" align="center" prop="id" />
       <ElTableColumn label="应用编号" align="center" prop="appName" />
-      <ElTableColumn label="商户单信息" align="center" prop="merchant">
+      <ElTableColumn label="商户单信息" align="center" prop="merchant" min-width="240">
         <template #default="scope">
           <div v-if="scope.row.merchantOrderId">
             <div>商户订单编号：{{ scope.row.merchantOrderId }}</div>
@@ -195,7 +193,7 @@ onMounted(async () => {
         </template>
       </ElTableColumn>
       <ElTableColumn label="关联编号" align="center" prop="dataId" />
-      <ElTableColumn label="通知状态" align="center" prop="status">
+      <ElTableColumn label="通知状态" min-width="210" align="center" prop="status">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.PAY_NOTIFY_STATUS" :value="scope.row.status" />
         </template>
@@ -221,7 +219,7 @@ onMounted(async () => {
           </ElTag>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="操作" align="center" class-name="small-padding fixed-width">
+      <ElTableColumn label="操作" align="center" class-name="small-padding fixed-width" width="120">
         <template #default="scope">
           <ElButton
             link

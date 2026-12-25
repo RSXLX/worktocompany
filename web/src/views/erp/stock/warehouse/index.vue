@@ -135,8 +135,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="【库存】产品库存、库存明细" url="https://doc.iocoder.cn/erp/stock/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -195,7 +193,7 @@ onMounted(handleQuery)
   <!-- 列表 -->
   <ContentWrap>
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <ElTableColumn label="仓库名称" align="center" prop="name" />
+      <ElTableColumn label="仓库名称" align="center" prop="name" min-width="140" />
       <ElTableColumn label="仓库地址" align="center" prop="address" />
       <ElTableColumn
         label="仓储费"
@@ -210,7 +208,13 @@ onMounted(handleQuery)
         :formatter="yuanFormatter"
       />
       <ElTableColumn label="负责人" align="center" prop="principal" />
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="排序" align="center" prop="sort" />
       <ElTableColumn label="状态" align="center" prop="status">
         <template #default="scope">
@@ -221,8 +225,6 @@ onMounted(handleQuery)
         <template #default="scope">
           <ElSwitch
             v-model="scope.row.defaultStatus"
-            :active-value="true"
-            :inactive-value="false"
             :disabled="!checkPermi(['erp:warehouse:update'])"
             @change="handleDefaultStatusChange(scope.row)"
           />
@@ -235,7 +237,7 @@ onMounted(handleQuery)
         :formatter="dateTimeColumnFormatter"
         width="180px"
       />
-      <ElTableColumn label="操作" align="center">
+      <ElTableColumn label="操作" align="center" min-width="140">
         <template #default="scope">
           <ElButton
             link

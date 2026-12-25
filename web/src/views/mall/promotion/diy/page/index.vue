@@ -79,8 +79,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【营销】商城装修" url="https://doc.iocoder.cn/mall/diy/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -143,7 +141,13 @@ onMounted(handleRefresh)
         </template>
       </ElTableColumn>
       <ElTableColumn label="页面名称" align="center" prop="name" />
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="创建时间"
         align="center"

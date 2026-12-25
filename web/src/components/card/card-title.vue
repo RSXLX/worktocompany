@@ -1,3 +1,4 @@
+<!-- 卡片标题，用在 ElCard 的 header 插槽；ContentWrap 直接传 title 即可 -->
 <script lang="ts" setup>
 defineOptions({ name: 'CardTitle' })
 
@@ -7,25 +8,5 @@ defineProps<{
 </script>
 
 <template>
-  <span class="card-title">{{ title }}</span>
+  <span class="text-15px font-600 text-[var(--el-text-color-primary)]">{{ title }}</span>
 </template>
-
-<style scoped lang="scss">
-.card-title {
-  font-size: 14px;
-  font-weight: 600;
-
-  &::before {
-    position: relative;
-    top: 8px;
-    left: -5px;
-    display: inline-block;
-    width: 3px;
-    height: 14px;
-    background: var(--el-color-primary);
-    border-radius: 5px;
-    content: '';
-    transform: translateY(-50%);
-  }
-}
-</style>

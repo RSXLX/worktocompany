@@ -26,11 +26,6 @@ onMounted(async () => {
 
 <template>
   <ElSelect v-model="modelValue" placeholder="请选择商机">
-    <ElOption
-      v-for="item in businessOptions"
-      :key="item.id"
-      :label="item.name"
-      :value="item.id!"
-    />
+    <ElOption v-for="item in businessOptions" :key="item.id" :label="item.name" :value="item.id!" />
   </ElSelect>
 </template>

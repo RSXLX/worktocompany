@@ -234,10 +234,7 @@ onBeforeUnmount(revokeObjectUrl)
 
 <template>
   <!-- 高度占满可视区域（与 AI 绘图、infra/build 等页面一致）：左侧输入、右侧识别结果撑满剩余高度 -->
-  <div
-    class="h-[calc(100vh-var(--top-tool-height)-var(--tags-view-height)-var(--app-content-padding)-var(--app-content-padding))] flex flex-col overflow-hidden"
-  >
-    <DocAlert title="AI 图片识别" url="https://doc.iocoder.cn/ai/ocr/" />
+  <div class="h-[var(--app-page-height)] flex flex-col overflow-hidden">
     <div class="min-h-0 flex flex-1 gap-16px">
       <!-- 左：输入（识别服务、图片、开始识别） -->
       <ContentWrap

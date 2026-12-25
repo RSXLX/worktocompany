@@ -36,7 +36,7 @@ function handleMentionClick(
   <template v-for="(segment, _index) in segments" :key="_index">
     <span
       v-if="segment.type === 'mention'"
-      class="text-[#576b95]"
+      class="text-[var(--app-blue-color)]"
       :class="{ 'cursor-pointer hover:underline': isClickableMention(segment) }"
       @click.stop="handleMentionClick(segment, $event)"
       >{{ segment.text }}</span
@@ -46,7 +46,7 @@ function handleMentionClick(
       :href="segment.href"
       target="_blank"
       rel="noopener noreferrer"
-      class="text-[#576b95] hover:underline break-all"
+      class="text-[var(--app-blue-color)] hover:underline break-all"
       @click.stop
       >{{ segment.text }}</a
     >

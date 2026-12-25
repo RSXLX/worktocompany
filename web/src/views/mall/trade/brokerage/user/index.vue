@@ -143,8 +143,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【交易】分销返佣" url="https://doc.iocoder.cn/mall/trade-brokerage/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -213,7 +211,7 @@ onMounted(handleRefresh)
       <ElTableColumn align="center" label="用户编号" min-width="80px" prop="id" />
       <ElTableColumn align="center" label="头像" prop="avatar" width="70px">
         <template #default="scope">
-          <ElAvatar :src="scope.row.avatar" />
+          <UserAvatar :name="scope.row.nickname" :size="36" :src="scope.row.avatar" />
         </template>
       </ElTableColumn>
       <ElTableColumn align="center" label="昵称" min-width="80px" prop="nickname" />
@@ -291,10 +289,7 @@ onMounted(handleRefresh)
             "
             @command="(command) => handleCommand(command, scope.row)"
           >
-            <ElButton link type="primary">
-              <Icon icon="ep:d-arrow-right" />
-              更多
-            </ElButton>
+            <ElButton link type="primary"> 更多 </ElButton>
             <template #dropdown>
               <ElDropdownMenu>
                 <ElDropdownItem v-if="canOpenUserList" command="openBrokerageUserTable">

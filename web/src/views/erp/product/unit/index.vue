@@ -116,8 +116,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="【产品】产品信息、分类、单位" url="https://doc.iocoder.cn/erp/product/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

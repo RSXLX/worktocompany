@@ -85,7 +85,7 @@ function handleClose() {
               item.disabled
                 ? '!text-[var(--el-text-color-disabled)] cursor-not-allowed hover:!bg-transparent'
                 : item.danger
-                  ? 'text-[#f56c6c]'
+                  ? 'text-[var(--el-color-danger)]'
                   : 'text-[var(--el-text-color-primary)]'
             ]"
             @click.stop="handleSelect(item)"

@@ -178,7 +178,7 @@ function handleNextStep() {
     <!-- 本地文件 -->
     <div v-show="sourceType === KnowledgeDocumentSourceEnum.UPLOAD">
       <div
-        class="w-full rounded-md border-2 border-dashed border-[#dcdfe6] p-20px text-center hover:border-[#409eff]"
+        class="w-full rounded-md border-2 border-dashed border-[var(--el-border-color)] p-20px text-center hover:border-[var(--app-blue-color)]"
       >
         <ElUpload
           ref="uploadRef"
@@ -195,12 +195,15 @@ function handleNextStep() {
           :accept="acceptedFileTypes"
         >
           <div class="flex flex-col items-center justify-center py-20px">
-            <Icon icon="ep:upload-filled" class="mb-10px text-[48px] text-[#c0c4cc]" />
-            <div class="el-upload__text text-[16px] text-[#606266]">
+            <Icon
+              icon="ep:upload-filled"
+              class="mb-10px text-[48px] text-[var(--el-text-color-placeholder)]"
+            />
+            <div class="el-upload__text text-[16px] text-[var(--el-text-color-regular)]">
               拖拽文件至此，或者
-              <em class="cursor-pointer text-[#409eff] not-italic">选择文件</em>
+              <em class="cursor-pointer text-[var(--app-blue-color)] not-italic">选择文件</em>
             </div>
-            <div class="el-upload__tip mt-10px text-[12px] text-[#909399]">
+            <div class="el-upload__tip mt-10px text-[12px] text-[var(--el-text-color-secondary)]">
               已支持 {{ supportedFileTypes.join('、') }}，每个文件不超过 {{ maxFileSize }} MB。
             </div>
           </div>
@@ -234,11 +237,13 @@ function handleNextStep() {
       <div
         v-for="(file, index) in modelData.list"
         :key="index"
-        class="flex items-center justify-between rounded-sm border-l-4 border-l-[#409eff] px-12px py-4px shadow-sm transition-all duration-300 hover:bg-[#ecf5ff]"
+        class="flex items-center justify-between rounded-sm border-l-4 border-l-[var(--app-blue-color)] px-12px py-4px shadow-sm transition-all duration-300 hover:bg-[var(--app-blue-tint)]"
       >
         <div class="flex items-center">
-          <Icon icon="ep:document" class="mr-8px text-[#409eff]" />
-          <span class="break-all text-[13px] text-[#303133]">{{ file.name }}</span>
+          <Icon icon="ep:document" class="mr-8px text-[var(--app-blue-color)]" />
+          <span class="break-all text-[13px] text-[var(--el-text-color-primary)]">{{
+            file.name
+          }}</span>
           <ElTag size="small" type="info" class="ml-8px">
             {{ file.source === KnowledgeDocumentSourceEnum.URL ? '远程链接' : '本地文件' }}
           </ElTag>

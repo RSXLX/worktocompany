@@ -309,7 +309,7 @@ defineExpose({ generateTableData, validateSku, getSkuTableRef })
         min-width="120"
       >
         <template #default="{ row }">
-          <span style="font-weight: bold; color: #40aaff">
+          <span style="font-weight: bold; color: var(--app-blue-color)">
             {{ row.properties?.[index]?.valueName }}
           </span>
         </template>
@@ -453,7 +453,7 @@ defineExpose({ generateTableData, validateSku, getSkuTableRef })
         min-width="80"
       >
         <template #default="{ row }">
-          <span style="font-weight: bold; color: #40aaff">
+          <span style="font-weight: bold; color: var(--app-blue-color)">
             {{ row.properties?.[index]?.valueName }}
           </span>
         </template>
@@ -533,7 +533,7 @@ defineExpose({ generateTableData, validateSku, getSkuTableRef })
         min-width="80"
       >
         <template #default="{ row }">
-          <span style="font-weight: bold; color: #40aaff">
+          <span style="font-weight: bold; color: var(--app-blue-color)">
             {{ row.properties?.[index]?.valueName }}
           </span>
         </template>

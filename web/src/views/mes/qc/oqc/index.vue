@@ -99,8 +99,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【质量】出货检验（OQC）" url="https://doc.iocoder.cn/mes/qc/oqc/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

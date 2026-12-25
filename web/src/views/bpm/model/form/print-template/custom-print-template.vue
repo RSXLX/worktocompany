@@ -68,8 +68,8 @@ defineExpose({ open })
       />
     </div>
     <div class="float-right mr-10px">
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
-      <ElButton type="primary" @click="handleConfirm">确 定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
+      <ElButton type="primary" @click="handleConfirm">确定</ElButton>
     </div>
   </ElDialog>
 </template>

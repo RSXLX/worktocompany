@@ -228,7 +228,7 @@ defineExpose({ focusReply })
         class="border-t border-[var(--el-border-color-lighter)] py-12px"
       >
         <div class="flex items-center gap-10px">
-          <ElAvatar :size="36" class="shrink-0">{{ reply.userName?.slice(0, 1) }}</ElAvatar>
+          <UserAvatar class="shrink-0" :name="reply.userName" :size="36" />
           <div>
             <span class="font-medium">{{ reply.userName }}</span>
             <ElTag v-if="reply.userId === detail.userId" size="small" effect="plain" class="ml-8px">
@@ -308,7 +308,7 @@ defineExpose({ focusReply })
             class="flex flex-wrap items-start gap-x-12px gap-y-4px border-t border-[var(--el-border-color-lighter)] py-8px"
           >
             <div class="min-w-0 flex flex-1 items-start gap-8px">
-              <ElAvatar :size="24" class="shrink-0">{{ child.userName?.slice(0, 1) }}</ElAvatar>
+              <UserAvatar class="shrink-0" :name="child.userName" :size="24" />
               <div class="min-w-0 break-words text-13px leading-6">
                 <span class="text-[var(--el-color-primary)]">{{ child.userName }}：</span>
                 <span

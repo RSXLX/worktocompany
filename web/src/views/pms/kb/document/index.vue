@@ -447,12 +447,10 @@ onMounted(getPageData)
 </script>
 
 <template>
-  <DocAlert title="【PMS】文档与协作" url="https://doc.iocoder.cn/pms/kb/document/" />
-
   <!-- 知识库工作区 -->
   <div
     v-loading="loading"
-    class="knowledge-library-workspace grid min-h-[calc(100vh-120px)] grid-cols-[240px_minmax(0,1fr)] gap-16px max-[900px]:grid-cols-1"
+    class="knowledge-library-workspace grid min-h-[var(--app-page-height)] grid-cols-[240px_minmax(0,1fr)] gap-16px max-[900px]:grid-cols-1"
   >
     <!-- 左侧导航与目录 -->
     <ContentWrap :body-style="{ padding: '0' }" class="!mb-0">

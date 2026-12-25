@@ -78,8 +78,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="AI 图片识别" url="https://doc.iocoder.cn/ai/ocr/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

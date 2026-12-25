@@ -103,11 +103,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【基础】客户管理、供应商管理"
-    url="https://doc.iocoder.cn/mes/md/client-vendor/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -214,7 +209,13 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="操作" align="center" width="120" fixed="right">
         <template #default="scope">
           <ElButton

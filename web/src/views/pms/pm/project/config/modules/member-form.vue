@@ -116,9 +116,7 @@ defineExpose({ open })
       </ElFormItem>
       <ElFormItem v-else label="项目成员">
         <div class="flex items-center gap-8px">
-          <ElAvatar :size="30" :src="currentMember?.avatar">
-            {{ currentMember?.nickname?.slice(0, 1) }}
-          </ElAvatar>
+          <UserAvatar :name="currentMember?.nickname" :size="30" :src="currentMember?.avatar" />
           <span>{{ currentMember?.nickname || `用户 #${currentMember?.userId}` }}</span>
         </div>
       </ElFormItem>
@@ -134,8 +132,8 @@ defineExpose({ open })
       </ElFormItem>
     </ElForm>
     <template #footer>
-      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

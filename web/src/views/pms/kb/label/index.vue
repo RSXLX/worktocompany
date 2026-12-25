@@ -113,11 +113,9 @@ onMounted(getLabelList)
 </script>
 
 <template>
-  <DocAlert title="【PMS】文档与协作" url="https://doc.iocoder.cn/pms/kb/document/" />
-
   <ElRow :gutter="20">
     <!-- 左侧标签列表 -->
-    <ElCol :span="4" :xs="24">
+    <ElCol :lg="5" :span="24">
       <ContentWrap class="h-1/1">
         <div class="mb-12px flex items-center justify-between">
           <span class="font-600">文档标签</span>
@@ -138,22 +136,25 @@ onMounted(getLabelList)
           prefix-icon="ep:search"
         />
         <div v-loading="labelLoading" class="min-h-120px">
-          <ElScrollbar v-if="filteredLabelList.length" max-height="calc(100vh - 300px)">
-            <div class="flex flex-col gap-6px">
-              <ElButton
+          <ElScrollbar
+            v-if="filteredLabelList.length"
+            max-height="max(360px, calc(var(--app-page-height) - 110px))"
+          >
+            <div class="flex flex-col gap-2px">
+              <button
                 v-for="label in filteredLabelList"
                 :key="label.id"
-                :plain="selectedLabelId !== label.id"
-                :type="selectedLabelId === label.id ? 'primary' : 'default'"
-                class="!ml-0 !justify-start"
+                :class="selectedLabelId === label.id ? 'bg-[var(--el-fill-color)] font-500' : ''"
+                class="h-36px flex cursor-pointer items-center gap-8px rounded-9px border-0 bg-transparent px-10px text-left text-14px text-[var(--el-text-color-primary)] font-inherit hover:bg-[var(--el-fill-color-light)]"
+                type="button"
                 @click="handleSelectLabel(label.id)"
               >
                 <span
-                  class="mr-8px h-10px w-10px shrink-0 rounded-full"
+                  class="h-10px w-10px shrink-0 rounded-full"
                   :style="{ backgroundColor: label.color }"
                 ></span>
                 <span class="truncate">{{ label.name }}</span>
-              </ElButton>
+              </button>
             </div>
           </ElScrollbar>
           <ElEmpty v-else :image-size="70" description="暂无标签" />
@@ -162,7 +163,7 @@ onMounted(getLabelList)
     </ElCol>
 
     <!-- 右侧文档列表 -->
-    <ElCol :span="20" :xs="24">
+    <ElCol :lg="19" :span="24">
       <ContentWrap>
         <div v-if="selectedLabel" class="mb-16px flex items-center justify-between gap-12px">
           <div class="text-16px font-600"> 当前标签：{{ selectedLabel.name }}（{{ total }}） </div>

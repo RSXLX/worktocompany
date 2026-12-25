@@ -224,7 +224,7 @@ onMounted(async () => {
           {{ getDeviceName(scope.row.deviceId) }}
         </template>
       </ElTableColumn>
-      <ElTableColumn label="触发的设备消息" align="center" prop="deviceMessage">
+      <ElTableColumn label="触发的设备消息" align="center" prop="deviceMessage" min-width="150">
         <template #default="scope">
           <ElPopover
             placement="top-start"

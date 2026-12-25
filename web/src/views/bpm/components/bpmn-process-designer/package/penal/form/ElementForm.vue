@@ -139,7 +139,7 @@ onMounted(async () => {
     <!--            <el-button-->
     <!--              type="primary"-->
     <!--              link-->
-    <!--              style="color: #ff4d4f"-->
+    <!--              style="color: var(--el-color-danger)"-->
     <!--              @click="removeField(scope, scope.$index)"-->
     <!--              >移除</el-button-->
     <!--            >-->
@@ -212,7 +212,7 @@ onMounted(async () => {
     <!--              <el-button-->
     <!--                type="primary"-->
     <!--                link-->
-    <!--                style="color: #ff4d4f"-->
+    <!--                style="color: var(--el-color-danger)"-->
     <!--                @click="removeFieldOptionItem(scope, scope.$index, 'enum')"-->
     <!--                >移除</el-button-->
     <!--              >-->
@@ -245,7 +245,7 @@ onMounted(async () => {
     <!--            <el-button-->
     <!--              type="primary"-->
     <!--              link-->
-    <!--              style="color: #ff4d4f"-->
+    <!--              style="color: var(--el-color-danger)"-->
     <!--              @click="removeFieldOptionItem(scope, scope.$index, 'constraint')"-->
     <!--              >移除</el-button-->
     <!--            >-->
@@ -277,7 +277,7 @@ onMounted(async () => {
     <!--            <el-button-->
     <!--              type="primary"-->
     <!--              link-->
-    <!--              style="color: #ff4d4f"-->
+    <!--              style="color: var(--el-color-danger)"-->
     <!--              @click="removeFieldOptionItem(scope, scope.$index, 'property')"-->
     <!--              >移除</el-button-->
     <!--            >-->
@@ -287,8 +287,8 @@ onMounted(async () => {
 
     <!--      &lt;!&ndash; 底部按钮 &ndash;&gt;-->
     <!--      <div class="element-drawer__button">-->
-    <!--        <el-button>取 消</el-button>-->
-    <!--        <el-button type="primary" @click="saveField">保 存</el-button>-->
+    <!--        <el-button>取消</el-button>-->
+    <!--        <el-button type="primary" @click="saveField">保存</el-button>-->
     <!--      </div>-->
     <!--    </el-drawer>-->
 
@@ -314,8 +314,8 @@ onMounted(async () => {
     <!--        </el-form-item>-->
     <!--      </el-form>-->
     <!--      <template #footer>-->
-    <!--        <el-button @click="fieldOptionModelVisible = false">取 消</el-button>-->
-    <!--        <el-button type="primary" @click="saveFieldOption">确 定</el-button>-->
+    <!--        <el-button @click="fieldOptionModelVisible = false">取消</el-button>-->
+    <!--        <el-button type="primary" @click="saveFieldOption">确定</el-button>-->
     <!--      </template>-->
     <!--    </el-dialog>-->
   </div>

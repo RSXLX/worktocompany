@@ -11,6 +11,7 @@ import {
 import { getIntDictOptions } from '@/utils/dict'
 import { dateTimeColumnFormatter } from '@/utils/date'
 import { DICT_TYPE, BpmProcessInstanceStatus } from '@/utils/constants'
+import { useCreateAction } from '@/hooks/web/useCreateAction'
 
 import OaOfficialDocSendForm from './oa-official-doc-send-form.vue'
 import OaOfficialDocSendDetail from './oa-official-doc-send-detail.vue'
@@ -61,6 +62,8 @@ const formRef = ref<InstanceType<typeof OaOfficialDocSendForm>>() // 表单 Ref
 function handleForm(id?: number) {
   formRef.value?.open(id)
 }
+
+useCreateAction(() => handleForm()) // 从工作台「发起申请」进入时直接新建
 
 const detailRef = ref<InstanceType<typeof OaOfficialDocSendDetail>>() // 详情 Ref
 /** 查看发文详情 */
@@ -122,7 +125,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【流程】公文管理" url="https://doc.iocoder.cn/oa/official-doc/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm
@@ -201,7 +203,7 @@ onMounted(handleRefresh)
         </template>
       </ElTableColumn>
       <ElTableColumn label="发文部门" prop="sendDeptName" min-width="120" />
-      <ElTableColumn label="主送部门" min-width="120">
+      <ElTableColumn label="主送部门" min-width="180" show-overflow-tooltip>
         <template #default="{ row }">{{ row.mainDeptNames?.join('、') }}</template>
       </ElTableColumn>
       <ElTableColumn label="流程状态" min-width="120">

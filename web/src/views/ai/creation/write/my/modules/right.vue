@@ -86,7 +86,9 @@ defineExpose({
 
     <div class="hide-scroll-bar h-full box-border overflow-y-auto">
       <!-- 编辑框撑满预览区、内部滚动（与 OCR 识别结果一致），不依赖 autosize 测量，避免文字被裁切 -->
-      <div class="w-full h-full relative flex flex-col bg-white box-border p-3 sm:p-7">
+      <div
+        class="w-full h-full relative flex flex-col bg-[var(--el-bg-color)] box-border p-3 sm:p-7"
+      >
         <!-- 终止生成内容的按钮 -->
         <ElButton
           v-show="isWriting"

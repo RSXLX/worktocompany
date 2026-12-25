@@ -218,7 +218,7 @@ defineExpose({ open })
       </ElFormItem>
     </ElForm>
     <template #footer>
-      <ElButton @click="handleClose()">取 消</ElButton>
+      <ElButton @click="handleClose()">取消</ElButton>
       <ElButton :disabled="!source || running" :loading="running" @click="handleCapture">
         解析动作
       </ElButton>

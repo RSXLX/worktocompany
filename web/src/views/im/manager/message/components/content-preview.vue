@@ -179,7 +179,7 @@ const rtcCallTipText = computed(() => {
 
   <!-- 语音：图标 + 时长 -->
   <span v-else-if="isVoice && voicePayload" class="inline-flex gap-1.5 items-center">
-    <Icon icon="ant-design:audio-outlined" :size="16" color="#606266" />
+    <Icon icon="ant-design:audio-outlined" :size="16" color="var(--el-text-color-regular)" />
     <span>{{ formatSeconds(voicePayload.duration) }}</span>
   </span>
 
@@ -201,7 +201,7 @@ const rtcCallTipText = computed(() => {
       />
     </span>
     <span v-else class="inline-flex gap-1.5 items-center">
-      <Icon icon="ant-design:video-camera-filled" :size="16" color="#9c27b0" />
+      <Icon icon="ant-design:video-camera-filled" :size="16" color="var(--app-tone-4)" />
       <span>[视频]</span>
     </span>
     <span v-if="videoPayload.duration" class="text-12px text-[var(--el-text-color-secondary)]">

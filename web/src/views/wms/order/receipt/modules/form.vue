@@ -519,7 +519,7 @@ defineExpose({ open })
           >
             保存
           </ElButton>
-          <ElButton @click="dialogVisible = false">取 消</ElButton>
+          <ElButton @click="dialogVisible = false">取消</ElButton>
         </div>
       </div>
     </template>

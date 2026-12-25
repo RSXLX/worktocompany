@@ -1,7 +1,7 @@
+<!-- 各类型消息的占比 -->
 <script lang="ts" setup>
 import type { ImStatisticsManagerMessageTypeRespVO } from '@/api/im/manager/statistics'
-
-import * as echarts from 'echarts'
+import type { EChartsOption } from 'echarts'
 
 import { getMessageTypeDistribution } from '@/api/im/manager/statistics'
 import { DICT_TYPE } from '@/utils/constants'
@@ -9,59 +9,59 @@ import { getDictLabel } from '@/utils/dict'
 
 defineOptions({ name: 'ImStatisticsMessageTypeChart' })
 
-const chartRef = ref<HTMLElement>()
 const loading = ref(false)
-let chart: echarts.ECharts | null = null
+const list = ref<ImStatisticsManagerMessageTypeRespVO[]>([])
 
-/** 渲染饼图：type 在前端按字典翻译为名称给 echarts */
-function render(data: ImStatisticsManagerMessageTypeRespVO[]) {
-  const items = data.map((d) => ({
-    name: getDictLabel(DICT_TYPE.IM_CONTENT_TYPE, d.type) || `未知(${d.type})`,
-    value: d.value
-  }))
-  chart?.setOption({
-    tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
-    legend: { orient: 'vertical', right: 8, top: 'middle' },
-    series: [
-      {
-        type: 'pie',
-        radius: ['40%', '70%'],
-        avoidLabelOverlap: false,
-        itemStyle: { borderRadius: 4, borderColor: '#fff', borderWidth: 2 },
-        label: { show: false },
-        data: items
-      }
-    ]
-  })
-}
+const MAX_SLICES = 6 // 更多的类型合并为「其他」
+
+const items = computed(() => {
+  const sorted = list.value
+    .map((item) => ({
+      name: getDictLabel(DICT_TYPE.IM_CONTENT_TYPE, item.type) || `未知（${item.type}）`,
+      value: item.value
+    }))
+    .sort((a, b) => b.value - a.value)
+  if (sorted.length <= MAX_SLICES) {
+    return sorted
+  }
+  const rest = sorted.slice(MAX_SLICES - 1)
+  return [
+    ...sorted.slice(0, MAX_SLICES - 1),
+    { name: '其他', value: rest.reduce((sum, item) => sum + item.value, 0) }
+  ]
+})
+
+const options = computed<EChartsOption>(() => ({
+  tooltip: { trigger: 'item', formatter: '{b}：{c}（{d}%）' },
+  legend: { orient: 'vertical', right: 0, top: 'middle' },
+  series: [
+    {
+      type: 'pie',
+      radius: ['48%', '74%'],
+      center: ['36%', '50%'],
+      label: { show: false },
+      data: items.value
+    }
+  ]
+}))
 
 /** 加载图表数据 */
 async function loadData() {
   loading.value = true
   try {
-    const data = await getMessageTypeDistribution()
-    render(data)
+    list.value = await getMessageTypeDistribution()
   } finally {
     loading.value = false
   }
 }
 
 /** 初始化 */
-onMounted(async () => {
-  await nextTick()
-  if (chartRef.value) {
-    chart = echarts.init(chartRef.value)
-    await loadData()
-  }
-})
-
-/** 卸载 */
-onUnmounted(() => chart?.dispose())
+onMounted(loadData)
 </script>
 
 <template>
-  <ElCard shadow="never" class="!rounded-8px mb-16px">
-    <template #header>内容类型分布</template>
-    <div ref="chartRef" v-loading="loading" style="width: 100%; height: 320px"></div>
+  <ElCard v-loading="loading" class="mb-16px" shadow="never">
+    <template #header>内容类型</template>
+    <Echart :options="options" />
   </ElCard>
 </template>

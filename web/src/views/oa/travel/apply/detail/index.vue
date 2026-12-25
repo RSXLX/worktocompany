@@ -104,7 +104,7 @@ watch(
           <DictTag :type="DICT_TYPE.OA_TRANSPORT_TYPE" :value="row.transportType ?? ''" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" prop="remark" min-width="180" />
+      <ElTableColumn label="备注" prop="remark" min-width="160" show-overflow-tooltip />
     </ElTable>
   </div>
 </template>

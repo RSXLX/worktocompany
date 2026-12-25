@@ -301,11 +301,11 @@ defineExpose({ open })
         >
           确认计划
         </ElButton>
-        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
+        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确定</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
       </template>
       <template v-else>
-        <ElButton @click="dialogVisible = false">关 闭</ElButton>
+        <ElButton @click="dialogVisible = false">关闭</ElButton>
       </template>
     </template>
   </Dialog>

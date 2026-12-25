@@ -121,7 +121,7 @@ defineExpose({ open })
       <ElButton type="primary" :disabled="!drafts[mode].trim() || generating" @click="handleApply">
         确认回填
       </ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

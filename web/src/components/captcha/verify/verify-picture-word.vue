@@ -58,8 +58,7 @@ let secretKey = ref(''), // 后端返回的ase加密秘钥
     barWidth: 0
   }),
   text = ref(''),
-  barAreaColor = ref('#000'),
-  barAreaBorderColor = ref('#ddd'),
+  state = ref('idle'), // 结果：idle 未提交、success 通过、error 未通过
   showRefresh = ref(true),
   // bindingClick = ref(true)
   checking = ref(false)
@@ -94,8 +93,7 @@ function submit() {
   }
   reqCheck(data).then((res) => {
     if (res.repCode === '0000') {
-      barAreaColor.value = '#4cae4c'
-      barAreaBorderColor.value = '#5cb85c'
+      state.value = 'success'
       text.value = t('captcha.success')
       // bindingClick.value = false
       if (mode.value === 'pop') {
@@ -107,8 +105,7 @@ function submit() {
       proxy.$parent.$emit('success', { captchaVerification })
     } else {
       proxy.$parent.$emit('error', proxy)
-      barAreaColor.value = '#d9534f'
-      barAreaBorderColor.value = '#d9534f'
+      state.value = 'error'
       text.value = t('captcha.fail')
       setTimeout(() => {
         refresh()
@@ -120,8 +117,7 @@ function submit() {
 
 /** 刷新验证码 */
 async function refresh() {
-  barAreaColor.value = '#000'
-  barAreaBorderColor.value = '#ddd'
+  state.value = 'idle'
   checking.value = false
 
   userCode.value = ''
@@ -169,7 +165,7 @@ onMounted(() => {
         class="verify-img-panel"
       >
         <div v-show="showRefresh" class="verify-refresh" style="z-index: 3" @click="refresh">
-          <i class="iconfont icon-refresh"></i>
+          <Icon :size="16" icon="lucide:rotate-cw" />
         </div>
         <img
           @click="refresh"
@@ -181,25 +177,17 @@ onMounted(() => {
       </div>
     </div>
     <div
-      :style="{
-        width: setSize.imgWidth,
-        color: barAreaColor,
-        'border-color': barAreaBorderColor
-        // 'line-height': barSize.height
-      }"
+      :class="`is-${state}`"
+      :style="{ width: setSize.imgWidth, 'line-height': '32px' }"
       class="verify-bar-area"
     >
-      <div class="verify-msg">{{ text }}</div>
-      <div
-        :style="{
-          'line-height': barSize.height
-        }"
-      >
-        <input class="verify-input" type="text" v-model="userCode" />
-      </div>
-      <button type="button" class="verify-btn" @click="submit" :disabled="checking">
+      {{ text }}
+    </div>
+    <div :style="{ width: setSize.imgWidth }" class="verify-input-bar">
+      <ElInput v-model="userCode" @keyup.enter="submit" />
+      <ElButton :loading="checking" type="primary" @click="submit">
         {{ t('captcha.verify') }}
-      </button>
+      </ElButton>
     </div>
   </div>
 </template>

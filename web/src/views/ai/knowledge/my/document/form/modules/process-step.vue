@@ -101,11 +101,13 @@ onBeforeUnmount(() => {
       <div
         v-for="doc in documents"
         :key="doc.id"
-        class="flex items-center rounded-sm border-l-4 border-l-[#409eff] px-12px py-6px shadow-sm transition-all duration-300 hover:bg-[#ecf5ff]"
+        class="flex items-center rounded-sm border-l-4 border-l-[var(--app-blue-color)] px-12px py-6px shadow-sm transition-all duration-300 hover:bg-[var(--app-blue-tint)]"
       >
         <div class="mr-10px flex min-w-[200px] items-center">
-          <Icon icon="ep:document" class="mr-8px text-[#409eff]" />
-          <span class="break-all text-[13px] text-[#303133]">{{ doc.name }}</span>
+          <Icon icon="ep:document" class="mr-8px text-[var(--app-blue-color)]" />
+          <span class="break-all text-[13px] text-[var(--el-text-color-primary)]">{{
+            doc.name
+          }}</span>
         </div>
         <div class="flex-1">
           <DictTag :type="DICT_TYPE.AI_KNOWLEDGE_PROCESS_STATUS" :value="doc.processStatus!" />
@@ -116,7 +118,7 @@ onBeforeUnmount(() => {
             {{ doc.processErrorMessage }}
           </span>
         </div>
-        <div class="ml-10px text-[13px] text-[#606266]">
+        <div class="ml-10px text-[13px] text-[var(--el-text-color-regular)]">
           分段 {{ doc.chunkCount }} · 图片 {{ doc.imageCount ?? 0 }} ·
           {{ getDictLabel(DICT_TYPE.AI_KNOWLEDGE_CHUNK_STRATEGY, doc.chunkStrategy) }} · Token 上限
           {{ doc.chunkMaxTokens }}

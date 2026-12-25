@@ -94,11 +94,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【基础】往来企业（供应商、客户）"
-    url="https://doc.iocoder.cn/wms/md/merchant/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -180,7 +175,13 @@ onMounted(handleRefresh)
       </ElTableColumn>
       <ElTableColumn align="center" label="级别" prop="level" width="100" />
       <ElTableColumn align="center" label="联系人" prop="contact" width="120" />
-      <ElTableColumn align="center" label="备注" prop="remark" min-width="160" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn align="center" label="操作" width="160">
         <template #default="scope">
           <ElButton

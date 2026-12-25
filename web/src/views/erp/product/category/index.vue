@@ -126,8 +126,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="【产品】产品信息、分类、单位" url="https://doc.iocoder.cn/erp/product/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -189,7 +187,7 @@ onMounted(handleQuery)
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
         </ElButton>
-        <ElButton type="danger" plain @click="handleToggleExpandAll">
+        <ElButton @click="handleToggleExpandAll">
           <Icon icon="ep:sort" class="mr-5px" /> 展开/折叠
         </ElButton>
       </ElFormItem>

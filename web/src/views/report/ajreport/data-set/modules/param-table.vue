@@ -107,7 +107,7 @@ async function verifyRule(row: ParamRow, validationScript: string | undefined) {
         />
       </template>
     </ElTableColumn>
-    <ElTableColumn label="描述" align="center" min-width="130">
+    <ElTableColumn label="描述" align="center" min-width="160" show-overflow-tooltip>
       <template #default="{ row }">
         <ElInput v-model="row.description" maxlength="100" />
       </template>
@@ -195,8 +195,8 @@ async function verifyRule(row: ParamRow, validationScript: string | undefined) {
       <ElButton v-if="hasScript" type="warning" @click="verifyRule(ruleRow!, ruleScript)">
         测试
       </ElButton>
-      <ElButton v-if="hasScript" type="primary" @click="confirmRule">保 存</ElButton>
-      <ElButton @click="ruleDialogVisible = false">{{ hasScript ? '取 消' : '关 闭' }}</ElButton>
+      <ElButton v-if="hasScript" type="primary" @click="confirmRule">保存</ElButton>
+      <ElButton @click="ruleDialogVisible = false">{{ hasScript ? '取消' : '关闭' }}</ElButton>
     </template>
   </ElDialog>
 </template>

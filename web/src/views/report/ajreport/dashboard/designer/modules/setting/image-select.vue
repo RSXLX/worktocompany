@@ -326,7 +326,7 @@ function closeDialog() {
   /* 表格当前行 */
   .el-table__body tr.current-row > td.el-table__cell {
     color: #fff !important;
-    background-color: #409eff !important;
+    background-color: var(--el-color-primary) !important;
   }
 }
 </style>

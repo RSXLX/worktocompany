@@ -43,7 +43,7 @@ const avatarSize = computed(() => Math.ceil(props.height * 0.75))
   -->
   <div
     class="relative flex items-center px-[5px] box-border whitespace-nowrap"
-    :class="{ 'bg-[#e1eaf7] dark:bg-[var(--el-color-primary-light-9)]': active }"
+    :class="{ 'bg-[var(--app-blue-tint)] dark:bg-[var(--el-color-primary-light-9)]': active }"
     :style="{ height: height + 'px' }"
   >
     <UserAvatar

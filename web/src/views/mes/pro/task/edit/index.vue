@@ -101,11 +101,6 @@ onMounted(loadGanttData)
 </script>
 
 <template>
-  <DocAlert
-    title="【生产】生产排产、工序流转卡"
-    url="https://doc.iocoder.cn/mes/pro/schedule-card/"
-  />
-
   <ContentWrap>
     <div class="mb-10px flex items-center justify-between">
       <span class="text-14px text-gray-500">

@@ -115,8 +115,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="【销售】销售订单、出库、退货" url="https://doc.iocoder.cn/erp/sale/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -183,7 +181,13 @@ onMounted(handleQuery)
       <ElTableColumn label="手机号码" align="center" prop="mobile" />
       <ElTableColumn label="联系电话" align="center" prop="telephone" />
       <ElTableColumn label="电子邮箱" align="center" prop="email" />
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="排序" align="center" prop="sort" />
       <ElTableColumn label="状态" align="center" prop="status">
         <template #default="scope">

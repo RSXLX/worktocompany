@@ -31,7 +31,7 @@ defineExpose({ open })
     <ElDescriptions v-loading="loading" :column="1" border>
       <ElDescriptionsItem label="姓名">
         <div class="flex items-center gap-8px">
-          <ElAvatar :src="detailData.avatar" :size="32" />
+          <UserAvatar :name="detailData.name" :size="32" :src="detailData.avatar" />
           <span>{{ detailData.name }}</span>
         </div>
       </ElDescriptionsItem>

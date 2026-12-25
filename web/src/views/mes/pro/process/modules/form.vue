@@ -160,9 +160,9 @@ defineExpose({ open })
     </ElForm>
     <template #footer>
       <ElButton v-if="!isDetail" type="primary" @click="submitForm" :loading="formLoading">
-        确 定
+        确定
       </ElButton>
-      <ElButton @click="dialogVisible = false">{{ isDetail ? '关 闭' : '取 消' }}</ElButton>
+      <ElButton @click="dialogVisible = false">{{ isDetail ? '关闭' : '取消' }}</ElButton>
     </template>
   </Dialog>
 </template>

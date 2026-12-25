@@ -231,11 +231,6 @@ onMounted(() => {
 </script>
 
 <template>
-  <DocAlert
-    title="【协作】公告、讨论、通讯录与笔记"
-    url="https://doc.iocoder.cn/oa/collaboration/communication/"
-  />
-
   <ElRow :gutter="20">
     <!-- 左侧联系人分类及共享入口 -->
     <ElCol :span="4" :xs="24">
@@ -367,7 +362,9 @@ onMounted(() => {
             </template>
           </ElTableColumn>
           <ElTableColumn label="头像" width="75" align="center">
-            <template #default="{ row }"><ElAvatar :src="row.avatar" :size="32" /></template>
+            <template #default="{ row }"
+              ><UserAvatar :name="row.nickname" :size="32" :src="row.avatar"
+            /></template>
           </ElTableColumn>
           <ElTableColumn label="性别" width="80" align="center">
             <template #default="{ row }">
@@ -511,9 +508,9 @@ onMounted(() => {
         type="primary"
         @click="submitShare"
       >
-        确 定
+        确定
       </ElButton>
-      <ElButton @click="shareDialogVisible = false">取 消</ElButton>
+      <ElButton @click="shareDialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
   <!-- 处理共享 -->
@@ -529,8 +526,8 @@ onMounted(() => {
       </ElFormItem>
     </ElForm>
     <template #footer>
-      <ElButton :loading="handleLoading" type="primary" @click="submitHandle">确 定</ElButton>
-      <ElButton @click="handleDialogVisible = false">取 消</ElButton>
+      <ElButton :loading="handleLoading" type="primary" @click="submitHandle">确定</ElButton>
+      <ElButton @click="handleDialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
   <!-- 联系人分类管理 -->

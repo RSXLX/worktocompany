@@ -81,7 +81,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="MCP 工具" url="https://doc.iocoder.cn/ai/mcp-client/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm
@@ -174,7 +173,13 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="描述" align="center" prop="description" min-width="140" />
+      <ElTableColumn
+        label="描述"
+        align="center"
+        prop="description"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="创建时间"
         align="center"

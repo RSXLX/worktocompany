@@ -159,12 +159,7 @@ defineExpose({ open })
         </ElRadioGroup>
       </ElFormItem>
       <ElFormItem v-if="formData.type !== 3" label="菜单图标">
-        <IconSelect
-          v-model="formData.icon"
-          clearable
-          placeholder="请选择菜单图标"
-          prefix="carbon"
-        />
+        <IconSelect v-model="formData.icon" clearable placeholder="请选择菜单图标" />
       </ElFormItem>
       <ElFormItem v-if="formData.type !== 3" label="路由地址" prop="path">
         <template #label>
@@ -239,8 +234,8 @@ defineExpose({ open })
       </ElFormItem>
     </ElForm>
     <template #footer>
-      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

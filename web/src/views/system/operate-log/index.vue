@@ -83,8 +83,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="系统日志" url="https://doc.iocoder.cn/system-log/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -167,7 +165,13 @@ onMounted(handleQuery)
       <ElTableColumn label="操作人" align="center" prop="userName" width="120" />
       <ElTableColumn label="操作模块" align="center" prop="type" width="120" />
       <ElTableColumn label="操作名" align="center" prop="subType" width="160" />
-      <ElTableColumn label="操作内容" align="center" prop="action" />
+      <ElTableColumn
+        label="操作内容"
+        align="center"
+        prop="action"
+        min-width="240"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="操作时间"
         align="center"
@@ -177,7 +181,7 @@ onMounted(handleQuery)
       />
       <ElTableColumn label="业务编号" align="center" prop="bizId" width="120" />
       <ElTableColumn label="操作 IP" align="center" prop="userIp" width="120" />
-      <ElTableColumn label="操作" align="center" fixed="right" width="60">
+      <ElTableColumn label="操作" align="center" fixed="right" width="88">
         <template #default="scope">
           <ElButton
             link

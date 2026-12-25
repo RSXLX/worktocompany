@@ -38,7 +38,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="Memory 记忆" url="https://doc.iocoder.cn/ai/memory/" />
   <ContentWrap>
     <div class="mb-16px flex flex-wrap items-center justify-between gap-12px">
       <h2 class="m-0 text-18px font-600">我的记忆</h2>
@@ -50,7 +49,7 @@ onMounted(async () => {
       <ElTableColumn label="Agent" min-width="180">
         <template #default="{ row }">
           <div class="flex items-center gap-8px">
-            <ElAvatar :size="28" :src="row.avatar">{{ row.name?.slice(0, 1) }}</ElAvatar>
+            <UserAvatar :name="row.name" :size="28" :src="row.avatar" />
             <span>{{ row.name }}</span>
           </div>
         </template>

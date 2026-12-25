@@ -295,11 +295,12 @@ defineExpose({ getNewMessageList, refreshMessageList })
               ]"
               class="flex mb-20px w-[100%]"
             >
-              <ElAvatar
-                v-if="item.senderType === UserTypeEnum.MEMBER"
-                :src="conversation?.userAvatar"
-                alt="avatar"
+              <UserAvatar
                 class="w-60px h-60px"
+                v-if="item.senderType === UserTypeEnum.MEMBER"
+                :name="conversation?.userNickname"
+                :size="36"
+                :src="conversation?.userAvatar"
               />
               <div
                 :class="{
@@ -349,10 +350,11 @@ defineExpose({ getNewMessageList, refreshMessageList })
                   />
                 </MessageItem>
               </div>
-              <ElAvatar
+              <UserAvatar
                 v-if="item.senderType === UserTypeEnum.ADMIN"
+                :name="item.senderAvatar"
+                :size="36"
                 :src="item.senderAvatar"
-                alt="avatar"
               />
             </div>
           </div>
@@ -457,7 +459,7 @@ defineExpose({ getNewMessageList, refreshMessageList })
       .kefu-message {
         margin-top: 3px;
         margin-left: 10px;
-        background-color: #fff;
+        background-color: var(--el-bg-color);
         border-top-right-radius: 10px;
         border-bottom-right-radius: 10px;
         border-bottom-left-radius: 10px;
@@ -483,7 +485,7 @@ defineExpose({ getNewMessageList, refreshMessageList })
       max-width: 50%;
       padding: 5px 10px;
       font-weight: 500;
-      color: #414141;
+      color: var(--el-text-color-primary);
       //text-align: left;
       //display: inline-block !important;
       //word-break: break-all;

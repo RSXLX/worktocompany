@@ -379,7 +379,7 @@ defineExpose({ open })
     </div>
 
     <template #footer>
-      <ElButton @click="drawerVisible = false">取 消</ElButton>
+      <ElButton @click="drawerVisible = false">取消</ElButton>
       <ElButton
         :disabled="detail.stageType !== HrmPerformanceStageType.FILL_QUOTA"
         :loading="submitting"

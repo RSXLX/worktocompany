@@ -192,9 +192,7 @@ onMounted(handleRefresh)
       <ElTableColumn label="编号" align="center" prop="id" width="100" />
       <ElTableColumn label="头像" align="center" width="80">
         <template #default="{ row }">
-          <ElAvatar :src="row.avatar" :size="40">
-            {{ row.name?.charAt(0) ?? '?' }}
-          </ElAvatar>
+          <UserAvatar :name="row.name ?? '?'" :size="40" :src="row.avatar" />
         </template>
       </ElTableColumn>
       <ElTableColumn

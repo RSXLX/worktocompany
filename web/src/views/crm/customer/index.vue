@@ -126,9 +126,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【客户】客户管理、公海客户" url="https://doc.iocoder.cn/crm/customer/" />
-  <DocAlert title="【通用】数据权限" url="https://doc.iocoder.cn/crm/permission/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -240,7 +237,7 @@ onMounted(handleRefresh)
       <ElTabPane label="下属负责的" name="3" />
     </ElTabs>
     <ElTable v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <ElTableColumn align="center" fixed="left" label="客户名称" prop="name" width="160">
+      <ElTableColumn align="center" fixed="left" label="客户名称" prop="name" width="220">
         <template #default="scope">
           <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -255,7 +252,7 @@ onMounted(handleRefresh)
       <ElTableColumn align="center" label="手机" prop="mobile" width="120" />
       <ElTableColumn align="center" label="电话" prop="telephone" width="130" />
       <ElTableColumn align="center" label="邮箱" prop="email" width="180" />
-      <ElTableColumn align="center" label="客户级别" prop="level" width="135">
+      <ElTableColumn align="center" label="客户级别" prop="level" width="150">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
@@ -272,7 +269,13 @@ onMounted(handleRefresh)
         prop="contactNextTime"
         width="180px"
       />
-      <ElTableColumn align="center" label="备注" prop="remark" width="200" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn align="center" label="锁定状态" prop="lockStatus">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.lockStatus" />

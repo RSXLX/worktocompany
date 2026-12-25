@@ -1,45 +1,28 @@
+<!-- 锁定后的全屏页面：时间、日期与解锁 -->
 <script lang="ts" setup>
-import { useLockStore } from '@/store/modules/lock'
 import { useNow } from '@/hooks/web/useNow'
-import { useDesign } from '@/hooks/web/useDesign'
+import { useLockStore } from '@/store/modules/lock'
 import { useUserStore } from '@/store/modules/user'
-import avatarImg from '@/assets/common/avatar.gif'
 
-const { replace } = useRouter()
-
-const userStore = useUserStore()
-
-const password = ref('')
-const loading = ref(false)
-const errMsg = ref(false)
-const showDate = ref(true)
-
-const { getPrefixCls } = useDesign()
-const prefixCls = getPrefixCls('lock-page')
-
-const avatar = computed(() => userStore.user.avatar || avatarImg)
-const userName = computed(() => userStore.user.nickname ?? 'Admin')
-
-const lockStore = useLockStore()
-
-const { hour, month, minute, meridiem, year, day, week } = useNow(true)
+defineOptions({ name: 'LockPage' })
 
 const { t } = useI18n()
+const { replace } = useRouter()
+const userStore = useUserStore()
+const lockStore = useLockStore()
+const { hour, minute, month, day, week } = useNow(true)
 
-const passwordInputRef = ref()
+const password = ref('')
+const hasError = ref(false)
 
 /** 解锁 */
-async function unLock() {
-  if (!password.value || loading.value) {
+function unLock() {
+  if (!password.value) {
     return
   }
-  const pwd = password.value
-  try {
-    loading.value = true
-    const res = await lockStore.unLock(pwd)
-    errMsg.value = !res
-  } finally {
-    loading.value = false
+  hasError.value = !lockStore.unLock(password.value)
+  if (hasError.value) {
+    password.value = ''
   }
 }
 
@@ -58,223 +41,104 @@ function handleEnter(e: KeyboardEvent) {
   }
   unLock()
 }
-
-/** 切换日期展示与输入区 */
-function handleShowForm(show = false) {
-  showDate.value = show
-  if (!show) {
-    // 输入区显示后聚焦密码框
-    nextTick(() => passwordInputRef.value?.focus())
-  }
-}
 </script>
 
 <template>
-  <div
-    :class="prefixCls"
-    class="fixed inset-0 flex h-screen w-screen bg-black items-center justify-center"
-  >
-    <div
-      :class="`${prefixCls}__unlock`"
-      class="absolute top-0 left-1/2 flex pt-5 h-16 items-center justify-center sm:text-md xl:text-xl text-white flex-col cursor-pointer transform translate-x-1/2"
-      @click="handleShowForm(false)"
-      v-show="showDate"
-    >
-      <Icon icon="ep:lock" />
-      <span>{{ t('lock.unlock') }}</span>
+  <div class="v-lock-page">
+    <div class="v-lock-page__clock">
+      <time>{{ hour }}:{{ minute }}</time>
+      <p>{{ month }}月{{ day }}日 {{ week }}</p>
     </div>
-
-    <div class="flex w-screen h-screen justify-center items-center">
-      <div :class="`${prefixCls}__hour`" class="relative mr-5 md:mr-20 w-2/5 h-2/5 md:h-4/5">
-        <span>{{ hour }}</span>
-        <span class="meridiem absolute left-5 top-5 text-md xl:text-xl" v-show="showDate">
-          {{ meridiem }}
-        </span>
-      </div>
-      <div :class="`${prefixCls}__minute w-2/5 h-2/5 md:h-4/5 `">
-        <span> {{ minute }}</span>
-      </div>
-    </div>
-    <transition name="fade-slide">
-      <div :class="`${prefixCls}-entry`" v-show="!showDate">
-        <div :class="`${prefixCls}-entry-content`">
-          <div class="flex flex-col items-center">
-            <img :src="avatar" alt="" class="w-70px h-70px rounded-[50%]" />
-            <span class="text-14px my-10px text-white">
-              {{ userName }}
-            </span>
-          </div>
-          <ElInput
-            ref="passwordInputRef"
-            type="password"
-            :placeholder="t('lock.placeholder')"
-            class="enter-x"
-            v-model="password"
-            @keydown.enter="handleEnter"
-          />
-          <span :class="`text-14px ${prefixCls}-entry__err-msg enter-x`" v-if="errMsg">
-            {{ t('lock.message') }}
-          </span>
-          <div :class="`${prefixCls}-entry__footer enter-x`">
-            <ElButton
-              type="primary"
-              size="small"
-              class="mt-2 mr-2 enter-x"
-              link
-              :disabled="loading"
-              @click="handleShowForm(true)"
-            >
-              {{ t('common.back') }}
-            </ElButton>
-            <ElButton
-              type="primary"
-              size="small"
-              class="mt-2 mr-2 enter-x"
-              link
-              :disabled="loading"
-              @click="goLogin"
-            >
-              {{ t('lock.backToLogin') }}
-            </ElButton>
-            <ElButton
-              type="primary"
-              class="mt-2"
-              size="small"
-              link
-              @click="unLock()"
-              :disabled="loading"
-            >
-              {{ t('lock.entrySystem') }}
-            </ElButton>
-          </div>
-        </div>
-      </div>
-    </transition>
-
-    <div class="absolute bottom-5 w-full text-gray-300 xl:text-xl 2xl:text-3xl text-center enter-y">
-      <div class="text-5xl mb-4 enter-x" v-show="!showDate">
-        {{ hour }}:{{ minute }} <span class="text-3xl">{{ meridiem }}</span>
-      </div>
-      <div class="text-2xl">{{ year }}/{{ month }}/{{ day }} {{ week }}</div>
+    <div class="v-lock-page__form">
+      <UserAvatar :name="userStore.getUser.nickname" :size="56" :src="userStore.getUser.avatar" />
+      <strong>{{ userStore.getUser.nickname }}</strong>
+      <ElInput
+        v-model="password"
+        :aria-label="t('lock.placeholder')"
+        :placeholder="t('lock.placeholder')"
+        autocomplete="off"
+        autofocus
+        size="large"
+        type="password"
+        @input="hasError = false"
+        @keydown.enter="handleEnter"
+      >
+        <template #suffix>
+          <button :aria-label="t('lock.entrySystem')" type="button" @click="unLock">
+            <Icon icon="lucide:arrow-right" />
+          </button>
+        </template>
+      </ElInput>
+      <p :class="{ 'is-visible': hasError }" role="alert">{{
+        hasError ? t('lock.message') : ''
+      }}</p>
+      <ElButton link @click="goLogin">{{ t('lock.backToLogin') }}</ElButton>
     </div>
   </div>
 </template>
 
 <style lang="scss" scoped>
-$prefix-cls: '#{$namespace}-lock-page';
+.v-lock-page {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  color: var(--el-text-color-primary);
+  background: var(--app-canvas-color);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
 
-// Small screen / tablet
-$screen-sm: 576px;
+  &__clock {
+    text-align: center;
 
-// Medium screen / desktop
-$screen-md: 768px;
-
-// Large screen / wide desktop
-$screen-lg: 992px;
-
-// Extra large screen / full hd
-$screen-xl: 1200px;
-
-// Extra extra large screen / large desktop
-$screen-2xl: 1600px;
-
-$error-color: #ed6f6f;
-
-.#{$prefix-cls} {
-  z-index: 3000;
-
-  &__unlock {
-    transform: translate(-50%, 0);
-  }
-
-  &__hour,
-  &__minute {
-    display: flex;
-    font-weight: 700;
-    color: #bababa;
-    background-color: #141313;
-    border-radius: 30px;
-    justify-content: center;
-    align-items: center;
-
-    @media screen and (max-width: $screen-md) {
-      span:not(.meridiem) {
-        font-size: 160px;
-      }
+    time {
+      font-size: clamp(72px, 16vw, 148px);
+      font-weight: 300;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      letter-spacing: -0.04em;
     }
 
-    @media screen and (min-width: $screen-md) {
-      span:not(.meridiem) {
-        font-size: 160px;
-      }
-    }
-
-    @media screen and (max-width: $screen-sm) {
-      span:not(.meridiem) {
-        font-size: 90px;
-      }
-    }
-
-    @media screen and (min-width: $screen-lg) {
-      span:not(.meridiem) {
-        font-size: 220px;
-      }
-    }
-
-    @media screen and (min-width: $screen-xl) {
-      span:not(.meridiem) {
-        font-size: 260px;
-      }
-    }
-
-    @media screen and (min-width: $screen-2xl) {
-      span:not(.meridiem) {
-        font-size: 320px;
-      }
+    p {
+      margin: 12px 0 0;
+      font-size: 16px;
+      color: var(--el-text-color-secondary);
     }
   }
 
-  &-entry {
-    position: absolute;
-    top: 0;
-    left: 0;
+  &__form {
     display: flex;
-    width: 100%;
-    height: 100%;
-    background-color: rgb(0 0 0 / 50%);
-    backdrop-filter: blur(8px);
-    justify-content: center;
+    width: 260px;
+    flex-direction: column;
     align-items: center;
+    gap: 10px;
 
-    &-content {
-      width: 260px;
+    .#{$elNamespace}-input {
+      margin-top: 8px;
     }
 
-    &__header {
-      text-align: center;
-
-      &-img {
-        width: 70px;
-        margin: 0 auto;
-        border-radius: 50%;
-      }
-
-      &-name {
-        margin-top: 5px;
-        font-weight: 500;
-        color: #bababa;
-      }
+    :deep(.#{$elNamespace}-input__suffix) button {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      margin-right: -6px;
+      color: var(--app-on-primary);
+      cursor: pointer;
+      background: var(--el-color-primary);
+      border: 0;
+      border-radius: 50%;
+      place-items: center;
     }
 
-    &__err-msg {
-      display: inline-block;
-      margin-top: 10px;
-      color: $error-color;
-    }
-
-    &__footer {
-      display: flex;
-      justify-content: space-between;
+    p {
+      height: 18px;
+      margin: 0;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--el-color-danger);
     }
   }
 }

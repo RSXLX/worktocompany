@@ -515,7 +515,7 @@ onBeforeUnmount(() => {
           </ElButton>
           <ElTooltip effect="light" placement="bottom">
             <template #content>
-              <div style="color: #409eff">
+              <div style="color: var(--el-color-primary)">
                 <!-- <el-button link @click="downloadProcessAsXml()">下载为XML文件</el-button> -->
                 <ElButton link @click="downloadProcessAsXml()">下载为XML文件</ElButton>
                 <br />

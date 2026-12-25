@@ -51,7 +51,7 @@ defineExpose({ open })
       </ElTable>
     </div>
     <template #footer>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
   </Dialog>
 </template>

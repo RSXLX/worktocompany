@@ -385,7 +385,7 @@ defineExpose({ refresh: getGanttData })
           <ElPopover placement="top" :width="260" trigger="hover">
             <template #reference>
               <div
-                class="absolute flex h-24px min-w-18px items-center justify-center overflow-hidden rounded-4px bg-[var(--el-color-primary)] text-white"
+                class="absolute flex h-24px min-w-18px items-center justify-center overflow-hidden rounded-4px bg-[var(--el-color-primary)] text-[var(--app-on-primary)]"
                 :class="{ '!h-18px !bg-[var(--el-color-success)]': row.group }"
                 :style="{ left: `${getBarLeft(row)}%`, width: `${getBarWidth(row)}%` }"
               >

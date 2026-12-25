@@ -23,23 +23,19 @@ const trendChartOptions = reactive<EChartsOption>({
       name: '产量',
       type: 'line',
       smooth: true,
-      data: [],
-      itemStyle: { color: '#409EFF' },
-      areaStyle: { color: 'rgba(64,158,255,0.15)' }
+      data: []
     },
     {
       name: '合格品',
       type: 'line',
       smooth: true,
-      data: [],
-      itemStyle: { color: '#67C23A' }
+      data: []
     },
     {
       name: '不良品',
       type: 'line',
       smooth: true,
-      data: [],
-      itemStyle: { color: '#F56C6C' }
+      data: []
     }
   ]
 }) as EChartsOption // ECharts 图表配置（reactive 以支持动态更新数据）
@@ -62,7 +58,7 @@ onMounted(loadData)
 </script>
 
 <template>
-  <ElCard shadow="hover">
+  <ElCard shadow="never">
     <template #header>
       <div class="flex justify-between items-center">
         <span class="text-16px font-600">生产趋势</span>

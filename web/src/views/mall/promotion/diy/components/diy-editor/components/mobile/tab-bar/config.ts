@@ -30,43 +30,44 @@ export const component = {
   name: '底部导航',
   icon: 'fluent:table-bottom-row-16-filled',
   property: {
-    theme: 'red',
+    theme: 'indigo',
     style: {
       bgType: 'color',
       bgColor: '#fff',
       color: '#282828',
-      activeColor: '#fc4141'
+      activeColor: '#4456d9'
     },
     items: [
       {
         text: '首页',
         url: '/pages/index/index',
-        iconUrl: 'http://mall.yudao.iocoder.cn/static/images/1-001.png',
-        activeIconUrl: 'http://mall.yudao.iocoder.cn/static/images/1-002.png'
+        iconUrl: '/mall/tab-home.svg',
+        activeIconUrl: '/mall/tab-home-active.svg'
       },
       {
         text: '分类',
         url: '/pages/index/category?id=3',
-        iconUrl: 'http://mall.yudao.iocoder.cn/static/images/2-001.png',
-        activeIconUrl: 'http://mall.yudao.iocoder.cn/static/images/2-002.png'
+        iconUrl: '/mall/tab-category.svg',
+        activeIconUrl: '/mall/tab-category-active.svg'
       },
       {
         text: '购物车',
         url: '/pages/index/cart',
-        iconUrl: 'http://mall.yudao.iocoder.cn/static/images/3-001.png',
-        activeIconUrl: 'http://mall.yudao.iocoder.cn/static/images/3-002.png'
+        iconUrl: '/mall/tab-cart.svg',
+        activeIconUrl: '/mall/tab-cart-active.svg'
       },
       {
         text: '我的',
         url: '/pages/index/user',
-        iconUrl: 'http://mall.yudao.iocoder.cn/static/images/4-001.png',
-        activeIconUrl: 'http://mall.yudao.iocoder.cn/static/images/4-002.png'
+        iconUrl: '/mall/tab-user.svg',
+        activeIconUrl: '/mall/tab-user-active.svg'
       }
     ]
   }
 } as DiyComponent<TabBarProperty>
 
 export const THEME_LIST = [
+  { id: 'indigo', name: '靛蓝', icon: 'icon-park-twotone:theme', color: '#4456d9' },
   { id: 'red', name: '中国红', icon: 'icon-park-twotone:theme', color: '#d10019' },
   { id: 'orange', name: '桔橙', icon: 'icon-park-twotone:theme', color: '#f37b1d' },
   { id: 'gold', name: '明黄', icon: 'icon-park-twotone:theme', color: '#fbbd08' },

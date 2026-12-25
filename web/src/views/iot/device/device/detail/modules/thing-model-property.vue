@@ -152,14 +152,14 @@ onMounted(handleRefresh)
           >
             <!-- 添加渐变背景层 -->
             <div
-              class="absolute top-0 left-0 right-0 h-[50px] pointer-events-none bg-gradient-to-b from-[#eefaff] to-transparent"
+              class="absolute top-0 left-0 right-0 h-[50px] pointer-events-none bg-gradient-to-b from-[var(--app-blue-tint)] to-transparent"
             >
             </div>
             <div class="p-4 relative">
               <!-- 标题区域 -->
               <div class="flex items-center mb-3">
                 <div class="mr-2.5 flex items-center">
-                  <Icon icon="ep:cpu" class="text-[18px] text-[#0070ff]" />
+                  <Icon icon="ep:cpu" class="text-[18px] text-[var(--app-blue-color)]" />
                 </div>
                 <div class="text-[16px] font-600 flex-1">{{ item.name }}</div>
                 <!-- 标识符 -->
@@ -179,20 +179,20 @@ onMounted(handleRefresh)
                   class="cursor-pointer flex items-center justify-center w-8 h-8 rounded-full hover:bg-blue-50 transition-colors"
                   @click="openHistory(props.deviceId, item.identifier, item.dataType)"
                 >
-                  <Icon icon="ep:data-line" class="text-[18px] text-[#0070ff]" />
+                  <Icon icon="ep:data-line" class="text-[18px] text-[var(--app-blue-color)]" />
                 </div>
               </div>
 
               <!-- 信息区域 -->
               <div class="text-[14px]">
                 <div class="mb-2.5 last:mb-0">
-                  <span class="text-[#717c8e] mr-2.5">属性值</span>
+                  <span class="text-[var(--el-text-color-secondary)] mr-2.5">属性值</span>
                   <span class="text-[var(--el-text-color-primary)] font-600">
                     {{ formatValueWithUnit(item) }}
                   </span>
                 </div>
                 <div class="mb-2.5 last:mb-0">
-                  <span class="text-[#717c8e] mr-2.5">更新时间</span>
+                  <span class="text-[var(--el-text-color-secondary)] mr-2.5">更新时间</span>
                   <span class="text-[var(--el-text-color-primary)] text-[12px]">
                     {{ formatDateTime(item.updateTime) }}
                   </span>

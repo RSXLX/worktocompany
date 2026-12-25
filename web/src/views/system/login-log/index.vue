@@ -80,8 +80,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="系统日志" url="https://doc.iocoder.cn/system-log/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -147,7 +145,13 @@ onMounted(handleQuery)
       </ElTableColumn>
       <ElTableColumn label="用户名称" align="center" prop="username" width="180" />
       <ElTableColumn label="登录地址" align="center" prop="userIp" width="180" />
-      <ElTableColumn label="浏览器" align="center" prop="userAgent" />
+      <ElTableColumn
+        label="浏览器"
+        align="center"
+        prop="userAgent"
+        min-width="180"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="登陆结果" align="center" prop="result">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.SYSTEM_LOGIN_RESULT" :value="scope.row.result" />

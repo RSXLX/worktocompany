@@ -21,7 +21,6 @@ const accountId = ref(-1)
 
 const xAxisDate = ref([] as any[])
 const userSummaryOption = reactive({
-  color: ['#67C23A', '#E5323E'],
   legend: {
     data: ['新增用户', '取消关注的用户']
   },
@@ -76,7 +75,6 @@ const userCumulateOption = reactive({
   ]
 }) // 累计粉丝数据图表配置项
 const upstreamMessageOption = reactive({
-  color: ['#67C23A', '#E5323E'],
   legend: {
     data: ['用户发送人数', '用户发送条数']
   },
@@ -109,7 +107,6 @@ const upstreamMessageOption = reactive({
   ]
 }) // 消息发送概况数据图表配置项
 const interfaceSummaryOption = reactive({
-  color: ['#67C23A', '#E5323E', '#E6A23C', '#409EFF'],
   legend: {
     data: ['被动回复用户消息的次数', '失败次数', '最大耗时', '总耗时']
   },

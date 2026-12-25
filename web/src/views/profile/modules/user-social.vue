@@ -101,25 +101,43 @@ onMounted(initSocial)
 </script>
 
 <template>
-  <ElTable :data="socialUsers" :show-header="false">
-    <ElTableColumn fixed="left" title="序号" type="seq" width="60" />
-    <ElTableColumn align="left" label="社交平台" width="120">
-      <template #default="{ row }">
-        <img :src="row.img" alt="" class="h-5 align-middle" />
-        <p class="mr-5">{{ row.title }}</p>
-      </template>
-    </ElTableColumn>
-    <ElTableColumn align="center" label="操作">
-      <template #default="{ row }">
-        <template v-if="row.openid">
-          已绑定
-          <ElButton link class="mr-5" type="primary" @click="unbind(row)">(解绑)</ElButton>
-        </template>
-        <template v-else>
-          未绑定
-          <ElButton link class="mr-5" type="primary" @click="bind(row)">(绑定)</ElButton>
-        </template>
-      </template>
-    </ElTableColumn>
-  </ElTable>
+  <ul class="user-social">
+    <li v-for="item in socialUsers" :key="item.type">
+      <Icon :icon="item.icon" :size="22" />
+      <span>{{ item.title }}</span>
+      <em>{{ item.openid ? '已绑定' : '未绑定' }}</em>
+      <ElButton v-if="item.openid" size="small" @click="unbind(item)">解绑</ElButton>
+      <ElButton v-else size="small" @click="bind(item)">绑定</ElButton>
+    </li>
+  </ul>
 </template>
+
+<style lang="scss" scoped>
+.user-social {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    min-height: 56px;
+    font-size: 14px;
+    align-items: center;
+    gap: 12px;
+
+    + li {
+      border-top: 1px solid var(--el-border-color-lighter);
+    }
+  }
+
+  span {
+    flex: 1;
+  }
+
+  em {
+    font-size: 13px;
+    font-style: normal;
+    color: var(--el-text-color-secondary);
+  }
+}
+</style>

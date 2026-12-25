@@ -125,15 +125,27 @@ onMounted(() => {
       />
       <ElTableColumn label="获得积分" align="center" prop="point" width="100">
         <template #default="scope">
-          <ElTag v-if="scope.row.point > 0" class="ml-2" type="success" effect="dark">
-            +{{ scope.row.point }}
-          </ElTag>
-          <ElTag v-else class="ml-2" type="danger" effect="dark"> {{ scope.row.point }} </ElTag>
+          <span
+            :class="
+              scope.row.point > 0
+                ? 'text-[var(--el-color-success)]'
+                : 'text-[var(--el-color-danger)]'
+            "
+            class="font-500 tabular-nums"
+          >
+            {{ scope.row.point > 0 ? '+' : '' }}{{ scope.row.point }}
+          </span>
         </template>
       </ElTableColumn>
       <ElTableColumn label="总积分" align="center" prop="totalPoint" width="100" />
       <ElTableColumn label="标题" align="center" prop="title" />
-      <ElTableColumn label="描述" align="center" prop="description" />
+      <ElTableColumn
+        label="描述"
+        align="center"
+        prop="description"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="业务编码" align="center" prop="bizId" />
       <ElTableColumn label="业务类型" align="center" prop="bizType">
         <template #default="scope">

@@ -60,8 +60,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【PMS】文档与协作" url="https://doc.iocoder.cn/pms/kb/document/" />
-
   <!-- 回收站 -->
   <ContentWrap>
     <ElAlert

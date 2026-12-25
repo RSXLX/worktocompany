@@ -90,7 +90,13 @@ watch(
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <ElTableColumn label="样品编号" align="center" prop="code" width="200" />
       <ElTableColumn label="物资SN" align="center" prop="sn" min-width="200" />
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="200" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="操作" align="center" width="150" fixed="right">
         <template #default="scope">
           <ElButton

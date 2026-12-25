@@ -63,8 +63,8 @@ defineExpose({ open })
       导演中导出白模预演后加入
     </div>
     <template #footer>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
-      <ElButton type="primary" :loading="saving" @click="submitForm">确 定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
+      <ElButton type="primary" :loading="saving" @click="submitForm">确定</ElButton>
     </template>
   </Dialog>
 </template>

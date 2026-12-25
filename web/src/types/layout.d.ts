@@ -1,13 +1,5 @@
-export type LegacyLayoutType = 'classic' | 'topLeft' | 'top' | 'cutMenu'
+/** 导航布局：侧边导航、双栏导航、顶部导航 */
+export type LayoutType = 'sidebar' | 'dual' | 'top'
 
-export type VbenLayoutType =
-  | 'header-mixed-nav'
-  | 'header-nav'
-  | 'header-sidebar-nav'
-  | 'mixed-nav'
-  | 'sidebar-mixed-nav'
-  | 'sidebar-nav'
-
-export type LayoutType = LegacyLayoutType | VbenLayoutType
-
-export type LayoutRenderMode = LegacyLayoutType
+/** 外观：浅色、深色、跟随系统 */
+export type ThemeMode = 'light' | 'dark' | 'system'

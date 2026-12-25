@@ -69,14 +69,12 @@ onActivated(async () => {
 </script>
 
 <template>
-  <DocAlert title="【员工】员工管理" url="https://doc.iocoder.cn/hrm/employee/" />
-
   <div v-if="accessible" v-loading="loading">
     <ElRow :gutter="16">
-      <ElCol :span="16">
+      <ElCol :lg="16" :span="24">
         <EmployeeSurvey :employee="employee" :salary-slip-summary="salarySlipSummary" />
       </ElCol>
-      <ElCol :span="8">
+      <ElCol :lg="8" :span="24">
         <HrmHomeCalendar
           ref="calendarRef"
           :get-calendar-items="getEmployeeHomeCalendar"

@@ -82,7 +82,7 @@ onMounted(handleRefresh)
   </ContentWrap>
   <ContentWrap>
     <ElTable v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <ElTableColumn align="center" label="客户名称" fixed="left" prop="name" width="160">
+      <ElTableColumn align="center" label="客户名称" fixed="left" prop="name" width="220">
         <template #default="scope">
           <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -97,7 +97,7 @@ onMounted(handleRefresh)
       <ElTableColumn label="手机" align="center" prop="mobile" width="120" />
       <ElTableColumn label="电话" align="center" prop="telephone" width="130" />
       <ElTableColumn label="邮箱" align="center" prop="email" width="180" />
-      <ElTableColumn align="center" label="客户级别" prop="level" width="135">
+      <ElTableColumn align="center" label="客户级别" prop="level" width="150">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
@@ -114,7 +114,13 @@ onMounted(handleRefresh)
         prop="contactNextTime"
         width="180px"
       />
-      <ElTableColumn align="center" label="备注" prop="remark" width="200" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn align="center" label="锁定状态" prop="lockStatus">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.lockStatus" />

@@ -117,8 +117,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="配置中心" url="https://doc.iocoder.cn/config-center/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -208,13 +206,19 @@ onMounted(handleQuery)
       <ElTableColumn label="参数分类" align="center" prop="category" />
       <ElTableColumn label="参数名称" align="center" prop="name" :show-overflow-tooltip="true" />
       <ElTableColumn label="参数键名" align="center" prop="key" :show-overflow-tooltip="true" />
-      <ElTableColumn label="参数键值" align="center" prop="value" />
+      <ElTableColumn
+        label="参数键值"
+        align="center"
+        prop="value"
+        min-width="180"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="是否可见" align="center" prop="visible">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.visible" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="系统内置" align="center" prop="type">
+      <ElTableColumn label="系统内置" min-width="110" align="center" prop="type">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.INFRA_CONFIG_TYPE" :value="scope.row.type" />
         </template>
@@ -227,7 +231,7 @@ onMounted(handleQuery)
         width="180"
         :formatter="dateTimeColumnFormatter"
       />
-      <ElTableColumn label="操作" align="center">
+      <ElTableColumn label="操作" align="center" width="130">
         <template #default="scope">
           <ElButton
             link

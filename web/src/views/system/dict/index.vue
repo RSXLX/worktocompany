@@ -239,7 +239,13 @@ onMounted(handleQuery)
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" label="备注" prop="remark" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         :formatter="dateTimeColumnFormatter"
         align="center"
@@ -247,7 +253,7 @@ onMounted(handleQuery)
         prop="createTime"
         width="180"
       />
-      <ElTableColumn align="center" label="操作">
+      <ElTableColumn align="center" label="操作" width="190">
         <template #default="scope">
           <ElButton
             v-hasPermi="['system:dict:update']"

@@ -16,11 +16,11 @@
       }
 
       &:before {
-        border-left-color: #dedede;
+        border-left-color: var(--el-border-color);
       }
 
       &:after {
-        border-left-color: #f8f8f8;
+        border-left-color: var(--el-fill-color);
         margin-right: 1px;
         margin-left: auto;
       }
@@ -38,8 +38,8 @@
 
   &__header {
     padding: 5px 15px;
-    background: #f8f8f8;
-    border-bottom: 1px solid #eee;
+    background: var(--el-fill-color-lighter);
+    border-bottom: 1px solid var(--el-border-color-light);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -48,14 +48,14 @@
   &__author {
     font-weight: 700;
     font-size: 14px;
-    color: #999;
+    color: var(--el-text-color-secondary);
   }
 
   &__main {
     flex: 1;
     margin: 0 20px;
     position: relative;
-    border: 1px solid #dedede;
+    border: 1px solid var(--el-border-color);
     border-radius: 2px;
 
     &:before,
@@ -75,12 +75,12 @@
     }
 
     &:before {
-      border-right-color: #dedede;
+      border-right-color: var(--el-border-color);
       z-index: 1;
     }
 
     &:after {
-      border-right-color: #f8f8f8;
+      border-right-color: var(--el-fill-color);
       margin-left: 1px;
       z-index: 2;
     }
@@ -89,7 +89,7 @@
   &__body {
     padding: 15px;
     overflow: hidden;
-    background: #fff;
+    background: var(--el-bg-color);
     font-family:
       Segoe UI,
       Lucida Grande,
@@ -104,7 +104,7 @@
       Hiragino Sans GB W3,
       FontAwesome,
       sans-serif;
-    color: #333;
+    color: var(--el-text-color-primary);
     font-size: 14px;
   }
 
@@ -121,6 +121,6 @@
       FontAwesome,
       serif;
     padding: 1px 0 1px 15px;
-    border-left: 4px solid #ddd;
+    border-left: 4px solid var(--el-border-color);
   }
 }

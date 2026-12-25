@@ -41,7 +41,13 @@ defineProps<{
       </ElTableColumn>
       <ElTableColumn align="center" label="面试评价" min-width="180" prop="evaluate" />
       <ElTableColumn align="center" label="取消原因" min-width="160" prop="cancelReason" />
-      <ElTableColumn align="center" label="备注" min-width="160" prop="remark" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
     </ElTable>
   </ContentWrap>
 </template>

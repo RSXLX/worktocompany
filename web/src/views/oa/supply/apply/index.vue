@@ -12,6 +12,7 @@ import { getIntDictOptions } from '@/utils/dict'
 import { DICT_TYPE, BpmProcessInstanceStatus } from '@/utils/constants'
 import { dateTimeColumnFormatter } from '@/utils/date'
 import { DeptSelect } from '@/views/system/dept/components'
+import { useCreateAction } from '@/hooks/web/useCreateAction'
 
 import OaSupplyApplyForm from './modules/oa-supply-apply-form.vue'
 import OaSupplyApplyDetail from './modules/oa-supply-apply-detail.vue'
@@ -63,6 +64,8 @@ function handleReset() {
 function handleForm(type: string, id?: number) {
   formRef.value?.open(type, id)
 }
+
+useCreateAction(() => handleForm('create')) // 从工作台「发起申请」进入时直接新建
 
 /** 查看领用申请详情 */
 function handleDetail(id: number) {
@@ -118,10 +121,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【行政】办公用品、用印管理"
-    url="https://doc.iocoder.cn/oa/administration/supply-seal/"
-  />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm
@@ -210,7 +209,7 @@ onMounted(handleRefresh)
         :formatter="dateTimeColumnFormatter"
         width="180"
       />
-      <ElTableColumn label="操作" fixed="right" width="175">
+      <ElTableColumn label="操作" fixed="right" width="220">
         <template #default="{ row }">
           <template v-if="[-1, 3, 4].includes(row.status)">
             <ElButton

@@ -62,7 +62,7 @@ function handleForm(type: string, row?: MesProRouteProcessRespVO) {
       routeId: props.routeId,
       sort: maxSort + 1,
       linkType: 3,
-      colorCode: '#00AEF3',
+      colorCode: '#4456D9',
       keyFlag: false,
       checkFlag: false,
       prepareTime: 0,
@@ -248,8 +248,8 @@ watch(
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton type="primary" @click="submitForm" :disabled="formLoading">确 定</ElButton>
-        <ElButton @click="formVisible = false">取 消</ElButton>
+        <ElButton type="primary" @click="submitForm" :disabled="formLoading">确定</ElButton>
+        <ElButton @click="formVisible = false">取消</ElButton>
       </template>
     </Dialog>
   </div>

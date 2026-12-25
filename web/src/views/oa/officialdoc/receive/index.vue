@@ -13,6 +13,7 @@ import { getIntDictOptions } from '@/utils/dict'
 import { dateTimeColumnFormatter } from '@/utils/date'
 import { BpmProcessInstanceStatus, DICT_TYPE, OaOfficialDocHandleStatus } from '@/utils/constants'
 import { useUserStore } from '@/store/modules/user'
+import { useCreateAction } from '@/hooks/web/useCreateAction'
 
 import OaOfficialDocReceiveForm from './modules/oa-official-doc-receive-form.vue'
 import OaOfficialDocReceiveDetail from './modules/oa-official-doc-receive-detail.vue'
@@ -64,6 +65,8 @@ const formRef = ref<InstanceType<typeof OaOfficialDocReceiveForm>>() // 表单 R
 function handleForm(id?: number) {
   formRef.value?.open(id)
 }
+
+useCreateAction(() => handleForm()) // 从工作台「发起申请」进入时直接新建
 
 const detailRef = ref<InstanceType<typeof OaOfficialDocReceiveDetail>>() // 详情 Ref
 /** 查看收文详情 */
@@ -132,7 +135,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【流程】公文管理" url="https://doc.iocoder.cn/oa/official-doc/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm
@@ -211,7 +213,7 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.OA_OFFICIAL_DOC_URGENCY_LEVEL" :value="row.urgencyLevel" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="收文类型" min-width="120">
+      <ElTableColumn label="收文类型" min-width="130">
         <template #default="{ row }">
           <DictTag :type="DICT_TYPE.OA_OFFICIAL_DOC_RECEIVE_TYPE" :value="row.receiveType" />
         </template>

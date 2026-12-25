@@ -169,14 +169,14 @@ defineExpose({ loadData })
   <ElCard class="mt-16px" shadow="never">
     <ElTable v-loading="loading" :data="list">
       <ElTableColumn align="center" fixed="left" label="序号" type="index" width="80" />
-      <ElTableColumn align="center" fixed="left" label="商机名称" prop="name" width="160">
+      <ElTableColumn align="center" fixed="left" label="商机名称" prop="name" width="240">
         <template #default="scope">
           <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}
           </ElLink>
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" fixed="left" label="客户名称" prop="customerName" width="120">
+      <ElTableColumn align="center" fixed="left" label="客户名称" prop="customerName" width="220">
         <template #default="scope">
           <ElLink
             underline="never"
@@ -201,7 +201,13 @@ defineExpose({ loadData })
         prop="dealTime"
         width="180px"
       />
-      <ElTableColumn align="center" label="备注" prop="remark" width="200" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         :formatter="dateTimeColumnFormatter"
         align="center"

@@ -89,7 +89,7 @@ defineExpose({ open })
     </div>
     <template #footer>
       <ElButton v-if="detail" @click="handleDownload">下载</ElButton>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
   </Dialog>
 </template>

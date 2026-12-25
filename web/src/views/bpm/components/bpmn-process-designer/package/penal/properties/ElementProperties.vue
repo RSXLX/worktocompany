@@ -68,8 +68,8 @@ async function removeAttributes(attr, index) {
   console.log(attr, 'attr')
   try {
     await ElMessageBox.confirm('确认移除该属性吗？', '提示', {
-      confirmButtonText: '确 认',
-      cancelButtonText: '取 消'
+      confirmButtonText: '确认',
+      cancelButtonText: '取消'
     })
   } catch {
     return
@@ -162,7 +162,7 @@ watch(
           <ElButton
             link
             size="small"
-            style="color: #ff4d4f"
+            style="color: var(--el-color-danger)"
             @click="removeAttributes(scope.row, scope.$index)"
           >
             移除
@@ -192,8 +192,8 @@ watch(
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton @click="propertyFormModelVisible = false">取 消</ElButton>
-        <ElButton type="primary" @click="saveAttribute">确 定</ElButton>
+        <ElButton @click="propertyFormModelVisible = false">取消</ElButton>
+        <ElButton type="primary" @click="saveAttribute">确定</ElButton>
       </template>
     </ElDialog>
   </div>

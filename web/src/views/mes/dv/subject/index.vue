@@ -96,11 +96,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【设备】点检保养项目、点检保养方案"
-    url="https://doc.iocoder.cn/mes/dv/check-plan/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

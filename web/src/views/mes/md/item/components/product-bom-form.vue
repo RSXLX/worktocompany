@@ -188,7 +188,13 @@ watch(
         </template>
       </ElTableColumn>
       <ElTableColumn label="用量比例" align="center" prop="quantity" width="100" />
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn v-if="!isReadOnly" label="操作" align="center" width="120">
         <template #default="scope">
           <ElButton
@@ -247,8 +253,8 @@ watch(
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
+        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确定</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
       </template>
     </Dialog>
 

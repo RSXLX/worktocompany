@@ -171,8 +171,8 @@ watch(
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton @click="submitForm" type="primary" :loading="formLoading">确 定</ElButton>
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
+        <ElButton @click="submitForm" type="primary" :loading="formLoading">确定</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
       </template>
     </Dialog>
   </div>

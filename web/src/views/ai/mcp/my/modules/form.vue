@@ -574,9 +574,9 @@ defineExpose({ open })
         type="primary"
         :disabled="formLoading || testing || saveDisabled"
       >
-        保 存
+        保存
       </ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

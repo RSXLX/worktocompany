@@ -361,9 +361,9 @@ defineExpose({ open })
     </ElForm>
     <template #footer>
       <ElButton @click="submitForm" type="primary" :disabled="formLoading || testing">
-        保 存
+        保存
       </ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

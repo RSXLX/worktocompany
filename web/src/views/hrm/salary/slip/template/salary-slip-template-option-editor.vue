@@ -233,7 +233,7 @@ defineExpose({ getNormalizedOptions, validate })
           />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" min-width="190">
+      <ElTableColumn label="备注" min-width="160" show-overflow-tooltip>
         <template #default="scope">
           <ElInput
             v-model="scope.row.remark"

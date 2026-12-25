@@ -51,7 +51,7 @@ const roleLabelClass = computed(() => {
   -->
   <div
     class="relative flex gap-2.5 items-center mx-px px-4 box-border whitespace-nowrap rounded cursor-pointer transition-colors hover:bg-[var(--el-fill-color)]"
-    :class="{ '!bg-[#e1eaf7] dark:!bg-[var(--el-color-primary-light-8)]': active }"
+    :class="{ '!bg-[var(--app-blue-tint)] dark:!bg-[var(--el-color-primary-light-8)]': active }"
     :style="{ height: height + 'px' }"
     @click="$emit('click', member)"
   >

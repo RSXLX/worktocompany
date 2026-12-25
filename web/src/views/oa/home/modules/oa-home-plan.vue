@@ -2,7 +2,8 @@
 import type { OaPlanRespVO } from '@/api/oa/plan'
 
 import { getPlanPage } from '@/api/oa/plan'
-import { dateTimeColumnFormatter } from '@/utils/date'
+import { formatDate } from '@/utils/date'
+import { getDictLabel } from '@/utils/dict'
 import { DICT_TYPE } from '@/utils/constants'
 
 import OaHomePanel from './oa-home-panel.vue'
@@ -43,31 +44,22 @@ onMounted(getList)
       加载失败，
       <ElButton link type="primary" @click="getList">重新加载</ElButton>
     </div>
-    <ElTable :data="list" :show-overflow-tooltip="true">
-      <ElTableColumn align="center" label="类型" width="100">
-        <template #default="scope">
-          <DictTag :type="DICT_TYPE.OA_PLAN_TYPE" :value="scope.row.type ?? ''" />
+    <EmptyState v-if="!loading && !loadError && !list.length" compact title="还没有工作计划" />
+    <div class="grid gap-4px">
+      <NowRow
+        v-for="item in list"
+        :key="item.id"
+        :note="item.endTime ? `${formatDate(item.endTime, 'M月D日')} 结束` : undefined"
+        :tag="{ label: getDictLabel(DICT_TYPE.OA_PLAN_TYPE, item.type), tone: 'violet' }"
+        :title="item.title ?? ''"
+        icon="lucide:list-todo"
+        tone="violet"
+        @click="push('/oa/plan/list')"
+      >
+        <template #status>
+          <DictTag :type="DICT_TYPE.OA_PLAN_STATUS" :value="item.status" />
         </template>
-      </ElTableColumn>
-      <ElTableColumn label="计划标题" min-width="260">
-        <template #default="scope">
-          <ElButton link type="primary" @click="push('/oa/plan/list')">
-            {{ scope.row.title }}
-          </ElButton>
-        </template>
-      </ElTableColumn>
-      <ElTableColumn align="center" label="状态" width="100">
-        <template #default="scope">
-          <DictTag :type="DICT_TYPE.OA_PLAN_STATUS" :value="scope.row.status" />
-        </template>
-      </ElTableColumn>
-      <ElTableColumn
-        align="center"
-        label="结束时间"
-        prop="endTime"
-        :formatter="dateTimeColumnFormatter"
-        width="170"
-      />
-    </ElTable>
+      </NowRow>
+    </div>
   </OaHomePanel>
 </template>

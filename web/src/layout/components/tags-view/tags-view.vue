@@ -6,11 +6,9 @@ import { computed, nextTick, ref, unref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { useTemplateRefsList } from '@vueuse/core'
-import { ElScrollbar } from 'element-plus'
 
 import { usePermissionStore } from '@/store/modules/permission'
 import { useTagsViewStore } from '@/store/modules/tagsView'
-import { useAppStore } from '@/store/modules/app'
 import { useI18n } from '@/hooks/web/useI18n'
 import { ContextMenu, ContextMenuExpose } from '@/layout/components/context-menu'
 import { useDesign } from '@/hooks/web/useDesign'
@@ -49,12 +47,6 @@ const activeTag = computed(() =>
 )
 
 const setSelectTag = tagsViewStore.setSelectedTag
-
-const appStore = useAppStore()
-
-const tagsViewImmerse = computed(() => appStore.getTagsViewImmerse)
-
-const tagsViewIcon = computed(() => appStore.getTagsViewIcon)
 
 /** 初始化tag */
 function initTags() {
@@ -275,7 +267,7 @@ function createContextMenu(
 ): ContextMenuSchema[] {
   return [
     {
-      icon: 'ep:refresh',
+      icon: 'lucide:rotate-cw',
       label: 'common.reload',
       disabled: !fromToolbar && !view?.name,
       command: () => {
@@ -283,7 +275,7 @@ function createContextMenu(
       }
     },
     {
-      icon: 'ep:close',
+      icon: 'lucide:x',
       label: 'common.closeTab',
       disabled: !view || !!view.meta?.affix,
       command: () => {
@@ -294,7 +286,7 @@ function createContextMenu(
     },
     {
       divided: true,
-      icon: 'ep:d-arrow-left',
+      icon: 'lucide:arrow-left-to-line',
       label: 'common.closeTheLeftTab',
       disabled: !hasClosableView(view, 'left'),
       command: () => {
@@ -302,7 +294,7 @@ function createContextMenu(
       }
     },
     {
-      icon: 'ep:d-arrow-right',
+      icon: 'lucide:arrow-right-to-line',
       label: 'common.closeTheRightTab',
       disabled: !hasClosableView(view, 'right'),
       command: () => {
@@ -311,7 +303,7 @@ function createContextMenu(
     },
     {
       divided: true,
-      icon: 'ep:discount',
+      icon: 'lucide:copy-x',
       label: 'common.closeOther',
       disabled: !view || !hasClosableView(view, 'other'),
       command: () => {
@@ -319,7 +311,7 @@ function createContextMenu(
       }
     },
     {
-      icon: 'ep:minus',
+      icon: 'lucide:square-x',
       label: 'common.closeAll',
       disabled: !hasClosableView(view, 'all'),
       command: () => {
@@ -332,22 +324,19 @@ function createContextMenu(
 // 根元素：只在本组件内查找当前 tag（不使用 document 全局 class 查询）
 const tagsViewRef = ref<HTMLElement>()
 
-// elscroll 实例
-const scrollbarRef = ref<ComponentRef<typeof ElScrollbar>>()
-
-/** 获取标签栏的滚动容器 */
-function getScrollWrap() {
-  return unref(scrollbarRef)?.wrapRef as HTMLElement | undefined
-}
+// 标签列表的横向滚动容器
+const scrollRef = ref<HTMLElement>()
 
 /** 系统开启“减少动态效果”时立即滚动 */
 function getScrollBehavior(): ScrollBehavior {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 }
 
-/** 左右按钮：只滚动标签栏横向滚动容器 */
-function scrollTags(left: number) {
-  getScrollWrap()?.scrollBy({ left, behavior: getScrollBehavior() })
+/** 滚轮的纵向滚动转为横向 */
+function handleWheel(event: WheelEvent) {
+  if (scrollRef.value && !event.deltaX) {
+    scrollRef.value.scrollLeft += event.deltaY
+  }
 }
 
 /**
@@ -356,7 +345,7 @@ function scrollTags(left: number) {
  */
 async function moveToCurrentTag() {
   await nextTick()
-  const wrap$ = getScrollWrap()
+  const wrap$ = unref(scrollRef)
   const active$ = unref(tagsViewRef)?.querySelector<HTMLElement>(`.${prefixCls}__item.is-active`)
   if (!wrap$ || !active$) {
     return
@@ -384,44 +373,6 @@ function isActive(route: RouteLocationNormalizedLoaded): boolean {
 function getTagTitle(route: RouteLocationNormalizedLoaded): string {
   const title = getRouteTitle(route?.meta)
   return route?.meta?.titleSuffix ? `${title} (${route.meta.titleSuffix})` : title
-}
-
-// 未扁平的路由树中，各路由名所在分支由自身向上最近的非空图标（没有时为 ''）；同名出现多次、分支不唯一的记为 null。
-// 动态路由注册时三级及以上会被扁平，route.matched 缺少中间目录，因此按原树计算；路由树变化时才重新遍历
-const branchIconMap = computed(() => {
-  const map = new Map<string, string | null>()
-  const walk = (routes: AppRouteRecordRaw[], parentIcon: string) => {
-    for (const route of routes) {
-      const icon = route.meta?.icon || parentIcon
-      const name = route.name
-      if (typeof name === 'string' && name) {
-        map.set(name, map.has(name) ? null : icon)
-      }
-      if (route.children?.length) {
-        walk(route.children, icon)
-      }
-    }
-  }
-  walk(unref(routers), '')
-  return map
-})
-
-/**
- * tag 图标：取自身到祖先最近的非空图标。已注册的路由按原树中唯一分支查找；
- * 查不到唯一分支时按实际 matched 由近到远查找，最后回退 meta.icon。没有 matched 的固定 tag 沿用自身图标
- */
-function getTagIcon(route: RouteLocationNormalizedLoaded): string | undefined {
-  if (!route?.matched) {
-    return route?.meta?.icon
-  }
-  const name = typeof route.name === 'string' && hasRoute(route.name) ? route.name : undefined
-  const branchIcon = name ? unref(branchIconMap).get(name) : undefined
-  if (typeof branchIcon === 'string') {
-    return branchIcon || undefined
-  }
-  return (
-    [...route.matched].reverse().find((record) => record.meta?.icon)?.meta?.icon || route.meta?.icon
-  )
 }
 
 // 所有右键菜单组件的元素
@@ -483,101 +434,51 @@ onBeforeMount(() => {
 </script>
 
 <template>
-  <!-- 根节点的定位、宽度由布局（useRenderLayout）按菜单布局传入的工具类控制，这里只用同级工具类，
-    不在 scoped 样式中声明 position / width，避免压过布局传入的 absolute、fixed 与 w-[calc()] -->
-  <div
-    ref="tagsViewRef"
-    :id="prefixCls"
-    :class="prefixCls"
-    class="relative w-full flex bg-[#fff] dark:bg-[var(--el-bg-color)]"
-  >
-    <button
-      :aria-label="t('common.scrollTagsLeft')"
-      :title="t('common.scrollTagsLeft')"
-      :class="[
-        `${prefixCls}__tool`,
-        tagsViewImmerse ? `${prefixCls}__tool--immerse` : `${prefixCls}__tool--first`
-      ]"
-      type="button"
-      @click="scrollTags(-200)"
-    >
-      <Icon icon="ep:d-arrow-left" />
-    </button>
-    <div :class="`${prefixCls}__viewport`">
-      <ElScrollbar ref="scrollbarRef" :class="`${prefixCls}__scrollbar`">
-        <div :class="[`${prefixCls}__list`, tagsViewImmerse ? `${prefixCls}__list--immerse` : '']">
-          <ContextMenu
-            v-for="item in visitedViews"
-            :key="item.fullPath"
-            :ref="itemRefs.set"
-            :class="[
-              `${prefixCls}__item`,
-              tagsViewImmerse ? `${prefixCls}__item--immerse` : '',
-              item?.meta?.affix ? `${prefixCls}__item--affix` : '',
-              {
-                'is-active': isActive(item)
-              }
-            ]"
-            :schema="createContextMenu(item)"
-            :tag-item="item"
-            @auxclick="closeTabOnMouseMidClick($event, item)"
-            @visible-change="visibleChange"
+  <div :id="prefixCls" ref="tagsViewRef" :class="prefixCls">
+    <div ref="scrollRef" :class="`${prefixCls}__list`" @wheel.passive="handleWheel">
+      <ContextMenu
+        v-for="item in visitedViews"
+        :key="item.fullPath"
+        :ref="itemRefs.set"
+        :class="[
+          `${prefixCls}__item`,
+          { 'is-active': isActive(item), 'is-affix': item?.meta?.affix }
+        ]"
+        :schema="createContextMenu(item)"
+        :tag-item="item"
+        @auxclick="closeTabOnMouseMidClick($event, item)"
+        @visible-change="visibleChange"
+      >
+        <div :class="`${prefixCls}__body`">
+          <!-- 链接目标统一用 fullPath：路由已被移除时按名称解析会抛错，fullPath 解析不抛错；
+            只有路由仍注册才带 href。Enter 的 keydown 不冒泡到 ContextMenu 触发器，由链接原生激活触发 click -->
+          <router-link v-slot="{ href, navigate }" :to="item.fullPath" custom>
+            <a
+              :aria-current="isActive(item) ? 'page' : undefined"
+              :class="`${prefixCls}__link`"
+              :href="isRegisteredView(item) ? href : undefined"
+              @click="onLinkClick($event, item, navigate)"
+              @keydown.enter.stop
+            >
+              {{ getTagTitle(item) }}
+            </a>
+          </router-link>
+          <!-- 固定标签不渲染关闭按钮。Enter/Space 的 keydown 不冒泡到 ContextMenu 触发器
+            （其会 preventDefault 并打开菜单），由按钮原生激活触发一次 click -->
+          <button
+            v-if="!item?.meta?.affix"
+            :aria-label="`${t('common.closeTab')}: ${getTagTitle(item)}`"
+            :class="`${prefixCls}__close`"
+            type="button"
+            @click.prevent.stop="closeSelectedTag(item)"
+            @keydown.enter.space.stop
           >
-            <div :class="`${prefixCls}__item-body`">
-              <!-- 链接目标统一用 fullPath：路由已被移除时按名称解析会抛错，fullPath 解析不抛错；
-                只有路由仍注册才带 href。Enter 的 keydown 不冒泡到 ContextMenu 触发器，由链接原生激活触发 click -->
-              <router-link v-slot="{ href, navigate }" :to="item.fullPath" custom>
-                <a
-                  :aria-current="isActive(item) ? 'page' : undefined"
-                  :class="`${prefixCls}__link`"
-                  :href="isRegisteredView(item) ? href : undefined"
-                  @click="onLinkClick($event, item, navigate)"
-                  @keydown.enter.stop
-                >
-                  <Icon
-                    v-if="tagsViewIcon && getTagIcon(item)"
-                    :icon="getTagIcon(item)"
-                    :size="13"
-                  />
-                  <span>{{ getTagTitle(item) }}</span>
-                </a>
-              </router-link>
-              <!-- 固定标签不渲染关闭按钮。Enter/Space 的 keydown 不冒泡到 ContextMenu 触发器
-                （其会 preventDefault 并打开菜单），由按钮原生激活触发一次 click -->
-              <button
-                v-if="!item?.meta?.affix"
-                type="button"
-                :class="`${prefixCls}__close`"
-                :aria-label="`${t('common.closeTab')}: ${getTagTitle(item)}`"
-                @click.prevent.stop="closeSelectedTag(item)"
-                @keydown.enter.space.stop
-              >
-                <Icon :size="13" icon="ep:close" />
-              </button>
-            </div>
-          </ContextMenu>
+            <Icon :size="13" icon="lucide:x" />
+          </button>
         </div>
-      </ElScrollbar>
+      </ContextMenu>
     </div>
-    <button
-      :aria-label="t('common.scrollTagsRight')"
-      :title="t('common.scrollTagsRight')"
-      :class="[`${prefixCls}__tool`, tagsViewImmerse ? `${prefixCls}__tool--immerse` : '']"
-      type="button"
-      @click="scrollTags(200)"
-    >
-      <Icon icon="ep:d-arrow-right" />
-    </button>
-    <button
-      :aria-label="t('common.reload')"
-      :title="t('common.reload')"
-      :class="[`${prefixCls}__tool`, tagsViewImmerse ? `${prefixCls}__tool--immerse` : '']"
-      type="button"
-      @click="refreshSelectedTag(activeTag)"
-    >
-      <Icon icon="ep:refresh-right" />
-    </button>
-    <!-- 工具栏“更多”作用于当前页的 tag（activeTag）：当前页没有 tag 时，
+    <!-- “更多”作用于当前页的 tag（activeTag）：当前页没有 tag 时，
       刷新仍刷新当前路由，关闭 / 左侧 / 右侧 / 其它禁用，关闭全部可用 -->
     <ContextMenu :schema="createContextMenu(activeTag, true)" trigger="click">
       <!-- 触发器保持非 button 元素：ElDropdown 已为触发器提供 role=button / tabindex 及 Enter、Space 打开，
@@ -585,9 +486,9 @@ onBeforeMount(() => {
       <span
         :aria-label="t('common.moreTabActions')"
         :title="t('common.moreTabActions')"
-        :class="[`${prefixCls}__tool`, tagsViewImmerse ? `${prefixCls}__tool--immerse` : '']"
+        class="v-header-button"
       >
-        <Icon icon="ep:menu" />
+        <Icon :size="16" icon="lucide:chevron-down" />
       </span>
     </ContextMenu>
   </div>
@@ -597,209 +498,110 @@ onBeforeMount(() => {
 $prefix-cls: #{$namespace}-tags-view;
 
 .#{$prefix-cls} {
-  :deep(.#{$elNamespace}-scrollbar__view) {
-    height: 100%;
-  }
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 4px;
 
-  &__viewport {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-  }
-
-  &__scrollbar {
-    height: 100%;
-  }
-
+  // 两端以渐隐提示还有内容
   &__list {
     display: flex;
-    height: var(--tags-view-height);
-    padding: 3px 4px;
-    box-sizing: border-box;
-    gap: 4px;
-  }
-
-  // 沉浸式标签彼此叠放，贴齐标签栏
-  &__list--immerse {
-    padding: 0;
+    height: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    align-items: center;
     gap: 0;
-  }
+    scrollbar-width: none;
 
-  // 工具栏按钮：颜色、悬停与键盘聚焦全部由样式控制
-  &__tool {
-    display: grid;
-    flex: none;
-    width: var(--tags-view-height);
-    height: var(--tags-view-height);
-    padding: 0;
-    margin: 0;
-    font: inherit;
-    color: var(--el-text-color-placeholder);
-    cursor: pointer;
-    background: transparent;
-    border: 0;
-    border-left: 1px solid var(--layout-border-color);
-    box-sizing: border-box;
-    transition:
-      color 160ms ease,
-      background-color 160ms ease;
-    place-items: center;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--el-color-primary);
-      background: var(--el-fill-color-light);
-      outline: none;
-    }
-
-    &--first {
-      border-right: 1px solid var(--layout-border-color);
-      border-left: 0;
-    }
-
-    &--immerse {
-      border: 0;
+    &::-webkit-scrollbar {
+      display: none;
     }
   }
 
   &__item {
     position: relative;
+    display: flex;
     flex: none;
     height: 100%;
-    font-size: 12px;
-    cursor: pointer;
+    font-size: 13px;
+    line-height: 30px;
+    color: var(--el-text-color-secondary);
     box-sizing: border-box;
-  }
+    transition: color var(--transition-time-02);
 
-  &__item-body,
-  &__link {
-    display: flex;
-    height: 100%;
-    align-items: center;
-  }
-
-  &__link {
-    padding: 0 12px;
-    color: inherit;
-    text-decoration: none;
-    white-space: nowrap;
-    gap: 5px;
-
-    &:focus-visible {
-      outline: 2px solid var(--el-color-primary-light-7);
-      outline-offset: -2px;
-    }
-  }
-
-  // 可关闭标签的文字右侧紧邻关闭按钮（沉浸式的关闭按钮悬浮，不适用）
-  &__item:not(.#{$prefix-cls}__item--affix):not(.#{$prefix-cls}__item--immerse)
-    .#{$prefix-cls}__link {
-    padding-right: 4px;
-  }
-
-  // 关闭按钮：未悬停时透明且不响应鼠标，但仍可 Tab 聚焦
-  &__close {
-    display: grid;
-    width: 24px;
-    height: 100%;
-    padding: 0;
-    color: inherit;
-    pointer-events: none;
-    cursor: pointer;
-    background: transparent;
-    border: 0;
-    opacity: 0;
-    transition:
-      color 160ms ease,
-      opacity 160ms ease;
-    place-items: center;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--el-color-danger);
-      outline: none;
-    }
-  }
-
-  &__item:hover .#{$prefix-cls}__close,
-  &__close:focus-visible {
-    pointer-events: auto;
-    opacity: 1;
-  }
-
-  // 普通（非沉浸）标签：圆角卡片，选中为主色浅底 + 主色字，选中的可关闭标签常显关闭按钮
-  &__item:not(.#{$prefix-cls}__item--immerse) {
-    overflow: hidden;
-    color: var(--el-text-color-regular);
-    border: 1px solid var(--layout-border-color);
-    border-radius: 8px;
-    transition:
-      color 160ms ease,
-      background-color 160ms ease,
-      border-color 160ms ease;
-
-    &:hover,
-    &:focus-within {
-      color: var(--el-color-primary);
+    &:hover {
+      color: var(--el-text-color-primary);
     }
 
     &.is-active {
       font-weight: 600;
-      color: var(--el-color-primary);
-      background-color: var(--el-color-primary-light-9);
-      border-color: var(--el-color-primary-light-7);
+      color: var(--el-text-color-primary);
 
-      .#{$prefix-cls}__close {
-        pointer-events: auto;
-        opacity: 1;
+      &::after {
+        position: absolute;
+        right: 10px;
+        bottom: 0;
+        left: 10px;
+        height: 2px;
+        background: var(--el-color-primary);
+        border-radius: 2px 2px 0 0;
+        content: '';
       }
     }
   }
 
-  // 沉浸式标签：梯形遮罩、相邻标签叠放，选中与悬停为主色底白字；关闭按钮悬浮在右侧，不占文字宽度
-  &__item--immerse {
-    top: 2px;
-    height: calc(100% - 3px);
-    padding-right: 35px;
-    margin: 0 -10px;
-    border: none;
-    -webkit-mask-box-image: url("data:image/svg+xml,%3Csvg width='68' height='34' viewBox='0 0 68 34' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='m27,0c-7.99582,0 -11.95105,0.00205 -12,12l0,6c0,8.284 -0.48549,16.49691 -8.76949,16.49691l54.37857,-0.11145c-8.284,0 -8.60908,-8.10146 -8.60908,-16.38546l0,-6c0.11145,-12.08445 -4.38441,-12 -12,-12l-13,0z' fill='%23409eff'/%3E%3C/svg%3E")
-      12 27 15;
+  &__body {
+    display: flex;
+    align-items: center;
+  }
 
-    .#{$prefix-cls}__link {
-      padding: 0 0 0 35px;
-    }
+  &__link {
+    max-width: 180px;
+    padding: 0 3px 0 10px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-radius: var(--app-radius);
 
-    .#{$prefix-cls}__close {
-      position: absolute;
-      top: 50%;
-      right: 20px;
-      width: auto;
-      height: auto;
-      transform: translate(0, -50%);
-
-      // 主色底上保持白色前景，键盘聚焦以描边提示
-      &:hover,
-      &:focus-visible {
-        color: inherit;
-      }
-
-      &:focus-visible {
-        outline: 1px solid currentcolor;
-        outline-offset: 1px;
-      }
-    }
-
-    &.is-active,
-    &:hover {
-      color: var(--el-color-white);
-      background-color: var(--el-color-primary);
+    &:focus-visible {
+      outline: 2px solid var(--app-focus-color);
+      outline-offset: -2px;
     }
   }
-}
 
-// 暗色下普通选中标签前景改用正文主色：主色浅底（light-9）在暗色为深色色阶，主色字对比不足
-.dark .#{$prefix-cls}__item:not(.#{$prefix-cls}__item--immerse).is-active {
-  color: var(--el-text-color-primary);
+  &__item.is-affix &__link {
+    padding-right: 10px;
+  }
+
+  // 关闭按钮：未悬停时不可见，但仍可 Tab 聚焦；当前标签常显
+  &__close {
+    display: grid;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin-right: 6px;
+    color: var(--el-text-color-placeholder);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    opacity: 0;
+    place-items: center;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--el-text-color-primary);
+      background: var(--el-fill-color);
+      outline: none;
+    }
+  }
+
+  &__item:hover &__close,
+  &__item.is-active &__close,
+  &__close:focus-visible {
+    opacity: 1;
+  }
 }
 </style>

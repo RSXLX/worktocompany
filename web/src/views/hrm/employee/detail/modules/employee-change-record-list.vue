@@ -80,7 +80,7 @@ defineExpose({ handleRefresh })
       width="120"
       :formatter="dateColumnFormatter"
     />
-    <ElTableColumn label="备注" prop="remark" min-width="160" />
+    <ElTableColumn label="备注" prop="remark" min-width="160" show-overflow-tooltip />
   </ElTable>
 
   <!-- 表单弹窗：员工调岗 -->

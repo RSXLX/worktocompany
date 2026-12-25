@@ -143,7 +143,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="AI 定时任务" url="https://doc.iocoder.cn/ai/automation/" />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -236,7 +235,7 @@ onMounted(handleQuery)
           />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="操作" align="center" width="170" fixed="right">
+      <ElTableColumn label="操作" align="center" width="230" fixed="right">
         <template #default="scope">
           <ElButton
             v-hasPermi="['ai:automation:update']"
@@ -259,7 +258,7 @@ onMounted(handleQuery)
             class="ml-12px"
             @command="(command) => handleCommand(command, scope.row)"
           >
-            <ElButton type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</ElButton>
+            <ElButton type="primary" link>更多</ElButton>
             <template #dropdown>
               <ElDropdownMenu>
                 <ElDropdownItem

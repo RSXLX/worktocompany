@@ -85,7 +85,7 @@ const borderClass = computed(() => {
     <button
       v-if="actions"
       type="button"
-      class="nodrag nopan absolute top-1/2 h-18px w-18px flex cursor-pointer items-center justify-center border-none rounded-full bg-[var(--el-color-primary)] p-0 text-white opacity-0 -right-28px -translate-y-1/2 focus-visible:opacity-100 group-hover:opacity-100"
+      class="nodrag nopan absolute top-1/2 h-18px w-18px flex cursor-pointer items-center justify-center border-none rounded-full bg-[var(--el-color-primary)] p-0 text-[var(--app-on-primary)] opacity-0 -right-28px -translate-y-1/2 focus-visible:opacity-100 group-hover:opacity-100"
       aria-label="在后面插入节点"
       data-testid="workflow-node-insert"
       @click.stop="actions.openInsert(id, undefined, $event.currentTarget as HTMLElement)"

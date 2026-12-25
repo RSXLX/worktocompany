@@ -129,8 +129,8 @@ async function handleStatus(row: HrmRecruitPostRespVO) {
     try {
       const { value } = await ElMessageBox.prompt('请输入停止原因', '停止招聘', {
         inputPlaceholder: '例如：岗位暂停',
-        confirmButtonText: '确 定',
-        cancelButtonText: '取 消',
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
         inputValidator: (inputValue) => {
           const reason = String(inputValue ?? '').trim()
           if (!reason) {
@@ -166,8 +166,6 @@ onMounted(refreshList)
 </script>
 
 <template>
-  <DocAlert title="【招聘】招聘管理" url="https://doc.iocoder.cn/hrm/recruit/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

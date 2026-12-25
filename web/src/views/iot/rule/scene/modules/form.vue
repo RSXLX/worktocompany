@@ -256,11 +256,11 @@ watch(
       <div class="drawer-footer">
         <ElButton :disabled="submitLoading" type="primary" @click="handleSubmit">
           <Icon icon="ep:check" />
-          确 定
+          确定
         </ElButton>
         <ElButton @click="handleClose">
           <Icon icon="ep:close" />
-          取 消
+          取消
         </ElButton>
       </div>
     </template>

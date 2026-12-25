@@ -63,7 +63,8 @@ const emit = defineEmits<{
     padding: 10px;
     margin-bottom: 10px;
     break-inside: avoid;
-    border: 1px solid #eaeaea;
+    border: 1px solid var(--el-border-color-light);
+    border-radius: var(--app-radius-lg);
   }
 }
 

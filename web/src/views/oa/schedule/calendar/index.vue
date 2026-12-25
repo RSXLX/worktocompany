@@ -150,10 +150,6 @@ onMounted(getCalendarList)
 </script>
 
 <template>
-  <DocAlert
-    title="【协作】日程、任务、计划与汇报"
-    url="https://doc.iocoder.cn/oa/collaboration/work/"
-  />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -163,7 +159,7 @@ onMounted(getCalendarList)
       class="-mb-15px"
       label-width="68px"
     >
-      <ElFormItem label="日程范围">
+      <ElFormItem label="日程范围" class="w-auto!">
         <ElCheckbox v-model="queryParams.includeMine" label="我的日程" @change="handleQuery" />
         <ElCheckbox v-model="queryParams.includeReceived" label="共享给我" @change="handleQuery" />
       </ElFormItem>

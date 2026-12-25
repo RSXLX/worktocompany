@@ -337,9 +337,9 @@ onMounted(getProcessList)
       </ElForm>
       <template #footer>
         <ElButton @click="submitProcessForm" type="primary" :disabled="processFormLoading">
-          确 定
+          确定
         </ElButton>
-        <ElButton @click="processDialogVisible = false">取 消</ElButton>
+        <ElButton @click="processDialogVisible = false">取消</ElButton>
       </template>
     </Dialog>
   </div>

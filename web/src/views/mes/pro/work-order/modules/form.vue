@@ -448,7 +448,7 @@ defineExpose({ open })
     </template>
     <template #footer>
       <ElButton v-if="isEditable" @click="submitForm" type="primary" :disabled="formLoading">
-        保 存
+        保存
       </ElButton>
       <ElButton
         v-if="isEditable && formData.status === MesProWorkOrderStatusEnum.PREPARE"
@@ -456,13 +456,13 @@ defineExpose({ open })
         type="warning"
         :disabled="formLoading"
       >
-        确 认
+        确认
       </ElButton>
       <ElButton v-if="isConfirm" @click="handleConfirm" type="warning" :disabled="formLoading">
-        确 认
+        确认
       </ElButton>
       <ElButton v-if="isFinish" @click="handleFinish" type="success" :disabled="formLoading">
-        完 成
+        完成
       </ElButton>
       <ElButton
         v-if="formType === 'detail' && formData.id"
@@ -472,7 +472,7 @@ defineExpose({ open })
       >
         查看条码
       </ElButton>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
   </Dialog>
   <!-- 条码详情弹窗（详情模式下展示） -->

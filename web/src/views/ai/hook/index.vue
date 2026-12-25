@@ -104,7 +104,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="Agent Hook" url="https://doc.iocoder.cn/ai/hook/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm
@@ -180,7 +179,7 @@ onMounted(handleRefresh)
           </div>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="类型" align="center" prop="type" width="90">
+      <ElTableColumn label="类型" align="center" prop="type" width="120">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.AI_SCRIPT_TYPE" :value="scope.row.type" />
         </template>

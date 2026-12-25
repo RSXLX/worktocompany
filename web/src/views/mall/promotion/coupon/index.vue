@@ -94,8 +94,6 @@ onMounted(() => {
 </script>
 
 <template>
-  <DocAlert title="【营销】优惠劵" url="https://doc.iocoder.cn/mall/promotion-coupon/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

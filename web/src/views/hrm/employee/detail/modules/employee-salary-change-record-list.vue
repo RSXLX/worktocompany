@@ -64,7 +64,7 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.HRM_SALARY_CHANGE_RECORD_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" prop="remark" min-width="160" />
+      <ElTableColumn label="备注" prop="remark" min-width="160" show-overflow-tooltip />
     </ElTable>
   </ContentWrap>
 </template>

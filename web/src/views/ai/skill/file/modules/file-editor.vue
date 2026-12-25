@@ -231,7 +231,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
       <!-- Markdown 预览：MarkdownView 正文默认 16px，缩放到与编辑区接近的字号；去掉首块的上外边距，贴近头部 -->
       <div
         v-if="editorMode === 'preview'"
-        class="max-h-[calc(100vh-260px)] flex-1 overflow-auto px-16px pb-12px pt-8px [zoom:0.85] [&_.markdown-view>*:first-child]:mt-0"
+        class="max-h-[calc(var(--app-page-height)-70px)] flex-1 overflow-auto px-16px pb-12px pt-8px [zoom:0.85] [&_.markdown-view>*:first-child]:mt-0"
       >
         <!-- SKILL.md 头信息：按纯文本逐行展示，避免 name、description 被 Markdown 解析成标题 -->
         <div

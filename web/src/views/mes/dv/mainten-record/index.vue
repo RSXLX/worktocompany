@@ -105,11 +105,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【设备】点检记录、保养记录、维修单"
-    url="https://doc.iocoder.cn/mes/dv/check-record/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

@@ -38,6 +38,7 @@ export interface CropperImageProps {
 /** 头像裁剪上传属性 */
 export interface CropperAvatarProps {
   value?: string // 当前图片 URL
+  name?: string // 姓名，没有图片时显示文字头像
   width?: number | string // 头像宽高，数字按 px
   showBtn?: boolean // 显示「选择图片」按钮
   btnProps?: Partial<ButtonProps> // 透传给按钮

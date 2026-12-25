@@ -396,7 +396,7 @@ defineExpose({ open })
 
     <template #footer>
       <ElButton @click="submitForm" type="primary" :disabled="formLoading" v-if="!isDetail">
-        保 存
+        保存
       </ElButton>
       <ElButton
         @click="handleFinish"
@@ -405,9 +405,9 @@ defineExpose({ open })
         v-if="formType === 'update' && formData.status === MesQcStatusEnum.DRAFT"
         v-hasPermi="['mes:qc-rqc:finish']"
       >
-        完 成
+        完成
       </ElButton>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
   </Dialog>
 </template>

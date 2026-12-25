@@ -1131,8 +1131,8 @@ defineExpose({ openDrawer, showUserTaskNodeConfig })
     <template #footer>
       <ElDivider />
       <div>
-        <ElButton type="primary" @click="saveConfig">确 定</ElButton>
-        <ElButton @click="closeDrawer">取 消</ElButton>
+        <ElButton type="primary" @click="saveConfig">确定</ElButton>
+        <ElButton @click="closeDrawer">取消</ElButton>
       </div>
     </template>
   </ElDrawer>
@@ -1157,8 +1157,8 @@ defineExpose({ openDrawer, showUserTaskNodeConfig })
     align-items: center;
     height: 45px;
     padding-left: 12px;
-    background-color: #f8fafc0a;
-    border: 1px solid #1f38581a;
+    background-color: var(--el-fill-color-lighter);
+    border: 1px solid var(--el-border-color-light);
 
     & > :first-child {
       width: 100px !important;
@@ -1173,7 +1173,7 @@ defineExpose({ openDrawer, showUserTaskNodeConfig })
       width: 150px;
       font-size: 13px;
       font-weight: 700;
-      color: #000;
+      color: var(--el-text-color-primary);
       text-align: left;
     }
   }
@@ -1184,7 +1184,7 @@ defineExpose({ openDrawer, showUserTaskNodeConfig })
     justify-content: space-between;
     height: 38px;
     padding-left: 12px;
-    border: 1px solid #1f38581a;
+    border: 1px solid var(--el-border-color-light);
     border-top: 0;
 
     & > :first-child {
@@ -1208,12 +1208,12 @@ defineExpose({ openDrawer, showUserTaskNodeConfig })
       max-width: 130px;
       margin-left: 4px;
       line-height: 24px;
-      border: 1px solid #d9d9d9;
+      border: 1px solid var(--el-border-color);
       border-radius: 4px;
       transition: all 0.3s;
 
       &:focus {
-        border-color: #40a9ff;
+        border-color: var(--app-blue-color);
         outline: 0;
         box-shadow: 0 0 0 2px rgb(24 144 255 / 20%);
       }

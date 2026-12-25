@@ -106,8 +106,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="站内信配置" url="https://doc.iocoder.cn/notify/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

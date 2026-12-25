@@ -1,9 +1,7 @@
 <script lang="ts" setup>
-import type { CSSProperties } from 'vue'
 import type { CropperAvatarProps, CropperChangeResult } from './types'
 import { useI18n } from 'vue-i18n'
 
-import avatar from '@/assets/common/avatar.gif'
 import { useDesign } from '@/hooks/web/useDesign'
 
 import CropperModal from './cropper-modal.vue'
@@ -12,6 +10,7 @@ defineOptions({ name: 'CropperAvatar' })
 
 const props = withDefaults(defineProps<CropperAvatarProps>(), {
   value: '',
+  name: '',
   width: 200,
   showBtn: true,
   btnProps: () => ({}),
@@ -29,10 +28,6 @@ const prefixCls = getPrefixCls('cropper-avatar')
 
 const sourceValue = ref(props.value) // 当前展示的图片 URL
 const cropperModalRef = ref<InstanceType<typeof CropperModal>>()
-const getImageStyle = computed((): CSSProperties => {
-  const width = `${`${props.width}`.replace(/px/, '')}px`
-  return { width, height: width }
-})
 
 watchEffect(() => {
   sourceValue.value = props.value
@@ -68,12 +63,7 @@ defineExpose({ open, close })
 <template>
   <div :class="prefixCls">
     <div class="user-info-head" @click="open()">
-      <ElAvatar
-        :src="sourceValue || avatar"
-        :style="getImageStyle"
-        alt="avatar"
-        class="img-circle"
-      />
+      <UserAvatar :name="name" :size="Number(`${width}`.replace(/px/, ''))" :src="sourceValue" />
     </div>
     <ElButton v-if="showBtn" :class="`${prefixCls}-upload-btn`" v-bind="btnProps" @click="open()">
       {{ btnText ? btnText : t('cropper.selectImage') }}
@@ -136,22 +126,20 @@ $prefix-cls: #{$namespace}-cropper-avatar;
   display: inline-block;
 }
 
-.img-circle {
-  border-radius: 50%;
-}
-
 .user-info-head:hover::after {
   position: absolute;
-  inset: 0;
+  display: flex;
   font-size: 24px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-style: normal;
-  line-height: 110px;
   color: #eee;
   cursor: pointer;
   background: rgb(0 0 0 / 50%);
-  border-radius: 50%;
+  border-radius: 29%;
   content: '+';
+  inset: 0;
+  align-items: center;
+  justify-content: center;
 }
 </style>

@@ -3,8 +3,9 @@ import type { OaAnnouncementRespVO } from '@/api/oa/announcement'
 
 import { OaAnnouncementDetail } from '@/views/oa/announcement/components'
 import { getReceivedAnnouncementPage } from '@/api/oa/announcement'
-import { dateTimeColumnFormatter } from '@/utils/date'
 import { DICT_TYPE } from '@/utils/constants'
+import { getDictLabel } from '@/utils/dict'
+import { formatListTime } from '@/utils/list-time'
 
 import OaHomePanel from './oa-home-panel.vue'
 
@@ -16,6 +17,12 @@ const loadError = ref(false)
 const list = ref<OaAnnouncementRespVO[]>([])
 
 const detailRef = ref<InstanceType<typeof OaAnnouncementDetail>>()
+
+/** 优先级作为标签展示 */
+function getPriorityTag(priority?: number) {
+  const label = getDictLabel(DICT_TYPE.OA_PRIORITY, priority)
+  return label ? { label } : undefined
+}
 
 /** 详情读取成功后同步当前列表的阅读状态 */
 function handleRead(id: number) {
@@ -54,35 +61,22 @@ onMounted(getList)
       加载失败，
       <ElButton link type="primary" @click="getList">重新加载</ElButton>
     </div>
-    <ElTable :data="list" :show-header="true" :show-overflow-tooltip="true">
-      <ElTableColumn label="发布部门" min-width="130" prop="publisherDeptName" />
-      <ElTableColumn align="center" label="优先级" width="90">
-        <template #default="scope">
-          <DictTag :type="DICT_TYPE.OA_PRIORITY" :value="scope.row.priority ?? ''" />
-        </template>
-      </ElTableColumn>
-      <ElTableColumn label="标题" min-width="240">
-        <template #default="scope">
-          <ElButton link type="primary" @click="detailRef?.open(scope.row.id, true)">
-            {{ scope.row.title }}
-          </ElButton>
-        </template>
-      </ElTableColumn>
-      <ElTableColumn align="center" label="状态" width="90">
-        <template #default="scope">
-          <ElTag :type="scope.row.readStatus ? 'info' : 'danger'">
-            {{ scope.row.readStatus ? '已读' : '未读' }}
-          </ElTag>
-        </template>
-      </ElTableColumn>
-      <ElTableColumn
-        align="center"
-        label="发布时间"
-        prop="createTime"
-        :formatter="dateTimeColumnFormatter"
-        width="170"
+    <EmptyState v-if="!loading && !loadError && !list.length" compact title="还没有公告" />
+    <div class="grid gap-4px">
+      <NowRow
+        v-for="item in list"
+        :key="item.id"
+        :fresh="!item.readStatus"
+        :note="item.publisherDeptName"
+        :status="item.readStatus ? undefined : { label: '未读', tone: 'new' }"
+        :tag="getPriorityTag(item.priority)"
+        :time="formatListTime(item.createTime)"
+        :title="item.title"
+        icon="lucide:megaphone"
+        tone="blue"
+        @click="detailRef?.open(item.id!, true)"
       />
-    </ElTable>
+    </div>
     <OaAnnouncementDetail ref="detailRef" @read="handleRead" />
   </OaHomePanel>
 </template>

@@ -27,52 +27,50 @@ function goSalarySlip() {
 <template>
   <ContentWrap class="min-h-130px">
     <template v-if="employee">
-      <div class="flex items-start gap-34px px-20px py-18px">
-        <ElAvatar :size="64" :src="employee.avatar">
-          {{ employee.name?.slice(0, 1) }}
-        </ElAvatar>
+      <div class="flex items-start gap-20px">
+        <UserAvatar :name="employee.name" :size="64" :src="employee.avatar" />
         <div class="min-w-0 pt-4px">
-          <div class="text-20px text-[var(--el-text-color-primary)] font-700">
+          <div class="text-20px text-[var(--el-text-color-primary)] font-600">
             Hi，{{ employee.name }}
           </div>
           <div class="mt-12px text-[var(--el-text-color-regular)]">
             这是你在{{ employee.deptName || '部门' }}的第
-            <b class="text-[var(--el-text-color-primary)] font-700">
+            <b class="text-[var(--el-text-color-primary)] font-600">
               {{ employee.entryDay || 0 }}
             </b>
             天
           </div>
-          <div class="mt-22px text-[var(--el-text-color-regular)] leading-30px">
+          <div class="mt-10px text-[var(--el-text-color-regular)] leading-30px">
             <span>
               部门
-              <b class="text-[var(--el-text-color-primary)] font-700">
+              <b class="text-[var(--el-text-color-primary)] font-600">
                 {{ employee.deptName || '未设置' }}
               </b>
               ，
             </span>
             <span>
               岗位
-              <b class="text-[var(--el-text-color-primary)] font-700">
+              <b class="text-[var(--el-text-color-primary)] font-600">
                 {{ employee.postName || '未设置' }}
               </b>
               ，
             </span>
             <span>
               工号
-              <b class="text-[var(--el-text-color-primary)] font-700">
+              <b class="text-[var(--el-text-color-primary)] font-600">
                 {{ employee.jobNumber || '未设置' }}
               </b>
               ，
             </span>
             <span v-if="employee.entryTime">
-              <b class="text-[var(--el-text-color-primary)] font-700">
+              <b class="text-[var(--el-text-color-primary)] font-600">
                 {{ formatHrmDate(employee.entryTime) }}
               </b>
               入职
             </span>
             <span v-if="showRegularDate">
               ，将于
-              <b class="text-[var(--el-text-color-primary)] font-700">
+              <b class="text-[var(--el-text-color-primary)] font-600">
                 {{ formatHrmDate(employee.regularTime) }}
               </b>
               转正
@@ -85,7 +83,7 @@ function goSalarySlip() {
             type="primary"
             @click="goSalarySlip"
           >
-            {{ salarySlipSummary.reminder }} &gt;&gt;
+            {{ salarySlipSummary.reminder }}
           </ElButton>
         </div>
       </div>

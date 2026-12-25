@@ -728,7 +728,7 @@ onMounted(async () => {
         <ElTableColumn prop="code" label="数据集编码" show-overflow-tooltip />
       </ElTable>
       <template #footer>
-        <ElButton @click="dataSetVisible = false">关 闭</ElButton>
+        <ElButton @click="dataSetVisible = false">关闭</ElButton>
         <ElButton type="primary" :disabled="!dataSetSelection.length" @click="addSelectedDataSets">
           加入所选
         </ElButton>

@@ -98,11 +98,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【绩效】绩效模板、绩效计划"
-    url="https://doc.iocoder.cn/hrm/performance/template-plan/"
-  />
-
   <ContentWrap>
     <ElForm
       ref="queryFormRef"

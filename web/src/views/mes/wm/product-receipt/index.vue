@@ -117,8 +117,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【仓库】产品产出、产品入库" url="https://doc.iocoder.cn/mes/wm/product-in/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

@@ -117,7 +117,13 @@ watch(
       <ElTableColumn label="用户编号" align="center" prop="userId" width="100" />
       <ElTableColumn label="用户昵称" align="center" prop="nickname" min-width="120" />
       <ElTableColumn label="手机号" align="center" prop="telephone" min-width="120" />
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="150" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn v-if="isEditable" label="操作" align="center" width="80">
         <template #default="scope">
           <ElButton link type="danger" @click="handleDelete(scope.row.id)">删除</ElButton>
@@ -142,8 +148,8 @@ watch(
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
+        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确定</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
       </template>
     </Dialog>
   </div>

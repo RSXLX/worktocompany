@@ -71,8 +71,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="UReport2 报表" url="https://doc.iocoder.cn/report/ureport/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

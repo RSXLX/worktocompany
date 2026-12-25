@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import type { EChartsOption } from 'echarts'
 import echarts from '@/plugins/echarts'
+import { DARK_CHART_THEME, LIGHT_CHART_THEME } from '@/plugins/echarts/theme'
 import { useAppStore } from '@/store/modules/app'
 import { isString, debounce } from '@/utils'
 import { useDesign } from '@/hooks/web/useDesign'
+import { splitAxes } from './split-axes'
 
 import 'echarts/lib/component/markPoint'
 import 'echarts/lib/component/markLine'
@@ -37,7 +39,9 @@ const darkMode = computed(() => {
   return echartTheme
 })
 
-const echartThemeName = computed(() => props.theme ?? (unref(isDark) ? 'dark' : 'default')) // ECharts 内置主题：暗色 'dark'、浅色 'default'；指定了固定主题时用固定主题
+const echartThemeName = computed(
+  () => props.theme ?? (unref(isDark) ? DARK_CHART_THEME : LIGHT_CHART_THEME)
+) // 后台主题见 plugins/echarts/theme.ts；指定了固定主题时用固定主题
 
 // 浅拷贝后再设置 darkMode，不原地修改父组件传入的 options；固定主题时不注入 darkMode
 // 背景默认透明，调用方设置了背景时以调用方为准
@@ -50,7 +54,7 @@ const options = computed(() => {
   if (option.backgroundColor === undefined) {
     option.backgroundColor = 'transparent'
   }
-  return option
+  return props.theme === undefined ? splitAxes(option) : option
 })
 
 const elRef = ref<ElRef>()

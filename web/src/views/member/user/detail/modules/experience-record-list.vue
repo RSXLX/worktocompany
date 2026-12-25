@@ -130,23 +130,33 @@ onMounted(() => {
       />
       <ElTableColumn label="经验" align="center" prop="experience" width="150px">
         <template #default="scope">
-          <ElTag v-if="scope.row.experience > 0" class="ml-2" type="success" effect="dark">
-            +{{ scope.row.experience }}
-          </ElTag>
-          <ElTag v-else class="ml-2" type="danger" effect="dark">
-            {{ scope.row.experience }}
-          </ElTag>
+          <span
+            :class="
+              scope.row.experience > 0
+                ? 'text-[var(--el-color-success)]'
+                : 'text-[var(--el-color-danger)]'
+            "
+            class="font-500 tabular-nums"
+          >
+            {{ scope.row.experience > 0 ? '+' : '' }}{{ scope.row.experience }}
+          </span>
         </template>
       </ElTableColumn>
       <ElTableColumn label="总经验" align="center" prop="totalExperience" width="150px">
         <template #default="scope">
-          <ElTag class="ml-2" effect="dark">
+          <ElTag type="info">
             {{ scope.row.totalExperience }}
           </ElTag>
         </template>
       </ElTableColumn>
       <ElTableColumn label="标题" align="center" prop="title" width="150px" />
-      <ElTableColumn label="描述" align="center" prop="description" />
+      <ElTableColumn
+        label="描述"
+        align="center"
+        prop="description"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="业务编号" align="center" prop="bizId" width="150px" />
       <ElTableColumn label="业务类型" align="center" prop="bizType" width="150px">
         <!--   TODO 芋艿：此处应创建对应的字典 -->

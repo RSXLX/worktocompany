@@ -118,7 +118,7 @@ function onChildDragEnd({ newIndex }) {
           class="menu_item"
           :class="{ active: props.activeIndex === `${x}` }"
         >
-          <Icon icon="ep:fold" color="black" />{{ parent.name }}
+          <Icon icon="ep:fold" />{{ parent.name }}
         </div>
         <!-- 以下为二级菜单-->
         <div class="submenu" v-if="props.parentIndex === x && parent.children">
@@ -169,8 +169,8 @@ function onChildDragEnd({ newIndex }) {
   width: 85.5px;
   text-align: center;
   cursor: pointer;
-  background-color: #fff;
-  border: 1px solid #ebedee;
+  background-color: var(--el-bg-color);
+  border: 1px solid var(--el-border-color-light);
   box-sizing: border-box;
 
   &.menu_addicon {
@@ -178,7 +178,7 @@ function onChildDragEnd({ newIndex }) {
     line-height: 46px;
 
     .plus {
-      color: #2bb673;
+      color: var(--app-chart-1);
     }
   }
 
@@ -193,7 +193,7 @@ function onChildDragEnd({ newIndex }) {
     justify-content: center;
 
     &.active {
-      border: 1px solid #2bb673;
+      border: 1px solid var(--app-chart-1);
     }
   }
 
@@ -204,7 +204,7 @@ function onChildDragEnd({ newIndex }) {
     box-sizing: border-box;
 
     &.active {
-      border: 1px solid #2bb673;
+      border: 1px solid var(--app-chart-1);
     }
   }
 }
@@ -216,14 +216,14 @@ function onChildDragEnd({ newIndex }) {
   width: 85.5px;
 
   .subtitle {
-    background-color: #fff;
+    background-color: var(--el-bg-color);
     box-sizing: border-box;
   }
 }
 
 .draggable-ghost {
-  background: #f7fafc;
-  border: 1px solid #4299e1;
+  background: var(--el-fill-color-light);
+  border: 1px solid var(--app-chart-1);
   opacity: 0.5;
 }
 </style>

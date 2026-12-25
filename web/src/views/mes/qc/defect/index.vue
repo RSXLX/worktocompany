@@ -96,8 +96,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【质量】检测项设置、常见缺陷" url="https://doc.iocoder.cn/mes/qc/base/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -189,7 +187,13 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.MES_DEFECT_LEVEL" :value="scope.row.level" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="150" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="创建时间"
         align="center"

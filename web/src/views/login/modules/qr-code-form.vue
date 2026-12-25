@@ -1,21 +1,25 @@
+<!-- 扫码登录：显示二维码并轮询，手机端确认后进入系统 -->
 <script lang="ts" setup>
 import type { AuthQrcodeCreateRespVO } from '@/api/login'
-import logoImg from '@/assets/common/logo.png'
+
 import { createQrcode as createQrcodeApi, pollQrcode } from '@/api/login'
-import { AuthQrcodeStatusEnum } from '@/utils/constants'
-import { setToken } from '@/utils/auth'
 import { deleteUserCache } from '@/hooks/web/useCache'
+import { setToken } from '@/utils/auth'
+import { AuthQrcodeStatusEnum } from '@/utils/constants'
 
 import { LoginFormTitle } from '../components'
-import { LoginStateEnum, useLoginState } from '../use-login'
+import { LoginStateEnum, resolveLoginRedirect, useLoginState } from '../use-login'
 
 defineOptions({ name: 'QrCodeForm' })
 
+const POLL_INTERVAL = 2000 // 查询扫码状态的间隔，单位：毫秒
+
 const { t } = useI18n()
-const { handleBackLogin, getLoginState } = useLoginState()
-const getShow = computed(() => unref(getLoginState) === LoginStateEnum.QR_CODE)
+const { getLoginState } = useLoginState()
+const visible = computed(() => getLoginState.value === LoginStateEnum.QR_CODE)
 const route = useRoute()
 const router = useRouter()
+
 const qrcode = ref<AuthQrcodeCreateRespVO>()
 const loading = ref(false)
 const error = ref('')
@@ -36,7 +40,7 @@ async function createQrcode() {
     }
     stopPolling()
     loading.value = false
-    error.value = qrcode.value ? '二维码已失效，请刷新后重新扫码' : '二维码生成失败，请刷新后重试'
+    error.value = t(qrcode.value ? 'login.qrExpired' : 'login.qrFailed')
   }
   qrcode.value = undefined
   error.value = ''
@@ -51,15 +55,12 @@ async function createQrcode() {
 
     const poll = async () => {
       try {
-        const result = await pollQrcode({
-          qrcodeId: ticket.qrcodeId,
-          secret: ticket.secret
-        })
+        const result = await pollQrcode({ qrcodeId: ticket.qrcodeId, secret: ticket.secret })
         if (stopped) {
           return
         }
         if (result.status === AuthQrcodeStatusEnum.WAITING) {
-          pollTimer = setTimeout(poll, 2000)
+          pollTimer = setTimeout(poll, POLL_INTERVAL)
           return
         }
         if (result.status !== AuthQrcodeStatusEnum.CONFIRMED || !result.login) {
@@ -69,34 +70,23 @@ async function createQrcode() {
         stopPolling()
         deleteUserCache()
         setToken(result.login)
-        // 重载以清除内存中的用户/权限及动态路由，目标只允许同源站内路径。
-        const redirect = route.query.redirect
-        let target = new URL(router.resolve('/').href, location.origin)
-        try {
-          const path = typeof redirect === 'string' && redirect.startsWith('/') ? redirect : '/'
-          const candidate = new URL(router.resolve(path).href, location.origin)
-          if (candidate.origin === location.origin) {
-            target = candidate
-          }
-        } catch {
-          // 无效的跳转参数返回首页。
-        }
-        location.assign(target.pathname + target.search + target.hash)
+        // 整页跳转，清除内存中的用户、权限及动态路由；目标只接受站内路径
+        location.assign(router.resolve(resolveLoginRedirect(route.query.redirect)).href)
       } catch {
         fail()
       }
     }
-    pollTimer = setTimeout(poll, 2000)
+    pollTimer = setTimeout(poll, POLL_INTERVAL)
   } catch {
     fail()
   }
 }
 
 watch(
-  getShow,
-  (visible) => {
+  visible,
+  (value) => {
     stopPolling()
-    if (visible) {
+    if (value) {
       createQrcode()
     }
   },
@@ -108,28 +98,59 @@ onBeforeUnmount(() => stopPolling())
 </script>
 
 <template>
-  <ElRow v-show="getShow" class="login-form mx-[-10px]">
-    <ElCol :span="24" class="px-10px">
-      <LoginFormTitle class="w-full" />
-    </ElCol>
-    <ElCol :span="24" class="px-10px">
-      <ElCard v-loading="loading" class="mb-10px min-h-260px text-center" shadow="hover">
-        <Qrcode
-          v-if="qrcode"
-          :text="qrcode.qrContent"
-          :logo="logoImg"
-          :disabled="!!error"
-          disabled-text="请刷新二维码"
-        />
-        <p class="mt-12px text-14px">{{ error || '请使用管理后台手机端扫一扫，并确认登录' }}</p>
-        <ElButton v-if="error" class="mt-8px" @click="createQrcode">刷新二维码</ElButton>
-      </ElCard>
-    </ElCol>
-    <ElDivider class="enter-x">{{ t('login.qrcode') }}</ElDivider>
-    <ElCol :span="24" class="px-10px">
-      <div class="mt-4 w-full">
-        <ElButton class="w-full" @click="handleBackLogin()">{{ t('login.backLogin') }}</ElButton>
+  <section v-show="visible" class="login-form">
+    <LoginFormTitle :description="t('login.qrDesc')" :title="t('login.qrTitle')" />
+    <div v-loading="loading" class="qr-code">
+      <!-- 二维码固定为白底黑码，深色主题下也能识别 -->
+      <Qrcode
+        v-if="qrcode"
+        :class="{ 'is-expired': error }"
+        :text="qrcode.qrContent"
+        :width="208"
+      />
+      <div v-if="error" class="qr-code__mask">
+        <p>{{ error }}</p>
+        <ElButton type="primary" @click="createQrcode">
+          <Icon icon="lucide:refresh-cw" />
+          {{ t('login.qrRefresh') }}
+        </ElButton>
       </div>
-    </ElCol>
-  </ElRow>
+    </div>
+  </section>
 </template>
+
+<style lang="scss" scoped>
+.qr-code {
+  position: relative;
+  display: grid;
+  width: 248px;
+  height: 248px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--el-border-color);
+  border-radius: var(--app-radius-lg);
+  place-items: center;
+
+  .is-expired {
+    opacity: 0.12;
+  }
+
+  &__mask {
+    position: absolute;
+    display: grid;
+    padding: 24px;
+    font-size: 14px;
+    color: #1d1b18;
+    text-align: center;
+    background: rgb(255 255 255 / 72%);
+    inset: 0;
+    align-content: center;
+    justify-items: center;
+    gap: 14px;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+</style>

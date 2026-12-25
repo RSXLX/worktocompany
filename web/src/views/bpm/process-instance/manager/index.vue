@@ -99,8 +99,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="工作流手册" url="https://doc.iocoder.cn/bpm/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -206,7 +204,7 @@ onMounted(handleRefresh)
         width="169"
         :formatter="durationColumnFormatter"
       />
-      <ElTableColumn label="当前审批任务" align="center" prop="tasks" min-width="120px">
+      <ElTableColumn label="当前审批任务" align="center" prop="tasks" min-width="160">
         <template #default="scope">
           <ElButton type="primary" v-for="task in scope.row.tasks" :key="task.id" link>
             <span>{{ task.name }}</span>

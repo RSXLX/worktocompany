@@ -59,8 +59,8 @@ defineExpose({ open })
       </ElScrollbar>
     </div>
     <template #footer>
-      <ElButton type="primary" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

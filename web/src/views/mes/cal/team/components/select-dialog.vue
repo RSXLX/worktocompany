@@ -234,7 +234,13 @@ defineExpose({ open })
         </ElTableColumn>
         <ElTableColumn label="班组编码" align="center" prop="code" min-width="120" />
         <ElTableColumn label="班组名称" align="center" prop="name" min-width="140" />
-        <ElTableColumn label="备注" align="center" prop="remark" min-width="120" />
+        <ElTableColumn
+          label="备注"
+          align="center"
+          prop="remark"
+          min-width="160"
+          show-overflow-tooltip
+        />
       </ElTable>
       <!-- 分页 -->
       <Pagination
@@ -245,8 +251,8 @@ defineExpose({ open })
       />
     </ContentWrap>
     <template #footer>
-      <ElButton type="primary" @click="confirmSelect">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" @click="confirmSelect">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

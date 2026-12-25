@@ -6,6 +6,7 @@ import { getReimbursementPage, submitReimbursement } from '@/api/oa/reimbursemen
 import { getIntDictOptions } from '@/utils/dict'
 import { dateTimeColumnFormatter } from '@/utils/date'
 import { DICT_TYPE, BpmProcessInstanceStatus } from '@/utils/constants'
+import { useCreateAction } from '@/hooks/web/useCreateAction'
 
 import OaReimbursementForm from './modules/oa-reimbursement-form.vue'
 import OaReimbursementDetail from './modules/oa-reimbursement-detail.vue'
@@ -57,6 +58,8 @@ function handleForm(id?: number) {
   formRef.value?.open(id)
 }
 
+useCreateAction(() => handleForm()) // 从工作台「发起申请」进入时直接新建
+
 /** 查看报销申请详情 */
 function handleDetail(id: number) {
   detailRef.value?.open(id)
@@ -92,7 +95,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【流程】出差、费用报销" url="https://doc.iocoder.cn/oa/travel-reimbursement/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm

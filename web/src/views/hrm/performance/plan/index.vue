@@ -166,11 +166,6 @@ onMounted(refresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【绩效】绩效模板、绩效计划"
-    url="https://doc.iocoder.cn/hrm/performance/template-plan/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -216,7 +211,7 @@ onMounted(refresh)
     </ElTabs>
 
     <ElTable v-loading="loading" :data="list">
-      <ElTableColumn label="计划名称" prop="name" min-width="180" show-overflow-tooltip>
+      <ElTableColumn label="计划名称" prop="name" min-width="220" show-overflow-tooltip>
         <template #default="scope">
           <ElButton link type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}

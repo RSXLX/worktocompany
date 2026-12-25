@@ -76,8 +76,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="会员用户、标签、分组" url="https://doc.iocoder.cn/member/user/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -139,7 +137,13 @@ onMounted(handleQuery)
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <ElTableColumn label="编号" align="center" prop="id" min-width="60" />
       <ElTableColumn label="名称" align="center" prop="name" min-width="80" />
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="100" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="状态" align="center" prop="status" min-width="70">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />

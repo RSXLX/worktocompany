@@ -455,8 +455,8 @@ async function handleDeleteBatch() {
       `确定删除选中的 ${ids.length} 份员工档案吗？已绑定的后台账号及历史业务记录将保留。`,
       '批量删除员工',
       {
-        confirmButtonText: '确 定',
-        cancelButtonText: '取 消',
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
         type: 'warning'
       }
     )
@@ -574,8 +574,6 @@ watch(
 </script>
 
 <template>
-  <DocAlert title="【员工】员工管理" url="https://doc.iocoder.cn/hrm/employee/" />
-
   <ContentWrap>
     <ElAlert
       v-if="queryParams.surveyType === HrmEmployeeSurveyType.ENTRY"

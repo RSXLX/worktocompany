@@ -97,8 +97,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="【营销】内容管理" url="https://doc.iocoder.cn/mall/promotion-content/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -188,7 +186,7 @@ onMounted(async () => {
       <ElTableColumn align="center" label="作者" min-width="180" prop="author" />
       <ElTableColumn align="center" label="文章简介" min-width="250" prop="introduction" />
       <ElTableColumn align="center" label="排序" min-width="60" prop="sort" />
-      <ElTableColumn align="center" label="状态" min-width="60" prop="status">
+      <ElTableColumn align="center" label="状态" min-width="80" prop="status">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>

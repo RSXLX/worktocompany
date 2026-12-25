@@ -271,18 +271,18 @@ defineExpose({ open })
     <template #footer>
       <!-- create 模式 -->
       <template v-if="formType === 'create'">
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
-        <ElButton type="primary" @click="handleCreate" :disabled="formLoading">确 定</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
+        <ElButton type="primary" @click="handleCreate" :disabled="formLoading">确定</ElButton>
       </template>
       <!-- update 模式 -->
       <template v-else-if="formType === 'update'">
-        <ElButton @click="dialogVisible = false">关 闭</ElButton>
-        <ElButton type="primary" @click="handleSave" :disabled="formLoading">保 存</ElButton>
+        <ElButton @click="dialogVisible = false">关闭</ElButton>
+        <ElButton type="primary" @click="handleSave" :disabled="formLoading">保存</ElButton>
         <ElButton type="success" @click="handleFinish" :disabled="formLoading">已处置</ElButton>
       </template>
       <!-- detail 模式 -->
       <template v-else>
-        <ElButton @click="dialogVisible = false">关 闭</ElButton>
+        <ElButton @click="dialogVisible = false">关闭</ElButton>
       </template>
     </template>
   </Dialog>

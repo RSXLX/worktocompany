@@ -482,12 +482,12 @@ defineExpose({ open })
         :loading="testLoading"
         @click="testConnection"
       >
-        测 试
+        测试
       </ElButton>
       <ElButton :disabled="formLoading || testLoading" type="primary" @click="submitForm">
-        确 定
+        确定
       </ElButton>
-      <ElButton :disabled="testLoading" @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="testLoading" @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

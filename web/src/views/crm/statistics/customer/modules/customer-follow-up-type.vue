@@ -47,8 +47,7 @@ const echartsOption = reactive<EChartsOption>({
       emphasis: {
         itemStyle: {
           shadowBlur: 10,
-          shadowOffsetX: 0,
-          shadowColor: 'rgba(0, 0, 0, 0.5)'
+          shadowOffsetX: 0
         }
       }
     }

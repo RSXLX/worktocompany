@@ -20,8 +20,8 @@ defineOptions({ name: 'OperationDataCard' })
 const router = useRouter()
 
 const data = reactive<Record<string, OperationDataItem>>({
-  orderUndelivered: { name: '待发货订单', value: 9, routerName: 'TradeOrder' },
-  orderAfterSaleApply: { name: '退款中订单', value: 4, routerName: 'TradeAfterSale' },
+  orderUndelivered: { name: '待发货订单', value: 0, routerName: 'TradeOrder' },
+  orderAfterSaleApply: { name: '退款中订单', value: 0, routerName: 'TradeAfterSale' },
   orderWaitePickUp: { name: '待核销订单', value: 0, routerName: 'TradeOrder' },
   productAlertStock: { name: '库存预警', value: 0, routerName: 'ProductSpu' },
   productForSale: { name: '上架商品', value: 0, routerName: 'ProductSpu' },
@@ -96,21 +96,22 @@ onMounted(() => {
     <template #header>
       <CardTitle title="运营数据" />
     </template>
-    <div class="flex flex-row flex-wrap items-center gap-8 p-4">
-      <div
+    <div class="grid grid-cols-4 gap-4px">
+      <button
         v-for="item in data"
         :key="item.name"
-        class="h-20 w-20% flex flex-col cursor-pointer items-center justify-center gap-2"
+        class="grid cursor-pointer justify-items-center gap-6px border-0 rounded-12px bg-transparent py-18px text-13px text-[var(--el-text-color-secondary)] hover:bg-[var(--el-fill-color-light)]"
+        type="button"
         @click="handleClick(item.routerName)"
       >
         <CountTo
           :decimals="item.decimals"
           :end-val="item.value"
           :prefix="item.prefix"
-          class="text-3xl"
+          class="text-22px font-600 leading-28px text-[var(--el-text-color-primary)]"
         />
-        <span class="text-center">{{ item.name }}</span>
-      </div>
+        {{ item.name }}
+      </button>
     </div>
   </ElCard>
 </template>

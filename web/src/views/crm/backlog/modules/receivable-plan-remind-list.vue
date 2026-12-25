@@ -95,7 +95,7 @@ onMounted(handleRefresh)
 
   <ContentWrap>
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <ElTableColumn align="center" fixed="left" label="客户名称" prop="customerName" width="150">
+      <ElTableColumn align="center" fixed="left" label="客户名称" prop="customerName" width="220">
         <template #default="scope">
           <ElLink
             underline="never"
@@ -141,7 +141,13 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" label="备注" prop="remark" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="负责人" prop="ownerUserName" width="120" />
       <ElTableColumn align="center" label="实际回款金额（元）" prop="receivable.price" width="160">
         <template #default="scope">

@@ -111,11 +111,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【生产】生产排产、工序流转卡"
-    url="https://doc.iocoder.cn/mes/pro/schedule-card/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -180,7 +175,7 @@ onMounted(handleRefresh)
   <!-- 列表 -->
   <ContentWrap>
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <ElTableColumn label="流转卡编码" align="center" prop="code" width="140">
+      <ElTableColumn label="流转卡编码" align="center" prop="code" width="170">
         <template #default="scope">
           <ElButton link type="primary" @click="handleForm('detail', scope.row.id)">
             {{ scope.row.code }}

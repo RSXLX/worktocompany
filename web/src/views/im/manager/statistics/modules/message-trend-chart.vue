@@ -1,108 +1,60 @@
+<!-- 私聊与群聊消息每日数量 -->
 <script lang="ts" setup>
-import * as echarts from 'echarts'
+import type { EChartsOption } from 'echarts'
 
 import { getMessageTrend } from '@/api/im/manager/statistics'
 
 defineOptions({ name: 'ImStatisticsMessageTrendChart' })
 
-const chartRef = ref<HTMLElement>()
 const days = ref(7)
 const loading = ref(false)
-let chart: echarts.ECharts | null = null
+const data = ref<Awaited<ReturnType<typeof getMessageTrend>>>()
 
-/** 构建图表配置 */
-function buildOption(dates: string[], priv: number[], grp: number[]): echarts.EChartsCoreOption {
-  return {
-    tooltip: { trigger: 'axis' },
-    legend: { data: ['私聊消息', '群聊消息'], top: 0 },
-    grid: { left: '3%', right: '4%', bottom: '3%', top: 40, containLabel: true },
-    xAxis: {
-      type: 'category',
-      data: dates,
-      axisLabel: { formatter: (v: string) => v.slice(5, 10) }
-    },
-    yAxis: { type: 'value', name: '消息量' },
-    series: [
-      {
-        name: '私聊消息',
-        type: 'line',
-        smooth: true,
-        data: priv,
-        itemStyle: { color: '#409EFF' },
-        areaStyle: {
-          color: {
-            type: 'linear',
-            x: 0,
-            y: 0,
-            x2: 0,
-            y2: 1,
-            colorStops: [
-              { offset: 0, color: 'rgba(64,158,255,0.35)' },
-              { offset: 1, color: 'rgba(64,158,255,0.05)' }
-            ]
-          }
-        }
-      },
-      {
-        name: '群聊消息',
-        type: 'line',
-        smooth: true,
-        data: grp,
-        itemStyle: { color: '#67C23A' },
-        areaStyle: {
-          color: {
-            type: 'linear',
-            x: 0,
-            y: 0,
-            x2: 0,
-            y2: 1,
-            colorStops: [
-              { offset: 0, color: 'rgba(103,194,58,0.35)' },
-              { offset: 1, color: 'rgba(103,194,58,0.05)' }
-            ]
-          }
-        }
-      }
-    ]
-  }
-}
+const options = computed<EChartsOption>(() => ({
+  tooltip: { trigger: 'axis' },
+  legend: { left: 0 },
+  grid: { left: 0, right: 8, bottom: 0, top: 40, containLabel: true },
+  xAxis: {
+    type: 'category',
+    data: data.value?.dates ?? [],
+    axisLabel: { formatter: (value: string) => value.slice(5, 10) }
+  },
+  yAxis: { type: 'value', minInterval: 1 },
+  series: [
+    { name: '私聊消息', type: 'line', data: data.value?.series.private ?? [] },
+    { name: '群聊消息', type: 'line', data: data.value?.series.group ?? [] }
+  ]
+}))
 
 /** 加载图表数据 */
 async function loadData() {
   loading.value = true
   try {
-    const data = await getMessageTrend(days.value)
-    chart?.setOption(buildOption(data.dates, data.series.private || [], data.series.group || []))
+    data.value = await getMessageTrend(days.value)
   } finally {
     loading.value = false
   }
 }
 
 /** 初始化 */
-onMounted(async () => {
-  await nextTick()
-  if (chartRef.value) {
-    chart = echarts.init(chartRef.value)
-    await loadData()
-  }
-})
-
-/** 卸载 */
-onUnmounted(() => chart?.dispose())
+onMounted(loadData)
 </script>
 
 <template>
-  <ElCard shadow="never" class="!rounded-8px mb-16px">
+  <ElCard v-loading="loading" class="mb-16px" shadow="never">
     <template #header>
-      <div class="flex justify-between items-center">
-        <span>消息趋势（私聊 + 群聊）</span>
-        <ElSelect v-model="days" @change="loadData" style="width: 100px" size="small">
-          <ElOption label="近 7 天" :value="7" />
-          <ElOption label="近 15 天" :value="15" />
-          <ElOption label="近 30 天" :value="30" />
+      <div class="flex items-center justify-between">
+        <span>消息趋势</span>
+        <ElSelect v-model="days" class="!w-110px" @change="loadData">
+          <ElOption
+            v-for="item in [7, 15, 30]"
+            :key="item"
+            :label="`近 ${item} 天`"
+            :value="item"
+          />
         </ElSelect>
       </div>
     </template>
-    <div ref="chartRef" v-loading="loading" style="width: 100%; height: 320px"></div>
+    <Echart :options="options" />
   </ElCard>
 </template>

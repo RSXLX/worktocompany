@@ -225,8 +225,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="【商品】商品 SPU 与 SKU" url="https://doc.iocoder.cn/mall/product-spu-sku/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -458,7 +456,7 @@ onMounted(async () => {
   :deep(.el-form-item__label) {
     width: 82px;
     font-weight: bold;
-    color: #99a9bf;
+    color: var(--el-text-color-placeholder);
   }
 }
 </style>

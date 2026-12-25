@@ -81,21 +81,9 @@ const echartsOption = reactive<EChartsOption>({
         show: false
       },
       axisLabel: {
-        color: '#BDBDBD',
         formatter: '{value}'
       },
-      /** 坐标轴轴线相关设置 */
-      axisLine: {
-        lineStyle: {
-          color: '#BDBDBD'
-        }
-      },
-      splitLine: {
-        show: true,
-        lineStyle: {
-          color: '#e6e6e6'
-        }
-      }
+      splitLine: { show: true }
     },
     {
       type: 'value',
@@ -106,21 +94,9 @@ const echartsOption = reactive<EChartsOption>({
         }
       },
       axisLabel: {
-        color: '#BDBDBD',
         formatter: '{value}%'
       },
-      /** 坐标轴轴线相关设置 */
-      axisLine: {
-        lineStyle: {
-          color: '#BDBDBD'
-        }
-      },
-      splitLine: {
-        show: true,
-        lineStyle: {
-          color: '#e6e6e6'
-        }
-      }
+      splitLine: { show: true }
     }
   ],
   xAxis: {

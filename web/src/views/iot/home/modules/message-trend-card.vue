@@ -1,14 +1,9 @@
 <script lang="ts" setup>
+import type { EChartsOption } from 'echarts'
 import type {
   IotStatisticsDeviceMessageReqVO,
   IotStatisticsDeviceMessageSummaryByDateRespVO
 } from '@/api/iot/statistics'
-
-import { LineChart } from 'echarts/charts'
-import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/components'
-import * as echarts from 'echarts/core'
-import { UniversalTransition } from 'echarts/features'
-import { CanvasRenderer } from 'echarts/renderers'
 
 import { getDeviceMessageSummaryByDate } from '@/api/iot/statistics'
 import { DICT_TYPE } from '@/utils/constants'
@@ -17,7 +12,6 @@ import { formatDateTime, beginOfDay, defaultShortcuts, endOfDay } from '@/utils/
 
 defineOptions({ name: 'MessageTrendCard' })
 
-const messageChartRef = ref()
 const loading = ref(false)
 const messageData = ref<IotStatisticsDeviceMessageSummaryByDateRespVO[]>([])
 const queryParams = reactive<IotStatisticsDeviceMessageReqVO>({
@@ -41,10 +35,6 @@ async function fetchMessageData() {
   loading.value = true
   try {
     messageData.value = await getDeviceMessageSummaryByDate(queryParams)
-
-    // 使用 nextTick 确保数据更新后重新渲染图表
-    await nextTick()
-    initChart()
   } catch (error) {
     console.error('获取消息统计数据失败:', error)
     messageData.value = []
@@ -53,135 +43,27 @@ async function fetchMessageData() {
   }
 }
 
-/** 初始化图表 */
-function initChart() {
-  // 检查是否有数据可以绘制
-  if (!hasData.value) {
-    return
-  }
-  // 确保 DOM 元素存在且已渲染
-  if (!messageChartRef.value) {
-    console.warn('图表 DOM 元素不存在')
-    return
-  }
-
-  // 配置图表
-  echarts.use([
-    LineChart,
-    CanvasRenderer,
-    GridComponent,
-    LegendComponent,
-    TooltipComponent,
-    UniversalTransition
-  ])
-  try {
-    const chart = echarts.init(messageChartRef.value)
-    chart.setOption({
-      tooltip: {
-        trigger: 'axis',
-        backgroundColor: 'rgba(255, 255, 255, 0.9)',
-        borderColor: '#E5E7EB',
-        textStyle: {
-          color: '#374151'
-        }
-      },
-      legend: {
-        data: ['上行消息量', '下行消息量'],
-        textStyle: {
-          color: '#374151',
-          fontWeight: 500
-        }
-      },
-      grid: {
-        left: '3%',
-        right: '4%',
-        bottom: '3%',
-        containLabel: true
-      },
-      xAxis: {
-        type: 'category',
-        boundaryGap: false,
-        data: messageData.value.map((item) => item.time),
-        axisLine: {
-          lineStyle: {
-            color: '#E5E7EB'
-          }
-        },
-        axisLabel: {
-          color: '#6B7280'
-        }
-      },
-      yAxis: {
-        type: 'value',
-        axisLine: {
-          lineStyle: {
-            color: '#E5E7EB'
-          }
-        },
-        axisLabel: {
-          color: '#6B7280'
-        },
-        splitLine: {
-          lineStyle: {
-            color: '#F3F4F6'
-          }
-        }
-      },
-      series: [
-        {
-          name: '上行消息量',
-          type: 'line',
-          smooth: true,
-          data: messageData.value.map((item) => item.upstreamCount),
-          itemStyle: {
-            color: '#3B82F6'
-          },
-          lineStyle: {
-            width: 2
-          },
-          areaStyle: {
-            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: 'rgba(59, 130, 246, 0.2)' },
-              { offset: 1, color: 'rgba(59, 130, 246, 0)' }
-            ])
-          }
-        },
-        {
-          name: '下行消息量',
-          type: 'line',
-          smooth: true,
-          data: messageData.value.map((item) => item.downstreamCount),
-          itemStyle: {
-            color: '#10B981'
-          },
-          lineStyle: {
-            width: 2
-          },
-          areaStyle: {
-            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: 'rgba(16, 185, 129, 0.2)' },
-              { offset: 1, color: 'rgba(16, 185, 129, 0)' }
-            ])
-          }
-        }
-      ]
-    })
-    return chart
-  } catch (error) {
-    console.error('初始化图表失败:', error)
-    return null
-  }
-}
+const options = computed<EChartsOption>(() => ({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['上行消息', '下行消息'], top: 0, left: 0 },
+  grid: { left: 0, right: 8, top: 40, bottom: 0, containLabel: true },
+  xAxis: { type: 'category', boundaryGap: false, data: messageData.value.map((item) => item.time) },
+  yAxis: { type: 'value', minInterval: 1 },
+  series: [
+    { name: '上行消息', type: 'line', data: messageData.value.map((item) => item.upstreamCount) },
+    { name: '下行消息', type: 'line', data: messageData.value.map((item) => item.downstreamCount) }
+  ]
+}))
 
 /** 初始化 */
 onMounted(fetchMessageData)
 </script>
 
 <template>
-  <ElCard class="chart-card" shadow="never" :loading="loading">
+  <ElCard shadow="never">
     <template #header>
       <div class="flex items-center justify-between">
-        <span class="text-base font-medium text-gray-600">消息量统计</span>
+        <span>消息量</span>
         <div class="flex flex-wrap items-center gap-4">
           <ElFormItem label="时间范围" class="!mb-0">
             <ElDatePicker
@@ -215,12 +97,8 @@ onMounted(fetchMessageData)
         </div>
       </div>
     </template>
-    <div v-if="loading && !hasData" class="h-[300px] flex justify-center items-center">
-      <ElEmpty description="加载中..." />
-    </div>
-    <div v-else-if="!hasData" class="h-[300px] flex justify-center items-center">
-      <ElEmpty description="暂无数据" />
-    </div>
-    <div v-else ref="messageChartRef" class="h-[300px]"></div>
+    <ElSkeleton v-if="loading && !hasData" :rows="6" animated class="h-300px" />
+    <EmptyState v-else-if="!hasData" class="h-300px" compact title="这段时间没有消息" />
+    <Echart v-else :options="options" />
   </ElCard>
 </template>

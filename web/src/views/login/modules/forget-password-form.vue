@@ -1,285 +1,165 @@
+<!-- 用绑定的手机号重置密码 -->
 <script lang="ts" setup>
-import type { RouteLocationNormalizedLoaded } from 'vue-router'
-import type { FormInstance } from 'element-plus'
+import type { FormInstance, FormRules } from 'element-plus'
 
-import { ElLoading } from 'element-plus'
-
-import { useIcon } from '@/hooks/web/useIcon'
 import { sendSmsCode, smsResetPassword } from '@/api/login'
 import { Verify } from '@/components/captcha'
-import { useValidator } from '@/hooks/web/useValidator'
 
-import { LoginFormTitle } from '../components'
-import { LoginStateEnum, useLoginState, useLoginTenant } from '../use-login'
+import { LoginFormTitle, LoginSmsCode, LoginTenant } from '../components'
+import {
+  getCaptchaSize,
+  LoginStateEnum,
+  useLoginState,
+  useLoginTenant,
+  useSmsCountdown
+} from '../use-login'
+
 defineOptions({ name: 'ForgetPasswordForm' })
-const verify = ref<InstanceType<typeof Verify>>()
+
+const SMS_SCENE_RESET = 23 // 短信场景：管理后台重置密码
 
 const { t } = useI18n()
-const { required } = useValidator()
 const message = useMessage()
-const { currentRoute } = useRouter()
-const formSmsResetPassword = ref<FormInstance>()
-const loginLoading = ref(false)
-const { tenantEnable, tenantList, loadTenantList, validateTenant } = useLoginTenant()
-const iconCellphone = useIcon({ icon: 'ep:cellphone' })
-const iconCircleCheck = useIcon({ icon: 'ep:circle-check' })
-const { handleBackLogin, getLoginState, setLoginState } = useLoginState()
-const getShow = computed(() => unref(getLoginState) === LoginStateEnum.RESET_PASSWORD)
-const captchaType = ref('blockPuzzle') // blockPuzzle 滑块 clickWord 点击文字 pictureWord 文字验证码
+const { getLoginState, setLoginState } = useLoginState()
+const { tenantList, loadTenantList, validateTenant } = useLoginTenant()
+const { seconds, start } = useSmsCountdown()
+
+const captchaEnable = import.meta.env.VITE_APP_CAPTCHA_ENABLE !== 'false'
+const captchaType = 'blockPuzzle' // blockPuzzle 滑块 clickWord 点击文字 pictureWord 文字验证码
+const captchaSize = getCaptchaSize()
+
+const visible = computed(() => getLoginState.value === LoginStateEnum.RESET_PASSWORD)
+const formRef = ref<FormInstance>()
+const verifyRef = ref<InstanceType<typeof Verify>>()
+const loading = ref(false)
+const formData = reactive({
+  tenantId: undefined as number | undefined,
+  mobile: '',
+  code: '',
+  password: '',
+  confirmPassword: ''
+})
 
 /** 校验两次输入的密码一致 */
-function validatePass2(_rule, value) {
-  if (value === '') {
-    return Promise.reject(new Error('请再次输入密码'))
-  }
-  if (value !== resetPasswordData.password) {
-    return Promise.reject(new Error('两次输入密码不一致!'))
-  }
-  return Promise.resolve()
+function validateConfirm(_rule: unknown, value: string) {
+  return value === formData.password
+    ? Promise.resolve()
+    : Promise.reject(new Error(t('login.passwordMismatch')))
 }
 
-const rules = {
-  tenantId: [required()],
-  mobile: [{ required: true, min: 11, max: 11, trigger: 'blur', message: '手机号长度为11位' }],
+const rules = computed<FormRules>(() => ({
+  tenantId: [{ required: true, trigger: 'change', message: t('login.tenantPlaceholder') }],
+  mobile: [{ required: true, len: 11, trigger: 'blur', message: t('login.mobileRule') }],
+  code: [{ required: true, trigger: 'blur', message: t('common.required') }],
   password: [
-    {
-      required: true,
-      min: 4,
-      max: 16,
-      trigger: 'blur',
-      message: '密码长度为4到16位'
-    }
+    { required: true, trigger: 'blur', message: t('common.required') },
+    { min: 4, max: 16, trigger: 'blur', message: t('login.passwordRule') }
   ],
-  check_password: [{ required: true, validator: validatePass2, trigger: 'blur' }],
-  code: [required()]
-}
+  confirmPassword: [
+    { required: true, trigger: 'blur', message: t('common.required') },
+    { validator: validateConfirm, trigger: 'blur' }
+  ]
+}))
 
-const resetPasswordData = reactive({
-  captchaEnable: import.meta.env.VITE_APP_CAPTCHA_ENABLE,
-  tenantId: undefined as number | undefined,
-  username: '',
-  password: '',
-  check_password: '',
-  mobile: '',
-  code: ''
-})
-
-const smsVO = reactive({
-  mobile: '',
-  captchaVerification: '',
-  scene: 23
-})
-const mobileCodeTimer = ref(0)
-const redirect = ref<string>('')
-
-/** 获取验证码 */
-async function getCode() {
-  // 情况一，未开启：则直接发送验证码
-  if (resetPasswordData.captchaEnable === 'false') {
-    await getSmsCode({})
-  } else {
-    // 情况二，已开启：则展示验证码；只有完成验证码的情况，才进行发送验证码
-    // 弹出验证码
-    verify.value?.show()
-  }
-}
-
-/** 发送重置密码的短信验证码 */
-async function getSmsCode(params) {
-  const tenantValid = await validateTenant(formSmsResetPassword.value, resetPasswordData.tenantId)
-  if (!tenantValid) {
-    return
-  }
-  smsVO.captchaVerification = params.captchaVerification
-  smsVO.mobile = resetPasswordData.mobile
-  await sendSmsCode(smsVO).then(async () => {
-    message.success(t('login.SmsSendMsg'))
-    // 设置倒计时
-    mobileCodeTimer.value = 60
-    let msgTimer = setInterval(() => {
-      mobileCodeTimer.value = mobileCodeTimer.value - 1
-      if (mobileCodeTimer.value <= 0) {
-        clearInterval(msgTimer)
-      }
-    }, 1000)
-  })
-}
-
-watch(
-  () => currentRoute.value,
-  (route: RouteLocationNormalizedLoaded) => {
-    redirect.value = route?.query?.redirect as string
-  },
-  {
-    immediate: true
-  }
-)
-
-/** 重置密码 */
-async function resetPassword() {
-  // 校验表单
-  const valid = await formSmsResetPassword.value?.validate(() => undefined)
+/** 获取短信验证码：开启图形验证码时先弹出 */
+async function handleSendCode() {
+  const valid = await formRef.value?.validateField('mobile', () => undefined)
   if (!valid) {
     return
   }
-  const tenantValid = await validateTenant(formSmsResetPassword.value, resetPasswordData.tenantId)
-  if (!tenantValid) {
+  if (captchaEnable) {
+    verifyRef.value?.show()
+  } else {
+    await sendCode()
+  }
+}
+
+/** 发送短信验证码 */
+async function sendCode({ captchaVerification = '' } = {}) {
+  if (!(await validateTenant(formRef.value, formData.tenantId))) {
     return
   }
-  loginLoading.value = true
-  await smsResetPassword(resetPasswordData)
-    .then(async () => {
-      message.success(t('login.resetPasswordSuccess'))
-      setLoginState(LoginStateEnum.LOGIN)
+  await sendSmsCode({ mobile: formData.mobile, scene: SMS_SCENE_RESET, captchaVerification })
+  message.success(t('login.SmsSendMsg'))
+  start()
+}
+
+/** 重置密码 */
+async function handleReset() {
+  const valid = await formRef.value?.validate(() => undefined)
+  if (loading.value || !valid || !(await validateTenant(formRef.value, formData.tenantId))) {
+    return
+  }
+  loading.value = true
+  try {
+    await smsResetPassword({
+      mobile: formData.mobile,
+      code: formData.code,
+      password: formData.password
     })
-    .catch(() => {})
-    .finally(() => {
-      loginLoading.value = false
-      setTimeout(() => {
-        const loadingInstance = ElLoading.service()
-        loadingInstance.close()
-      }, 400)
-    })
+    message.success(t('login.resetPasswordSuccess'))
+    setLoginState(LoginStateEnum.LOGIN)
+  } finally {
+    loading.value = false
+  }
 }
 
 /** 初始化 */
 onMounted(async () => {
-  resetPasswordData.tenantId = await loadTenantList()
+  formData.tenantId = await loadTenantList()
 })
 </script>
 
 <template>
   <ElForm
-    v-show="getShow"
-    ref="formSmsResetPassword"
-    :model="resetPasswordData"
+    v-show="visible"
+    ref="formRef"
+    :model="formData"
     :rules="rules"
     class="login-form"
+    hide-required-asterisk
     label-position="top"
-    label-width="120px"
     size="large"
+    @submit.prevent
   >
-    <ElRow class="mx-[-10px]">
-      <!-- 租户名 -->
-      <ElCol :span="24" class="px-10px">
-        <ElFormItem>
-          <LoginFormTitle class="w-full" />
-        </ElFormItem>
-      </ElCol>
-      <ElCol :span="24" class="px-10px">
-        <ElFormItem v-if="tenantEnable" prop="tenantId">
-          <ElSelect
-            v-model="resetPasswordData.tenantId"
-            :placeholder="t('login.tenantNamePlaceholder')"
-            class="w-full"
-            filterable
-          >
-            <template #prefix>
-              <Icon icon="ep:house" />
-            </template>
-            <ElOption
-              v-for="item in tenantList"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id"
-            />
-          </ElSelect>
-        </ElFormItem>
-      </ElCol>
-      <!-- 手机号 -->
-      <ElCol :span="24" class="px-10px">
-        <ElFormItem prop="mobile">
-          <ElInput
-            v-model="resetPasswordData.mobile"
-            :placeholder="t('login.mobileNumberPlaceholder')"
-            :prefix-icon="iconCellphone"
-          />
-        </ElFormItem>
-      </ElCol>
-      <Verify
-        ref="verify"
-        v-if="resetPasswordData.captchaEnable === 'true'"
-        :captchaType="captchaType"
-        :imgSize="{ width: '400px', height: '200px' }"
-        mode="pop"
-        @success="getSmsCode"
+    <LoginFormTitle :description="t('login.resetDesc')" :title="t('login.resetPassword')" />
+    <LoginTenant v-model="formData.tenantId" :list="tenantList" />
+    <ElFormItem :label="t('login.mobileNumber')" prop="mobile">
+      <ElInput v-model="formData.mobile" :maxlength="11" autocomplete="tel" inputmode="numeric" />
+    </ElFormItem>
+    <ElFormItem :label="t('login.code')" prop="code">
+      <LoginSmsCode v-model="formData.code" :seconds="seconds" @send="handleSendCode" />
+    </ElFormItem>
+    <ElFormItem :label="t('login.newPassword')" prop="password">
+      <InputPassword
+        v-model="formData.password"
+        :maxlength="16"
+        :placeholder="t('login.passwordRule')"
+        autocomplete="new-password"
+        class="w-full"
+        strength
       />
-      <!-- 验证码 -->
-      <ElCol :span="24" class="px-10px">
-        <ElFormItem prop="code">
-          <ElRow :gutter="5" justify="space-between" style="width: 100%">
-            <ElCol :span="24">
-              <ElInput
-                v-model="resetPasswordData.code"
-                :placeholder="t('login.codePlaceholder')"
-                :prefix-icon="iconCircleCheck"
-              >
-                <template #append>
-                  <span
-                    v-if="mobileCodeTimer <= 0"
-                    class="getMobileCode"
-                    style="cursor: pointer"
-                    @click="getCode"
-                  >
-                    {{ t('login.getSmsCode') }}
-                  </span>
-                  <span v-if="mobileCodeTimer > 0" class="getMobileCode" style="cursor: pointer">
-                    {{ mobileCodeTimer }}秒后可重新获取
-                  </span>
-                </template>
-              </ElInput>
-              <!-- </el-button> -->
-            </ElCol>
-          </ElRow>
-        </ElFormItem>
-      </ElCol>
-      <ElCol :span="24" class="px-10px">
-        <ElFormItem prop="password">
-          <InputPassword
-            v-model="resetPasswordData.password"
-            :placeholder="t('login.passwordPlaceholder')"
-            class="w-full"
-            :strength="true"
-          />
-        </ElFormItem>
-      </ElCol>
-      <ElCol :span="24" class="px-10px">
-        <ElFormItem prop="check_password">
-          <InputPassword
-            v-model="resetPasswordData.check_password"
-            :placeholder="t('login.checkPassword')"
-            class="w-full"
-            :strength="true"
-          />
-        </ElFormItem>
-      </ElCol>
-      <!-- 登录按钮 / 返回按钮 -->
-      <ElCol :span="24" class="px-10px">
-        <ElFormItem>
-          <ElButton :loading="loginLoading" class="w-full" type="primary" @click="resetPassword()">
-            {{ t('login.resetPassword') }}
-          </ElButton>
-        </ElFormItem>
-      </ElCol>
-      <ElCol :span="24" class="px-10px">
-        <ElFormItem>
-          <ElButton :loading="loginLoading" class="w-full" @click="handleBackLogin()">
-            {{ t('login.backLogin') }}
-          </ElButton>
-        </ElFormItem>
-      </ElCol>
-    </ElRow>
+    </ElFormItem>
+    <ElFormItem :label="t('login.checkPassword')" prop="confirmPassword">
+      <ElInput
+        v-model="formData.confirmPassword"
+        :maxlength="16"
+        autocomplete="new-password"
+        show-password
+        type="password"
+        @keyup.enter="handleReset"
+      />
+    </ElFormItem>
+    <ElButton :loading="loading" class="login-submit" type="primary" @click="handleReset">
+      {{ t('login.resetPassword') }}
+    </ElButton>
+    <Verify
+      v-if="captchaEnable"
+      ref="verifyRef"
+      :captcha-type="captchaType"
+      :img-size="captchaSize"
+      mode="pop"
+      @success="sendCode"
+    />
   </ElForm>
 </template>
-
-<style lang="scss" scoped>
-:deep(.anticon) {
-  &:hover {
-    color: var(--el-color-primary) !important;
-  }
-}
-
-.smsbtn {
-  margin-top: 33px;
-}
-</style>

@@ -351,7 +351,6 @@ onMounted(init)
 </script>
 
 <template>
-  <DocAlert title="【凭证】凭证管理" url="https://doc.iocoder.cn/fms/voucher/" />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -592,7 +591,7 @@ onMounted(init)
           </div>
         </template>
       </ElTableColumn>
-      <ElTableColumn align="right" label="借方金额" width="135">
+      <ElTableColumn align="right" label="借方金额" width="150">
         <template #default="scope">
           <div
             class="[font-family:Arial,sans-serif] [font-variant-numeric:tabular-nums] [&>div]:min-h-28px [&>div]:overflow-hidden [&>div]:border-b [&>div]:border-[var(--el-border-color-lighter)] [&>div]:border-b-dashed [&>div]:leading-28px [&>div]:text-ellipsis [&>div]:whitespace-nowrap [&>div:last-child]:border-b-0"
@@ -603,7 +602,7 @@ onMounted(init)
           </div>
         </template>
       </ElTableColumn>
-      <ElTableColumn align="right" label="贷方金额" width="135">
+      <ElTableColumn align="right" label="贷方金额" width="150">
         <template #default="scope">
           <div
             class="[font-family:Arial,sans-serif] [font-variant-numeric:tabular-nums] [&>div]:min-h-28px [&>div]:overflow-hidden [&>div]:border-b [&>div]:border-[var(--el-border-color-lighter)] [&>div]:border-b-dashed [&>div]:leading-28px [&>div]:text-ellipsis [&>div]:whitespace-nowrap [&>div:last-child]:border-b-0"

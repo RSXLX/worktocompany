@@ -87,7 +87,7 @@ onMounted(getList)
           <span>{{ formatDate(data.date, 'D') }}</span>
           <i
             v-if="hasSchedule(data.date)"
-            class="absolute bottom-2px right-3px h-5px w-5px rounded-full bg-[var(--el-color-primary)]"
+            class="absolute bottom-2px right-3px h-5px w-5px rounded-full bg-[var(--app-chart-1)]"
           >
           </i>
         </div>
@@ -104,7 +104,7 @@ onMounted(getList)
         :key="item.id"
         class="min-h-30px flex items-center gap-10px"
       >
-        <span class="text-12px text-[var(--el-color-primary)]">
+        <span class="text-12px text-[var(--app-link-color)]">
           {{
             dayjs(item.startTime).isSame(selectedDate, 'day')
               ? formatDate(item.startTime, 'HH:mm')

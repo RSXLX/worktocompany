@@ -31,6 +31,14 @@ import {
 
 import { CanvasRenderer } from 'echarts/renderers'
 
+import {
+  createChartTheme,
+  DARK_CHART_THEME,
+  DARK_CHART_TOKENS,
+  LIGHT_CHART_THEME,
+  LIGHT_CHART_TOKENS
+} from './theme'
+
 echarts.use([
   LegendComponent,
   TitleComponent,
@@ -58,5 +66,9 @@ echarts.use([
   LinesChart,
   HeatmapChart
 ])
+
+// 使用新的主题名，不覆盖 default / dark：AJ 大屏的组件固定用内置主题
+echarts.registerTheme(LIGHT_CHART_THEME, createChartTheme(LIGHT_CHART_TOKENS, false))
+echarts.registerTheme(DARK_CHART_THEME, createChartTheme(DARK_CHART_TOKENS, true))
 
 export default echarts

@@ -159,7 +159,7 @@ defineExpose({ open })
       </template>
     </div>
     <template #footer>
-      <ElButton @click="visible = false">关 闭</ElButton>
+      <ElButton @click="visible = false">关闭</ElButton>
       <ElButton type="primary" :loading="running" @click="handleRun">试 跑</ElButton>
     </template>
   </Dialog>

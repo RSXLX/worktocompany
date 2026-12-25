@@ -99,8 +99,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【质量】过程检验（IPQC）" url="https://doc.iocoder.cn/mes/qc/ipqc/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

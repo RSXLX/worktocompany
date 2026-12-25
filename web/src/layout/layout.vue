@@ -1,125 +1,237 @@
-<script lang="tsx">
-import { computed, defineComponent, unref } from 'vue'
+<!--
+  应用外壳
+    sidebar  侧边导航：全部菜单在左侧，收起后只剩图标
+    dual     双栏导航：第一栏一级菜单，第二栏下级菜单，收起后隐藏第二栏
+    top      顶部导航：一级菜单在顶部，下级菜单在左侧
+  手机上固定为侧边导航，以抽屉展开
+-->
+<script lang="ts" setup>
+import { useEventListener } from '@vueuse/core'
 
-import { useAppStore } from '@/store/modules/app'
 import { Backtop } from '@/components/backtop'
+import { CommandPalette } from '@/components/command-palette'
+import { AppHeader } from '@/layout/components/app-header'
+import { NavColumn, NavDual, NavRail, NavSidebar, NavTopbar, useNav } from '@/layout/components/nav'
 import { Setting } from '@/layout/components/setting'
-import { useDesign } from '@/hooks/web/useDesign'
-import { getLayoutRenderMode } from '@/utils/layout'
+import { LockScreen } from '@/layout/components/user-info'
+import { useAppStore } from '@/store/modules/app'
 
-import { useRenderLayout } from './components/use-render-layout'
+import AppView from './components/app-view.vue'
 
-const { getPrefixCls } = useDesign()
+defineOptions({ name: 'Layout' })
 
-const prefixCls = getPrefixCls('layout')
-
+const { t } = useI18n()
 const appStore = useAppStore()
-
-const mobile = computed(() => appStore.getMobile)
-
-const collapse = computed(() => appStore.getCollapse)
-
-const layout = computed(() => appStore.getLayout)
+const { drawerVisible, selectedRoot } = useNav()
 
 // 是否隐藏全局设置，仅 VITE_HIDE_GLOBAL_SETTING 为 'true' 时隐藏
 const hideSetting = import.meta.env.VITE_HIDE_GLOBAL_SETTING === 'true'
 
-function handleClickOutside() {
-  appStore.setCollapse(true)
-}
+const layout = computed(() => appStore.getLayout)
+const collapse = computed(() => appStore.getCollapse)
+const showColumn = computed(
+  () => layout.value !== 'sidebar' && !collapse.value && !!selectedRoot.value?.children.length
+)
 
-function renderLayout() {
-  const { renderClassic, renderTopLeft, renderTop, renderCutMenu } = useRenderLayout()
-  switch (getLayoutRenderMode(unref(layout))) {
-    case 'classic':
-      return renderClassic()
-    case 'topLeft':
-      return renderTopLeft()
-    case 'top':
-      return renderTop()
-    case 'cutMenu':
-      return renderCutMenu()
-    default:
-      break
-  }
-}
+/** 从手机宽度回到桌面时收起抽屉 */
+watch(
+  () => appStore.getMobile,
+  () => (drawerVisible.value = false)
+)
 
-export default defineComponent({
-  name: 'Layout',
-  setup() {
-    const { t } = useI18n()
-
-    return () => (
-      <section
-        class={[
-          prefixCls,
-          `${prefixCls}__${layout.value}`,
-          `${prefixCls}__${getLayoutRenderMode(layout.value)}`,
-          'w-[100%] h-[100%] relative'
-        ]}
-      >
-        {/* 移动端遮罩用原生 button，可键盘聚焦并带可访问名称 */}
-        {mobile.value && !collapse.value ? (
-          <button
-            aria-label={t('layout.closeNavigation')}
-            class={[
-              `${prefixCls}__mask`,
-              'absolute left-0 top-0 z-99 h-full w-full bg-[var(--el-color-black)] opacity-30'
-            ]}
-            type="button"
-            onClick={handleClickOutside}
-          ></button>
-        ) : undefined}
-
-        {renderLayout()}
-
-        <Backtop></Backtop>
-
-        {hideSetting ? undefined : <Setting></Setting>}
-      </section>
-    )
+useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+  if (event.key === 'Escape') {
+    drawerVisible.value = false
   }
 })
 </script>
 
+<template>
+  <section
+    :class="[`is-${layout}`, { 'is-mobile': appStore.getMobile }]"
+    :style="{ '--app-footer-height': appStore.getFooter ? '44px' : '0px' }"
+    class="v-layout"
+  >
+    <div v-if="layout === 'top'" class="v-layout__topbar"><NavTopbar /></div>
+    <div class="v-layout__body">
+      <!-- 手机：抽屉与遮罩 -->
+      <template v-if="appStore.getMobile">
+        <Transition name="v-layout-fade">
+          <button
+            v-if="drawerVisible"
+            :aria-label="t('layout.closeNavigation')"
+            class="v-layout__mask"
+            type="button"
+            @click="drawerVisible = false"
+          ></button>
+        </Transition>
+        <Transition name="v-layout-drawer">
+          <aside v-if="drawerVisible" class="v-layout__drawer"><NavSidebar /></aside>
+        </Transition>
+      </template>
+      <!-- 桌面 -->
+      <aside
+        v-else-if="layout === 'sidebar'"
+        :class="{ 'is-collapsed': collapse }"
+        class="v-layout__sidebar"
+      >
+        <NavRail v-if="collapse" />
+        <NavSidebar v-else />
+      </aside>
+      <template v-else>
+        <aside v-if="layout === 'dual'" class="v-layout__rail"><NavDual /></aside>
+        <aside v-if="showColumn" class="v-layout__column"><NavColumn /></aside>
+      </template>
+
+      <main class="v-layout-content">
+        <AppHeader />
+        <!-- 类名供返回顶部、切换路由时回到顶部使用 -->
+        <ElScrollbar class="v-layout-content-scrollbar">
+          <AppView />
+        </ElScrollbar>
+      </main>
+    </div>
+
+    <Backtop />
+    <CommandPalette />
+    <LockScreen />
+    <Setting v-if="!hideSetting" />
+  </section>
+</template>
+
 <style lang="scss" scoped>
-$prefix-cls: #{$namespace}-layout;
+.v-layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  background: var(--app-canvas-color);
 
-.#{$prefix-cls} {
-  background-color: var(--app-content-bg-color);
+  &__topbar {
+    height: var(--layout-topbar-height);
+    flex: none;
+  }
 
-  // 只重置原生 button 默认盒模型，层级仍由上面的 class 决定；
-  // 遮罩外观：半透明深色 + 轻度背景模糊（用背景色透明度代替 opacity，焦点框不被淡化）
-  &__mask {
-    padding: 0;
-    margin: 0;
-    background-color: rgb(15 23 42 / 45%);
-    border: 0;
-    opacity: 1;
-    appearance: none;
-    backdrop-filter: blur(2px);
+  &__body {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+  }
 
-    // 遮罩铺满且 html/body overflow: hidden，原生焦点框改为内缩才不被裁掉
-    &:focus-visible {
-      outline-offset: -4px;
+  &__sidebar,
+  &__rail,
+  &__column {
+    height: 100%;
+    overflow: hidden;
+    flex: none;
+  }
+
+  &__sidebar {
+    width: var(--left-menu-max-width);
+
+    &.is-collapsed {
+      width: var(--left-menu-min-width);
     }
   }
 
-  // 顶栏（header-nav / header-sidebar-nav / mixed-nav / sidebar-mixed-nav / header-mixed-nav）：
-  // 浮于下方菜单与内容之上，以壳层阴影区分；尺寸、背景色仍由原 class 与主题变量决定
-  &__topbar {
-    z-index: 20;
-    box-shadow: var(--layout-shadow);
+  &__rail {
+    width: var(--layout-rail-width);
   }
 
-  // sidebar-nav 的顶部工具栏 + 标签栏容器（固定头部时浮于内容之上）
-  &__toolbar {
-    box-shadow: var(--layout-shadow);
+  &__column {
+    width: var(--layout-column-width);
   }
 
-  // 移动端展开的侧栏抽屉阴影，宽度不变
-  &__sidebar--mobile-open {
-    box-shadow: 20px 0 50px rgb(15 23 42 / 25%);
+  &.is-dual &__column {
+    border-left: 1px solid var(--layout-border-color);
+  }
+
+  // 内容面板：四周留边、圆角；侧栏一侧由侧栏自身留白。
+  // 这里不能加 transform、filter、contain，否则页面内的弹窗会以面板而不是窗口定位
+  &-content {
+    display: flex;
+    min-width: 0;
+    margin: var(--layout-inset) var(--layout-inset) var(--layout-inset) 0;
+    overflow: hidden;
+    background: var(--app-panel-color);
+    border-radius: var(--layout-panel-radius);
+    box-shadow: var(--layout-shadow);
+    flex: 1;
+    flex-direction: column;
+  }
+
+  // 顶部导航多出一行顶栏，内容区高度随之减少
+  &.is-top {
+    --app-main-height: calc(
+      100vh - var(--layout-topbar-height) - var(--top-tool-height) - var(--layout-inset)
+    );
+  }
+
+  &.is-top &-content {
+    margin-top: 0;
+    margin-left: var(--layout-inset);
+  }
+
+  &.is-top &__column + &-content {
+    margin-left: 0;
+  }
+
+  &.is-mobile &-content {
+    margin: 0;
+    box-shadow: none;
+  }
+
+  &-content-scrollbar {
+    flex: 1;
+    min-height: 0;
+  }
+
+  &__mask {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    padding: 0;
+    background: var(--el-overlay-color-lighter);
+    border: 0;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    width: var(--left-menu-max-width);
+    box-shadow: var(--app-shadow-lg);
+  }
+}
+
+.v-layout-fade-enter-active,
+.v-layout-fade-leave-active {
+  transition: opacity var(--transition-time-02);
+}
+
+.v-layout-fade-enter-from,
+.v-layout-fade-leave-to {
+  opacity: 0;
+}
+
+.v-layout-drawer-enter-active,
+.v-layout-drawer-leave-active {
+  transition: translate 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.v-layout-drawer-enter-from,
+.v-layout-drawer-leave-to {
+  translate: -100% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-layout-drawer-enter-active,
+  .v-layout-drawer-leave-active {
+    transition: none;
   }
 }
 </style>

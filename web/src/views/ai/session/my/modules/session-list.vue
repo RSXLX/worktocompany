@@ -253,7 +253,7 @@ function cancelEditTitle() {
 }
 
 .session-item-action:focus-visible {
-  outline: 2px solid var(--el-color-primary-light-5);
+  outline: 2px solid var(--app-focus-color);
 }
 
 .session-item-action.is-hover-only {

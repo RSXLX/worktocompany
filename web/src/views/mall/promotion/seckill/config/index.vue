@@ -99,8 +99,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【营销】秒杀活动" url="https://doc.iocoder.cn/mall/promotion-seckill/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

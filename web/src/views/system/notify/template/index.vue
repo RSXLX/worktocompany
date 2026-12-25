@@ -109,8 +109,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="站内信配置" url="https://doc.iocoder.cn/notify/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -206,7 +204,7 @@ onMounted(handleQuery)
         width="120"
         :show-overflow-tooltip="true"
       />
-      <ElTableColumn label="类型" align="center" prop="type">
+      <ElTableColumn label="类型" min-width="110" align="center" prop="type">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.SYSTEM_NOTIFY_TEMPLATE_TYPE" :value="scope.row.type" />
         </template>
@@ -224,7 +222,13 @@ onMounted(handleQuery)
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="创建时间"
         align="center"

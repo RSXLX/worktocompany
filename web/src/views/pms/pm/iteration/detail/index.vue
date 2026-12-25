@@ -22,6 +22,7 @@ import {
   PmsWorkItemStatusType,
   PmsWorkItemType
 } from '@/utils/constants'
+import { useChartTokens } from '@/hooks/web/useChartTokens'
 import { getDictLabel, getIntDictOptions } from '@/utils/dict'
 import { formatDate, formatDateTime } from '@/utils/date'
 import { parseId, getAllPageItems } from '@/utils'
@@ -72,6 +73,7 @@ const typeDistribution = computed(() =>
     count: overview.value.typeCountMap[option.value] || 0
   }))
 )
+const tokens = useChartTokens()
 const statusTrendChartOptions = computed<EChartsOption>(() => ({
   tooltip: { trigger: 'axis' },
   legend: { top: 0, data: ['已完成', '进行中', '未开始'] },
@@ -87,19 +89,19 @@ const statusTrendChartOptions = computed<EChartsOption>(() => ({
       name: '已完成',
       type: 'line',
       data: overview.value.statusTrends.map((item) => item.completedCount),
-      itemStyle: { color: '#36b37e' }
+      itemStyle: { color: tokens.value.colors[2] }
     },
     {
       name: '进行中',
       type: 'line',
       data: overview.value.statusTrends.map((item) => item.processingCount),
-      itemStyle: { color: '#ffab00' }
+      itemStyle: { color: tokens.value.colors[4] }
     },
     {
       name: '未开始',
       type: 'line',
       data: overview.value.statusTrends.map((item) => item.pendingCount),
-      itemStyle: { color: '#0065ff' }
+      itemStyle: { color: tokens.value.colors[0] }
     }
   ]
 })) // 近 14 天事项状态趋势
@@ -118,7 +120,7 @@ const distributionChartOptions = computed<EChartsOption>(() => ({
         (item) =>
           overview.value.typeStatusCountMap[item.type]?.[PmsWorkItemStatusType.COMPLETED] || 0
       ),
-      itemStyle: { color: '#36b37e' }
+      itemStyle: { color: tokens.value.colors[2] }
     },
     {
       name: '进行中',
@@ -128,7 +130,7 @@ const distributionChartOptions = computed<EChartsOption>(() => ({
         (item) =>
           overview.value.typeStatusCountMap[item.type]?.[PmsWorkItemStatusType.PROCESSING] || 0
       ),
-      itemStyle: { color: '#ffab00' }
+      itemStyle: { color: tokens.value.colors[4] }
     },
     {
       name: '未开始',
@@ -137,7 +139,7 @@ const distributionChartOptions = computed<EChartsOption>(() => ({
       data: typeDistribution.value.map(
         (item) => overview.value.typeStatusCountMap[item.type]?.[PmsWorkItemStatusType.PENDING] || 0
       ),
-      itemStyle: { color: '#0065ff' }
+      itemStyle: { color: tokens.value.colors[0] }
     }
   ]
 })) // 事项类型和状态交叉分布

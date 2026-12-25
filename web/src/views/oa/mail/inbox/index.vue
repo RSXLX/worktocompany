@@ -275,11 +275,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="【办公】企业邮箱" url="https://doc.iocoder.cn/oa/mail/" />
   <div
-    class="h-[calc(100vh-150px)] min-h-580px overflow-x-auto rounded border border-solid border-[var(--el-border-color-light)] bg-[var(--el-bg-color)]"
+    class="h-[var(--app-page-height)] min-h-580px overflow-x-auto lt-md:h-auto rounded border border-solid border-[var(--el-border-color-light)] bg-[var(--el-bg-color)]"
   >
-    <div class="flex h-full min-w-1080px">
+    <div class="flex h-full min-w-1080px lt-md:min-w-0 lt-md:flex-col">
       <!-- 左栏：账号及文件夹 -->
       <MailFolderList
         v-model:account-id="queryParams.accountId"
@@ -313,7 +312,7 @@ onMounted(async () => {
         @select="handleDetail"
       />
       <!-- 右栏：详情操作及安全正文，写信在当前区域展开 -->
-      <section v-loading="detailLoading" class="min-w-0 flex-1">
+      <section v-loading="detailLoading" class="min-w-0 flex-1 lt-md:min-h-360px">
         <MailMessageForm
           v-if="composeData"
           :key="composeKey"

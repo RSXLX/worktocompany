@@ -561,7 +561,9 @@ onMounted(async () => {
               分段-{{ Number(index) + 1 }} · {{ chunk.contentLength || 0 }} 字符数 ·
               {{ chunk.tokens || 0 }} Token
             </div>
-            <div class="whitespace-pre-wrap rounded-md bg-white p-10px">{{ chunk.content }}</div>
+            <div class="whitespace-pre-wrap rounded-md bg-[var(--el-bg-color)] p-10px">{{
+              chunk.content
+            }}</div>
           </div>
         </template>
         <ElEmpty v-else description="暂无预览内容" />
@@ -635,7 +637,7 @@ onMounted(async () => {
       <ElButton v-if="previewChanged && modelData.importItems?.length" @click="skipChanged">
         不导入这些文件，查看已处理结果
       </ElButton>
-      <ElButton @click="previewVisible = false">取 消</ElButton>
+      <ElButton @click="previewVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

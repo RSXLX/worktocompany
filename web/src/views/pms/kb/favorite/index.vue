@@ -85,8 +85,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【PMS】文档与协作" url="https://doc.iocoder.cn/pms/kb/document/" />
-
   <ContentWrap>
     <ElTabs v-model="activeType" @tab-change="handleTypeChange">
       <ElTabPane label="全部" name="all" />

@@ -75,7 +75,7 @@ async function handleForm(type: string, id?: number) {
     formData.value.routeId = props.routeId!
     formData.value.processId = props.processId!
     formData.value.itemId = props.itemId!
-    formData.value.colorCode = props.colorCode || '#00AEF3'
+    formData.value.colorCode = props.colorCode || '#4456D9'
   } else if (id) {
     formLoading.value = true
     try {
@@ -217,7 +217,7 @@ defineExpose({ handleRefresh })
         <template #default="scope">
           <div
             :style="{
-              background: scope.row.colorCode || '#00AEF3',
+              background: scope.row.colorCode || '#4456D9',
               width: '20px',
               height: '20px',
               borderRadius: '4px',
@@ -332,8 +332,8 @@ defineExpose({ handleRefresh })
       </ElRow>
     </ElForm>
     <template #footer v-if="!isDetail">
-      <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="submitForm" type="primary" :disabled="formLoading">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

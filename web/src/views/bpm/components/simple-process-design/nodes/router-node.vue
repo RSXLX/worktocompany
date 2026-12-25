@@ -81,7 +81,12 @@ function deleteNode() {
         </div>
         <div v-if="!readonly" class="node-toolbar">
           <div class="toolbar-icon">
-            <Icon color="#0089ff" icon="ep:circle-close-filled" :size="18" @click="deleteNode" />
+            <Icon
+              color="var(--app-blue-color)"
+              icon="ep:circle-close-filled"
+              :size="18"
+              @click="deleteNode"
+            />
           </div>
         </div>
       </div>

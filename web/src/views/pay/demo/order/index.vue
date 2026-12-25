@@ -136,11 +136,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="支付宝支付接入" url="https://doc.iocoder.cn/pay/alipay-pay-demo/" />
-  <DocAlert title="支付宝、微信退款接入" url="https://doc.iocoder.cn/pay/refund-demo/" />
-  <DocAlert title="微信公众号支付接入" url="https://doc.iocoder.cn/pay/wx-pub-pay-demo/" />
-  <DocAlert title="微信小程序支付接入" url="https://doc.iocoder.cn/pay/wx-lite-pay-demo/" />
-
   <!-- 操作工具栏 -->
   <ElRow :gutter="10" class="mb8">
     <ElCol :span="1.5">
@@ -155,7 +150,13 @@ onMounted(handleRefresh)
     <ElTable v-loading="loading" :data="list">
       <ElTableColumn label="订单编号" align="center" prop="id" />
       <ElTableColumn label="用户编号" align="center" prop="userId" />
-      <ElTableColumn label="商品名字" align="center" prop="spuName" />
+      <ElTableColumn
+        label="商品名字"
+        align="center"
+        prop="spuName"
+        min-width="180"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="支付价格" align="center" prop="price">
         <template #default="scope">
           <span>￥{{ formatFenToYuan(scope.row.price) }}</span>
@@ -192,7 +193,7 @@ onMounted(handleRefresh)
           <span v-else-if="scope.row.payRefundId">退款中，等待退款结果</span>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="操作" align="center" class-name="small-padding fixed-width">
+      <ElTableColumn label="操作" align="center" class-name="small-padding fixed-width" width="130">
         <template #default="scope">
           <ElButton link type="primary" @click="handlePay(scope.row)" v-if="!scope.row.payStatus">
             前往支付
@@ -235,7 +236,7 @@ onMounted(handleRefresh)
         >
           <ElOption v-for="item in spus" :key="item.id" :label="item.name" :value="item.id">
             <span style="float: left">{{ item.name }}</span>
-            <span style="float: right; font-size: 13px; color: #8492a6">
+            <span style="float: right; font-size: 13px; color: var(--el-text-color-secondary)">
               ￥{{ formatFenToYuan(item.price) }}
             </span>
           </ElOption>
@@ -243,8 +244,8 @@ onMounted(handleRefresh)
       </ElFormItem>
     </ElForm>
     <template #footer>
-      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

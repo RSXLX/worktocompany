@@ -49,7 +49,7 @@ function getNickname(sendFrom: SendFrom) {
         </div>
         <div
           class="avue-comment__body"
-          :style="item.sendFrom === SendFrom.MpBot ? 'background: #6BED72;' : ''"
+          :style="item.sendFrom === SendFrom.MpBot ? 'background: var(--app-accent-tint);' : ''"
         >
           <Msg :item="item" />
         </div>

@@ -276,14 +276,13 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【办公】企业云盘" url="https://doc.iocoder.cn/oa/file/" />
   <!-- 云盘概览，独立于列表筛选 -->
   <OaFileStorage ref="storageRef" />
-  <div class="flex items-start gap-20px">
+  <div class="flex items-start gap-20px lt-md:flex-col lt-md:items-stretch lt-md:gap-0">
     <!-- 左侧文件导航与分类 -->
-    <ContentWrap class="w-210px shrink-0">
+    <ContentWrap class="w-210px shrink-0 lt-md:w-full">
       <div class="mb-12px font-bold">企业云盘</div>
-      <div class="flex flex-col gap-4px">
+      <div class="flex flex-col gap-4px lt-md:flex-row lt-md:flex-wrap">
         <ElButton
           v-for="item in OA_FILE_SCOPE_OPTIONS"
           :key="item.value"
@@ -297,7 +296,7 @@ onMounted(handleRefresh)
       </div>
       <ElDivider />
       <div class="mb-8px text-13px text-gray-500">文件分类</div>
-      <div class="flex flex-col gap-4px">
+      <div class="flex flex-col gap-4px lt-md:flex-row lt-md:flex-wrap">
         <ElButton
           v-for="item in getIntDictOptions(DICT_TYPE.OA_FILE_CATEGORY)"
           :key="item.value"

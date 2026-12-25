@@ -20,7 +20,7 @@ const emits = defineEmits<{
     <span
       v-for="tag in props.tags"
       :key="tag.value"
-      class="tag mb-2 border-[2px] border-solid border-[#DDDFE3] px-2 leading-6 text-[12px] bg-[#DDDFE3] rounded-[4px] cursor-pointer"
+      class="tag mb-2 border-[2px] border-solid border-[var(--el-border-color)] px-2 leading-6 text-[12px] bg-[var(--el-fill-color)] rounded-[4px] cursor-pointer"
       :class="
         modelValue === tag.value &&
         '!border-[var(--el-color-primary)] text-[var(--el-color-primary)]'

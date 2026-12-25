@@ -113,8 +113,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【仓库】调拨单、装箱管理" url="https://doc.iocoder.cn/mes/wm/transfer/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

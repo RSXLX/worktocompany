@@ -106,8 +106,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【工具】工具类型、工装夹具台账" url="https://doc.iocoder.cn/mes/tm/tool/" />
-
   <ElRow :gutter="20">
     <!-- 左侧分类树 -->
     <ElCol :span="4" :xs="24">

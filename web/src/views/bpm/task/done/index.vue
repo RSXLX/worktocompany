@@ -83,18 +83,13 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="审批通过、不通过、驳回" url="https://doc.iocoder.cn/bpm/task-todo-done/" />
-  <DocAlert title="审批加签、减签" url="https://doc.iocoder.cn/bpm/sign/" />
-  <DocAlert title="审批转办、委派、抄送" url="https://doc.iocoder.cn/bpm/task-delegation-and-cc/" />
-  <DocAlert title="审批加签、减签" url="https://doc.iocoder.cn/bpm/sign/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
       ref="queryFormRef"
       :inline="true"
       :model="queryParams"
-      class="-mb-15px"
+      class="-mb-15px flex flex-wrap"
       label-width="68px"
     >
       <ElFormItem label="" prop="name">
@@ -113,7 +108,7 @@ onMounted(handleRefresh)
         </ElButton>
       </ElFormItem>
 
-      <ElFormItem label="" prop="category" :style="{ position: 'absolute', right: '300px' }">
+      <ElFormItem label="" prop="category" class="sm:ml-auto!">
         <CategorySelect
           v-model="queryParams.category"
           clearable
@@ -122,7 +117,7 @@ onMounted(handleRefresh)
         />
       </ElFormItem>
 
-      <ElFormItem label="" prop="status" :style="{ position: 'absolute', right: '130px' }">
+      <ElFormItem label="" prop="status">
         <ElSelect
           v-model="queryParams.status"
           placeholder="请选择审批状态"
@@ -140,7 +135,7 @@ onMounted(handleRefresh)
       </ElFormItem>
 
       <!-- 高级筛选 -->
-      <ElFormItem :style="{ position: 'absolute', right: '0px' }">
+      <ElFormItem class="mr-0!">
         <ElPopover
           :visible="showPopover"
           persistent

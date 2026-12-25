@@ -55,7 +55,7 @@ function handleDelete(index: number) {
             <Icon
               icon="ic:round-drag-indicator"
               class="drag-icon cursor-move"
-              style="color: #8a909c"
+              style="color: var(--el-text-color-secondary)"
             />
           </ElTooltip>
           <ElTooltip content="删除">

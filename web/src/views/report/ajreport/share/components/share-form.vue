@@ -163,7 +163,7 @@ defineExpose({ open })
       <ElButton v-else type="primary" @click="copy(shareText)">
         {{ result.password ? '复制链接和分享码' : '复制链接' }}
       </ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

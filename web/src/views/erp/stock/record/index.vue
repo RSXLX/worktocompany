@@ -81,8 +81,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【库存】产品库存、库存明细" url="https://doc.iocoder.cn/erp/stock/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

@@ -53,15 +53,15 @@ function getUserTypeColor(type: number) {
   const dict = getDictObj(DICT_TYPE.USER_TYPE, type)
   switch (dict?.colorType) {
     case 'success':
-      return '#67C23A'
+      return 'var(--app-tone-3)'
     case 'info':
-      return '#909399'
+      return 'var(--app-tone-5)'
     case 'warning':
-      return '#E6A23C'
+      return 'var(--app-tone-2)'
     case 'danger':
-      return '#F56C6C'
+      return 'var(--app-tone-6)'
   }
-  return '#409EFF'
+  return 'var(--app-tone-1)'
 }
 
 /** 加载订单详情 */
@@ -232,7 +232,7 @@ onMounted(async () => {
         </template>
       </ElDescriptionsItem>
       <ElDescriptionsItem>
-        <template #label><span style="color: red">提醒: </span></template>
+        <template #label>提醒</template>
         买家付款成功后，货款将直接进入您的商户号（微信、支付宝）<br />
         请及时关注你发出的包裹状态，确保可以配送至买家手中 <br />
         如果买家表示没收到货或货物有问题，请及时联系买家处理，友好协商
@@ -288,19 +288,19 @@ onMounted(async () => {
       <ElDescriptionsItem v-for="item in 1" :key="item" label-class-name="no-colon" />
       <!-- 第二层 -->
       <ElDescriptionsItem>
-        <template #label><span style="color: red">优惠劵优惠: </span></template>
+        <template #label>优惠劵优惠</template>
         {{ formatFenToYuan(detailData.couponPrice!) }} 元
       </ElDescriptionsItem>
       <ElDescriptionsItem>
-        <template #label><span style="color: red">VIP 优惠: </span></template>
+        <template #label>VIP 优惠</template>
         {{ formatFenToYuan(detailData.vipPrice!) }} 元
       </ElDescriptionsItem>
       <ElDescriptionsItem>
-        <template #label><span style="color: red">活动优惠: </span></template>
+        <template #label>活动优惠</template>
         {{ formatFenToYuan(detailData.discountPrice!) }} 元
       </ElDescriptionsItem>
       <ElDescriptionsItem>
-        <template #label><span style="color: red">积分抵扣: </span></template>
+        <template #label>积分抵扣</template>
         {{ formatFenToYuan(detailData.pointPrice!) }} 元
       </ElDescriptionsItem>
       <!-- 第三层 -->
@@ -375,7 +375,7 @@ onMounted(async () => {
             </div>
             <template #dot>
               <span
-                :style="{ backgroundColor: getUserTypeColor(log.userType!) }"
+                :style="{ '--dot-color': getUserTypeColor(log.userType!) }"
                 class="dot-node-style"
               >
                 {{ getDictLabel(DICT_TYPE.USER_TYPE, log.userType)[0] }}
@@ -409,7 +409,7 @@ onMounted(async () => {
       width: 3px;
       height: 20px;
       margin-right: 10px;
-      background-color: #409eff;
+      background-color: var(--app-blue-color);
       content: '';
     }
   }
@@ -468,7 +468,8 @@ onMounted(async () => {
     width: 20px;
     height: 20px;
     font-size: 10px;
-    color: #fff;
+    color: var(--dot-color);
+    background: color-mix(in srgb, var(--dot-color) 20%, var(--app-surface-color));
     border-radius: 50%;
     justify-content: center;
     align-items: center;

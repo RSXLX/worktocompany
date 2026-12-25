@@ -64,9 +64,9 @@ function scrollCards(direction: -1 | 1) {
         <button
           v-for="metric in home?.metrics || []"
           :key="metric.key"
-          class="h-108px w-220px flex-none border border-[var(--el-border-color-lighter)] rounded-6px bg-[var(--el-bg-color)] px-20px text-left shadow-sm transition-all hover:border-[var(--el-color-primary)]"
+          class="h-108px w-220px flex-none cursor-pointer border border-[var(--el-border-color-light)] rounded-14px bg-transparent px-20px text-left text-[var(--el-text-color-primary)] transition-colors hover:bg-[var(--el-fill-color-light)]"
           :class="{
-            'border-[var(--el-color-primary)] bg-[var(--el-color-primary)] text-white shadow-md':
+            '!border-[var(--app-selected-border)] !bg-[var(--app-selected-color)]':
               selectedMetricKey === metric.key
           }"
           type="button"

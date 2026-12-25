@@ -266,18 +266,7 @@ service.interceptors.response.use(
       ElMessage.error(t('sys.api.errMsg500'))
       return Promise.reject(new Error(msg))
     } else if (code === 901) {
-      ElMessage.error({
-        offset: 300,
-        dangerouslyUseHTMLString: true,
-        message:
-          '<div>' +
-          t('sys.api.errMsg901') +
-          '</div>' +
-          '<div> &nbsp; </div>' +
-          '<div>参考 https://doc.iocoder.cn/ 教程</div>' +
-          '<div> &nbsp; </div>' +
-          '<div>5 分钟搭建本地环境</div>'
-      })
+      ElMessage.error(t('sys.api.errMsg901'))
       return Promise.reject(new Error(msg))
     } else if (code !== 0 && code !== 200) {
       if (msg === '无效的刷新令牌') {
@@ -307,11 +296,11 @@ service.interceptors.response.use(
     let { message } = error
     const { t } = useI18n()
     if (message === 'Network Error') {
-      message = t('sys.api.errorMessage')
+      message = t('sys.api.networkError')
     } else if (message.includes('timeout')) {
       message = t('sys.api.apiTimeoutMessage')
     } else if (message.includes('Request failed with status code')) {
-      message = t('sys.api.apiRequestFailed') + message.substr(message.length - 3)
+      message = `${t('sys.api.apiRequestFailed')} ${message.slice(-3)}`
     }
     if (isSilent(error.config)) {
       // 取消仍原样拒绝，调用方可按 axios.isCancel 识别

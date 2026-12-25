@@ -1,8 +1,8 @@
 .avue-card {
   &__item {
     margin-bottom: 16px;
-    border: 1px solid #e8e8e8;
-    background-color: #fff;
+    border: 1px solid var(--el-border-color-light);
+    background-color: var(--el-bg-color);
     box-sizing: border-box;
     color: rgba(0, 0, 0, 0.65);
     font-size: 14px;
@@ -19,11 +19,11 @@
     }
 
     &--add {
-      border: 1px dashed #000;
+      border: 1px dashed var(--el-border-color-dark);
       width: 100%;
-      color: rgba(0, 0, 0, 0.45);
-      background-color: #fff;
-      border-color: #d9d9d9;
+      color: var(--el-text-color-secondary);
+      background-color: var(--el-bg-color);
+      border-color: var(--el-border-color);
       border-radius: 2px;
       display: flex;
       align-items: center;
@@ -35,9 +35,9 @@
       }
 
       &:hover {
-        color: #40a9ff;
-        background-color: #fff;
-        border-color: #40a9ff;
+        color: var(--app-focus-color);
+        background-color: var(--el-bg-color);
+        border-color: var(--app-focus-color);
       }
     }
   }
@@ -70,12 +70,12 @@
     font-size: 16px;
 
     &:hover {
-      color: #1890ff;
+      color: var(--app-blue-color);
     }
   }
 
   &__info {
-    color: rgba(0, 0, 0, 0.45);
+    color: var(--el-text-color-secondary);
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -87,13 +87,13 @@
     display: flex;
     justify-content: space-around;
     height: 50px;
-    background: #f7f9fa;
-    color: rgba(0, 0, 0, 0.45);
+    background: var(--el-fill-color-lighter);
+    color: var(--el-text-color-secondary);
     text-align: center;
     line-height: 50px;
 
     &:hover {
-      color: #1890ff;
+      color: var(--app-blue-color);
     }
   }
 }

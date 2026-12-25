@@ -87,7 +87,7 @@ function amrStop() {
   width: 120px;
   height: 50px;
   padding: 5px;
-  background-color: #eaeaea;
+  background-color: var(--el-border-color-light);
   border-radius: 10px;
   justify-content: center;
   align-items: center;

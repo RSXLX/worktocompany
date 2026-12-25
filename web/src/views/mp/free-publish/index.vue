@@ -54,8 +54,6 @@ async function handleDelete(item: MpFreePublishItem) {
 </script>
 
 <template>
-  <DocAlert title="公众号图文" url="https://doc.iocoder.cn/mp/article/" />
-
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm
@@ -108,19 +106,11 @@ async function handleDelete(item: MpFreePublishItem) {
   .waterfall {
     column-count: 3;
   }
-
-  p {
-    color: red;
-  }
 }
 
 @media (width >= 768px) and (width <= 991px) {
   .waterfall {
     column-count: 2;
-  }
-
-  p {
-    color: orange;
   }
 }
 
@@ -134,7 +124,7 @@ async function handleDelete(item: MpFreePublishItem) {
   padding-top: 5px;
   margin-top: 5px;
   text-align: center;
-  border-top: 1px solid #eaeaea;
+  border-top: 1px solid var(--el-border-color-light);
 }
 
 .item-name {
@@ -177,7 +167,7 @@ async function handleDelete(item: MpFreePublishItem) {
 }
 
 .avatar-uploader .el-upload:hover {
-  border-color: #165dff;
+  border-color: var(--app-focus-color);
 }
 
 .avatar-uploader-icon {
@@ -185,9 +175,9 @@ async function handleDelete(item: MpFreePublishItem) {
   height: 120px;
   font-size: 28px;
   line-height: 120px;
-  color: #8c939d;
+  color: var(--el-text-color-placeholder);
   text-align: center;
-  border: 1px solid #d9d9d9;
+  border: 1px solid var(--el-border-color);
 }
 
 .avatar {
@@ -220,7 +210,8 @@ async function handleDelete(item: MpFreePublishItem) {
   padding: 10px;
   margin-bottom: 10px;
   break-inside: avoid;
-  border: 1px solid #eaeaea;
+  border: 1px solid var(--el-border-color-light);
+  border-radius: var(--app-radius-lg);
 }
 
 p {
@@ -232,14 +223,14 @@ p {
   width: 100%;
   height: 120px;
   margin: auto;
-  background-color: #fff;
+  background-color: var(--el-bg-color);
 }
 
 .news-content {
   position: relative;
   width: 100%;
   height: 120px;
-  background-color: #acadae;
+  background-color: var(--el-fill-color);
 }
 
 .news-content-title {
@@ -263,8 +254,8 @@ p {
   width: 100%;
   padding: 5px 0;
   margin: auto;
-  background-color: #fff;
-  border-top: 1px solid #eaeaea;
+  background-color: var(--el-bg-color);
+  border-top: 1px solid var(--el-border-color-light);
 }
 
 .news-content-item {
@@ -281,7 +272,7 @@ p {
 .news-content-item-img {
   display: inline-block;
   width: 25%;
-  background-color: #acadae;
+  background-color: var(--el-fill-color);
 }
 
 .input-tt {
@@ -289,7 +280,7 @@ p {
 }
 
 .activeAddNews {
-  border: 5px solid #2bb673;
+  border: 2px solid var(--app-selected-border);
 }
 
 .news-main-plus {
@@ -308,7 +299,7 @@ p {
   width: 60%;
   padding: 10px;
   margin: 0 auto 10px;
-  border: 1px solid #eaeaea;
+  border: 1px solid var(--el-border-color-light);
 }
 
 .father .child {

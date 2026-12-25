@@ -106,7 +106,6 @@ onMounted(init)
 </script>
 
 <template>
-  <DocAlert title="【账簿】账簿管理" url="https://doc.iocoder.cn/fms/ledger/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <FmsLedgerSearchBar
@@ -131,7 +130,7 @@ onMounted(init)
       :span-method="spanSubjectColumns"
       border
       stripe
-      height="calc(100vh - 245px)"
+      height="max(360px, calc(var(--app-page-height) - 62px))"
     >
       <ElTableColumn align="center" label="科目编码" prop="subjectCode" width="125">
         <template #default="scope">

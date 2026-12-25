@@ -92,10 +92,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="支付宝支付接入" url="https://doc.iocoder.cn/pay/alipay-pay-demo/" />
-  <DocAlert title="微信公众号支付接入" url="https://doc.iocoder.cn/pay/wx-pub-pay-demo/" />
-  <DocAlert title="微信小程序支付接入" url="https://doc.iocoder.cn/pay/wx-lite-pay-demo/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -237,7 +233,7 @@ onMounted(async () => {
           </p>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="支付状态" align="center" prop="status">
+      <ElTableColumn label="支付状态" min-width="110" align="center" prop="status">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.PAY_ORDER_STATUS" :value="scope.row.status" />
         </template>

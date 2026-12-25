@@ -1,48 +1,22 @@
-<script setup lang="ts">
+<!-- 设置锁屏密码 -->
+<script lang="ts" setup>
 import type { FormInstance, InputInstance } from 'element-plus'
+
 import { useValidator } from '@/hooks/web/useValidator'
-import { useDesign } from '@/hooks/web/useDesign'
 import { useLockStore } from '@/store/modules/lock'
-import avatarImg from '@/assets/common/avatar.gif'
 import { useUserStore } from '@/store/modules/user'
 
-const { getPrefixCls } = useDesign()
-const prefixCls = getPrefixCls('lock-dialog')
+defineOptions({ name: 'LockDialog' })
 
-const { required } = useValidator()
+const dialogVisible = defineModel<boolean>({ default: false })
 
 const { t } = useI18n()
-
+const { required } = useValidator()
 const lockStore = useLockStore()
-
-const props = defineProps<{
-  modelValue?: boolean
-}>()
-
 const userStore = useUserStore()
-const avatar = computed(() => userStore.user.avatar || avatarImg)
-const userName = computed(() => userStore.user.nickname ?? 'Admin')
 
-const emit = defineEmits<{
-  'update:modelValue': [val: boolean]
-}>()
-
-const dialogVisible = computed({
-  get: () => props.modelValue,
-  set: (val) => {
-    emit('update:modelValue', val)
-  }
-})
-
-const dialogTitle = ref(t('lock.lockScreen'))
-
-const formData = ref({
-  password: undefined
-})
-const formRules = reactive({
-  password: [required()]
-})
-
+const formData = ref({ password: '' })
+const formRules = reactive({ password: [required()] })
 const formRef = ref<FormInstance>()
 const passwordRef = ref<InputInstance>()
 const locking = ref(false) // 校验处理中，避免连续回车重复执行
@@ -58,10 +32,7 @@ async function handleLock() {
     if (!valid) {
       return
     }
-    lockStore.setLockInfo({
-      ...formData.value,
-      isLock: true
-    })
+    lockStore.lock(formData.value.password)
     dialogVisible.value = false
   } finally {
     locking.value = false
@@ -85,42 +56,35 @@ function handleOpened() {
 <template>
   <Dialog
     v-model="dialogVisible"
-    width="500px"
-    max-height="170px"
-    :class="prefixCls"
-    :title="dialogTitle"
+    :fullscreen="false"
+    :title="t('lock.lockScreen')"
+    width="400px"
     @opened="handleOpened"
   >
-    <div class="flex flex-col items-center">
-      <img :src="avatar" alt="" class="w-70px h-70px rounded-[50%]" />
-      <span class="text-14px my-10px text-[var(--top-header-text-color)]">
-        {{ userName }}
-      </span>
+    <div class="mb-18px flex items-center gap-12px">
+      <UserAvatar :name="userStore.getUser.nickname" :size="40" :src="userStore.getUser.avatar" />
+      <div>
+        <div class="font-500">{{ userStore.getUser.nickname }}</div>
+        <div class="text-13px text-[var(--el-text-color-secondary)]">{{ t('lock.tip') }}</div>
+      </div>
     </div>
     <!-- 阻止原生 submit 默认动作，避免单输入框回车整页刷新 -->
-    <ElForm ref="formRef" :model="formData" :rules="formRules" label-width="80px" @submit.prevent>
-      <ElFormItem :label="t('lock.lockPassword')" prop="password">
+    <ElForm ref="formRef" :model="formData" :rules="formRules" label-position="top" @submit.prevent>
+      <ElFormItem :label="t('lock.lockPassword')" class="!mb-4px" prop="password">
         <ElInput
           ref="passwordRef"
-          type="password"
           v-model="formData.password"
-          :placeholder="'请输入' + t('lock.lockPassword')"
-          clearable
+          :placeholder="t('lock.placeholder')"
+          autocomplete="off"
           show-password
+          type="password"
           @keydown.enter="handleEnter"
         />
       </ElFormItem>
     </ElForm>
     <template #footer>
       <ElButton type="primary" @click="handleLock">{{ t('lock.lock') }}</ElButton>
+      <ElButton @click="dialogVisible = false">{{ t('common.cancel') }}</ElButton>
     </template>
   </Dialog>
 </template>
-
-<style lang="scss" scoped>
-:global(.v-lock-dialog) {
-  @media (width <= 767px) {
-    max-width: calc(100vw - 16px);
-  }
-}
-</style>

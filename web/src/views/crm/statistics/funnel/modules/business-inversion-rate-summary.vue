@@ -34,7 +34,6 @@ function syncQueryParams() {
 }
 
 const echartsOption = reactive<EChartsOption>({
-  color: ['#6ca2ff', '#6ac9d7', '#ff7474'],
   tooltip: {
     trigger: 'axis',
     axisPointer: {
@@ -52,8 +51,7 @@ const echartsOption = reactive<EChartsOption>({
     left: '40px',
     right: '40px',
     bottom: '40px',
-    containLabel: true,
-    borderColor: '#fff'
+    containLabel: true
   },
   xAxis: [
     {
@@ -63,13 +61,7 @@ const echartsOption = reactive<EChartsOption>({
         alignWithLabel: true,
         lineStyle: { width: 0 }
       },
-      axisLabel: {
-        color: '#BDBDBD'
-      },
-      /** 坐标轴轴线相关设置 */
-      axisLine: {
-        lineStyle: { color: '#BDBDBD' }
-      },
+      axisLabel: {},
       splitLine: {
         show: false
       }
@@ -83,12 +75,7 @@ const echartsOption = reactive<EChartsOption>({
         lineStyle: { width: 0 }
       },
       axisLabel: {
-        color: '#BDBDBD',
         formatter: '{value}%'
-      },
-      /** 坐标轴轴线相关设置 */
-      axisLine: {
-        lineStyle: { color: '#BDBDBD' }
       },
       splitLine: {
         show: false
@@ -101,12 +88,7 @@ const echartsOption = reactive<EChartsOption>({
         lineStyle: { width: 0 }
       },
       axisLabel: {
-        color: '#BDBDBD',
         formatter: '{value}个'
-      },
-      /** 坐标轴轴线相关设置 */
-      axisLine: {
-        lineStyle: { color: '#BDBDBD' }
       },
       splitLine: {
         show: false
@@ -216,14 +198,14 @@ defineExpose({ loadData })
   <ElCard class="mt-16px" shadow="never">
     <ElTable v-loading="loading" :data="list">
       <ElTableColumn align="center" fixed="left" label="序号" type="index" width="80" />
-      <ElTableColumn align="center" fixed="left" label="商机名称" prop="name" width="160">
+      <ElTableColumn align="center" fixed="left" label="商机名称" prop="name" width="240">
         <template #default="scope">
           <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}
           </ElLink>
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" fixed="left" label="客户名称" prop="customerName" width="120">
+      <ElTableColumn align="center" fixed="left" label="客户名称" prop="customerName" width="220">
         <template #default="scope">
           <ElLink
             underline="never"
@@ -248,7 +230,13 @@ defineExpose({ loadData })
         prop="dealTime"
         width="180px"
       />
-      <ElTableColumn align="center" label="备注" prop="remark" width="200" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         :formatter="dateTimeColumnFormatter"
         align="center"

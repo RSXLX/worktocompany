@@ -21,13 +21,16 @@ const terminalChartOptions = reactive<EChartsOption>({
     formatter: '{a} <br/>{b} : {c} ({d}%)'
   },
   legend: {
-    orient: 'vertical',
-    left: 'right'
+    bottom: 0,
+    top: 'auto',
+    type: 'scroll'
   },
   series: [
     {
       name: '会员终端',
       type: 'pie',
+      radius: ['46%', '70%'],
+      center: ['50%', '42%'],
       label: {
         show: false
       },

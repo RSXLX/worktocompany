@@ -257,10 +257,8 @@ defineExpose({
           :key="user.id"
           class="bg-gray-100 h-35px rounded-3xl flex items-center pr-8px dark:color-gray-600 position-relative"
         >
-          <ElAvatar class="!m-5px" :size="28" v-if="user.avatar" :src="user.avatar" />
-          <ElAvatar class="!m-5px" :size="28" v-else>
-            {{ user.nickname.substring(0, 1) }}
-          </ElAvatar>
+          <UserAvatar v-if="user.avatar" :name="user.nickname" :size="28" :src="user.avatar" />
+          <UserAvatar v-else :name="user.nickname" :size="28" />
           {{ user.nickname }}
           <Icon
             icon="ep:close"
@@ -298,10 +296,8 @@ defineExpose({
           :key="user.id"
           class="bg-gray-100 h-35px rounded-3xl flex items-center pr-8px dark:color-gray-600 position-relative"
         >
-          <ElAvatar class="!m-5px" :size="28" v-if="user.avatar" :src="user.avatar" />
-          <ElAvatar class="!m-5px" :size="28" v-else>
-            {{ user.nickname.substring(0, 1) }}
-          </ElAvatar>
+          <UserAvatar v-if="user.avatar" :name="user.nickname" :size="28" :src="user.avatar" />
+          <UserAvatar v-else :name="user.nickname" :size="28" />
           {{ user.nickname }}
           <Icon
             icon="ep:close"
@@ -324,20 +320,20 @@ defineExpose({
 
 <style lang="scss" scoped>
 .bg-gray-100 {
-  background-color: #f5f7fa;
+  background-color: var(--el-fill-color-light);
   transition: all 0.3s;
 
   &:hover {
-    background-color: #e6e8eb;
+    background-color: var(--el-fill-color);
   }
 
   .ep-close {
     font-size: 14px;
-    color: #909399;
+    color: var(--el-text-color-secondary);
     transition: color 0.3s;
 
     &:hover {
-      color: #f56c6c;
+      color: var(--el-color-danger);
     }
   }
 }

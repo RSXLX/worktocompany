@@ -165,7 +165,13 @@ onMounted(handleRefresh)
       </ElTableColumn>
       <ElTableColumn label="合格数量" align="center" prop="qualifiedQuantity" width="100" />
       <ElTableColumn label="检验单号" align="center" prop="iqcCode" min-width="140" />
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="120" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn v-if="isEditable" label="操作" align="center" width="120">
         <template #default="scope">
           <ElButton link type="primary" @click="handleForm(scope.row.id)">编辑</ElButton>
@@ -222,8 +228,8 @@ onMounted(handleRefresh)
       </ElRow>
     </ElForm>
     <template #footer>
-      <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="submitForm" type="primary" :disabled="formLoading">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

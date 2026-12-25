@@ -76,8 +76,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="商城手册（功能开启）" url="https://doc.iocoder.cn/mall/build/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

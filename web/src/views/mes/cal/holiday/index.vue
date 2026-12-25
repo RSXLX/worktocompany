@@ -120,24 +120,27 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【排班】班组设置、节假日设置" url="https://doc.iocoder.cn/mes/cal/team/" />
-
   <ContentWrap>
     <ElCalendar v-model="currentDate">
       <template #date-cell="{ data }">
         <div class="h-full p-4px" @click.stop="handleForm(data)">
           <div class="flex justify-between items-center">
-            <span class="text-16px font-500" :class="{ 'text-#f56c6c': isWeekend(data.day) }">
+            <span
+              class="text-14px font-500"
+              :class="{ 'text-[var(--el-color-danger)]': isWeekend(data.day) }"
+            >
               {{ data.day.split('-')[2] }}
             </span>
-            <ElTag v-if="holidaySet.has(data.day)" size="small" effect="dark" type="success">
+            <span
+              v-if="holidaySet.has(data.day)"
+              class="rounded-5px bg-[var(--app-success-tint)] px-6px text-12px text-[var(--el-color-success)] leading-20px"
+            >
               休
-            </ElTag>
-            <ElTag v-else size="small" effect="dark"> 班 </ElTag>
+            </span>
           </div>
           <div
-            class="text-12px text-#909399 mt-4px"
-            :class="{ 'text-#67c23a': hasFestival(data.day) }"
+            class="text-12px text-[var(--el-text-color-secondary)] mt-4px"
+            :class="{ 'text-[var(--el-color-success)]': hasFestival(data.day) }"
           >
             {{ getLunarDisplay(data.day) }}
           </div>

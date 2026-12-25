@@ -89,7 +89,7 @@ defineExpose({ open })
           class="cursor-pointer rounded border-0 px-20px py-8px text-center"
           :class="
             selectedDate === date
-              ? 'bg-[var(--el-color-primary)] text-white'
+              ? 'bg-[var(--el-color-primary)] text-[var(--app-on-primary)]'
               : 'bg-[var(--el-fill-color-light)]'
           "
           @click="selectedDate = date"
@@ -108,7 +108,9 @@ defineExpose({ open })
             <!-- 预约状态说明 -->
             <div class="flex shrink-0 items-center gap-16px text-13px">
               <span class="flex items-center gap-6px">
-                <i class="h-14px w-14px border border-solid border-gray-300 bg-white"></i>
+                <i
+                  class="h-14px w-14px border border-solid border-gray-300 bg-[var(--el-bg-color)]"
+                ></i>
                 可预约
               </span>
               <span class="flex items-center gap-6px">
@@ -157,7 +159,11 @@ defineExpose({ open })
                     <div
                       class="h-36px rounded-4px border border-solid border-[var(--el-border-color)]"
                       :class="
-                        slot.expired ? 'bg-gray-200' : slot.booking ? 'bg-green-500' : 'bg-white'
+                        slot.expired
+                          ? 'bg-gray-200'
+                          : slot.booking
+                            ? 'bg-green-500'
+                            : 'bg-[var(--el-bg-color)]'
                       "
                     ></div>
                   </ElTooltip>

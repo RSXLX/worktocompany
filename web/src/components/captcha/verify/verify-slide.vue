@@ -52,7 +52,7 @@ const props = defineProps({
     default() {
       return {
         width: '310px',
-        height: '30px'
+        height: '40px'
       }
     }
   }
@@ -79,17 +79,20 @@ let secretKey = ref(''), //后端返回的ase加密秘钥
   }),
   moveBlockLeft = ref(undefined),
   leftBarWidth = ref(undefined),
-  // 移动中样式
-  moveBlockBackgroundColor = ref(undefined),
-  leftBarBorderColor = ref('#ddd'),
-  iconColor = ref(undefined),
-  iconClass = ref('icon-right'),
+  state = ref('idle'), //滑块状态：idle 未开始、moving 拖动中、success 通过、error 未通过
   status = ref(false), //鼠标状态
   isEnd = ref(false), //是够验证完成
   showRefresh = ref(true),
   transitionLeft = ref(''),
   transitionWidth = ref(''),
   startLeft = ref(0)
+
+const STATE_ICON = {
+  idle: 'lucide:chevrons-right',
+  moving: 'lucide:chevrons-right',
+  success: 'lucide:check',
+  error: 'lucide:x'
+}
 
 const barArea = computed(() => proxy.$el.querySelector('.verify-bar-area'))
 function handleMove(e) {
@@ -153,9 +156,7 @@ function start(e) {
   startMoveTime.value = +new Date() //开始滑动的时间
   if (isEnd.value == false) {
     text.value = ''
-    moveBlockBackgroundColor.value = '#337ab7'
-    leftBarBorderColor.value = '#337AB7'
-    iconColor.value = '#fff'
+    state.value = 'moving'
     e.stopPropagation()
     status.value = true
   }
@@ -206,10 +207,7 @@ function end() {
     }
     reqCheck(data).then((res) => {
       if (res.repCode == '0000') {
-        moveBlockBackgroundColor.value = '#5cb85c'
-        leftBarBorderColor.value = '#5cb85c'
-        iconColor.value = '#fff'
-        iconClass.value = 'icon-check'
+        state.value = 'success'
         showRefresh.value = false
         isEnd.value = true
         if (mode.value == 'pop') {
@@ -233,10 +231,7 @@ function end() {
           proxy.$parent.$emit('success', { captchaVerification })
         }, 1000)
       } else {
-        moveBlockBackgroundColor.value = '#d9534f'
-        leftBarBorderColor.value = '#d9534f'
-        iconColor.value = '#fff'
-        iconClass.value = 'icon-close'
+        state.value = 'error'
         passFlag.value = false
         setTimeout(function () {
           refresh()
@@ -263,17 +258,14 @@ async function refresh() {
   leftBarWidth.value = undefined
   transitionWidth.value = 'width .3s'
 
-  leftBarBorderColor.value = '#ddd'
-  moveBlockBackgroundColor.value = '#fff'
-  iconColor.value = '#000'
-  iconClass.value = 'icon-right'
+  state.value = 'idle'
   isEnd.value = false
 
   await getPictrue()
   setTimeout(() => {
     transitionWidth.value = ''
     transitionLeft.value = ''
-    text.value = explain.value
+    text.value = explain.value || t('captcha.slide')
   }, 300)
 }
 
@@ -320,10 +312,10 @@ onBeforeUnmount(removeDragListeners)
           style="display: block; width: 100%; height: 100%"
         />
         <div v-show="showRefresh" class="verify-refresh" @click="refresh">
-          <i class="iconfont icon-refresh"></i>
+          <Icon :size="16" icon="lucide:rotate-cw" />
         </div>
         <transition name="tips">
-          <span v-if="tipWords" :class="passFlag ? 'suc-bg' : 'err-bg'" class="verify-tips">
+          <span v-if="tipWords" :class="passFlag ? 'is-success' : 'is-error'" class="verify-tips">
             {{ tipWords }}
           </span>
         </transition>
@@ -331,6 +323,7 @@ onBeforeUnmount(removeDragListeners)
     </div>
     <!-- 公共部分 -->
     <div
+      :class="`is-${state}`"
       :style="{ width: setSize.imgWidth, height: barSize.height, 'line-height': barSize.height }"
       class="verify-bar-area"
     >
@@ -339,8 +332,7 @@ onBeforeUnmount(removeDragListeners)
         :style="{
           width: leftBarWidth !== undefined ? leftBarWidth : barSize.height,
           height: barSize.height,
-          'border-color': leftBarBorderColor,
-          transaction: transitionWidth
+          transition: transitionWidth
         }"
         class="verify-left-bar"
       >
@@ -349,7 +341,6 @@ onBeforeUnmount(removeDragListeners)
           :style="{
             width: barSize.height,
             height: barSize.height,
-            'background-color': moveBlockBackgroundColor,
             left: moveBlockLeft,
             transition: transitionLeft
           }"
@@ -357,7 +348,7 @@ onBeforeUnmount(removeDragListeners)
           @mousedown="start"
           @touchstart="start"
         >
-          <i :class="['verify-icon iconfont', iconClass]" :style="{ color: iconColor }"></i>
+          <Icon :icon="STATE_ICON[state]" :size="18" />
           <div
             v-if="type === '2'"
             :style="{

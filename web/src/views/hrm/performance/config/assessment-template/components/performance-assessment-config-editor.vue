@@ -211,10 +211,7 @@ defineExpose({ validate })
         </span>
       </div>
       <div>
-        <ElButton
-          :disabled="disabled || !model.dimensions?.length"
-          @click="averageDimensionWeight"
-        >
+        <ElButton :disabled="disabled || !model.dimensions?.length" @click="averageDimensionWeight">
           平均分配
         </ElButton>
         <ElButton :disabled="disabled" type="primary" @click="openDimensionForm()">

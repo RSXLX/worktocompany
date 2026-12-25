@@ -240,12 +240,7 @@ onMounted(async () => {
                 编辑
               </ElButton>
               <ElDivider direction="vertical" />
-              <ElButton
-                link
-                size="small"
-                style="color: #ff4d4f"
-                @click="removeVariable('in', scope.$index)"
-              >
+              <ElButton link size="small" type="danger" @click="removeVariable('in', scope.$index)">
                 移除
               </ElButton>
             </template>
@@ -278,7 +273,7 @@ onMounted(async () => {
               <ElButton
                 link
                 size="small"
-                style="color: #ff4d4f"
+                type="danger"
                 @click="removeVariable('out', scope.$index)"
               >
                 移除
@@ -306,8 +301,8 @@ onMounted(async () => {
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton @click="variableDialogVisible = false">取 消</ElButton>
-        <ElButton type="primary" @click="saveVariable">确 定</ElButton>
+        <ElButton @click="variableDialogVisible = false">取消</ElButton>
+        <ElButton type="primary" @click="saveVariable">确定</ElButton>
       </template>
     </ElDialog>
   </div>

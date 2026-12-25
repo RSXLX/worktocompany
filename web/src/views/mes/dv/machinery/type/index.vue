@@ -88,8 +88,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【设备】设备类型、设备台账" url="https://doc.iocoder.cn/mes/dv/device/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -129,7 +127,7 @@ onMounted(handleRefresh)
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </ElButton>
-        <ElButton type="danger" plain @click="handleToggleExpandAll">
+        <ElButton @click="handleToggleExpandAll">
           <Icon icon="ep:sort" class="mr-5px" /> 展开/折叠
         </ElButton>
       </ElFormItem>

@@ -1,5 +1,4 @@
-import type { LocaleDropdownType } from '@/layout/components/locale-dropdown'
-
+import type { Language } from 'element-plus/es/locale'
 import { defineStore } from 'pinia'
 
 import { CACHE_KEY, useCache } from '@/hooks/web/useCache'
@@ -22,9 +21,16 @@ const getCachedLocale = (): LocaleType => {
   return isLocale(lang) ? lang : DEFAULT_LOCALE
 }
 
+/** 当前语言，或语言列表中的一项 */
+interface LocaleOption {
+  lang: LocaleType
+  name?: string
+  elLocale?: Language
+}
+
 interface LocaleState {
-  currentLocale: LocaleDropdownType
-  localeMap: LocaleDropdownType[]
+  currentLocale: LocaleOption
+  localeMap: LocaleOption[]
 }
 
 export const useLocaleStore = defineStore('locales', {
@@ -40,15 +46,15 @@ export const useLocaleStore = defineStore('locales', {
     }
   },
   getters: {
-    getCurrentLocale(): LocaleDropdownType {
+    getCurrentLocale(): LocaleOption {
       return this.currentLocale
     },
-    getLocaleMap(): LocaleDropdownType[] {
+    getLocaleMap(): LocaleOption[] {
       return this.localeMap
     }
   },
   actions: {
-    setCurrentLocale(localeMap: LocaleDropdownType) {
+    setCurrentLocale(localeMap: LocaleOption) {
       // this.locale = Object.assign(this.locale, localeMap)
       this.currentLocale.lang = localeMap?.lang
       this.currentLocale.elLocale = getElementLocale(localeMap?.lang)

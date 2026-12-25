@@ -50,9 +50,9 @@ defineExpose({ open })
       3840；原视频可在提交记录中恢复
     </div>
     <template #footer>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
       <ElButton type="primary" :loading="saving" :disabled="!fileUrl" @click="submitForm">
-        导 入
+        导入
       </ElButton>
     </template>
   </Dialog>

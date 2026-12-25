@@ -110,8 +110,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【考勤】考勤管理" url="https://doc.iocoder.cn/hrm/attendance/" />
-
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm
@@ -228,7 +226,13 @@ onMounted(handleRefresh)
         <template #default="scope">{{ scope.row.day || 0 }} 天</template>
       </ElTableColumn>
       <ElTableColumn label="请假事由" align="center" prop="reason" min-width="160" />
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="140" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="审批状态" align="center" width="110">
         <template #default="scope">
           <DictTag

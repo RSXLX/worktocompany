@@ -161,7 +161,7 @@ export const widgetVideoMonitor = {
           },
           {
             name: '测试视频-flv',
-            src: 'https://sf1-cdn-tos.huoshanstatic.com/obj/media-fe/xgplayer_doc_video/flv/xgplayer-demo-360p.flv'
+            src: ''
           }
         ]
       },

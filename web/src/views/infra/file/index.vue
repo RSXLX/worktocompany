@@ -124,7 +124,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="上传下载" url="https://doc.iocoder.cn/file/" />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -230,7 +229,7 @@ onMounted(handleQuery)
         width="180"
         :formatter="dateTimeColumnFormatter"
       />
-      <ElTableColumn label="操作" align="center">
+      <ElTableColumn label="操作" align="center" width="190">
         <template #default="scope">
           <ElButton link type="primary" @click="handleCopyUrl(scope.row.url)"> 复制链接 </ElButton>
           <ElButton

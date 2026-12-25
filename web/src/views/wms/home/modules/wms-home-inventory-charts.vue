@@ -25,24 +25,6 @@ function formatQuantityText(value: number) {
   return formatQuantity(value) || '0.00'
 }
 
-const chartFontFamily =
-  "Inter, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif"
-const chartTextStyle = {
-  color: '#303133',
-  fontFamily: chartFontFamily,
-  fontSize: 12,
-  fontWeight: 400,
-  textBorderWidth: 0,
-  textShadowBlur: 0
-}
-const chartAxisLabelStyle = {
-  color: '#8a9099',
-  fontFamily: chartFontFamily,
-  fontSize: 12,
-  textBorderWidth: 0,
-  textShadowBlur: 0
-}
-
 /** 构建图表数据项，并过滤零库存数据 */
 function buildChartItemList<T>(
   list: T[] | undefined,
@@ -93,8 +75,6 @@ async function load(warehouseId?: number) {
 }
 
 const goodsShareChartOptions = computed<EChartsOption>(() => ({
-  color: ['#2f7df6', '#18a058', '#f59e0b', '#7c3aed', '#14b8a6'],
-  textStyle: chartTextStyle,
   tooltip: {
     trigger: 'item',
     formatter: '{b}<br/>库存：{c} ({d}%)'
@@ -106,8 +86,7 @@ const goodsShareChartOptions = computed<EChartsOption>(() => ({
     top: 'middle',
     itemWidth: 10,
     itemHeight: 10,
-    formatter: formatGoodsLegend,
-    textStyle: chartTextStyle
+    formatter: formatGoodsLegend
   },
   series: [
     {
@@ -124,9 +103,7 @@ const goodsShareChartOptions = computed<EChartsOption>(() => ({
 }))
 
 const inventoryDistributionChartOptions = computed<EChartsOption>(() => ({
-  color: ['#2f7df6'],
   grid: { top: 12, left: 24, right: 40, bottom: 16, containLabel: true },
-  textStyle: chartTextStyle,
   tooltip: {
     trigger: 'axis',
     axisPointer: { type: 'shadow' },
@@ -136,14 +113,11 @@ const inventoryDistributionChartOptions = computed<EChartsOption>(() => ({
     }
   },
   xAxis: {
-    type: 'value',
-    axisLabel: chartAxisLabelStyle,
-    splitLine: { lineStyle: { color: '#eef2f7' } }
+    type: 'value'
   },
   yAxis: {
     type: 'category',
     data: inventoryDistributionList.value.map((item) => item.name).reverse(),
-    axisLabel: chartAxisLabelStyle,
     axisTick: { show: false },
     axisLine: { show: false }
   },
@@ -156,7 +130,6 @@ const inventoryDistributionChartOptions = computed<EChartsOption>(() => ({
       label: {
         show: true,
         position: 'right',
-        ...chartTextStyle,
         formatter: ({ value }) => formatQuantityText(Number(value))
       }
     }

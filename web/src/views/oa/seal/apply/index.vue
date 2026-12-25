@@ -13,6 +13,7 @@ import {
 import { getBoolDictOptions, getIntDictOptions } from '@/utils/dict'
 import { dateTimeColumnFormatter } from '@/utils/date'
 import { DICT_TYPE, BpmProcessInstanceStatus } from '@/utils/constants'
+import { useCreateAction } from '@/hooks/web/useCreateAction'
 
 import { OaSealSelect } from '../components'
 import OaSealApplyForm from './modules/oa-seal-apply-form.vue'
@@ -72,6 +73,8 @@ function handleReset() {
 function handleForm(id?: number) {
   formRef.value?.open(id)
 }
+
+useCreateAction(() => handleForm()) // 从工作台「发起申请」进入时直接新建
 
 /** 查看用印申请详情 */
 function handleDetail(id: number) {
@@ -135,10 +138,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【行政】办公用品、用印管理"
-    url="https://doc.iocoder.cn/oa/administration/supply-seal/"
-  />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm

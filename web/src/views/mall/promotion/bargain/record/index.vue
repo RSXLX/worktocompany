@@ -63,8 +63,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【营销】砍价活动" url="https://doc.iocoder.cn/mall/promotion-bargain/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -144,7 +142,7 @@ onMounted(handleRefresh)
       />
       <ElTableColumn label="总砍价次数" min-width="100" prop="activity.helpMaxCount" />
       <ElTableColumn label="剩余砍价次数" min-width="100" prop="helpCount" />
-      <ElTableColumn label="砍价状态" align="center" prop="status">
+      <ElTableColumn label="砍价状态" min-width="110" align="center" prop="status">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.PROMOTION_BARGAIN_RECORD_STATUS" :value="scope.row.status" />
         </template>

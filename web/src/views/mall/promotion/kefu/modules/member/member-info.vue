@@ -247,6 +247,6 @@ defineExpose({ initHistory })
 }
 
 .header-title {
-  border-bottom: #e4e0e0 solid 1px;
+  border-bottom: var(--el-border-color) solid 1px;
 }
 </style>

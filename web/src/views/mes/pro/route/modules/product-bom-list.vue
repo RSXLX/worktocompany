@@ -161,7 +161,13 @@ onMounted(loadProcessList)
       <ElTableColumn label="规格型号" align="center" prop="specification" width="150" />
       <ElTableColumn label="单位" align="center" prop="unitName" width="80" />
       <ElTableColumn label="用料比例" align="center" prop="quantity" width="100" />
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="120" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="操作" align="center" width="130" fixed="right">
         <template #default="scope">
           <ElButton link type="primary" @click="handleForm(scope.row)">编辑</ElButton>
@@ -194,8 +200,8 @@ onMounted(loadProcessList)
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton type="primary" @click="submitForm" :disabled="formLoading">确 定</ElButton>
-        <ElButton @click="formVisible = false">取 消</ElButton>
+        <ElButton type="primary" @click="submitForm" :disabled="formLoading">确定</ElButton>
+        <ElButton @click="formVisible = false">取消</ElButton>
       </template>
     </Dialog>
   </div>

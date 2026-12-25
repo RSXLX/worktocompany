@@ -285,8 +285,6 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <DocAlert title="PMS 手册（功能开启）" url="https://doc.iocoder.cn/pms/build/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -368,12 +366,10 @@ onBeforeUnmount(() => {
     <ElTabs v-model="activeTab" class="workbench-tabs -mt-8px" @tab-change="handleTabChange">
       <ElTabPane v-for="tab in tabs" :key="tab.value" :name="tab.value">
         <template #label>
-          <ElBadge
-            :hidden="displayCountData[tab.countKey] === 0"
-            :value="displayCountData[tab.countKey]"
-          >
-            <span class="px-6px">{{ tab.label }}</span>
-          </ElBadge>
+          {{ tab.label }}
+          <em v-if="displayCountData[tab.countKey]" class="workbench-count">
+            {{ displayCountData[tab.countKey] }}
+          </em>
         </template>
       </ElTabPane>
     </ElTabs>
@@ -552,5 +548,13 @@ onBeforeUnmount(() => {
   :deep(.el-tabs__header) {
     margin-bottom: 0;
   }
+}
+
+.workbench-count {
+  margin-left: 6px;
+  font-size: 12px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--el-text-color-secondary);
 }
 </style>

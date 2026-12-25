@@ -98,8 +98,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【排班】排班计划、排班日历" url="https://doc.iocoder.cn/mes/cal/calendar/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -201,7 +199,7 @@ onMounted(handleRefresh)
   <!-- 列表 -->
   <ContentWrap>
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <ElTableColumn label="计划编码" align="center" prop="code" min-width="120">
+      <ElTableColumn label="计划编码" align="center" prop="code" min-width="160">
         <template #default="scope">
           <ElLink type="primary" @click="handleForm('detail', scope.row.id)">
             {{ scope.row.code }}

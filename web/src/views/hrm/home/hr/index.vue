@@ -54,20 +54,15 @@ onMounted(() => {
 </script>
 
 <template>
-  <DocAlert title="【组织】工作台、组织架构" url="https://doc.iocoder.cn/hrm/organization/" />
-
   <div v-loading="loading">
-    <div class="mb-16px text-24px text-[var(--el-text-color-primary)] leading-28px">
-      HR 工作台
-    </div>
     <ElRow :gutter="16" align="top">
-      <ElCol :span="16">
+      <ElCol :lg="16" :span="24">
         <HrmHomeEmployeeSurvey :survey="summary?.employeeSurvey" />
         <HrmHomeRecruitSurvey :survey="summary?.recruitSurvey" />
         <HrmHomeSalarySurvey :survey="summary?.salarySurvey" />
       </ElCol>
 
-      <ElCol :span="8">
+      <ElCol :lg="8" :span="24">
         <HrmHomeTodoSurvey :survey="summary?.todoSurvey" />
         <HrmHomeCalendar
           ref="calendarRef"

@@ -156,8 +156,6 @@ defineExpose({ refresh: handleRefresh })
 </script>
 
 <template>
-  <DocAlert title="【PMS】项目详情与迭代" url="https://doc.iocoder.cn/pms/pm/project/detail/" />
-
   <!-- 搜索 -->
   <div class="mb-16px flex flex-wrap items-center justify-between gap-12px">
     <ElForm ref="queryFormRef" :inline="true" :model="queryParams" class="-mb-15px">

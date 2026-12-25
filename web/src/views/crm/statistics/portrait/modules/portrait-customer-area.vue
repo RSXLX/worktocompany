@@ -6,6 +6,7 @@ import type {
   CrmStatisticsPortraitReqVO
 } from '@/api/crm/statistics/portrait'
 
+import { useChartTokens } from '@/hooks/web/useChartTokens'
 import { getCustomerArea } from '@/api/crm/statistics/portrait'
 import china from '@/assets/common/china.json'
 import echarts from '@/plugins/echarts'
@@ -20,6 +21,8 @@ echarts?.registerMap('china', china as any)
 
 const loading = ref(false)
 const areaStatisticsList = ref<CrmStatisticCustomerAreaRespVO[]>([])
+
+const tokens = useChartTokens()
 
 const echartsOption = reactive<EChartsOption>({
   title: {
@@ -37,7 +40,7 @@ const echartsOption = reactive<EChartsOption>({
     calculable: true,
     top: 'middle',
     inRange: {
-      color: ['#fff', '#3b82f6']
+      color: [] as string[]
     }
   },
   series: [
@@ -68,7 +71,7 @@ const echartsOption2 = reactive<EChartsOption>({
     calculable: true,
     top: 'middle',
     inRange: {
-      color: ['#fff', '#3b82f6']
+      color: [] as string[]
     }
   },
   series: [
@@ -82,6 +85,13 @@ const echartsOption2 = reactive<EChartsOption>({
     }
   ]
 }) as EChartsOption // 地图配置（成交客户）
+
+watchEffect(() => {
+  const color = [tokens.value.fill, tokens.value.colors[0]]
+  ;[echartsOption, echartsOption2].forEach(
+    (option: any) => (option.visualMap.inRange.color = color)
+  )
+})
 
 /** 加载统计数据 */
 async function loadData() {
@@ -103,7 +113,7 @@ async function loadData() {
 /** 填充全部客户地图 */
 function buildLeftMap() {
   let min = 0
-  let max = 0
+  let max = 1 // 至少为 1：最大最小相同时整张图会被着色
   echartsOption.series![0].data = areaStatisticsList.value.map((item) => {
     min = Math.min(min, item.customerCount || 0)
     max = Math.max(max, item.customerCount || 0)
@@ -116,7 +126,7 @@ function buildLeftMap() {
 /** 填充成交客户地图 */
 function buildRightMap() {
   let min = 0
-  let max = 0
+  let max = 1 // 至少为 1：最大最小相同时整张图会被着色
   echartsOption2.series![0].data = areaStatisticsList.value.map((item) => {
     min = Math.min(min, item.dealCount || 0)
     max = Math.max(max, item.dealCount || 0)

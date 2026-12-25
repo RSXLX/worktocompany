@@ -129,10 +129,6 @@ onMounted(getStatistics)
 </script>
 
 <template>
-  <DocAlert
-    title="【协作】日程、任务、计划与汇报"
-    url="https://doc.iocoder.cn/oa/collaboration/work/"
-  />
   <ElRow :gutter="20">
     <!-- 左侧部门树 -->
     <ElCol :span="4" :xs="24">

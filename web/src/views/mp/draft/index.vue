@@ -11,7 +11,6 @@ import { MpAccountSelect } from '@/views/mp/account/components'
 import DraftTable from './modules/draft-table.vue'
 import NewsForm from './modules/news-form.vue'
 import { createEmptyNewsItem } from './modules/types'
-// import drafts from './mock' // 可以用改本地数据模拟，避免API调用超限
 
 defineOptions({ name: 'MpDraft' })
 
@@ -137,8 +136,6 @@ async function handleDelete(item: MpDraftItem) {
 </script>
 
 <template>
-  <DocAlert title="公众号图文" url="https://doc.iocoder.cn/mp/article/" />
-
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm
@@ -193,8 +190,8 @@ async function handleDelete(item: MpDraftItem) {
   >
     <NewsForm v-model="newsList" v-loading="isSubmitting" :is-creating="isCreating" />
     <template #footer>
-      <ElButton @click="showDialog = false">取 消</ElButton>
-      <ElButton type="primary" @click="submitForm">提 交</ElButton>
+      <ElButton @click="showDialog = false">取消</ElButton>
+      <ElButton type="primary" @click="submitForm">提交</ElButton>
     </template>
   </ElDialog>
 </template>

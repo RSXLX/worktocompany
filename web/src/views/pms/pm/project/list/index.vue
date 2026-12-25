@@ -99,8 +99,8 @@ function getFavoriteTrendChartOptions(project: FavoriteProject): EChartsOption {
         smooth: true,
         symbol: 'none',
         data: trends.map((item) => item.count),
-        lineStyle: { width: 2, color: '#409eff' },
-        areaStyle: { color: 'rgba(64, 158, 255, 0.12)' }
+        lineStyle: { width: 2 },
+        areaStyle: { opacity: 0.12 }
       }
     ]
   }
@@ -331,11 +331,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert
-    title="【PMS】项目中心、工作台与项目管理"
-    url="https://doc.iocoder.cn/pms/pm/project/"
-  />
-
   <ContentWrap v-loading="favoriteLoading">
     <!-- 星标项目 -->
     <div class="mb-16px flex items-baseline gap-12px">

@@ -140,8 +140,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="短信配置" url="https://doc.iocoder.cn/sms/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -288,7 +286,13 @@ onMounted(async () => {
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="短信 API 的模板编号"
         align="center"

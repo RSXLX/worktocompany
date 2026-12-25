@@ -158,8 +158,8 @@ defineExpose({ open })
       </ElTabPane>
     </ElTabs>
     <template #footer>
-      <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="submitForm" type="primary" :disabled="formLoading">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

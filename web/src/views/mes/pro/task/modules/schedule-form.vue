@@ -265,9 +265,9 @@ defineExpose({ open })
         :disabled="formLoading"
         v-hasPermi="['mes:pro-work-order:update']"
       >
-        完 成
+        完成
       </ElButton>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
   </Dialog>
 </template>

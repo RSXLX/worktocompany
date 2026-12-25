@@ -119,8 +119,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【仓库】外协发料、外协入库" url="https://doc.iocoder.cn/mes/wm/outsource/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

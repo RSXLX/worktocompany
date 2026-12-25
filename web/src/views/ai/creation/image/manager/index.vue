@@ -73,8 +73,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="AI 图片生成" url="https://doc.iocoder.cn/ai/image/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

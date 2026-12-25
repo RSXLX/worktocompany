@@ -78,8 +78,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="AI 语音识别" url="https://doc.iocoder.cn/ai/asr/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

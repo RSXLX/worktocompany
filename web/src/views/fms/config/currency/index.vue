@@ -67,10 +67,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【设置】币别、科目、辅助核算、初始余额"
-    url="https://doc.iocoder.cn/fms/config/accounting/"
-  />
   <!-- 操作工作栏 -->
   <ContentWrap>
     <ElForm class="-mb-15px" :inline="true">
@@ -119,7 +115,7 @@ onMounted(handleRefresh)
             v-hasPermi="['fms:config:currency:update']"
             v-if="fmsStore.isAccountSetWritable"
           >
-            <Icon icon="ep:edit" />编辑
+            编辑
           </ElButton>
           <ElButton
             v-if="fmsStore.isAccountSetWritable && !scope.row.standard"
@@ -128,7 +124,7 @@ onMounted(handleRefresh)
             @click="handleDelete(scope.row)"
             v-hasPermi="['fms:config:currency:delete']"
           >
-            <Icon icon="ep:delete" />删除
+            删除
           </ElButton>
         </template>
       </ElTableColumn>

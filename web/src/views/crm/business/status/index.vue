@@ -56,9 +56,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【商机】商机管理、商机状态" url="https://doc.iocoder.cn/crm/business/" />
-  <DocAlert title="【通用】数据权限" url="https://doc.iocoder.cn/crm/permission/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

@@ -138,9 +138,9 @@ function onUploadSuccess(res: IResponse<MpMaterialUploadRespVO>) {
     height: 120px;
     font-size: 28px;
     line-height: 120px;
-    color: #8c939d;
+    color: var(--el-text-color-placeholder);
     text-align: center;
-    border: 1px solid #d9d9d9;
+    border: 1px solid var(--el-border-color);
   }
 
   .avatar {

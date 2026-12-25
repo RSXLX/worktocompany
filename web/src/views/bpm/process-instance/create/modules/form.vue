@@ -295,7 +295,9 @@ defineExpose({ initProcessInfo })
   <ContentWrap :bodyStyle="{ padding: '10px 20px 0' }">
     <div class="processInstance-wrap-main">
       <ElScrollbar>
-        <div class="text-#878c93 h-15px">流程：{{ selectProcessDefinition.name }}</div>
+        <div class="text-[var(--el-text-color-secondary)] h-15px"
+          >流程：{{ selectProcessDefinition.name }}</div
+        >
         <ElDivider class="!my-8px" />
 
         <!-- 中间主要内容 tab 栏 -->
@@ -352,7 +354,7 @@ defineExpose({ initProcessInfo })
           <!-- 操作栏按钮 -->
           <div
             v-if="activeTab === 'form'"
-            class="h-50px bottom-10 text-14px flex items-center color-#32373c dark:color-#fff font-bold btn-container"
+            class="h-50px bottom-10 text-14px flex items-center color-[var(--el-text-color-primary)] dark:color-#fff font-bold btn-container"
           >
             <ElButton plain type="success" @click="submitForm">
               <Icon icon="ep:select" />&nbsp; 发起
@@ -374,23 +376,13 @@ $button-height: 51px;
 $process-header-height: 105px;
 
 .processInstance-wrap-main {
-  height: calc(
-    100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px
-  );
-  max-height: calc(
-    100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px
-  );
+  height: var(--app-page-height);
+  max-height: var(--app-page-height);
   overflow: auto;
 
   .form-scroll-area {
-    height: calc(
-      100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px -
-        $process-header-height - 40px
-    );
-    max-height: calc(
-      100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px -
-        $process-header-height - 40px
-    );
+    height: calc(var(--app-page-height) - $process-header-height - 40px);
+    max-height: calc(var(--app-page-height) - $process-header-height - 40px);
     overflow: auto;
   }
 }

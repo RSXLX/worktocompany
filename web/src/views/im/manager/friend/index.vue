@@ -148,7 +148,13 @@ onMounted(handleRefresh)
           <span class="text-gray-400 ml-5px">({{ row.friendUserId }})</span>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="displayName" width="120" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="displayName"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="添加来源" align="center" prop="addSource" width="120">
         <template #default="{ row }">
           <DictTag :type="DICT_TYPE.IM_FRIEND_ADD_SOURCE" :value="row.addSource" />

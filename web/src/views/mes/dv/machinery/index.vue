@@ -125,8 +125,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【设备】设备类型、设备台账" url="https://doc.iocoder.cn/mes/dv/device/" />
-
   <ElRow :gutter="20">
     <!-- 左侧分类树 -->
     <ElCol :span="4" :xs="24">

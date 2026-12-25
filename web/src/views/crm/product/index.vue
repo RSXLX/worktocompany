@@ -104,8 +104,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【产品】产品管理、产品分类" url="https://doc.iocoder.cn/crm/product/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -157,7 +155,7 @@ onMounted(handleRefresh)
   <!-- 列表 -->
   <ContentWrap>
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <ElTableColumn label="产品名称" align="center" prop="name" width="160">
+      <ElTableColumn label="产品名称" align="center" prop="name" width="200">
         <template #default="scope">
           <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}

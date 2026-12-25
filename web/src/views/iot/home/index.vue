@@ -4,7 +4,6 @@ import type { IotStatisticsSummaryRespVO } from '@/api/iot/statistics'
 
 import { getStatisticsSummary } from '@/api/iot/statistics'
 
-import ComparisonCard from './modules/comparison-card.vue'
 import DeviceCountCard from './modules/device-count-card.vue'
 import DeviceMapCard from './modules/device-map-card.vue'
 import DeviceStateCountCard from './modules/device-state-count-card.vue'
@@ -28,6 +27,22 @@ const statsData = ref<IotStatisticsSummaryRespVO>({
 }) // 统计汇总，-1 表示尚未加载
 const loading = ref(true)
 
+/** -1 表示没有取到数据 */
+const getHint = (count: number) => (count < 0 ? '' : `今日新增 ${count}`)
+const stats = computed(() => {
+  const data = statsData.value
+  return [
+    { label: '产品分类', value: data.productCategoryCount, today: data.productCategoryTodayCount },
+    { label: '产品', value: data.productCount, today: data.productTodayCount },
+    { label: '设备', value: data.deviceCount, today: data.deviceTodayCount },
+    { label: '设备消息', value: data.deviceMessageCount, today: data.deviceMessageTodayCount }
+  ].map(({ label, value, today }) => ({
+    label,
+    value: value < 0 ? undefined : value,
+    hint: getHint(today)
+  }))
+})
+
 /** 加载统计汇总 */
 async function getStats() {
   loading.value = true
@@ -43,56 +58,17 @@ onMounted(getStats)
 </script>
 
 <template>
-  <!-- 第一行：统计卡片行 -->
-  <ElRow :gutter="16" class="mb-4">
-    <ElCol :span="6">
-      <ComparisonCard
-        title="分类数量"
-        :value="statsData.productCategoryCount"
-        :todayCount="statsData.productCategoryTodayCount"
-        icon="ep:menu"
-        iconColor="text-blue-400"
-        :loading="loading"
-      />
-    </ElCol>
-    <ElCol :span="6">
-      <ComparisonCard
-        title="产品数量"
-        :value="statsData.productCount"
-        :todayCount="statsData.productTodayCount"
-        icon="ep:box"
-        iconColor="text-orange-400"
-        :loading="loading"
-      />
-    </ElCol>
-    <ElCol :span="6">
-      <ComparisonCard
-        title="设备数量"
-        :value="statsData.deviceCount"
-        :todayCount="statsData.deviceTodayCount"
-        icon="ep:cpu"
-        iconColor="text-purple-400"
-        :loading="loading"
-      />
-    </ElCol>
-    <ElCol :span="6">
-      <ComparisonCard
-        title="设备消息数"
-        :value="statsData.deviceMessageCount"
-        :todayCount="statsData.deviceMessageTodayCount"
-        icon="ep:message"
-        iconColor="text-teal-400"
-        :loading="loading"
-      />
-    </ElCol>
-  </ElRow>
+  <!-- 第一行：汇总 -->
+  <StatGroup class="mb-4">
+    <StatItem v-for="item in stats" :key="item.label" :loading="loading" v-bind="item" />
+  </StatGroup>
 
   <!-- 第二行：图表行 -->
   <ElRow :gutter="16" class="mb-4">
-    <ElCol :span="12">
+    <ElCol :md="12" :span="24">
       <DeviceCountCard :statsData="statsData" :loading="loading" />
     </ElCol>
-    <ElCol :span="12">
+    <ElCol :md="12" :span="24">
       <DeviceStateCountCard :statsData="statsData" :loading="loading" />
     </ElCol>
   </ElRow>

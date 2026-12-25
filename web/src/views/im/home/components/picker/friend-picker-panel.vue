@@ -82,7 +82,7 @@ function isSelected(friend: FriendLite): boolean {
 /** 圆形勾选指示器的 class：选中 / 锁定走绿底，禁用灰底，未选空心圆 */
 function getCheckClass(friend: FriendLite): string {
   if (isLocked(friend) || isSelected(friend)) {
-    return 'bg-[#07c160] border border-solid border-[#07c160]'
+    return 'bg-[var(--app-chart-3)] border border-solid border-[var(--el-color-success)]'
   }
   if (isDisabled(friend)) {
     return 'bg-[var(--el-fill-color)] border border-solid border-[var(--el-border-color)]'

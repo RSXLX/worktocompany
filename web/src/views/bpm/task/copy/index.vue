@@ -66,8 +66,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="审批转办、委派、抄送" url="https://doc.iocoder.cn/bpm/task-delegation-and-cc/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

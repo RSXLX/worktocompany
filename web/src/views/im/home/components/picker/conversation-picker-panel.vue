@@ -189,7 +189,7 @@ function handleToggle(conversation: Conversation) {
                   class="flex absolute -top-1 -right-1 justify-center items-center w-4 h-4 rounded-full transition-colors"
                   :class="
                     isSelected(conversation)
-                      ? 'bg-[#07c160] border border-solid border-[#07c160]'
+                      ? 'bg-[var(--app-chart-3)] border border-solid border-[var(--el-color-success)]'
                       : 'border border-solid border-[var(--el-border-color)] bg-[var(--el-bg-color)]'
                   "
                 >
@@ -239,7 +239,7 @@ function handleToggle(conversation: Conversation) {
             class="flex flex-shrink-0 justify-center items-center w-5 h-5 rounded-full transition-colors"
             :class="
               isSelected(conversation)
-                ? 'bg-[#07c160] border border-solid border-[#07c160]'
+                ? 'bg-[var(--app-chart-3)] border border-solid border-[var(--el-color-success)]'
                 : 'border border-solid border-[var(--el-border-color)] bg-[var(--el-bg-color)]'
             "
           >

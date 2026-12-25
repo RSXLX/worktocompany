@@ -118,7 +118,7 @@ defineExpose({ open })
     <!-- 展示上级推广人的信息 -->
     <ElDescriptions v-if="bindUser" :column="1" border>
       <ElDescriptionsItem label="头像">
-        <ElAvatar :src="bindUser.avatar" />
+        <UserAvatar :name="bindUser.nickname" :size="36" :src="bindUser.avatar" />
       </ElDescriptionsItem>
       <ElDescriptionsItem label="昵称">{{ bindUser.nickname }}</ElDescriptionsItem>
       <ElDescriptionsItem label="推广资格">
@@ -130,8 +130,8 @@ defineExpose({ open })
       </ElDescriptionsItem>
     </ElDescriptions>
     <template #footer>
-      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

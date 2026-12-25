@@ -151,10 +151,7 @@ onMounted(loadModels)
 
 <template>
   <!-- 高度占满可视区域（与 infra/build 等页面一致）：左侧表单、右侧作品各自滚动，生成按钮与分页始终可见 -->
-  <div
-    class="h-[calc(100vh-var(--top-tool-height)-var(--tags-view-height)-var(--app-content-padding)-var(--app-content-padding))] flex flex-col overflow-hidden"
-  >
-    <DocAlert title="AI 图片生成" url="https://doc.iocoder.cn/ai/image/" />
+  <div class="h-[var(--app-page-height)] flex flex-col overflow-hidden">
     <div class="min-h-0 flex flex-1 gap-16px">
       <!-- 左：模型 + 创作表单（纵向 flex：创作表单占满剩余高度，参数区自己滚动，生成按钮在底部一行） -->
       <ContentWrap

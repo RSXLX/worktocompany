@@ -83,7 +83,7 @@ defineExpose({ open })
     <iframe
       v-if="src"
       :src="src"
-      class="block h-[calc(100vh-110px)] w-full border-none"
+      class="block h-[var(--app-page-height)] w-full border-none"
       allowfullscreen="true"
     ></iframe>
   </Dialog>

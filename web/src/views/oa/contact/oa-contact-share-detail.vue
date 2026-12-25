@@ -33,7 +33,11 @@ defineExpose({ open })
       <ElTableColumn label="共享接收人" min-width="160">
         <template #default="shareScope">
           <div class="flex items-center gap-8px">
-            <ElAvatar :src="shareScope.row.userAvatar" :size="26" />
+            <UserAvatar
+              :name="shareScope.row.userNickname"
+              :size="26"
+              :src="shareScope.row.userAvatar"
+            />
             <span>{{ shareScope.row.userName }}</span>
           </div>
         </template>
@@ -57,7 +61,7 @@ defineExpose({ open })
       />
     </ElTable>
     <template #footer>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
   </Dialog>
 </template>

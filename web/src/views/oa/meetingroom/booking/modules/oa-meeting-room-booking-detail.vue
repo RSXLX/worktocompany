@@ -21,7 +21,7 @@ defineExpose({ open })
     <!-- 复用独立业务详情，列表与 BPM 审批页保持一致 -->
     <MeetingRoomBookingDetail v-if="dialogVisible && detailId" :key="detailId" :id="detailId" />
     <template #footer>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
   </Dialog>
 </template>

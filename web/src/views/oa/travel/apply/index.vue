@@ -13,6 +13,7 @@ import { DeptSelect } from '@/views/system/dept/components'
 import { getBoolDictOptions, getIntDictOptions } from '@/utils/dict'
 import { formatDateTime, dateTimeColumnFormatter } from '@/utils/date'
 import { DICT_TYPE, BpmProcessInstanceStatus } from '@/utils/constants'
+import { useCreateAction } from '@/hooks/web/useCreateAction'
 
 import OaTravelApplyForm from './modules/oa-travel-apply-form.vue'
 import OaTravelApplyDetail from './modules/oa-travel-apply-detail.vue'
@@ -65,6 +66,8 @@ function handleReset() {
 function handleForm(type: string, id?: number) {
   formRef.value?.open(type, id)
 }
+
+useCreateAction(() => handleForm('create')) // 从工作台「发起申请」进入时直接新建
 
 /** 查看出差申请详情 */
 function handleDetail(id: number) {
@@ -135,7 +138,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【流程】出差、费用报销" url="https://doc.iocoder.cn/oa/travel-reimbursement/" />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

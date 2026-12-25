@@ -61,7 +61,7 @@ function reset(formEl: FormInstance | undefined) {
 </script>
 
 <template>
-  <ElForm ref="formRef" :model="password" :rules="rules" :label-width="200">
+  <ElForm ref="formRef" :model="password" :rules="rules" :label-width="100">
     <ElFormItem :label="t('profile.password.oldPassword')" prop="oldPassword">
       <InputPassword v-model="password.oldPassword" />
     </ElFormItem>
@@ -73,7 +73,7 @@ function reset(formEl: FormInstance | undefined) {
     </ElFormItem>
     <ElFormItem>
       <ElButton type="primary" @click="submit">{{ t('common.save') }}</ElButton>
-      <ElButton type="danger" @click="reset(formRef)">{{ t('common.reset') }}</ElButton>
+      <ElButton @click="reset(formRef)">{{ t('common.reset') }}</ElButton>
     </ElFormItem>
   </ElForm>
 </template>

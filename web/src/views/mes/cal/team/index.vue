@@ -95,8 +95,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【排班】班组设置、节假日设置" url="https://doc.iocoder.cn/mes/cal/team/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -179,7 +177,13 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.MES_CAL_CALENDAR_TYPE" :value="scope.row.calendarType" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="150" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="创建时间"
         align="center"

@@ -68,7 +68,6 @@ function buildChartOptions(
 ): EChartsOption {
   const chartData = data.filter((item) => item.count > 0)
   return {
-    color: ['#409eff', '#67c23a', '#e6a23c', '#f56c6c', '#909399', '#00a6a6', '#7b61ff', '#d97706'],
     tooltip: {
       trigger: 'item',
       formatter: '{b}<br/>{c} 人（{d}%）'

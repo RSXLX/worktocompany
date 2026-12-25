@@ -100,24 +100,20 @@ onMounted(getCount)
 </script>
 
 <template>
-  <DocAlert title="【通用】跟进记录、待办事项" url="https://doc.iocoder.cn/crm/follow-up/" />
-
-  <ElRow :gutter="20">
-    <ElCol :span="4" class="min-w-[200px]">
-      <div class="side-item-list">
-        <div
-          v-for="(item, index) in leftSides"
-          :key="index"
-          :class="leftMenu == item.menu ? 'side-item-select' : 'side-item-default'"
-          class="side-item"
-          @click="handleSideClick(item)"
-        >
-          {{ item.name }}
-          <ElBadge v-if="item.count > 0" :max="99" :value="item.count" />
-        </div>
-      </div>
-    </ElCol>
-    <ElCol :span="20" :xs="24">
+  <div class="grid gap-20px lg:grid-cols-[220px_minmax(0,1fr)]">
+    <nav class="backlog-nav" aria-label="待办类型">
+      <button
+        v-for="item in leftSides"
+        :key="item.menu"
+        :aria-current="leftMenu === item.menu || undefined"
+        type="button"
+        @click="handleSideClick(item)"
+      >
+        <span>{{ item.name }}</span>
+        <em v-if="item.count > 0">{{ item.count > 99 ? '99+' : item.count }}</em>
+      </button>
+    </nav>
+    <div class="min-w-0">
       <CustomerTodayContactList v-if="leftMenu === 'customerTodayContact'" />
       <ClueFollowList v-if="leftMenu === 'clueFollow'" />
       <ContractAuditList v-if="leftMenu === 'contractAudit'" />
@@ -126,49 +122,61 @@ onMounted(getCount)
       <CustomerFollowList v-if="leftMenu === 'customerFollow'" />
       <CustomerPutPoolRemindList v-if="leftMenu === 'customerPutPoolRemind'" />
       <ReceivablePlanRemindList v-if="leftMenu === 'receivablePlanRemind'" />
-    </ElCol>
-  </ElRow>
+    </div>
+  </div>
 </template>
 
 <style lang="scss" scoped>
-.side-item-list {
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1;
-  font-size: 14px;
-  background-color: var(--el-bg-color);
-  border: 1px solid var(--el-border-color);
-  border-radius: 5px;
+.backlog-nav {
+  display: grid;
+  align-content: start;
+  gap: 2px;
 
-  .side-item {
-    position: relative;
-    height: 50px;
-    padding: 0 20px;
-    line-height: 50px;
+  button {
+    display: flex;
+    height: 38px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--el-text-color-regular);
+    text-align: left;
     cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: var(--app-radius);
+    align-items: center;
+    gap: 8px;
+
+    &:hover {
+      background: var(--el-fill-color-light);
+    }
+
+    &[aria-current] {
+      font-weight: 500;
+      color: var(--el-text-color-primary);
+      background: var(--el-fill-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--app-focus-color);
+      outline-offset: -2px;
+    }
   }
-}
 
-.side-item-default {
-  color: var(--el-text-color-primary);
-  border-right: 2px solid transparent;
-}
+  span {
+    flex: 1;
+  }
 
-.side-item-select {
-  color: var(--el-color-primary);
-  background-color: var(--el-color-primary-light-9);
-  border-right: 2px solid var(--el-color-primary);
-}
-
-.el-badge :deep(.el-badge__content) {
-  top: 0;
-  border: none;
-}
-
-.el-badge {
-  position: absolute;
-  top: 0;
-  right: 15px;
+  em {
+    min-width: 20px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-style: normal;
+    line-height: 20px;
+    color: var(--app-tone-2);
+    text-align: center;
+    background: color-mix(in srgb, var(--app-tone-2) 16%, transparent);
+    border-radius: 10px;
+  }
 }
 </style>

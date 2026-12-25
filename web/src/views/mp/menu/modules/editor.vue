@@ -71,7 +71,7 @@ function deleteMaterial() {
   <div>
     <div class="configure_page">
       <div class="delete_btn">
-        <ElButton type="danger" @click="emit('delete')">
+        <ElButton plain type="danger" @click="emit('delete')">
           <Icon icon="ep:delete" />
           删除当前菜单
         </ElButton>
@@ -139,7 +139,7 @@ function deleteMaterial() {
               clearable
             />
           </div>
-          <p class="blue">tips:需要和公众号进行关联才可以把小程序绑定带微信菜单上哟！</p>
+          <p class="tip">小程序需要先与公众号关联，才能绑定到菜单。</p>
         </div>
         <div class="configur_content" v-if="menu.type === 'article_view_limited'">
           <ElRow>
@@ -154,7 +154,7 @@ function deleteMaterial() {
             <div v-else>
               <ElRow justify="center">
                 <ElCol :span="24" style="text-align: center">
-                  <ElButton type="success" @click="showNewsDialog = true">
+                  <ElButton @click="showNewsDialog = true">
                     素材库选择
                     <Icon icon="ep:circle-check" />
                   </ElButton>
@@ -200,14 +200,14 @@ function deleteMaterial() {
   .configur_content {
     padding: 20px 10px;
     margin-top: 20px;
-    background-color: #fff;
+    background-color: var(--el-bg-color);
     border-radius: 5px;
 
     .select-item {
       width: 280px;
       padding: 10px;
       margin: 0 auto 10px;
-      border: 1px solid #eaeaea;
+      border: 1px solid var(--el-border-color-light);
 
       .ope-row {
         padding-top: 10px;
@@ -216,9 +216,9 @@ function deleteMaterial() {
     }
   }
 
-  .blue {
+  .tip {
     margin-top: 10px;
-    color: #29b6f6;
+    color: var(--el-text-color-secondary);
   }
 
   .applet {

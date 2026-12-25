@@ -274,7 +274,7 @@ onUnmounted(() => {
       <div
         v-if="status !== 'preview'"
         class="w-12 h-12 rounded-full bg-[var(--el-border-color)]"
-        :class="{ 'im-voice-recorder__pulse bg-[#f56c6c]': status === 'recording' }"
+        :class="{ 'im-voice-recorder__pulse bg-[var(--app-danger-solid)]': status === 'recording' }"
       ></div>
       <audio v-else :src="previewUrl" controls class="w-full"></audio>
     </div>

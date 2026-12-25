@@ -18,6 +18,7 @@ import {
 } from '@/api/mall/statistics/member'
 import china from '@/assets/common/china.json'
 import { CardTitle, SummaryCard } from '@/components/card'
+import { useChartTokens } from '@/hooks/web/useChartTokens'
 import echarts from '@/plugins/echarts'
 import { stripAreaSuffix, formatFenToYuan, fenToYuan, fenToYuanFormatter } from '@/utils'
 import { DICT_TYPE } from '@/utils/constants'
@@ -40,15 +41,13 @@ const terminalChartOptions = reactive<EChartsOption>({
     confine: true,
     formatter: '{a} <br/>{b} : {c} ({d}%)'
   },
-  legend: {
-    orient: 'vertical',
-    left: 'right'
-  },
-  roseType: 'area',
+  legend: { bottom: 0, top: 'auto', type: 'scroll' },
   series: [
     {
       name: '会员终端',
       type: 'pie',
+      radius: ['46%', '70%'],
+      center: ['50%', '42%'],
       label: {
         show: false
       },
@@ -66,15 +65,13 @@ const sexChartOptions = reactive<EChartsOption>({
     confine: true,
     formatter: '{a} <br/>{b} : {c} ({d}%)'
   },
-  legend: {
-    orient: 'vertical',
-    left: 'right'
-  },
-  roseType: 'area',
+  legend: { bottom: 0, top: 'auto', type: 'scroll' },
   series: [
     {
       name: '会员性别',
       type: 'pie',
+      radius: ['46%', '70%'],
+      center: ['50%', '42%'],
       label: {
         show: false
       },
@@ -103,7 +100,7 @@ const areaChartOptions = reactive<EChartsOption>({
     calculable: true,
     top: 'middle',
     inRange: {
-      color: ['#fff', '#3b82f6']
+      color: [] as string[]
     }
   },
   series: [
@@ -118,6 +115,13 @@ const areaChartOptions = reactive<EChartsOption>({
   ]
 }) as EChartsOption
 
+const tokens = useChartTokens()
+
+watchEffect(() => {
+  const { fill, colors } = tokens.value
+  ;(areaChartOptions as any).visualMap.inRange.color = [fill, colors[0]]
+})
+
 /** 加载会员统计 */
 async function loadMemberSummary() {
   summary.value = await getMemberSummary()
@@ -131,7 +135,7 @@ async function loadMemberAreaStatisticsList() {
     areaName: stripAreaSuffix(item.areaName)
   }))
   let min = 0
-  let max = 0
+  let max = 1 // 至少为 1：最大最小相同时整张图会被着色
   areaChartOptions.series![0].data = areaStatisticsList.value.map((item) => {
     min = Math.min(min, item.orderPayUserCount || 0)
     max = Math.max(max, item.orderPayUserCount || 0)
@@ -190,8 +194,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="【统计】会员、商品、交易统计" url="https://doc.iocoder.cn/mall/statistics/" />
-
   <div class="flex flex-col">
     <ElRow :gutter="16" class="summary">
       <ElCol v-loading="loading" :sm="6" :xs="12">

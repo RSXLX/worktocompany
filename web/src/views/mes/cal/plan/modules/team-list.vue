@@ -152,7 +152,13 @@ watch(
           <ElTableColumn label="班组编号" align="center" prop="teamId" width="100" />
           <ElTableColumn label="班组编码" align="center" prop="teamCode" min-width="100" />
           <ElTableColumn label="班组名称" align="center" prop="teamName" min-width="100" />
-          <ElTableColumn label="备注" align="center" prop="remark" min-width="120" />
+          <ElTableColumn
+            label="备注"
+            align="center"
+            prop="remark"
+            min-width="160"
+            show-overflow-tooltip
+          />
           <ElTableColumn v-if="!isDetail" label="操作" align="center" width="80">
             <template #default="scope">
               <ElButton link type="danger" @click="handleDelete(scope.row.id)">删除</ElButton>
@@ -182,7 +188,13 @@ watch(
           >
             <ElTableColumn label="用户昵称" align="center" prop="nickname" min-width="100" />
             <ElTableColumn label="手机号" align="center" prop="telephone" min-width="120" />
-            <ElTableColumn label="备注" align="center" prop="remark" min-width="100" />
+            <ElTableColumn
+              label="备注"
+              align="center"
+              prop="remark"
+              min-width="160"
+              show-overflow-tooltip
+            />
           </ElTable>
           <div
             v-if="selectedTeamId && !memberLoading && memberList.length === 0"

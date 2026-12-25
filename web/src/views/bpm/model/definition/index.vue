@@ -71,15 +71,13 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="工作流手册" url="https://doc.iocoder.cn/bpm/" />
-
   <ContentWrap>
     <ElTable v-loading="loading" :data="list">
       <ElTableColumn label="定义编号" align="center" prop="id" min-width="250" />
       <ElTableColumn label="流程名称" align="center" prop="name" min-width="150" />
       <ElTableColumn label="流程图标" align="center" min-width="50">
         <template #default="{ row }">
-          <ElImage v-if="row.icon" :src="row.icon" class="h-24px w-24pxrounded" />
+          <ProcessIcon :name="row.name" :process-key="row.key" :size="28" :src="row.icon" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="可见范围" prop="startUserIds" min-width="100">
@@ -91,12 +89,12 @@ onMounted(handleRefresh)
           <ElText v-else>全部可见</ElText>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="流程类型" prop="modelType" min-width="120">
+      <ElTableColumn label="流程类型" prop="modelType" min-width="150">
         <template #default="{ row }">
           <DictTag :value="row.modelType" :type="DICT_TYPE.BPM_MODEL_TYPE" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="表单信息" prop="formType" min-width="150">
+      <ElTableColumn label="表单信息" prop="formType" min-width="200">
         <template #default="scope">
           <ElButton
             v-if="scope.row.formType === BpmModelFormType.NORMAL"
@@ -156,16 +154,3 @@ onMounted(handleRefresh)
     <form-create :rule="formDetailPreview.rule" :option="formDetailPreview.option" />
   </Dialog>
 </template>
-
-<style lang="scss" scoped>
-.flow-icon {
-  display: flex;
-  width: 38px;
-  height: 38px;
-  margin-right: 10px;
-  background-color: var(--el-color-primary);
-  border-radius: 0.25rem;
-  align-items: center;
-  justify-content: center;
-}
-</style>

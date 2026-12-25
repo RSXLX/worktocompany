@@ -185,6 +185,7 @@ function loadData(tasks: any[]) {
     data: tasks.map((item: any) => ({
       ...item,
       type: TYPE_MAP[item.type] || item.type,
+      color: item.color ? `color-mix(in srgb, ${item.color} 62%, #000)` : undefined, // 压暗后白字才看得清
       start_date: item.startDate ? new Date(item.startDate) : undefined,
       end_date: item.endDate ? new Date(item.endDate) : undefined
     })),
@@ -228,20 +229,50 @@ defineExpose({ loadData })
 </template>
 
 <style>
+/* 甘特图组件自带的颜色换成主题变量；变量在 :root 上互相引用，只能在同一层覆盖 */
+:root {
+  --dhx-gantt-base-colors-background: var(--app-surface-color);
+  --dhx-gantt-base-colors-background-alt: var(--el-fill-color-lighter);
+  --dhx-gantt-base-colors-border: var(--el-border-color-light);
+  --dhx-gantt-base-colors-border-light: var(--el-border-color-lighter);
+  --dhx-gantt-base-colors-disabled: var(--el-fill-color);
+  --dhx-gantt-base-colors-hover-color: var(--el-fill-color-light);
+  --dhx-gantt-base-colors-icons: var(--el-text-color-secondary);
+  --dhx-gantt-base-colors-icons-hover: var(--el-text-color-primary);
+  --dhx-gantt-base-colors-primary: var(--app-chart-1);
+  --dhx-gantt-base-colors-select: var(--app-selected-color);
+  --dhx-gantt-base-colors-text-base: var(--el-text-color-primary);
+  --dhx-gantt-base-colors-text-light: var(--el-text-color-secondary);
+  --dhx-gantt-container-background: var(--app-surface-color);
+  --dhx-gantt-container-color: var(--el-text-color-primary);
+  --dhx-gantt-font-family: inherit;
+  --dhx-gantt-offtime-background: var(--el-fill-color-lighter);
+  --dhx-gantt-popup-background: var(--el-bg-color-overlay);
+  --dhx-gantt-popup-color: var(--el-text-color-primary);
+  --dhx-gantt-lightbox-background: var(--el-bg-color-overlay);
+  --dhx-gantt-lightbox-color: var(--el-text-color-primary);
+  --dhx-gantt-lightbox-title-background: var(--el-bg-color-overlay);
+  --dhx-gantt-lightbox-title-color: var(--el-text-color-primary);
+  --dhx-gantt-tooltip-background: var(--el-bg-color-overlay);
+  --dhx-gantt-tooltip-color: var(--el-text-color-primary);
+  --dhx-gantt-task-background: var(--app-chart-1);
+  --dhx-gantt-project-background: var(--app-chart-4);
+}
+
 /* 今天标记线 */
 .gantt_marker.today {
-  background-color: #f44;
+  background-color: var(--app-danger-solid);
   opacity: 0.4;
 }
 
 .gantt_marker.today .gantt_marker_content {
   font-size: 12px;
-  color: #f44;
+  color: var(--el-color-danger);
 }
 
 /* 工单（project）行样式 */
 .gantt-project-bar .gantt_task_progress {
-  background: #7b68ee;
+  background: var(--app-chart-4);
 }
 
 /* 甘特条圆角 */
@@ -251,19 +282,19 @@ defineExpose({ loadData })
 
 /* 周末背景色 */
 .weekend {
-  background: #f0f0f0 !important;
+  background: var(--el-fill-color) !important;
 }
 
 /* 行悬浮高亮 */
 .gantt_grid_data .gantt_row:hover,
 .gantt_grid_data .gantt_row.odd:hover {
-  background-color: #f3f1fe !important;
+  background-color: var(--el-fill-color-light) !important;
 }
 
 /* 选中行高亮 */
 .gantt_grid_data .gantt_row.gantt_selected,
 .gantt_grid_data .gantt_row.odd.gantt_selected,
 .gantt_task_row.gantt_selected {
-  background-color: #f3f1fe !important;
+  background-color: var(--el-fill-color-light) !important;
 }
 </style>

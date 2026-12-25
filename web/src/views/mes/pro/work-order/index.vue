@@ -141,8 +141,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【生产】生产工单" url="https://doc.iocoder.cn/mes/pro/work-order/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

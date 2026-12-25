@@ -10,8 +10,6 @@ const src = ref(import.meta.env.VITE_BASE_URL + '/jmreport/list?token=' + getRef
 </script>
 
 <template>
-  <DocAlert title="积木报表" url="https://doc.iocoder.cn/report/jimu/" />
-
   <ContentWrap :bodyStyle="{ padding: '0px' }" class="!mb-0">
     <IFrame :src="src" />
   </ContentWrap>

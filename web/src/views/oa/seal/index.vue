@@ -91,10 +91,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【行政】办公用品、用印管理"
-    url="https://doc.iocoder.cn/oa/administration/supply-seal/"
-  />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm
@@ -219,7 +215,7 @@ onMounted(handleRefresh)
     <ElTable v-loading="loading" :data="list">
       <ElTableColumn label="所属部门" prop="deptName" min-width="150" />
       <ElTableColumn label="印章编号" prop="no" min-width="180" />
-      <ElTableColumn label="印章名称" min-width="160">
+      <ElTableColumn label="印章名称" min-width="210">
         <template #default="{ row }">
           <ElButton link type="primary" @click="handleDetail(row.id)">{{ row.name }}</ElButton>
         </template>

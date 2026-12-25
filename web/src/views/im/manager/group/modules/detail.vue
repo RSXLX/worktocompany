@@ -43,9 +43,7 @@ defineExpose({ open })
       <ElDescriptionsItem label="群编号">{{ detailData.id }}</ElDescriptionsItem>
       <ElDescriptionsItem label="群名称">{{ detailData.name }}</ElDescriptionsItem>
       <ElDescriptionsItem label="头像">
-        <ElAvatar :src="detailData.avatar" :size="36">
-          {{ detailData.name?.charAt(0) ?? '?' }}
-        </ElAvatar>
+        <UserAvatar :name="detailData.name ?? '?'" :size="36" :src="detailData.avatar" />
       </ElDescriptionsItem>
       <ElDescriptionsItem label="群主">
         {{ detailData.ownerNickname }} ({{ detailData.ownerUserId }})
@@ -78,9 +76,7 @@ defineExpose({ open })
     <ElTable v-loading="loading" :data="filteredMembers" border>
       <ElTableColumn label="头像" width="80" align="center">
         <template #default="{ row }">
-          <ElAvatar :src="row.avatar" :size="40">
-            {{ row.nickname?.charAt(0) ?? '?' }}
-          </ElAvatar>
+          <UserAvatar :name="row.nickname ?? '?'" :size="40" :src="row.avatar" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="用户编号" prop="userId" width="100" align="center" />

@@ -332,8 +332,8 @@ defineExpose({ open })
       />
     </ContentWrap>
     <template #footer v-if="multiple">
-      <ElButton type="primary" @click="handleEmitChange">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" @click="handleEmitChange">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

@@ -36,15 +36,15 @@ function getUserTypeColor(type: number) {
   const dict = getDictObj(DICT_TYPE.USER_TYPE, type)
   switch (dict?.colorType) {
     case 'success':
-      return '#67C23A'
+      return 'var(--app-tone-3)'
     case 'info':
-      return '#909399'
+      return 'var(--app-tone-5)'
     case 'warning':
-      return '#E6A23C'
+      return 'var(--app-tone-2)'
     case 'danger':
-      return '#F56C6C'
+      return 'var(--app-tone-6)'
   }
-  return '#409EFF'
+  return 'var(--app-tone-1)'
 }
 
 /** 加载售后详情 */
@@ -321,7 +321,7 @@ onMounted(getDetail)
       width: 3px;
       height: 20px;
       margin-right: 10px;
-      background-color: #409eff;
+      background-color: var(--app-blue-color);
       content: '';
     }
   }

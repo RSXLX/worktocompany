@@ -234,7 +234,7 @@ defineExpose({ open })
       </ElTable>
     </template>
     <template #footer>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
       <ElButton
         type="primary"
         :loading="importing"

@@ -138,11 +138,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert
-    title="【财务】采购付款、销售收款"
-    url="https://doc.iocoder.cn/sale/finance-payment-receipt/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

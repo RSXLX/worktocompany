@@ -57,7 +57,7 @@ function handleContextMenu(event: MouseEvent) {
   -->
   <div
     class="relative flex items-center gap-2.5 px-4 py-3 cursor-pointer transition-colors hover:bg-[var(--el-fill-color)]"
-    :class="{ '!bg-[#d9ecff] dark:!bg-[var(--el-color-primary-light-8)]': active }"
+    :class="{ '!bg-[var(--app-blue-tint)] dark:!bg-[var(--el-color-primary-light-8)]': active }"
     @click="$emit('click', friend)"
     @contextmenu.prevent="handleContextMenu"
   >

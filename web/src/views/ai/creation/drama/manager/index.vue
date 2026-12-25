@@ -9,8 +9,6 @@ const activeTab = ref('project')
 </script>
 
 <template>
-  <DocAlert title="AI 短剧制作" url="https://doc.iocoder.cn/ai/drama/" />
-
   <ContentWrap>
     <ElTabs v-model="activeTab">
       <ElTabPane label="项目管理" name="project" />

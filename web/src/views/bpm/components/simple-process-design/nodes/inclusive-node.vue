@@ -136,7 +136,13 @@ function recursiveFindParentNode(
       >
         <span class="iconfont icon-inclusive icon-size inclusive"></span>
       </div>
-      <ElButton v-else class="branch-node-add" color="#345da2" @click="addCondition" plain>
+      <ElButton
+        v-else
+        class="branch-node-add"
+        color="var(--app-blue-color)"
+        @click="addCondition"
+        plain
+      >
         添加条件
       </ElButton>
       <div
@@ -187,7 +193,7 @@ function recursiveFindParentNode(
               >
                 <div class="toolbar-icon">
                   <Icon
-                    color="#0089ff"
+                    color="var(--app-blue-color)"
                     icon="ep:circle-close-filled"
                     :size="18"
                     @click="deleteCondition(index)"

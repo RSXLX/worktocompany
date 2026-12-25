@@ -18,7 +18,7 @@ defineExpose({ open })
   <Dialog title="钱包余额明细" v-model="dialogVisible" width="800">
     <WalletTransactionList :wallet-id="walletId" />
     <template #footer>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

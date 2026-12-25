@@ -162,7 +162,7 @@ defineExpose({ open, printHtml, previewHtml })
     </ElForm>
     <template #footer>
       <ElButton type="primary" @click="submitForm">保存并打印</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
   <!-- 系统打印使用的隐藏 iframe -->

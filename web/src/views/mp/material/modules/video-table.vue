@@ -45,16 +45,14 @@ function handleDownload(url: string) {
     </ElTableColumn>
     <ElTableColumn label="操作" align="center" fixed="right">
       <template #default="scope">
-        <ElButton type="primary" link @click="handleDownload(scope.row.url)">
-          <Icon icon="ep:download" />下载
-        </ElButton>
+        <ElButton type="primary" link @click="handleDownload(scope.row.url)"> 下载 </ElButton>
         <ElButton
           type="primary"
           link
           @click="emit('delete', scope.row.id)"
           v-hasPermi="['mp:material:delete']"
         >
-          <Icon icon="ep:delete" />删除
+          删除
         </ElButton>
       </template>
     </ElTableColumn>

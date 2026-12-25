@@ -141,7 +141,7 @@ defineExpose({ open })
       </ElTableColumn>
     </ElTable>
     <template #footer>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
 
     <!-- 新增、修改共享权限 -->

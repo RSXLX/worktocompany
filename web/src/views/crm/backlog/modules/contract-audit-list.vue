@@ -105,14 +105,14 @@ onMounted(handleRefresh)
   <ContentWrap>
     <ElTable v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <ElTableColumn align="center" fixed="left" label="合同编号" prop="no" width="180" />
-      <ElTableColumn align="center" fixed="left" label="合同名称" prop="name" width="160">
+      <ElTableColumn align="center" fixed="left" label="合同名称" prop="name" width="260">
         <template #default="scope">
           <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}
           </ElLink>
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" label="客户名称" prop="customerName" width="120">
+      <ElTableColumn align="center" label="客户名称" prop="customerName" width="220">
         <template #default="scope">
           <ElLink
             underline="never"
@@ -123,7 +123,7 @@ onMounted(handleRefresh)
           </ElLink>
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" label="商机名称" prop="businessName" width="130">
+      <ElTableColumn align="center" label="商机名称" prop="businessName" width="240">
         <template #default="scope">
           <ElLink
             underline="never"
@@ -174,7 +174,13 @@ onMounted(handleRefresh)
         </template>
       </ElTableColumn>
       <ElTableColumn align="center" label="公司签约人" prop="signUserName" width="130" />
-      <ElTableColumn align="center" label="备注" prop="remark" width="200" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         align="center"
         label="已回款金额（元）"

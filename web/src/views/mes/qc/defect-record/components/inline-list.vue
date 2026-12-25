@@ -194,7 +194,7 @@ defineExpose({ open })
             <span v-else>{{ scope.row.quantity }}</span>
           </template>
         </ElTableColumn>
-        <ElTableColumn label="备注" align="center" min-width="150">
+        <ElTableColumn label="备注" align="center" min-width="160" show-overflow-tooltip>
           <template #default="scope">
             <ElInput v-if="scope.row.editing" v-model="scope.row.remark" placeholder="请输入备注" />
             <span v-else>{{ scope.row.remark }}</span>

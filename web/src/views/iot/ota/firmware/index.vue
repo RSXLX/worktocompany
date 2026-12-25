@@ -159,7 +159,7 @@ onMounted(() => {
       <ElTableColumn label="固件名称" align="center" prop="name" />
       <ElTableColumn label="固件版本" align="center" prop="description" />
       <ElTableColumn label="版本号" align="center" prop="version" />
-      <ElTableColumn label="所属产品" align="center" prop="productId">
+      <ElTableColumn label="所属产品" align="center" prop="productId" min-width="170">
         <template #default="scope">
           <ElLink
             @click="openProductDetail(scope.row.productId)"

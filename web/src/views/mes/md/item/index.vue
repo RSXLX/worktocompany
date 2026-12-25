@@ -131,8 +131,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【基础】物料产品、分类、计量单位" url="https://doc.iocoder.cn/mes/md/product/" />
-
   <ElRow :gutter="20">
     <!-- 左侧分类树 -->
     <ElCol :span="4" :xs="24">
@@ -218,7 +216,7 @@ onMounted(handleRefresh)
       <!-- 列表 -->
       <ContentWrap>
         <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-          <ElTableColumn label="物料编码" align="center" prop="code">
+          <ElTableColumn label="物料编码" align="center" prop="code" min-width="130">
             <template #default="scope">
               <ElLink type="primary" @click="handleForm('detail', scope.row.id)">
                 {{ scope.row.code }}

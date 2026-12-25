@@ -122,8 +122,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【仓库】库存盘点" url="https://doc.iocoder.cn/mes/wm/stocktaking/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

@@ -165,8 +165,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="【PMS】知识库管理" url="https://doc.iocoder.cn/pms/kb/library/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm ref="queryFormRef" :inline="true" :model="queryParams" class="-mb-15px">

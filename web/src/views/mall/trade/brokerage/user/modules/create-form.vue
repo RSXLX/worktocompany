@@ -125,7 +125,7 @@ defineExpose({ open })
           <!-- 展示分销员的信息 -->
           <ElDescriptions v-if="userInfo.user" :column="1" border>
             <ElDescriptionsItem label="头像">
-              <ElAvatar :src="userInfo.user?.avatar" />
+              <UserAvatar :name="userInfo.user?.nickname" :size="36" :src="userInfo.user?.avatar" />
             </ElDescriptionsItem>
             <ElDescriptionsItem label="昵称">{{ userInfo.user?.nickname }}</ElDescriptionsItem>
           </ElDescriptions>
@@ -148,7 +148,11 @@ defineExpose({ open })
           <!-- 展示上级推广人的信息 -->
           <ElDescriptions v-if="userInfo.bindUser" :column="1" border>
             <ElDescriptionsItem label="头像">
-              <ElAvatar :src="userInfo.bindUser?.avatar" />
+              <UserAvatar
+                :name="userInfo.bindUser?.nickname"
+                :size="36"
+                :src="userInfo.bindUser?.avatar"
+              />
             </ElDescriptionsItem>
             <ElDescriptionsItem label="昵称">
               {{ userInfo.bindUser?.nickname }}
@@ -165,8 +169,8 @@ defineExpose({ open })
       </ElRow>
     </ElForm>
     <template #footer>
-      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

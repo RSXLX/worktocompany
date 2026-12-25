@@ -296,8 +296,6 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <DocAlert title="SSE 实时推送" url="https://doc.iocoder.cn/sse/" />
-
   <!-- 状态栏 -->
   <ElCard shadow="never" class="mb-12px">
     <div class="grid grid-cols-5 gap-16px">

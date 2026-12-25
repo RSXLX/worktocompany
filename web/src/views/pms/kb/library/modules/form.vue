@@ -383,9 +383,9 @@ defineExpose({ open })
             <ElButton v-if="!formData.id" :disabled="formLoading" @click="handleTemplateBack">
               上一步
             </ElButton>
-            <ElButton :disabled="formLoading" type="primary" @click="submitForm"> 确 定 </ElButton>
+            <ElButton :disabled="formLoading" type="primary" @click="submitForm"> 确定 </ElButton>
           </template>
-          <ElButton @click="dialogVisible = false">取 消</ElButton>
+          <ElButton @click="dialogVisible = false">取消</ElButton>
         </div>
       </div>
     </template>

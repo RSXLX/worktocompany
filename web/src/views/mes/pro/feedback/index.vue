@@ -105,8 +105,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【生产】生产报工" url="https://doc.iocoder.cn/mes/pro/feedback/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

@@ -458,7 +458,7 @@ onMounted(setDefaultSelectedComponent)
       />
       <div class="flex flex-col">
         <ElText>手机扫码预览</ElText>
-        <Qrcode :text="previewUrl" logo="/logo.gif" />
+        <Qrcode :text="previewUrl" logo="/logo.svg" />
       </div>
     </div>
   </Dialog>
@@ -506,10 +506,7 @@ $toolbar-height: 42px;
 
   /* 中心操作区 */
   .editor-container {
-    height: calc(
-      100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) -
-        $toolbar-height
-    );
+    height: calc(var(--app-main-height) - $toolbar-height);
 
     /* 右侧属性面板 */
     .editor-right {

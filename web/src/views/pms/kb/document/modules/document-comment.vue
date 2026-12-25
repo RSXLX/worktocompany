@@ -156,9 +156,7 @@ watch(
       :key="comment.id"
       class="flex gap-12px border-b border-[var(--el-border-color-lighter)] py-16px text-14px leading-[1.6]"
     >
-      <ElAvatar :size="32" class="knowledge-comment-avatar shrink-0">
-        {{ comment.userName?.slice(0, 1) }}
-      </ElAvatar>
+      <UserAvatar class="knowledge-comment-avatar shrink-0" :name="comment.userName" :size="32" />
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-10px">
           <span class="font-500">{{ comment.userName }}</span>
@@ -185,9 +183,7 @@ watch(
           :key="reply.id"
           class="mt-12px flex gap-10px rounded-4px bg-[var(--el-fill-color-light)] px-16px py-12px"
         >
-          <ElAvatar :size="28" class="knowledge-comment-avatar shrink-0">
-            {{ reply.userName?.slice(0, 1) }}
-          </ElAvatar>
+          <UserAvatar class="knowledge-comment-avatar shrink-0" :name="reply.userName" :size="28" />
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-10px">
               <span class="font-500">{{ reply.userName }}</span>

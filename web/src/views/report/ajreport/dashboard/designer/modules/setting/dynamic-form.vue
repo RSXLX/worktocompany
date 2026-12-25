@@ -376,8 +376,8 @@ setDefaultValue()
               />
               <template #footer>
                 <span class="dialog-footer">
-                  <ElButton @click="dialogVisibleStaticData = false">取 消</ElButton>
-                  <ElButton type="primary" @click="saveStaticData">确 定</ElButton>
+                  <ElButton @click="dialogVisibleStaticData = false">取消</ElButton>
+                  <ElButton type="primary" @click="saveStaticData">确定</ElButton>
                 </span>
               </template>
             </ElDialog>
@@ -397,8 +397,8 @@ setDefaultValue()
               />
               <template #footer>
                 <span class="dialog-footer">
-                  <ElButton @click="methodsVisible = false">取 消</ElButton>
-                  <ElButton type="primary" @click="saveData">确 定</ElButton>
+                  <ElButton @click="methodsVisible = false">取消</ElButton>
+                  <ElButton type="primary" @click="saveData">确定</ElButton>
                 </span>
               </template>
             </ElDialog>

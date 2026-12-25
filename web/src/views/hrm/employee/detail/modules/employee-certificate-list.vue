@@ -87,7 +87,7 @@ onMounted(handleRefresh)
       width="120"
       :formatter="dateColumnFormatter"
     />
-    <ElTableColumn label="备注" prop="remark" min-width="160" />
+    <ElTableColumn label="备注" prop="remark" min-width="160" show-overflow-tooltip />
     <ElTableColumn label="操作" fixed="right" width="120">
       <template #default="{ row }">
         <ElButton v-hasPermi="['hrm:employee:update']" link type="primary" @click="handleForm(row)">

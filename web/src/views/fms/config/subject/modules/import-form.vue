@@ -134,12 +134,12 @@ defineExpose({ open })
 
     <template #footer>
       <template v-if="!importResult">
-        <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
+        <ElButton :disabled="formLoading" type="primary" @click="submitForm">确定</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
       </template>
       <template v-else>
         <ElButton @click="resetForm">继续导入</ElButton>
-        <ElButton type="primary" @click="dialogVisible = false">完 成</ElButton>
+        <ElButton type="primary" @click="dialogVisible = false">完成</ElButton>
       </template>
     </template>
   </Dialog>

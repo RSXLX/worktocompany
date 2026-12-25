@@ -43,11 +43,9 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="MES 手册（功能开启）" url="https://doc.iocoder.cn/mes/build/" />
-
   <div>
     <!-- Row 1: 核心 KPI 汇总卡片 -->
-    <HomeKpiCards :summary="summary" @navigate="handleNavigate" />
+    <HomeKpiCards :summary="summary" />
 
     <!-- Row 2: 生产趋势 + 待办异常 -->
     <ElRow :gutter="16" class="mb-16px">

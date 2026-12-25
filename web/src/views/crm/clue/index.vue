@@ -117,9 +117,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【线索】线索管理" url="https://doc.iocoder.cn/crm/clue/" />
-  <DocAlert title="【通用】数据权限" url="https://doc.iocoder.cn/crm/permission/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -245,7 +242,7 @@ onMounted(handleRefresh)
       <ElTabPane label="下属负责的" name="3" />
     </ElTabs>
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <ElTableColumn label="线索名称" align="center" prop="name" fixed="left" width="160">
+      <ElTableColumn label="线索名称" align="center" prop="name" fixed="left" width="200">
         <template #default="scope">
           <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -266,7 +263,7 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" label="客户级别" prop="level" width="135">
+      <ElTableColumn align="center" label="客户级别" prop="level" width="150">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
@@ -278,7 +275,13 @@ onMounted(handleRefresh)
         prop="contactNextTime"
         width="180px"
       />
-      <ElTableColumn align="center" label="备注" prop="remark" width="200" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="最后跟进时间"
         align="center"

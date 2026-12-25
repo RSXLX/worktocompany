@@ -29,7 +29,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <ContentWrap v-if="visible" class="min-h-[calc(100vh-130px)]">
+  <ContentWrap v-if="visible" class="min-h-[var(--app-page-height)]">
     <!-- 未绑定员工档案提示 -->
     <ElResult icon="warning" title="当前账号尚未开通员工端" :sub-title="description">
       <template #extra>

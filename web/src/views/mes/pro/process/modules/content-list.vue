@@ -144,7 +144,13 @@ watch(
       <ElTableColumn label="辅助设备" align="center" prop="device" width="150" />
       <ElTableColumn label="辅助材料" align="center" prop="material" width="150" />
       <ElTableColumn label="材料文档" align="center" prop="docUrl" width="150" />
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="120" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="操作" align="center" width="130" fixed="right">
         <template #default="scope">
           <ElButton link type="primary" @click="handleForm(scope.row)">编辑</ElButton>
@@ -193,8 +199,8 @@ watch(
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
-        <ElButton type="primary" @click="submitForm" :loading="formLoading">确 定</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
+        <ElButton type="primary" @click="submitForm" :loading="formLoading">确定</ElButton>
       </template>
     </Dialog>
   </div>

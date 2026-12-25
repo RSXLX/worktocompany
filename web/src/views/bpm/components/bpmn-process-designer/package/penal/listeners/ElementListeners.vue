@@ -130,8 +130,8 @@ async function removeListenerField(index) {
   // debugger
   try {
     await ElMessageBox.confirm('确认移除该字段吗？', '提示', {
-      confirmButtonText: '确 认',
-      cancelButtonText: '取 消'
+      confirmButtonText: '确认',
+      cancelButtonText: '取消'
     })
   } catch {
     return
@@ -144,8 +144,8 @@ async function removeListenerField(index) {
 async function removeListener(index) {
   try {
     await ElMessageBox.confirm('确认移除该监听器吗？', '提示', {
-      confirmButtonText: '确 认',
-      cancelButtonText: '取 消'
+      confirmButtonText: '确认',
+      cancelButtonText: '取消'
     })
   } catch {
     return
@@ -260,7 +260,12 @@ watch(
             编辑
           </ElButton>
           <ElDivider direction="vertical" />
-          <ElButton size="small" link style="color: #ff4d4f" @click="removeListener(scope.$index)">
+          <ElButton
+            size="small"
+            link
+            style="color: var(--el-color-danger)"
+            @click="removeListener(scope.$index)"
+          >
             移除
           </ElButton>
         </template>
@@ -411,7 +416,7 @@ watch(
             <ElButton
               size="small"
               link
-              style="color: #ff4d4f"
+              style="color: var(--el-color-danger)"
               @click="removeListenerField(scope.$index)"
             >
               移除
@@ -421,8 +426,8 @@ watch(
       </ElTable>
 
       <div class="element-drawer__button">
-        <ElButton @click="listenerFormModelVisible = false">取 消</ElButton>
-        <ElButton type="primary" @click="saveListenerConfig">保 存</ElButton>
+        <ElButton @click="listenerFormModelVisible = false">取消</ElButton>
+        <ElButton type="primary" @click="saveListenerConfig">保存</ElButton>
       </div>
     </ElDrawer>
 
@@ -481,8 +486,8 @@ watch(
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton size="small" @click="listenerFieldFormModelVisible = false">取 消</ElButton>
-        <ElButton size="small" type="primary" @click="saveListenerFiled">确 定</ElButton>
+        <ElButton size="small" @click="listenerFieldFormModelVisible = false">取消</ElButton>
+        <ElButton size="small" type="primary" @click="saveListenerFiled">确定</ElButton>
       </template>
     </ElDialog>
   </div>

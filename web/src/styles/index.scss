@@ -1,6 +1,9 @@
 @use './var.css';
 @use './FormCreate/index.scss';
 @use 'element-plus/theme-chalk/dark/css-vars.css';
+@use './base.scss';
+@use './element.scss';
+@use './page.scss';
 
 // 解决抽屉弹出时，body宽度变化的问题
 .el-popup-parent--hidden {
@@ -14,8 +17,6 @@
   }
 
   & .peg {
-    box-shadow:
-      0 0 10px var(--el-color-primary),
-      0 0 5px var(--el-color-primary) !important;
+    box-shadow: none !important;
   }
 }

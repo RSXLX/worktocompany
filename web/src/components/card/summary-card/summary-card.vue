@@ -1,13 +1,11 @@
-<!-- 统计卡片 -->
+<!-- 统计卡片：名称、数值、涨跌；一行多个指标优先用 StatGroup -->
 <script lang="ts" setup>
 import type { SummaryCardProps } from './types'
-
-import { toNumber } from 'lodash-es'
 
 defineOptions({ name: 'SummaryCard' })
 
 // percent 不设默认值，未传时不显示涨跌
-withDefaults(defineProps<SummaryCardProps>(), {
+const props = withDefaults(defineProps<SummaryCardProps>(), {
   title: '',
   tooltip: '',
   icon: '',
@@ -17,38 +15,42 @@ withDefaults(defineProps<SummaryCardProps>(), {
   value: 0,
   decimals: 0
 })
+
+const delta = computed(() => (props.percent === undefined ? undefined : Number(props.percent)))
 </script>
 
 <template>
-  <div class="flex flex-row items-center gap-3 rounded bg-[var(--el-bg-color-overlay)] p-4">
-    <div
-      class="h-12 w-12 flex flex-shrink-0 items-center justify-center rounded-1"
-      :class="`${iconColor} ${iconBgColor}`"
-    >
-      <Icon :icon="icon" class="!text-6" />
-    </div>
-    <div class="flex flex-col gap-1">
-      <div class="flex items-center gap-1 text-gray-500">
-        <span class="text-3.5">{{ title }}</span>
-        <ElTooltip :content="tooltip" placement="top-start" v-if="tooltip">
-          <Icon icon="ep:warning" class="item-center flex !text-3" />
-        </ElTooltip>
-      </div>
-      <div class="flex flex-row items-baseline gap-2">
-        <div class="text-7">
-          <CountTo :prefix="prefix" :end-val="value" :decimals="decimals" />
-        </div>
-        <span
-          v-if="percent != undefined"
-          :class="toNumber(percent) > 0 ? 'text-red-500' : 'text-green-500'"
-        >
-          <span class="text-sm">{{ Math.abs(toNumber(percent)) }}%</span>
-          <Icon
-            :icon="toNumber(percent) > 0 ? 'ep:caret-top' : 'ep:caret-bottom'"
-            class="ml-0.5 !text-3"
-          />
-        </span>
-      </div>
-    </div>
+  <div class="summary-card">
+    <StatItem
+      :decimals="decimals"
+      :delta="delta"
+      :label="title"
+      :prefix="prefix"
+      :tooltip="tooltip"
+      :value="value"
+      class="flex-1"
+    />
+    <span v-if="icon" :class="[iconColor, iconBgColor]" class="summary-card__icon">
+      <Icon :icon="icon" :size="17" />
+    </span>
   </div>
 </template>
+
+<style lang="scss" scoped>
+.summary-card {
+  display: flex;
+  background: var(--app-surface-color);
+  border: 1px solid var(--el-border-color-light);
+  border-radius: var(--app-radius-lg);
+
+  &__icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    margin: 16px 16px 0 0;
+    border-radius: 9px;
+    place-items: center;
+    flex: none;
+  }
+}
+</style>

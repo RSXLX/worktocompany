@@ -48,8 +48,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="地区 & IP" url="https://doc.iocoder.cn/area-and-ip/" />
-
   <!-- 操作栏 -->
   <ContentWrap>
     <ElButton type="primary" plain @click="handleIpQuery">

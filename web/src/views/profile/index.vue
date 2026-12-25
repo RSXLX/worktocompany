@@ -17,56 +17,42 @@ async function handleBasicInfoSuccess() {
 </script>
 
 <template>
-  <!-- TODO @芋艿：可优化，对标 vben 版本 -->
-  <div class="flex">
-    <ElCard class="user w-1/3" shadow="hover">
-      <template #header>
-        <div class="card-header">
-          <span>{{ t('profile.user.title') }}</span>
-        </div>
-      </template>
+  <div class="profile-page">
+    <ElCard shadow="never">
       <ProfileUser ref="profileUserRef" />
     </ElCard>
-    <ElCard class="user ml-3 w-2/3" shadow="hover">
-      <div>
-        <ElTabs v-model="activeName" class="profile-tabs" style="height: 400px" tab-position="top">
-          <ElTabPane :label="t('profile.info.basicInfo')" name="basicInfo">
-            <BasicInfo @success="handleBasicInfoSuccess" />
-          </ElTabPane>
-          <ElTabPane :label="t('profile.info.resetPwd')" name="resetPwd">
-            <ResetPwd />
-          </ElTabPane>
-          <ElTabPane :label="t('profile.info.userSocial')" name="userSocial">
-            <UserSocial v-model:activeName="activeName" />
-          </ElTabPane>
-        </ElTabs>
-      </div>
+    <ElCard shadow="never">
+      <ElTabs v-model="activeName">
+        <ElTabPane :label="t('profile.info.basicInfo')" name="basicInfo">
+          <BasicInfo class="profile-form" @success="handleBasicInfoSuccess" />
+        </ElTabPane>
+        <ElTabPane :label="t('profile.info.resetPwd')" name="resetPwd">
+          <ResetPwd class="profile-form" />
+        </ElTabPane>
+        <ElTabPane :label="t('profile.info.userSocial')" name="userSocial">
+          <UserSocial v-model:activeName="activeName" />
+        </ElTabPane>
+      </ElTabs>
     </ElCard>
   </div>
 </template>
-<style scoped>
-.user {
-  max-height: 960px;
-  padding: 15px 20px 20px;
+
+<style lang="scss" scoped>
+.profile-page {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
 }
 
-.card-header {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.profile-form {
+  max-width: 520px;
+  padding-top: 12px;
 }
 
-:deep(.el-card .el-card__header, .el-card .el-card__body) {
-  padding: 15px !important;
-}
-
-.profile-tabs > .el-tabs__content {
-  padding: 32px;
-  font-weight: 600;
-  color: #6b778c;
-}
-
-.el-tabs--left .el-tabs__content {
-  height: 100%;
+@media (width <= 900px) {
+  .profile-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

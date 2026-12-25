@@ -62,8 +62,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="站内信配置" url="https://doc.iocoder.cn/notify/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -149,7 +147,13 @@ onMounted(handleQuery)
         </template>
       </ElTableColumn>
       <ElTableColumn label="用户编号" align="center" prop="userId" width="80" />
-      <ElTableColumn label="模板编码" align="center" prop="templateCode" width="80" />
+      <ElTableColumn
+        label="模板编码"
+        align="center"
+        prop="templateCode"
+        width="180"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="发送人名称" align="center" prop="templateNickname" width="180" />
       <ElTableColumn
         label="模版内容"

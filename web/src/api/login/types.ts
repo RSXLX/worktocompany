@@ -29,6 +29,7 @@ export type UserVO = {
 
 export type AuthRegisterReqVO = {
   username: string
+  nickname: string
   password: string
   captchaVerification: string
 }

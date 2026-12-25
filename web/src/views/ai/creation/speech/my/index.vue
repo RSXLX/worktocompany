@@ -143,10 +143,7 @@ onDeactivated(stopPolling)
 
 <template>
   <!-- 高度占满可视区域（与 AI 图片生成、OCR 文字识别一致）：左侧表单内部滚动，「生成语音」按钮固定在底部 -->
-  <div
-    class="h-[calc(100vh-var(--top-tool-height)-var(--tags-view-height)-var(--app-content-padding)-var(--app-content-padding))] flex flex-col overflow-hidden"
-  >
-    <DocAlert title="AI 语音生成" url="https://doc.iocoder.cn/ai/speech/" />
+  <div class="h-[var(--app-page-height)] flex flex-col overflow-hidden">
     <div class="min-h-0 flex flex-1 gap-16px">
       <!-- 左：合成面板 -->
       <div class="h-full w-380px flex-shrink-0">

@@ -133,13 +133,13 @@ defineExpose({
   width: 280px;
   padding: 10px;
   margin: 0 auto 10px;
-  border: 1px solid #eaeaea;
+  border: 1px solid var(--el-border-color-light);
 }
 
 .select-item2 {
   padding: 10px;
   margin: 0 auto 10px;
-  border: 1px solid #eaeaea;
+  border: 1px solid var(--el-border-color-light);
 }
 
 .ope-row {
@@ -189,9 +189,9 @@ defineExpose({
   height: 100px !important;
   font-size: 28px;
   line-height: 100px !important;
-  color: #8c939d;
+  color: var(--el-text-color-placeholder);
   text-align: center;
-  border: 1px solid #d9d9d9;
+  border: 1px solid var(--el-border-color);
 }
 
 .material-img {

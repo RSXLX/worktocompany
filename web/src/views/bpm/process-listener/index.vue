@@ -79,8 +79,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="执行监听器、任务监听器" url="https://doc.iocoder.cn/bpm/listener/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

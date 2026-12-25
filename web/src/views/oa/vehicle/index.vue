@@ -83,10 +83,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【行政】会议室、车辆管理"
-    url="https://doc.iocoder.cn/oa/administration/meeting-vehicle/"
-  />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

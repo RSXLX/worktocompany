@@ -38,7 +38,7 @@ const showPreview = computed(() => displayUrl.value && isHttpUrl(displayUrl.valu
     <!-- iframe 预览 -->
     <div
       v-if="showPreview"
-      class="overflow-hidden border border-[#dcdfe6] rounded-4px border-solid"
+      class="overflow-hidden border border-[var(--el-border-color)] rounded-4px border-solid"
     >
       <iframe
         :src="displayUrl"
@@ -55,7 +55,7 @@ const showPreview = computed(() => displayUrl.value && isHttpUrl(displayUrl.valu
     <!-- 无 URL 或无效 URL 提示 -->
     <div
       v-else
-      class="min-h-200px flex items-center justify-center border border-[#dcdfe6] rounded-4px border-dashed bg-[#fafafa]"
+      class="min-h-200px flex items-center justify-center border border-[var(--el-border-color)] rounded-4px border-dashed bg-[var(--el-fill-color-light)]"
     >
       <ElEmpty description="请在右侧属性面板配置 URL 地址" />
     </div>

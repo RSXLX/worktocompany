@@ -166,9 +166,9 @@ defineExpose({ open })
     </ContentWrap>
     <template #footer>
       <ElButton type="primary" :disabled="loading || !selectedItem" @click="submitForm">
-        确 定
+        确定
       </ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

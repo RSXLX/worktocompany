@@ -1,6 +1,5 @@
+<!-- 第三方应用请求授权：选择允许的权限后，带授权结果回到该应用 -->
 <script lang="ts" setup>
-import type { RouteLocationNormalizedLoaded } from 'vue-router'
-
 import { authorize, getAuthorize } from '@/api/login/oauth2'
 
 import { LoginFormTitle } from '../components'
@@ -8,48 +7,31 @@ import { LoginStateEnum, useLoginState } from '../use-login'
 
 defineOptions({ name: 'SSOLogin' })
 
-const route = useRoute() // 路由
-const { currentRoute } = useRouter() // 路由
+const { t } = useI18n()
+const route = useRoute()
 const { getLoginState, setLoginState } = useLoginState()
+const visible = computed(() => getLoginState.value === LoginStateEnum.SSO)
 
-const client = ref({
-  // 客户端信息
-  name: '',
-  logo: ''
-})
-interface queryType {
-  responseType: string
-  clientId: string
-  redirectUri: string
-  state: string
-  scopes: string[]
-}
-const queryParams = reactive<queryType>({
-  // URL 上的 client_id、scope 等参数
+const client = ref({ name: '', logo: '' }) // 请求授权的应用
+const checkedScopes = ref<string[]>([]) // 用户勾选的权限
+const status = ref<'loading' | 'ready' | 'failed'>('loading') // 授权请求的校验结果
+const loading = ref(false)
+const queryParams = reactive({
   responseType: '',
   clientId: '',
   redirectUri: '',
   state: '',
-  scopes: [] // 优先从 query 参数获取；如果未传递，从后端获取
+  scopes: [] as string[] // 优先从 query 参数获取；如果未传递，从后端获取
 })
-const ssoVisible = computed(() => unref(getLoginState) === LoginStateEnum.SSO) // 是否展示 SSO 登录的表单
-interface formType {
-  scopes: string[]
-}
-const formData = reactive<formType>({
-  scopes: [] // 已选中的 scope 数组
-})
-const formLoading = ref(false) // 表单是否提交中
 
 /** 初始化授权信息 */
 async function init() {
-  // 防止在没有登录的情况下循环弹窗
+  // 没有授权参数，例如直接打开本页
   if (typeof route.query.client_id === 'undefined') {
+    status.value = 'failed'
     return
   }
-  // 解析参数
-  // 例如说【自动授权不通过】：client_id=default&redirect_uri=https%3A%2F%2Fwww.iocoder.cn&response_type=code&scope=user.read%20user.write
-  // 例如说【自动授权通过】：client_id=default&redirect_uri=https%3A%2F%2Fwww.iocoder.cn&response_type=code&scope=user.read
+  // 1. 解析参数。示例：client_id=default&redirect_uri=https%3A%2F%2Fexample.com&response_type=code&scope=user.read%20user.write
   queryParams.responseType = route.query.response_type as string
   queryParams.clientId = route.query.client_id as string
   queryParams.redirectUri = route.query.redirect_uri as string
@@ -58,103 +40,74 @@ async function init() {
     queryParams.scopes = (route.query.scope as string).split(' ')
   }
 
-  // 如果有 scope 参数，先执行一次自动授权，看看是否之前都授权过了。
+  // 2. 如果有 scope 参数，先执行一次自动授权，看看是否之前都授权过了
   if (queryParams.scopes.length > 0) {
-    const data = await doAuthorize(true, queryParams.scopes, [])
-    if (data) {
-      location.href = data
+    const url = await doAuthorize(true, queryParams.scopes, [])
+    if (url) {
+      location.href = url
       return
     }
   }
 
-  // 获取授权页的基本信息
+  // 3. 展示授权页：传了 scope 时只展示其中的，未传时展示该应用的全部
   const data = await getAuthorize(queryParams.clientId)
   client.value = data.client
-  // 解析 scope
-  let scopes
-  // 1.1 如果 params.scope 非空，则过滤下返回的 scopes
-  if (queryParams.scopes.length > 0) {
-    scopes = []
-    for (const scope of data.scopes) {
-      if (queryParams.scopes.indexOf(scope.key) >= 0) {
-        scopes.push(scope)
-      }
-    }
-    // 1.2 如果 params.scope 为空，则使用返回的 scopes 设置它
-  } else {
-    scopes = data.scopes
-    for (const scope of scopes) {
-      queryParams.scopes.push(scope.key)
-    }
+  const scopes = queryParams.scopes.length
+    ? data.scopes.filter((scope) => queryParams.scopes.includes(scope.key))
+    : data.scopes
+  if (!queryParams.scopes.length) {
+    queryParams.scopes = scopes.map((scope) => scope.key)
   }
-  // 生成已选中的 checkedScopes
-  for (const scope of scopes) {
-    if (scope.value) {
-      formData.scopes.push(scope.key)
-    }
-  }
+  checkedScopes.value = scopes.filter((scope) => scope.value).map((scope) => scope.key)
+  status.value = 'ready'
 }
 
-/** 处理授权的提交 */
-async function handleAuthorize(approved) {
-  // 计算 checkedScopes + uncheckedScopes
-  let checkedScopes
-  let uncheckedScopes
-  if (approved) {
-    // 同意授权，按照用户的选择
-    checkedScopes = formData.scopes
-    uncheckedScopes = queryParams.scopes.filter((item) => checkedScopes.indexOf(item) === -1)
-  } else {
-    // 拒绝，则都是取消
-    checkedScopes = []
-    uncheckedScopes = queryParams.scopes
-  }
-  // 提交授权的请求
-  formLoading.value = true
+/** 同意或拒绝授权；拒绝时所有权限都视为取消 */
+async function handleAuthorize(approved: boolean) {
+  const checked = approved ? checkedScopes.value : []
+  const unchecked = queryParams.scopes.filter((scope) => !checked.includes(scope))
+  loading.value = true
   try {
-    const data = await doAuthorize(false, checkedScopes, uncheckedScopes)
-    if (!data) {
-      return
+    const url = await doAuthorize(false, checked, unchecked)
+    if (url) {
+      location.href = url
     }
-    location.href = data
   } finally {
-    formLoading.value = false
+    loading.value = false
   }
 }
 
-/** 调用授权 API 接口 */
-function doAuthorize(autoApprove, checkedScopes, uncheckedScopes) {
+/** 调用授权接口，返回授权后的跳转地址 */
+function doAuthorize(autoApprove: boolean, checked: string[], unchecked: string[]) {
   return authorize(
     queryParams.responseType,
     queryParams.clientId,
     queryParams.redirectUri,
     queryParams.state,
     autoApprove,
-    checkedScopes,
-    uncheckedScopes
+    checked,
+    unchecked
   )
 }
 
-/** 格式化 scope 文本 */
-function formatScope(scope) {
-  // 格式化 scope 授权范围，方便用户理解。
-  // 这里仅仅是一个 demo，可以考虑录入到字典数据中，例如说字典类型 "system_oauth2_scope"，它的每个 scope 都是一条字典数据。
+/** 权限说明；没有说明的显示原始标识 */
+function formatScope(scope: string) {
   switch (scope) {
     case 'user.read':
-      return '访问你的个人信息'
+      return t('login.scopeRead')
     case 'user.write':
-      return '修改你的个人信息'
+      return t('login.scopeWrite')
     default:
       return scope
   }
 }
 
 watch(
-  () => currentRoute.value,
-  (route: RouteLocationNormalizedLoaded) => {
-    if (route.name === 'SSOLogin') {
+  () => route.name,
+  (name) => {
+    if (name === 'SSOLogin') {
       setLoginState(LoginStateEnum.SSO)
-      init()
+      init().catch(() => (status.value = 'failed'))
     }
   },
   { immediate: true }
@@ -162,42 +115,64 @@ watch(
 </script>
 
 <template>
-  <div v-show="ssoVisible" class="form-cont">
-    <!-- 应用名 -->
-    <LoginFormTitle class="w-full" />
-    <ElTabs class="form" style="float: none" value="uname">
-      <ElTabPane :label="client.name" name="uname" />
-    </ElTabs>
-    <div>
-      <ElForm :model="formData" class="login-form">
-        <!-- 授权范围的选择 -->
-        此第三方应用请求获得以下权限：
-        <ElFormItem prop="scopes">
-          <ElCheckboxGroup v-model="formData.scopes">
-            <ElCheckbox
-              v-for="scope in queryParams.scopes"
-              :key="scope"
-              :value="scope"
-              class="block mb-[-10px]"
-            >
-              {{ formatScope(scope) }}
-            </ElCheckbox>
-          </ElCheckboxGroup>
-        </ElFormItem>
-        <!-- 下方的登录按钮 -->
-        <ElFormItem class="w-full">
-          <ElButton
-            :loading="formLoading"
-            class="w-3/5"
-            type="primary"
-            @click.prevent="handleAuthorize(true)"
-          >
-            <span v-if="!formLoading">同意授权</span>
-            <span v-else>授 权 中...</span>
-          </ElButton>
-          <ElButton class="w-3/10" @click.prevent="handleAuthorize(false)">拒绝</ElButton>
-        </ElFormItem>
-      </ElForm>
-    </div>
-  </div>
+  <section v-show="visible" class="login-form">
+    <template v-if="status === 'failed'">
+      <LoginFormTitle
+        :back="false"
+        :description="t('login.ssoInvalidDesc')"
+        :title="t('login.ssoInvalid')"
+      />
+      <RouterLink to="/">
+        <ElButton class="login-submit" size="large">{{ t('login.ssoHome') }}</ElButton>
+      </RouterLink>
+    </template>
+    <ElSkeleton v-else-if="status === 'loading'" :rows="4" animated />
+    <template v-else>
+      <LoginFormTitle
+        :back="false"
+        :description="t('login.ssoDesc', { name: client.name })"
+        :title="t('login.ssoTitle')"
+      />
+      <div class="sso-login__scopes">
+        <ElCheckboxGroup v-model="checkedScopes">
+          <ElCheckbox v-for="scope in queryParams.scopes" :key="scope" :value="scope">
+            {{ formatScope(scope) }}
+          </ElCheckbox>
+        </ElCheckboxGroup>
+      </div>
+      <ElButton
+        :loading="loading"
+        class="login-submit"
+        size="large"
+        type="primary"
+        @click="handleAuthorize(true)"
+      >
+        {{ t('login.ssoApprove') }}
+      </ElButton>
+      <ElButton
+        :disabled="loading"
+        class="login-submit !ml-0 !mt-10px"
+        size="large"
+        @click="handleAuthorize(false)"
+      >
+        {{ t('login.ssoReject') }}
+      </ElButton>
+    </template>
+  </section>
 </template>
+
+<style lang="scss" scoped>
+.sso-login__scopes {
+  padding: 6px 16px;
+  margin-bottom: 20px;
+  background: var(--app-surface-color);
+  border: 1px solid var(--el-border-color);
+  border-radius: var(--app-radius-lg);
+
+  .el-checkbox {
+    display: flex;
+    height: 40px;
+    margin: 0;
+  }
+}
+</style>

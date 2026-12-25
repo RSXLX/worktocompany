@@ -27,9 +27,7 @@ const channelOptions = computed<(SmsChannelSimpleRespVO & { disabled?: boolean }
 
 /** 获取短信渠道的显示文本 */
 function getChannelLabel(channel: SmsChannelSimpleRespVO) {
-  return (
-    channel.signature + `【 ${getDictLabel(DICT_TYPE.SYSTEM_SMS_CHANNEL_CODE, channel.code)}】`
-  )
+  return channel.signature + `【 ${getDictLabel(DICT_TYPE.SYSTEM_SMS_CHANNEL_CODE, channel.code)}】`
 }
 
 /** 格式化选中值 */

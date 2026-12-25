@@ -264,7 +264,7 @@ defineExpose({ open })
     </template>
     <template #footer>
       <ElButton v-if="isEditable" @click="submitForm" type="primary" :disabled="formLoading">
-        保 存
+        保存
       </ElButton>
       <ElButton
         v-if="isEditable && formData.status === MesWmArrivalNoticeStatusEnum.PREPARE"
@@ -272,9 +272,9 @@ defineExpose({ open })
         type="warning"
         :disabled="formLoading"
       >
-        提 交
+        提交
       </ElButton>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
   </Dialog>
 </template>

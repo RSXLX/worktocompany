@@ -191,7 +191,7 @@ defineExpose({ open })
         <ElTableColumn label="会员编号" align="center" prop="id" width="120" />
         <ElTableColumn label="头像" align="center" width="70">
           <template #default="{ row }">
-            <ElAvatar :src="row.avatar" :size="32" />
+            <UserAvatar :name="row.nickname" :size="32" :src="row.avatar" />
           </template>
         </ElTableColumn>
         <ElTableColumn label="会员昵称" prop="nickname" min-width="150" />
@@ -207,8 +207,8 @@ defineExpose({ open })
       <span v-if="multiple" class="mr-12px text-sm text-[var(--el-text-color-secondary)]">
         已选 {{ selectedRows.size }} 位
       </span>
-      <ElButton type="primary" @click="confirmSelect">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" @click="confirmSelect">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

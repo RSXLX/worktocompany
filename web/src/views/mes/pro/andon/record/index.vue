@@ -113,8 +113,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【生产】安灯配置、安灯呼叫" url="https://doc.iocoder.cn/mes/pro/andon/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

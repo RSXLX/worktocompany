@@ -292,7 +292,13 @@ defineExpose({ open })
             <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
           </template>
         </ElTableColumn>
-        <ElTableColumn label="备注" align="center" prop="remark" min-width="120" />
+        <ElTableColumn
+          label="备注"
+          align="center"
+          prop="remark"
+          min-width="160"
+          show-overflow-tooltip
+        />
       </ElTable>
       <Pagination
         :total="total"
@@ -302,8 +308,8 @@ defineExpose({ open })
       />
     </ContentWrap>
     <template #footer>
-      <ElButton type="primary" @click="confirmSelect">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" @click="confirmSelect">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

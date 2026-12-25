@@ -10,22 +10,16 @@ const PUSH_MODES: {
   value: PushMode
   label: string
   description: string
-  docText: string
-  docUrl: string
 }[] = [
   {
     value: 'WEBSOCKET',
     label: 'WebSocket 推送',
-    description: '全双工长连接，适合双向通信和在线交互，使用 ping/pong 保持连接。',
-    docText: 'WebSocket 文档',
-    docUrl: 'https://doc.iocoder.cn/websocket/'
+    description: '全双工长连接，适合双向通信和在线交互，使用 ping/pong 保持连接。'
   },
   {
     value: 'SSE',
     label: 'SSE 推送',
-    description: '基于 HTTP 的服务端单向推送，适合通知类消息，EventSource 按 retry 自动重连。',
-    docText: 'SSE 文档',
-    docUrl: 'https://doc.iocoder.cn/sse/' // SSE 文档待发布，发布后确认路径
+    description: '基于 HTTP 的服务端单向推送，适合通知类消息，EventSource 按 retry 自动重连。'
   }
 ] // 推送方式：每种协议各自的使用文档
 const PUSH_MODE_KEY = 'yudao.push.mode' // 上次选择的推送方式
@@ -87,20 +81,11 @@ defineExpose({ open })
               {{ item.description }}
             </div>
           </ElRadio>
-          <ElLink
-            type="primary"
-            :href="item.docUrl"
-            target="_blank"
-            class="shrink-0 !text-12px"
-            @click.stop
-          >
-            {{ item.docText }}
-          </ElLink>
         </div>
       </ElCard>
     </ElRadioGroup>
     <template #footer>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
       <ElButton type="primary" :loading="formLoading" @click="submitForm">确认推送</ElButton>
     </template>
   </Dialog>

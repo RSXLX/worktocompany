@@ -96,8 +96,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="AI PPT 生成" url="https://doc.iocoder.cn/ai/ppt/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

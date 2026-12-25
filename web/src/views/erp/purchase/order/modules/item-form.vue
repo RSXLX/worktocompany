@@ -256,7 +256,7 @@ defineExpose({ validate })
           </ElFormItem>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" min-width="150">
+      <ElTableColumn label="备注" min-width="160" show-overflow-tooltip>
         <template #default="{ row, $index }">
           <ElFormItem :prop="`${$index}.remark`" class="mb-0px!">
             <ElInput v-model="row.remark" placeholder="请输入备注" />

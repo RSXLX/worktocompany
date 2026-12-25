@@ -59,17 +59,20 @@ export default defineComponent({
         <div class="dict-tag inline-flex items-center justify-center" style={{ gap: props.gutter }}>
           {dictOptions.map((dict: DictDataType) => {
             if (valueArr.value.includes(dict.value)) {
-              // primary / default 按默认样式渲染；只在本地计算，不改写 getStringDictOptions 返回的字典缓存
+              // primary / default 显示为蓝色，未配置颜色的字典值显示为中性灰
+              const colorType = String(dict.colorType || '')
               const tagType =
-                dict.colorType + '' === 'primary' || dict.colorType + '' === 'default'
-                  ? undefined
-                  : dict.colorType || undefined
+                colorType === 'primary' || colorType === 'default'
+                  ? 'primary'
+                  : dict.colorType || 'info'
+              // 自定义颜色只用于圆点，文字保持正文色，任意底色下都清晰
+              const customColor =
+                dict?.cssClass && isHexColor(dict.cssClass) ? dict.cssClass : undefined
               return (
-                // 添加标签的文字颜色为白色，解决自定义背景颜色时标签文字看不清的问题
                 <ElTag
-                  style={dict?.cssClass ? 'color: #fff' : ''}
+                  class={customColor ? 'is-custom' : undefined}
+                  style={customColor ? { '--dict-tag-color': customColor } : undefined}
                   type={tagType}
-                  color={dict?.cssClass && isHexColor(dict?.cssClass) ? dict?.cssClass : ''}
                   disableTransitions={true}
                 >
                   {dict?.label}

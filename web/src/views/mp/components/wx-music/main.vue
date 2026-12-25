@@ -27,7 +27,7 @@ defineExpose({
     >
       <div
         class="avue-card__body"
-        style="padding: 10px; background-color: #fff; border-radius: 5px"
+        style="padding: 10px; background-color: var(--el-bg-color); border-radius: 5px"
       >
         <div class="avue-card__avatar">
           <img :src="thumbMediaUrl" alt="" />

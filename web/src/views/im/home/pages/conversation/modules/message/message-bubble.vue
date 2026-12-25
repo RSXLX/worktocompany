@@ -132,18 +132,18 @@ function bubbleClass(variant: 'text' | 'file' | 'voice'): string[] {
       return [
         side,
         isSelf
-          ? 'text-black bg-[#95ec69]'
+          ? 'text-white bg-[var(--app-chart-1)]'
           : 'text-[var(--el-text-color-primary)] bg-[var(--el-fill-color-light)]'
       ]
     case 'file':
       return [
         side,
         isSelf
-          ? 'bg-[#95ec69] border-[var(--el-border-color-lighter)]'
-          : 'bg-[var(--el-bg-color)] border-[var(--el-border-color-light)] hover:border-[#409eff]'
+          ? 'bg-[var(--app-chart-1)] border-[var(--el-border-color-lighter)]'
+          : 'bg-[var(--el-bg-color)] border-[var(--el-border-color-light)] hover:border-[var(--app-blue-color)]'
       ]
     case 'voice':
-      return [side, isSelf ? 'bg-[#95ec69]' : 'bg-[var(--el-fill-color-light)]']
+      return [side, isSelf ? 'bg-[var(--app-chart-1)]' : 'bg-[var(--el-fill-color-light)]']
   }
 }
 
@@ -302,7 +302,7 @@ onBeforeUnmount(() => {
   <!-- 合并转发气泡：title + 摘要预览 + 底部「聊天记录」标签 -->
   <div
     v-else-if="isMerge && mergePayload"
-    class="flex flex-col w-[260px] rounded-md overflow-hidden cursor-pointer bg-[var(--el-bg-color)] border border-solid border-[var(--el-border-color)] hover:border-[#409eff]"
+    class="flex flex-col w-[260px] rounded-md overflow-hidden cursor-pointer bg-[var(--el-bg-color)] border border-solid border-[var(--el-border-color)] hover:border-[var(--app-blue-color)]"
     @click="emit('open-merge', content)"
   >
     <div class="px-3 py-2 text-sm font-medium text-[var(--el-text-color-primary)] truncate">
@@ -364,17 +364,17 @@ onBeforeUnmount(() => {
 
 .message-bubble--self::before {
   right: -5px;
-  border-color: transparent transparent transparent #95ec69;
+  border-color: transparent transparent transparent var(--el-color-success);
   border-width: 5px 0 5px 6px;
 }
 
 /* :deep 穿透 scoped 子组件 DOM；el-icon 在暗色模式下全局 color 被 .el-icon{color:var(--color)} 干扰，把 voice 图标 fill 锁死 */
 .message-bubble__voice-icon :deep(svg) {
-  fill: #606266 !important;
+  fill: var(--el-text-color-regular) !important;
 }
 
 .message-bubble__voice-icon.im-voice-playing :deep(svg) {
-  fill: #409eff !important;
+  fill: var(--app-blue-color) !important;
 }
 
 /* @keyframes 需要 SCSS 声明；播放中的脉冲动画 */

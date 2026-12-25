@@ -134,7 +134,6 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <DocAlert title="AI 知识库" url="https://doc.iocoder.cn/ai/knowledge/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm
@@ -186,9 +185,12 @@ onBeforeUnmount(() => {
       <ElTableColumn label="知识库" min-width="200">
         <template #default="scope">
           <div class="flex items-center">
-            <ElAvatar :size="32" :src="scope.row.avatar" class="mr-8px flex-shrink-0">
-              {{ scope.row.name?.slice(0, 1) }}
-            </ElAvatar>
+            <UserAvatar
+              class="mr-8px flex-shrink-0"
+              :name="scope.row.name"
+              :size="32"
+              :src="scope.row.avatar"
+            />
             <span class="truncate">{{ scope.row.name }}</span>
           </div>
         </template>

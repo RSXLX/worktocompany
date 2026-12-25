@@ -108,7 +108,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="Agent 配置" url="https://doc.iocoder.cn/ai/agent/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

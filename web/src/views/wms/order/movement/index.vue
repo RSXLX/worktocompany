@@ -227,8 +227,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【单据】移库" url="https://doc.iocoder.cn/wms/order/movement/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -521,8 +519,9 @@ onMounted(handleRefresh)
       <ElTableColumn
         v-if="isTableColumnVisible('remark')"
         label="备注"
-        min-width="160"
         prop="remark"
+        min-width="160"
+        show-overflow-tooltip
       />
       <ElTableColumn align="center" fixed="right" label="操作" width="150">
         <template #default="scope">

@@ -21,106 +21,80 @@ async function handleTimeRangeChange(times: [string, string]) {
     loading.value = false
   }
 }
+
+const summary = computed(() => {
+  const { value, reference } = analyseData.value?.comparison ?? {}
+  const delta = (key: 'registerUserCount' | 'visitUserCount' | 'rechargeUserCount') =>
+    Number(calculateRelativeRate(value?.[key], reference?.[key]))
+  return [
+    { label: '注册用户', value: value?.registerUserCount ?? 0, delta: delta('registerUserCount') },
+    { label: '活跃用户', value: value?.visitUserCount ?? 0, delta: delta('visitUserCount') },
+    { label: '充值用户', value: value?.rechargeUserCount ?? 0, delta: delta('rechargeUserCount') },
+    { label: '客单价', value: formatFenToYuan(analyseData.value?.atv || 0), prefix: '¥' }
+  ]
+})
+
+/** 访客 → 下单 → 成交；条的长度相对访客数 */
+const stages = computed(() => {
+  const data = analyseData.value
+  const list = [
+    { label: '访客', value: data?.visitUserCount ?? 0 },
+    { label: '下单', value: data?.orderUserCount ?? 0 },
+    { label: '成交', value: data?.payUserCount ?? 0 }
+  ]
+  const max = Math.max(...list.map((item) => item.value), 1)
+  return list.map((item) => ({ ...item, width: `${(item.value / max) * 100}%` }))
+})
 </script>
 
 <template>
-  <ElCard shadow="never">
+  <ElCard v-loading="loading" shadow="never">
     <template #header>
-      <div class="my--1.5 flex flex-row items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-8px">
         <CardTitle title="会员概览" />
-        <!-- 查询条件 -->
         <ShortcutDateRangePicker @change="handleTimeRangeChange" />
       </div>
     </template>
-    <div class="min-w-225 py-1.75" v-loading="loading">
-      <div class="relative h-24 flex">
-        <div class="h-full w-75% bg-blue-50 <lg:w-35% <xl:w-55%">
-          <div class="ml-15 h-full flex flex-col justify-center">
-            <div class="font-bold">
-              注册用户数量：{{ analyseData?.comparison?.value?.registerUserCount || 0 }}
-            </div>
-            <div class="mt-2 text-3.5">
-              环比增长率：{{
-                calculateRelativeRate(
-                  analyseData?.comparison?.value?.registerUserCount,
-                  analyseData?.comparison?.reference?.registerUserCount
-                )
-              }}%
-            </div>
-          </div>
-        </div>
-        <div
-          class="trapezoid1 ml--38.5 mt-1.5 h-full w-77 flex flex-col items-center justify-center bg-blue-5 text-3.5 text-white"
-        >
-          <span class="text-6 font-bold">{{ analyseData?.visitUserCount || 0 }}</span>
-          <span>访客</span>
-        </div>
-      </div>
-      <div class="relative h-24 flex">
-        <div class="h-full w-75% flex bg-cyan-50 <lg:w-35% <xl:w-55%">
-          <div class="ml-15 h-full flex flex-col justify-center">
-            <div class="font-bold">
-              活跃用户数量：{{ analyseData?.comparison?.value?.visitUserCount || 0 }}
-            </div>
-            <div class="mt-2 text-3.5">
-              环比增长率：{{
-                calculateRelativeRate(
-                  analyseData?.comparison?.value?.visitUserCount,
-                  analyseData?.comparison?.reference?.visitUserCount
-                )
-              }}%
-            </div>
-          </div>
-        </div>
-        <div
-          class="trapezoid2 ml--28 mt-1.7 h-25 w-56 flex flex-col items-center justify-center bg-cyan-5 text-3.5 text-white"
-        >
-          <span class="text-6 font-bold">{{ analyseData?.orderUserCount || 0 }}</span>
-          <span>下单</span>
-        </div>
-      </div>
-      <div class="relative h-24 flex">
-        <div class="w-75% flex bg-slate-50 <lg:w-35% <xl:w-55%">
-          <div class="ml-15 h-full flex flex-row gap-x-16">
-            <div class="flex flex-col justify-center">
-              <div class="font-bold">
-                充值用户数量：{{ analyseData?.comparison?.value?.rechargeUserCount || 0 }}
-              </div>
-              <div class="mt-2 text-3.5">
-                环比增长率：{{
-                  calculateRelativeRate(
-                    analyseData?.comparison?.value?.rechargeUserCount,
-                    analyseData?.comparison?.reference?.rechargeUserCount
-                  )
-                }}%
-              </div>
-            </div>
-            <div class="flex flex-col justify-center">
-              <div class="font-bold">客单价：{{ formatFenToYuan(analyseData?.atv || 0) }}</div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="trapezoid3 ml--18 mt-3.25 h-23 w-36 flex flex-col items-center justify-center bg-slate-5 text-3.5 text-white"
-        >
-          <span class="text-6 font-bold">{{ analyseData?.payUserCount || 0 }}</span>
-          <span>成交用户</span>
-        </div>
-      </div>
+    <StatGroup :min-width="130" class="mb-20px">
+      <StatItem v-for="item in summary" :key="item.label" v-bind="item" />
+    </StatGroup>
+    <div v-for="item in stages" :key="item.label" class="member-funnel">
+      <span>{{ item.label }}</span>
+      <div><i :style="{ width: item.width }"></i></div>
+      <strong>{{ item.value }}</strong>
     </div>
   </ElCard>
 </template>
 
 <style lang="scss" scoped>
-.trapezoid1 {
-  transform: perspective(5em) rotateX(-11deg);
-}
+.member-funnel {
+  display: grid;
+  padding: 9px 4px;
+  font-size: 13px;
+  color: var(--el-text-color-regular);
+  grid-template-columns: 44px 1fr 64px;
+  align-items: center;
+  gap: 12px;
 
-.trapezoid2 {
-  transform: perspective(7em) rotateX(-20deg);
-}
+  div {
+    height: 14px;
+    background: var(--el-fill-color-light);
+    border-radius: 4px;
+  }
 
-.trapezoid3 {
-  transform: perspective(3em) rotateX(-13deg);
+  i {
+    display: block;
+    height: 100%;
+    background: var(--app-chart-1);
+    border-radius: 4px;
+    transition: width 0.3s;
+  }
+
+  strong {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--el-text-color-primary);
+    text-align: right;
+  }
 }
 </style>

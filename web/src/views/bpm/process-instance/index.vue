@@ -125,12 +125,10 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="流程发起、取消、重新发起" url="https://doc.iocoder.cn/bpm/process-instance/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
-      class="-mb-15px"
+      class="-mb-15px flex flex-wrap"
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
@@ -150,7 +148,7 @@ onMounted(handleRefresh)
         <ElButton @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</ElButton>
       </ElFormItem>
 
-      <ElFormItem label="" prop="category" class="absolute right-[300px]">
+      <ElFormItem label="" prop="category" class="sm:ml-auto!">
         <CategorySelect
           v-model="queryParams.category"
           clearable
@@ -158,7 +156,7 @@ onMounted(handleRefresh)
           @change="handleQuery"
         />
       </ElFormItem>
-      <ElFormItem label="" prop="status" class="absolute right-[130px]">
+      <ElFormItem label="" prop="status">
         <ElSelect
           v-model="queryParams.status"
           placeholder="请选择流程状态"
@@ -176,7 +174,7 @@ onMounted(handleRefresh)
       </ElFormItem>
 
       <!-- 高级筛选 -->
-      <ElFormItem class="absolute right-0">
+      <ElFormItem class="mr-0!">
         <ElPopover
           :visible="showPopover"
           persistent

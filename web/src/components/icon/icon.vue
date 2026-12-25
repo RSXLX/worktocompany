@@ -2,7 +2,7 @@
 import { Icon as IconifyIcon } from '@iconify/vue'
 
 import { useDesign } from '@/hooks/web/useDesign'
-import { isIconAvailable, isOfflineIcon, warnUnavailableIcon } from '@/plugins/svg-icon'
+import { ensureIcon, isIconAvailable } from '@/plugins/svg-icon'
 import { isNumber, isString } from '@/utils'
 
 defineOptions({ name: 'Icon' })
@@ -44,12 +44,12 @@ const symbolId = computed(() => {
 })
 
 const isUnavailable = computed(
-  () => !!props.icon && isOfflineIcon && !unref(isLocal) && !isIconAvailable(unref(symbolId))
-) // 离线模式下未注册的图标：渲染同尺寸占位，不请求 Iconify API；空 icon 不告警
+  () => !!props.icon && !unref(isLocal) && !isIconAvailable(unref(symbolId))
+) // 未注册的图标：先渲染同尺寸占位，图标集加载后替换
 
 watchEffect(() => {
   if (unref(isUnavailable)) {
-    warnUnavailableIcon(unref(symbolId))
+    ensureIcon(unref(symbolId))
   }
 })
 

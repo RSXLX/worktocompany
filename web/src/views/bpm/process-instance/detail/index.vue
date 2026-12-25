@@ -265,7 +265,7 @@ onMounted(async () => {
           alt=""
         />
         <div class="flex">
-          <div class="text-#878c93 h-15px">编号：{{ id }}</div>
+          <div class="text-[var(--el-text-color-secondary)] h-15px">编号：{{ id }}</div>
           <Icon icon="ep:printer" class="ml-15px cursor-pointer" @click="handlePrint" />
         </div>
         <ElDivider class="!my-8px" />
@@ -282,17 +282,22 @@ onMounted(async () => {
           <div
             class="bg-gray-100 h-35px rounded-3xl flex items-center p-8px gap-2 dark:color-gray-600"
           >
-            <ElAvatar
-              :size="28"
+            <UserAvatar
               v-if="processInstance?.startUser?.avatar"
+              :name="processInstance?.startUser?.nickname"
+              :size="28"
               :src="processInstance?.startUser?.avatar"
             />
-            <ElAvatar :size="28" v-else-if="processInstance?.startUser?.nickname">
-              {{ processInstance?.startUser?.nickname.substring(0, 1) }}
-            </ElAvatar>
+            <UserAvatar
+              v-else-if="processInstance?.startUser?.nickname"
+              :name="processInstance?.startUser?.nickname"
+              :size="28"
+            />
             {{ processInstance?.startUser?.nickname }}
           </div>
-          <div class="text-#878c93"> {{ formatDateTime(processInstance.startTime) }} 提交 </div>
+          <div class="text-[var(--el-text-color-secondary)]">
+            {{ formatDateTime(processInstance.startTime) }} 提交
+          </div>
         </div>
 
         <ElTabs v-model="activeTab">
@@ -412,24 +417,14 @@ $button-height: 51px;
 $process-header-height: 194px;
 
 .processInstance-wrap-main {
-  height: calc(
-    100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px
-  );
-  max-height: calc(
-    100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px
-  );
+  height: var(--app-page-height);
+  max-height: var(--app-page-height);
   overflow: auto;
 
   .form-scroll-area {
     display: flex;
-    height: calc(
-      100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px -
-        $process-header-height - 40px
-    );
-    max-height: calc(
-      100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px -
-        $process-header-height - 40px
-    );
+    height: calc(var(--app-page-height) - $process-header-height - 40px);
+    max-height: calc(var(--app-page-height) - $process-header-height - 40px);
     overflow: auto;
     flex-direction: column;
 

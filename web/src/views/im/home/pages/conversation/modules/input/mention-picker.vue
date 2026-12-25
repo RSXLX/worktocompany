@@ -168,11 +168,13 @@ defineExpose({
       <div
         v-if="allItem"
         class="flex items-center gap-2.5 px-[5px] h-10 cursor-pointer transition-colors hover:bg-[var(--el-fill-color)]"
-        :class="{ 'bg-[#e1eaf7] dark:bg-[var(--el-color-primary-light-9)]': activeIdx === 0 }"
+        :class="{
+          'bg-[var(--app-blue-tint)] dark:bg-[var(--el-color-primary-light-9)]': activeIdx === 0
+        }"
         @click.stop="handleSelect(allItem)"
       >
         <div
-          class="flex items-center justify-center w-[30px] h-[30px] rounded text-white bg-[var(--el-color-primary)] flex-shrink-0"
+          class="flex items-center justify-center w-[30px] h-[30px] rounded text-[var(--app-on-primary)] bg-[var(--el-color-primary)] flex-shrink-0"
         >
           <Icon icon="ep:user-filled" :size="18" />
         </div>

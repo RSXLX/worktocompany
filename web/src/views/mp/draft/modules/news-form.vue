@@ -206,7 +206,7 @@ async function uploadImage(file: File) {
   padding-top: 5px;
   margin-top: 5px;
   text-align: center;
-  border-top: 1px solid #eaeaea;
+  border-top: 1px solid var(--el-border-color-light);
 }
 
 .el-row {
@@ -228,14 +228,14 @@ async function uploadImage(file: File) {
   width: 100%;
   height: 120px;
   margin: auto;
-  background-color: #fff;
+  background-color: var(--el-bg-color);
 }
 
 .news-content {
   position: relative;
   width: 100%;
   height: 120px;
-  background-color: #acadae;
+  background-color: var(--el-fill-color);
 }
 
 .news-content-title {
@@ -259,8 +259,8 @@ async function uploadImage(file: File) {
   width: 100%;
   padding: 5px 0;
   margin: auto;
-  background-color: #fff;
-  border-top: 1px solid #eaeaea;
+  background-color: var(--el-bg-color);
+  border-top: 1px solid var(--el-border-color-light);
 }
 
 .news-content-item {
@@ -277,17 +277,17 @@ async function uploadImage(file: File) {
 .news-content-item-img {
   display: inline-block;
   width: 25%;
-  background-color: #acadae;
+  background-color: var(--el-fill-color);
 }
 
 .select-item {
   width: 60%;
   padding: 10px;
   margin: 0 auto 10px;
-  border: 1px solid #eaeaea;
+  border: 1px solid var(--el-border-color-light);
 
   .activeAddNews {
-    border: 5px solid #2bb673;
+    border: 2px solid var(--app-selected-border);
   }
 }
 

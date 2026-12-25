@@ -42,70 +42,70 @@ const { push } = useRouter()
 
 const statusIconMap2 = {
   // 跳过
-  '-2': { color: '#cccccc', icon: 'ep:arrow-down' },
+  '-2': { color: 'var(--el-border-color-darker)', icon: 'ep:arrow-down' },
   // 未开始
-  '-1': { color: '#909398', icon: 'ep-clock' },
+  '-1': { color: 'var(--el-text-color-placeholder)', icon: 'ep-clock' },
   // 待审批
-  '0': { color: '#00b32a', icon: 'ep:loading' },
+  '0': { color: 'var(--app-chart-3)', icon: 'ep:loading' },
   // 审批中
-  '1': { color: '#448ef7', icon: 'ep:loading' },
+  '1': { color: 'var(--app-chart-1)', icon: 'ep:loading' },
   // 审批通过
-  '2': { color: '#00b32a', icon: 'ep:circle-check-filled' },
+  '2': { color: 'var(--app-chart-3)', icon: 'ep:circle-check-filled' },
   // 审批不通过
-  '3': { color: '#f46b6c', icon: 'fa-solid:times-circle' },
+  '3': { color: 'var(--app-danger-solid)', icon: 'fa-solid:times-circle' },
   // 取消
-  '4': { color: '#cccccc', icon: 'ep:delete-filled' },
+  '4': { color: 'var(--el-border-color-darker)', icon: 'ep:delete-filled' },
   // 退回
-  '5': { color: '#f46b6c', icon: 'ep:remove-filled' },
+  '5': { color: 'var(--app-danger-solid)', icon: 'ep:remove-filled' },
   // 委派中
-  '6': { color: '#448ef7', icon: 'ep:loading' },
+  '6': { color: 'var(--app-chart-1)', icon: 'ep:loading' },
   // 审批通过中
-  '7': { color: '#00b32a', icon: 'ep:circle-check-filled' },
+  '7': { color: 'var(--app-chart-3)', icon: 'ep:circle-check-filled' },
   // 已退回，等待退回目标处理人修改
-  '8': { color: '#f46b6c', icon: 'ep:remove-filled' }
+  '8': { color: 'var(--app-danger-solid)', icon: 'ep:remove-filled' }
 } // 审批任务状态的头像角标图标
 
 const statusIconMap = {
   // 跳过
-  '-2': { color: '#909398', icon: ArrowDown },
+  '-2': { color: 'var(--el-text-color-placeholder)', icon: ArrowDown },
   // 审批未开始
-  '-1': { color: '#909398', icon: Clock },
-  '0': { color: '#00b32a', icon: Clock },
+  '-1': { color: 'var(--el-text-color-placeholder)', icon: Clock },
+  '0': { color: 'var(--app-chart-3)', icon: Clock },
   // 审批中
-  '1': { color: '#448ef7', icon: Loading },
+  '1': { color: 'var(--app-chart-1)', icon: Loading },
   // 审批通过
-  '2': { color: '#00b32a', icon: Check },
+  '2': { color: 'var(--app-chart-3)', icon: Check },
   // 审批不通过
-  '3': { color: '#f46b6c', icon: Close },
+  '3': { color: 'var(--app-danger-solid)', icon: Close },
   // 已取消
-  '4': { color: '#cccccc', icon: Delete },
+  '4': { color: 'var(--el-border-color-darker)', icon: Delete },
   // 退回
-  '5': { color: '#f46b6c', icon: Minus },
+  '5': { color: 'var(--app-danger-solid)', icon: Minus },
   // 委派中
-  '6': { color: '#448ef7', icon: Loading },
+  '6': { color: 'var(--app-chart-1)', icon: Loading },
   // 审批通过中
-  '7': { color: '#00b32a', icon: Check },
+  '7': { color: 'var(--app-chart-3)', icon: Check },
   // 已退回，等待退回目标处理人修改
-  '8': { color: '#f46b6c', icon: Loading }
+  '8': { color: 'var(--app-danger-solid)', icon: Loading }
 } // 审批节点状态的时间线图标
 
 const nodeTypeSvgMap = {
   // 结束节点
-  [BpmNodeTypeEnum.END_EVENT_NODE]: { color: '#909398', svg: finishSvg },
+  [BpmNodeTypeEnum.END_EVENT_NODE]: { color: 'var(--el-text-color-placeholder)', svg: finishSvg },
   // 发起人节点
-  [BpmNodeTypeEnum.START_USER_NODE]: { color: '#909398', svg: starterSvg },
+  [BpmNodeTypeEnum.START_USER_NODE]: { color: 'var(--el-text-color-placeholder)', svg: starterSvg },
   // 审批人节点
-  [BpmNodeTypeEnum.USER_TASK_NODE]: { color: '#ff943e', svg: auditorSvg },
+  [BpmNodeTypeEnum.USER_TASK_NODE]: { color: 'var(--app-chart-2)', svg: auditorSvg },
   // 办理人节点
-  [BpmNodeTypeEnum.TRANSACTOR_NODE]: { color: '#ff943e', svg: transactorSvg },
+  [BpmNodeTypeEnum.TRANSACTOR_NODE]: { color: 'var(--app-chart-2)', svg: transactorSvg },
   // 抄送人节点
-  [BpmNodeTypeEnum.COPY_TASK_NODE]: { color: '#3296fb', svg: copySvg },
+  [BpmNodeTypeEnum.COPY_TASK_NODE]: { color: 'var(--app-chart-1)', svg: copySvg },
   // 条件分支节点
-  [BpmNodeTypeEnum.CONDITION_NODE]: { color: '#14bb83', svg: conditionSvg },
+  [BpmNodeTypeEnum.CONDITION_NODE]: { color: 'var(--app-chart-3)', svg: conditionSvg },
   // 并行分支节点
-  [BpmNodeTypeEnum.PARALLEL_BRANCH_NODE]: { color: '#14bb83', svg: parallelSvg },
+  [BpmNodeTypeEnum.PARALLEL_BRANCH_NODE]: { color: 'var(--app-chart-3)', svg: parallelSvg },
   // 子流程节点
-  [BpmNodeTypeEnum.CHILD_PROCESS_NODE]: { color: '#14bb83', svg: childProcessSvg }
+  [BpmNodeTypeEnum.CHILD_PROCESS_NODE]: { color: 'var(--app-chart-3)', svg: childProcessSvg }
 }
 
 const onlyStatusIconShow = [
@@ -245,12 +245,12 @@ defineExpose({ setCustomApproveUsers, batchSetCustomApproveUsers })
     >
       <template #dot>
         <div
-          class="position-absolute left--10px top--6px rounded-full border border-solid border-#dedede w-30px h-30px flex justify-center items-center bg-#3f73f7 p-5px"
+          class="position-absolute left--10px top--6px rounded-9px w-30px h-30px flex justify-center items-center bg-[var(--el-fill-color-darker)] p-7px"
         >
           <img class="w-full h-full" :src="getApprovalNodeImg(activity.nodeType)" alt="" />
           <div
             v-if="props.showStatusIcon"
-            class="position-absolute top-17px left-17px rounded-full flex items-center p-1px border-2 border-white border-solid"
+            class="position-absolute top-17px left-17px rounded-full flex items-center p-1px border-2 border-[var(--app-surface-color)] border-solid"
             :style="{ backgroundColor: getApprovalNodeColor(activity.status) }"
           >
             <ElIcon :size="11" color="#fff">
@@ -269,7 +269,7 @@ defineExpose({ setCustomApproveUsers, batchSetCustomApproveUsers })
           <!-- 信息：时间 -->
           <div
             v-if="activity.status !== BpmTaskStatusEnum.NOT_START"
-            class="text-#a5a5a5 text-13px mt-1 ml-auto"
+            class="text-[var(--el-text-color-secondary)] text-13px mt-1 ml-auto"
           >
             {{ getApprovalNodeTime(activity) }}
           </div>
@@ -302,18 +302,19 @@ defineExpose({ setCustomApproveUsers, batchSetCustomApproveUsers })
               class="!px-6px"
               @click="handleSelectUser(activity.id, customApproveUsers[activity.id])"
             >
-              <img class="w-18px text-#ccc" src="@/assets/bpm/add-user.svg" alt="" />
+              <img
+                class="w-18px text-[var(--el-text-color-placeholder)]"
+                src="@/assets/bpm/add-user.svg"
+                alt=""
+              />
             </ElButton>
           </ElTooltip>
           <div
             v-for="(user, idx1) in customApproveUsers[activity.id]"
             :key="idx1"
-            class="bg-gray-100 h-35px rounded-3xl flex items-center pr-8px dark:color-gray-600 position-relative"
+            class="position-relative h-34px flex items-center gap-7px rounded-10px bg-[var(--el-fill-color-light)] pl-5px pr-11px"
           >
-            <ElAvatar class="!m-5px" :size="28" v-if="user.avatar" :src="user.avatar" />
-            <ElAvatar class="!m-5px" :size="28" v-else>
-              {{ user.nickname.substring(0, 1) }}
-            </ElAvatar>
+            <UserAvatar :name="user.nickname" :size="24" :src="user.avatar" />
             {{ user.nickname }}
           </div>
         </div>
@@ -326,36 +327,28 @@ defineExpose({ setCustomApproveUsers, batchSetCustomApproveUsers })
             >
               <!-- 信息：头像昵称 -->
               <div
-                class="bg-gray-100 h-35px rounded-3xl flex items-center pr-8px dark:color-gray-600 position-relative"
+                class="position-relative h-34px flex items-center gap-7px rounded-10px bg-[var(--el-fill-color-light)] pl-5px pr-11px"
               >
                 <template v-if="task.assigneeUser?.avatar || task.assigneeUser?.nickname">
-                  <ElAvatar
-                    class="!m-5px"
-                    :size="28"
-                    v-if="task.assigneeUser?.avatar"
+                  <UserAvatar
+                    :name="task.assigneeUser?.nickname"
+                    :size="24"
                     :src="task.assigneeUser?.avatar"
                   />
-                  <ElAvatar class="!m-5px" :size="28" v-else>
-                    {{ task.assigneeUser?.nickname.substring(0, 1) }}
-                  </ElAvatar>
                   {{ task.assigneeUser?.nickname }}
                 </template>
                 <template v-else-if="task.ownerUser?.avatar || task.ownerUser?.nickname">
-                  <ElAvatar
-                    class="!m-5px"
-                    :size="28"
-                    v-if="task.ownerUser?.avatar"
+                  <UserAvatar
+                    :name="task.ownerUser?.nickname"
+                    :size="24"
                     :src="task.ownerUser?.avatar"
                   />
-                  <ElAvatar class="!m-5px" :size="28" v-else>
-                    {{ task.ownerUser?.nickname.substring(0, 1) }}
-                  </ElAvatar>
                   {{ task.ownerUser?.nickname }}
                 </template>
                 <!-- 信息：任务 ICON -->
                 <div
                   v-if="props.showStatusIcon && onlyStatusIconShow.includes(task.status)"
-                  class="position-absolute top-19px left-23px rounded-full flex items-center p-1px border-2 border-white border-solid"
+                  class="position-absolute top-18px left-19px rounded-full flex items-center p-1px border-2 border-[var(--app-surface-color)] border-solid"
                   :style="{ backgroundColor: statusIconMap2[task.status]?.color }"
                 >
                   <Icon :size="11" :icon="statusIconMap2[task.status]?.icon" color="#FFFFFF" />
@@ -365,7 +358,7 @@ defineExpose({ setCustomApproveUsers, batchSetCustomApproveUsers })
             <teleport defer :to="`#activity-task-${activity.id}-${index}`">
               <div
                 v-if="shouldShowTaskEvidence(task, activity.nodeType, index)"
-                class="text-#a5a5a5 text-13px mt-1 w-full bg-#f8f8fa p2 rounded-md"
+                class="text-[var(--el-text-color-secondary)] text-13px mt-1 w-full bg-[var(--el-fill-color-light)] p2 rounded-md"
               >
                 <div
                   v-if="task.status === BpmTaskStatusEnum.WAIT_REVISION"
@@ -397,18 +390,15 @@ defineExpose({ setCustomApproveUsers, batchSetCustomApproveUsers })
           <div
             v-for="(user, idx1) in activity.candidateUsers"
             :key="idx1"
-            class="bg-gray-100 h-35px rounded-3xl flex items-center pr-8px dark:color-gray-600 position-relative"
+            class="position-relative h-34px flex items-center gap-7px rounded-10px bg-[var(--el-fill-color-light)] pl-5px pr-11px"
           >
-            <ElAvatar class="!m-5px" :size="28" v-if="user.avatar" :src="user.avatar" />
-            <ElAvatar class="!m-5px" :size="28" v-else>
-              {{ user.nickname.substring(0, 1) }}
-            </ElAvatar>
+            <UserAvatar :name="user.nickname" :size="24" :src="user.avatar" />
             {{ user.nickname }}
 
             <!-- 信息：任务 ICON -->
             <div
               v-if="props.showStatusIcon"
-              class="position-absolute top-20px left-24px rounded-full flex items-center p-1px border-2 border-white border-solid"
+              class="position-absolute top-18px left-19px rounded-full flex items-center p-1px border-2 border-[var(--app-surface-color)] border-solid"
               :style="{ backgroundColor: statusIconMap2['-1']?.color }"
             >
               <Icon :size="11" :icon="statusIconMap2['-1']?.icon" color="#FFFFFF" />

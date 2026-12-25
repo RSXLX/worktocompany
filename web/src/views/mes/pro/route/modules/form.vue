@@ -161,9 +161,9 @@ defineExpose({ open })
     </ElForm>
     <template #footer>
       <ElButton v-if="isEditable" type="primary" @click="submitForm" :disabled="formLoading">
-        保 存
+        保存
       </ElButton>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
   </Dialog>
 </template>

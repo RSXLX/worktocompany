@@ -90,8 +90,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【交易】快递发货" url="https://doc.iocoder.cn/mall/trade-delivery-express/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm ref="queryFormRef" :inline="true" :model="queryParams" class="-mb-15px">
@@ -184,7 +182,7 @@ onMounted(handleRefresh)
         prop="createTime"
         width="180"
       />
-      <ElTableColumn align="center" label="操作" min-width="110">
+      <ElTableColumn align="center" label="操作" width="200">
         <template #default="scope">
           <ElButton
             v-hasPermi="['trade:delivery:pick-up-store:update']"

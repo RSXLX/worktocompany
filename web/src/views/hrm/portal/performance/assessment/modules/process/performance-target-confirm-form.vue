@@ -120,7 +120,7 @@ defineExpose({ open })
     </div>
 
     <template #footer>
-      <ElButton @click="drawerVisible = false">取 消</ElButton>
+      <ElButton @click="drawerVisible = false">取消</ElButton>
       <ElButton :loading="submitting" plain type="danger" @click="submitConfirm(0)">
         退回指标
       </ElButton>

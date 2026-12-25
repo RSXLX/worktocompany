@@ -13,7 +13,7 @@ import type { User } from './types'
 
 import { getMessagePage, sendMessage } from '@/api/mp/message'
 import { getUser } from '@/api/mp/user'
-import profile from '@/assets/mp/profile.jpg'
+import profile from '@/assets/mp/user.svg'
 import { ReplyType } from '@/utils/constants'
 import { WxReplySelect } from '@/views/mp/components/wx-reply'
 
@@ -180,7 +180,7 @@ onMounted(async () => {
   margin-right: 10px;
   margin-left: 10px;
   overflow: auto;
-  background-color: #eaeaea;
+  background-color: var(--el-border-color-light);
 }
 
 .msg-send {

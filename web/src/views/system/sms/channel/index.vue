@@ -97,8 +97,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="短信配置" url="https://doc.iocoder.cn/sms/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -173,7 +171,7 @@ onMounted(handleQuery)
       <ElTableColumn type="selection" width="55" />
       <ElTableColumn label="编号" align="center" prop="id" />
       <ElTableColumn label="短信签名" align="center" prop="signature" />
-      <ElTableColumn label="渠道编码" align="center" prop="code">
+      <ElTableColumn label="渠道编码" min-width="120" align="center" prop="code">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.SYSTEM_SMS_CHANNEL_CODE" :value="scope.row.code" />
         </template>
@@ -212,7 +210,7 @@ onMounted(handleQuery)
         width="180"
         :formatter="dateTimeColumnFormatter"
       />
-      <ElTableColumn label="操作" align="center">
+      <ElTableColumn label="操作" align="center" width="130">
         <template #default="scope">
           <ElButton
             link

@@ -136,8 +136,8 @@ function addNewObject() {
 async function removeObject(type, row) {
   try {
     await ElMessageBox.confirm(`确认移除该${type === 'message' ? '消息' : '信号'}吗？`, '提示', {
-      confirmButtonText: '确 认',
-      cancelButtonText: '取 消'
+      confirmButtonText: '确认',
+      cancelButtonText: '取消'
     })
   } catch {
     return
@@ -218,7 +218,7 @@ onMounted(initDataList)
           <ElButton
             link
             size="small"
-            style="color: #ff4d4f"
+            style="color: var(--el-color-danger)"
             @click="removeObject('message', scope.row)"
           >
             移除
@@ -248,7 +248,7 @@ onMounted(initDataList)
           <ElButton
             link
             size="small"
-            style="color: #ff4d4f"
+            style="color: var(--el-color-danger)"
             @click="removeObject('signal', scope.row)"
           >
             移除
@@ -274,8 +274,8 @@ onMounted(initDataList)
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
-        <ElButton type="primary" @click="addNewObject">保 存</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
+        <ElButton type="primary" @click="addNewObject">保存</ElButton>
       </template>
     </ElDialog>
   </div>

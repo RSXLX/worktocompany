@@ -64,8 +64,6 @@ onMounted(getConfigInfo)
 </script>
 
 <template>
-  <DocAlert title="会员手册（功能开启）" url="https://doc.iocoder.cn/member/build/" />
-
   <ContentWrap>
     <ElForm
       ref="formRef"

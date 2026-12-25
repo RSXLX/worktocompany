@@ -81,8 +81,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【生产】工作记录" url="https://doc.iocoder.cn/mes/pro/work-record/" />
-
   <ContentWrap>
     <WorkRecordStatusBar @change="handleRefresh" />
 

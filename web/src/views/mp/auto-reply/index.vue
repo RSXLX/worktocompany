@@ -196,8 +196,6 @@ function handleCancel() {
 </script>
 
 <template>
-  <DocAlert title="自动回复" url="https://doc.iocoder.cn/mp/auto-reply/" />
-
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
@@ -266,8 +264,8 @@ function handleCancel() {
     >
       <ReplyForm v-model="replyForm" v-model:reply="reply" :msg-type="msgType" ref="formRef" />
       <template #footer>
-        <ElButton @click="handleCancel">取 消</ElButton>
-        <ElButton type="primary" @click="submitForm">确 定</ElButton>
+        <ElButton @click="handleCancel">取消</ElButton>
+        <ElButton type="primary" @click="submitForm">确定</ElButton>
       </template>
     </ElDialog>
   </ContentWrap>

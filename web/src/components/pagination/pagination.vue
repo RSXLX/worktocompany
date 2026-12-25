@@ -1,4 +1,3 @@
-<!-- 基于 ruoyi-vue3 的 Pagination 重构，核心是简化无用的属性，并使用 ts 重写 -->
 <script lang="ts" setup>
 import { computed, watchEffect } from 'vue'
 
@@ -7,7 +6,7 @@ import { useAppStore } from '@/store/modules/app'
 defineOptions({ name: 'Pagination' })
 
 const appStore = useAppStore()
-const layoutCurrentSize = computed(() => appStore.currentSize)
+const layoutCurrentSize = computed(() => appStore.getCurrentSize)
 const isSmall = ref<boolean>(layoutCurrentSize.value === 'small') // 全局尺寸为 small 时分页也用小号，避免样式过大
 watchEffect(() => {
   isSmall.value = layoutCurrentSize.value === 'small'
@@ -69,12 +68,12 @@ function handleCurrentChange(val) {
     v-show="total > 0"
     v-model:current-page="currentPage"
     v-model:page-size="pageSize"
-    :background="true"
     :page-sizes="[10, 20, 30, 50, 100]"
     :pager-count="pagerCount"
+    :size="isSmall ? 'small' : 'default'"
     :total="total"
-    :small="isSmall"
-    class="float-right mb-15px mt-15px"
+    background
+    class="app-pagination"
     layout="total, sizes, prev, pager, next, jumper"
     @size-change="handleSizeChange"
     @current-change="handleCurrentChange"

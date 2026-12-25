@@ -95,8 +95,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="AI 写作翻译" url="https://doc.iocoder.cn/ai/write/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm
@@ -172,7 +170,7 @@ onMounted(handleRefresh)
           <span>{{ userSelectRef?.format(scope.row.userId) }}</span>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="写作类型" align="center" prop="type">
+      <ElTableColumn label="写作类型" min-width="130" align="center" prop="type">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.AI_WRITE_TYPE" :value="scope.row.type" />
         </template>
@@ -197,7 +195,7 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.AI_WRITE_LENGTH" :value="scope.row.length" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="格式" align="center" prop="format">
+      <ElTableColumn label="格式" min-width="110" align="center" prop="format">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.AI_WRITE_FORMAT" :value="scope.row.format" />
         </template>

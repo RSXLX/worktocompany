@@ -126,14 +126,14 @@ defineExpose({ open })
 
 <style>
 .tag-purple {
-  color: #722ed1;
-  background: #f9f0ff;
-  border-color: #d3adf7;
+  color: var(--app-tone-4);
+  background: color-mix(in srgb, var(--app-tone-4) 14%, transparent);
+  border-color: var(--app-tone-4);
 }
 
 .tag-pink {
-  color: #eb2f96;
-  background: #fff0f6;
-  border-color: #ffadd2;
+  color: var(--app-tone-6);
+  background: color-mix(in srgb, var(--app-tone-6) 14%, transparent);
+  border-color: var(--app-tone-6);
 }
 </style>

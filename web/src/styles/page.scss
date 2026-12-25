@@ -1,0 +1,348 @@
+/*
+ * 页面骨架：内容块、筛选栏、列表、标签页等跨页面的排版规则
+ *
+ * 绝大多数页面由「筛选栏 ContentWrap + 表格 ContentWrap + 分页」组成，规则集中写在这里，页面不再各自调整。
+ */
+
+/* ==================== 重置 ==================== */
+// border-b、border-l 等原子类只给宽度和颜色，这里补上线型；:where 不增加优先级。
+// 表格元素除外：打印单、富文本里的 <table border="1"> 依赖浏览器自带的边框
+:where(*:not(table, thead, tbody, tfoot, tr, th, td, hr, iframe)),
+:where(*)::before,
+:where(*)::after {
+  border-color: var(--el-border-color-lighter);
+  border-style: solid;
+  border-width: 0;
+}
+
+/* ==================== 内容块 ==================== */
+.v-content-wrap {
+  margin-bottom: 16px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  > .el-card__header {
+    padding: 14px 20px;
+  }
+
+  // 仅含筛选表单：直接落在页面上，不套卡片
+  &:has(> .el-card__body > .el-form--inline):not(:has(.el-table)) {
+    margin-bottom: 14px;
+    overflow: visible;
+    background-color: transparent;
+    border-color: transparent;
+    border-width: 0;
+    border-radius: 0;
+
+    > .el-card__body {
+      padding: 0;
+      overflow: visible !important;
+    }
+  }
+
+  // 以表格开头：表格贴边，分页作为页脚
+  &:has(> .el-card__body > .el-table:first-child) {
+    > .el-card__body {
+      padding: 0;
+    }
+
+    > .el-card__body > .el-table {
+      .el-table__cell:first-child .cell {
+        padding-left: 20px;
+      }
+
+      .el-table__cell:last-child .cell {
+        padding-right: 20px;
+      }
+
+      th.el-table__cell {
+        background-color: var(--app-table-header-bg);
+      }
+    }
+
+    > .el-card__body > .app-pagination {
+      padding: 10px 20px;
+      margin: 0;
+      border-top: 1px solid var(--el-border-color-lighter);
+    }
+  }
+}
+
+.el-table {
+  --app-table-header-bg: color-mix(in srgb, var(--el-fill-color-light) 60%, var(--el-bg-color));
+}
+
+// 弹窗、抽屉里的内容块不再套一层卡片
+.el-dialog,
+.el-drawer {
+  .v-content-wrap {
+    margin-bottom: 14px;
+    background-color: transparent;
+    border-width: 0;
+    border-radius: 0;
+
+    > .el-card__header {
+      padding: 0 0 10px;
+      border-bottom-width: 0;
+    }
+
+    > .el-card__body {
+      padding: 0;
+    }
+  }
+}
+
+/* ==================== 筛选栏 ==================== */
+// 每个条件是一枚带边框的胶囊：标签在内侧，控件自身不再有边框
+.v-content-wrap > .el-card__body > .el-form--inline,
+.app-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 !important;
+
+  > .el-form-item {
+    min-width: 0;
+    height: 34px;
+    margin: 0;
+    background-color: var(--el-fill-color-blank);
+    border: 1px solid var(--el-border-color);
+    border-radius: var(--app-radius);
+    transition: border-color 0.12s;
+    align-items: center;
+
+    &:hover {
+      border-color: var(--el-border-color-hover);
+    }
+
+    &:focus-within {
+      border-color: var(--app-focus-color);
+    }
+
+    > .el-form-item__label {
+      width: auto !important;
+      height: 32px;
+      padding: 0 0 0 11px;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 32px;
+      color: var(--el-text-color-secondary);
+      white-space: nowrap;
+      flex: none;
+    }
+
+    > .el-form-item__content {
+      flex-wrap: nowrap;
+      line-height: 32px;
+
+      > .el-input,
+      > .el-select,
+      > .el-tree-select,
+      > .el-cascader,
+      > .el-input-number {
+        width: 148px !important;
+      }
+
+      > .el-date-editor {
+        width: 148px !important;
+      }
+
+      > .el-date-editor--daterange,
+      > .el-date-editor--monthrange {
+        width: 224px !important;
+      }
+
+      > .el-date-editor--datetimerange {
+        width: 330px !important;
+      }
+
+      .el-input__wrapper,
+      .el-select__wrapper {
+        min-height: 30px;
+        padding: 0 9px;
+        background-color: transparent;
+
+        &,
+        &:hover,
+        &.is-focus,
+        &.is-focused,
+        &.is-active {
+          box-shadow: none;
+        }
+      }
+
+      .el-input,
+      .el-select,
+      .el-date-editor {
+        --el-input-height: 30px;
+        --el-component-size: 30px;
+
+        font-size: 13px;
+      }
+    }
+
+    // 操作项、开关类没有外框
+    &:has(> .el-form-item__content > .el-button),
+    &:has(> .el-form-item__content > .el-radio-group),
+    &:has(> .el-form-item__content > .el-checkbox),
+    &:has(> .el-form-item__content > .el-switch),
+    &:has(> .el-form-item__content > .el-button-group) {
+      background-color: transparent;
+      border-color: transparent;
+
+      > .el-form-item__label:empty {
+        display: none;
+      }
+
+      > .el-form-item__label:not(:empty) + .el-form-item__content:not(:has(> .el-button)) {
+        padding-left: 10px;
+      }
+    }
+
+    &:has(> .el-form-item__content > .el-button) {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 34px;
+      border-width: 0;
+
+      > .el-form-item__label {
+        display: none;
+      }
+
+      > .el-form-item__content {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-left: 0 !important;
+
+        > .el-button {
+          margin-left: 0;
+        }
+
+        // 新增、导出等业务操作靠右，与查询、重置分开
+        > .el-button.is-plain:nth-of-type(n + 2),
+        > .el-button--primary:not(:first-child) {
+          margin-left: auto;
+
+          & ~ .el-button,
+          & ~ * {
+            margin-left: 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ==================== 分页 ==================== */
+.app-pagination {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+  row-gap: 8px;
+
+  .el-pagination__total {
+    margin-right: auto;
+  }
+}
+
+/* ==================== 表格内常用元素 ==================== */
+.el-table {
+  // 主字段：姓名、标题、单号
+  .app-cell-main {
+    font-weight: 500;
+    color: var(--el-text-color-primary);
+  }
+
+  .app-cell-sub {
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+  }
+}
+
+/* ==================== 富文本正文 ==================== */
+.rich-text {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--el-text-color-primary);
+  overflow-wrap: break-word;
+
+  :where(p, ul, ol, blockquote, pre, table, figure) {
+    margin: 0 0 12px;
+  }
+
+  :where(h1, h2, h3, h4) {
+    margin: 22px 0 8px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  :where(h1) {
+    font-size: 20px;
+  }
+
+  :where(h2) {
+    font-size: 17px;
+  }
+
+  :where(h3, h4) {
+    font-size: 15px;
+  }
+
+  :where(ul, ol) {
+    padding-left: 22px;
+  }
+
+  :where(a) {
+    color: var(--app-link-color);
+    text-underline-offset: 3px;
+  }
+
+  :where(img, video) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--app-radius);
+  }
+
+  :where(blockquote) {
+    padding: 2px 0 2px 14px;
+    color: var(--el-text-color-regular);
+    border-left: 2px solid var(--el-border-color-dark);
+  }
+
+  :where(code) {
+    padding: 1px 5px;
+    background-color: var(--el-fill-color);
+    border-radius: 4px;
+  }
+
+  :where(pre) {
+    padding: 12px 14px;
+    overflow: auto;
+    background-color: var(--el-fill-color-light);
+    border-radius: var(--app-radius);
+
+    code {
+      padding: 0;
+      background: none;
+    }
+  }
+
+  :where(table) {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  :where(th, td) {
+    padding: 7px 10px;
+    text-align: left;
+    border: 1px solid var(--el-border-color-light);
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}

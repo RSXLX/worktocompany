@@ -6,18 +6,12 @@ import { IFrame } from '@/components/iframe'
 defineOptions({ name: 'InfraAdminServer' })
 
 const loading = ref(true)
-const src = ref(import.meta.env.VITE_BASE_URL + '/admin/applications')
+const src = ref('')
 
 /** 初始化 */
 onMounted(async () => {
   try {
-    // 友情提示：如果访问出现 404 问题：
-    // 1）boot 参考 https://doc.iocoder.cn/server-monitor/ 解决；
-    // 2）cloud 参考 https://cloud.iocoder.cn/server-monitor/ 解决
-    const data = await getConfigValueByKey('url.spring-boot-admin')
-    if (data && data.length > 0) {
-      src.value = data
-    }
+    src.value = (await getConfigValueByKey('url.spring-boot-admin')) || ''
   } finally {
     loading.value = false
   }
@@ -25,9 +19,14 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="服务监控" url="https://doc.iocoder.cn/server-monitor/" />
-
-  <ContentWrap :bodyStyle="{ padding: '0px' }" class="!mb-0">
-    <IFrame v-if="!loading" v-loading="loading" :src="src" />
+  <ContentWrap v-loading="loading" :bodyStyle="{ padding: '0px' }" class="!mb-0">
+    <IFrame v-if="src" :src="src" />
+    <EmptyState
+      v-else-if="!loading"
+      class="min-h-360px justify-center"
+      description="启用服务监控后，在「配置管理」的 url.spring-boot-admin 中填写它的地址"
+      icon="lucide:unplug"
+      title="还没有连接 Spring Boot Admin"
+    />
   </ContentWrap>
 </template>

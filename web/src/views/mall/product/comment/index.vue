@@ -91,8 +91,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【商品】商品评价" url="https://doc.iocoder.cn/mall/product-comment/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -237,7 +235,7 @@ onMounted(handleRefresh)
           />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="操作" align="center" min-width="60px" fixed="right">
+      <ElTableColumn label="操作" align="center" fixed="right" width="88">
         <template #default="scope">
           <ElButton
             link

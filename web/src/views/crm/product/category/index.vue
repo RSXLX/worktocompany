@@ -85,8 +85,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【产品】产品管理、产品分类" url="https://doc.iocoder.cn/crm/product/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -116,7 +114,7 @@ onMounted(handleRefresh)
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </ElButton>
-        <ElButton type="danger" plain @click="handleToggleExpandAll">
+        <ElButton @click="handleToggleExpandAll">
           <Icon icon="ep:sort" class="mr-5px" /> 展开/折叠
         </ElButton>
       </ElFormItem>

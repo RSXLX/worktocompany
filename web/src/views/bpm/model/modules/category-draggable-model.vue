@@ -4,7 +4,7 @@ import type { BpmCategoryRespVO } from '@/api/bpm/category'
 import { useDebounceFn } from '@vueuse/core'
 import Sortable from 'sortablejs'
 
-import { cloneDeep, isEqual, truncate } from '@/utils'
+import { cloneDeep, isEqual } from '@/utils'
 import { deleteCategory, getCategory, updateCategory } from '@/api/bpm/category'
 import { getForm } from '@/api/bpm/form'
 import {
@@ -384,7 +384,7 @@ watchEffect(() => {
         <Icon
           :size="22"
           icon="ic:round-drag-indicator"
-          class="ml-10px category-drag-icon cursor-move text-#8a909c"
+          class="ml-10px category-drag-icon cursor-move text-[var(--el-text-color-secondary)]"
         />
       </ElTooltip>
       <h3 class="ml-20px mr-8px text-18px">{{ categoryInfo.name }}</h3>
@@ -401,7 +401,7 @@ watchEffect(() => {
         ]"
         @click="isExpand = !isExpand"
       >
-        <Icon icon="ep:arrow-down-bold" color="#999" />
+        <Icon icon="ep:arrow-down-bold" color="var(--el-text-color-secondary)" />
       </div>
       <div class="ml-auto flex items-center" :class="isModelSorting ? 'mr-15px' : 'mr-45px'">
         <template v-if="!isModelSorting">
@@ -442,7 +442,7 @@ watchEffect(() => {
           </ElDropdown>
         </template>
         <template v-else>
-          <ElButton @click.stop="handleModelSortCancel"> 取 消 </ElButton>
+          <ElButton @click.stop="handleModelSortCancel"> 取消 </ElButton>
           <ElButton type="primary" @click.stop="handleModelSortSubmit"> 保存排序 </ElButton>
         </template>
       </div>
@@ -468,13 +468,15 @@ watchEffect(() => {
               <ElTooltip content="拖动排序" v-if="isModelSorting">
                 <Icon
                   icon="ic:round-drag-indicator"
-                  class="drag-icon cursor-move text-#8a909c mr-10px"
+                  class="drag-icon cursor-move text-[var(--el-text-color-secondary)] mr-10px"
                 />
               </ElTooltip>
-              <ElImage v-if="row.icon" :src="row.icon" class="h-38px w-38px mr-10px rounded" />
-              <div v-else class="flow-icon">
-                <span style="font-size: 12px; color: #fff">{{ truncate(row.name, 0, 2) }}</span>
-              </div>
+              <ProcessIcon
+                :name="row.name"
+                :process-key="row.key"
+                :src="row.icon"
+                class="mr-10px"
+              />
               {{ row.name }}
             </div>
           </template>
@@ -510,12 +512,12 @@ watchEffect(() => {
             </ElText>
           </template>
         </ElTableColumn>
-        <ElTableColumn label="流程类型" prop="type" min-width="120">
+        <ElTableColumn label="流程类型" prop="type" min-width="160">
           <template #default="{ row }">
             <DictTag :value="row.type" :type="DICT_TYPE.BPM_MODEL_TYPE" />
           </template>
         </ElTableColumn>
-        <ElTableColumn label="表单信息" prop="formType" min-width="150">
+        <ElTableColumn label="表单信息" prop="formType" min-width="200">
           <template #default="scope">
             <ElButton
               v-if="scope.row.formType === BpmModelFormType.NORMAL"
@@ -577,7 +579,6 @@ watchEffect(() => {
             </ElButton>
             <ElButton
               link
-              class="!ml-5px"
               type="primary"
               @click="handleDeploy(scope.row)"
               :disabled="!isManagerUser(scope.row) && !hasPermiDeploy"
@@ -585,7 +586,7 @@ watchEffect(() => {
               发布
             </ElButton>
             <ElDropdown
-              class="!align-middle ml-5px"
+              class="!align-middle"
               @command="(command) => handleModelCommand(command, scope.row)"
               v-if="hasPermiMore"
             >
@@ -650,8 +651,8 @@ watchEffect(() => {
     </div>
     <template #footer>
       <div class="pr-25px pb-25px">
-        <ElButton @click="renameCategoryVisible = false">取 消</ElButton>
-        <ElButton type="primary" @click="handleRenameConfirm">确 定</ElButton>
+        <ElButton @click="renameCategoryVisible = false">取消</ElButton>
+        <ElButton type="primary" @click="handleRenameConfirm">确定</ElButton>
       </div>
     </template>
   </Dialog>
@@ -676,17 +677,6 @@ watchEffect(() => {
 }
 </style>
 <style lang="scss" scoped>
-.flow-icon {
-  display: flex;
-  width: 38px;
-  height: 38px;
-  margin-right: 10px;
-  background-color: var(--el-color-primary);
-  border-radius: 0.25rem;
-  align-items: center;
-  justify-content: center;
-}
-
 .category-draggable-model {
   :deep(.el-table__cell) {
     overflow: hidden;

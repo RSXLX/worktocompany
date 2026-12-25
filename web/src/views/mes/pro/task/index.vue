@@ -90,11 +90,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【生产】生产排产、工序流转卡"
-    url="https://doc.iocoder.cn/mes/pro/schedule-card/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

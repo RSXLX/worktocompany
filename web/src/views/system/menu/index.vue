@@ -234,9 +234,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="功能权限" url="https://doc.iocoder.cn/resource-permission" />
-  <DocAlert title="菜单路由" url="https://doc.iocoder.cn/vue3/route/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -283,7 +280,7 @@ onMounted(handleRefresh)
           <Icon class="mr-5px" icon="ep:plus" />
           新增
         </ElButton>
-        <ElButton plain type="danger" @click="handleToggleExpandAll">
+        <ElButton @click="handleToggleExpandAll">
           <Icon class="mr-5px" icon="ep:sort" />
           展开/折叠
         </ElButton>

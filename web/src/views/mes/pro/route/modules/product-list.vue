@@ -138,7 +138,13 @@ watch(
           </span>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="120" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn v-if="isEditable" label="操作" align="center" width="130" fixed="right">
         <template #default="scope">
           <ElButton link type="primary" @click="handleForm('update', scope.row)">编辑</ElButton>
@@ -204,8 +210,8 @@ watch(
         />
       </template>
       <template #footer>
-        <ElButton type="primary" @click="submitForm" :disabled="formLoading">确 定</ElButton>
-        <ElButton @click="formVisible = false">取 消</ElButton>
+        <ElButton type="primary" @click="submitForm" :disabled="formLoading">确定</ElButton>
+        <ElButton @click="formVisible = false">取消</ElButton>
       </template>
     </Dialog>
   </div>

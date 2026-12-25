@@ -10,9 +10,13 @@ const props = defineProps<{
   survey?: HrmHrHomeSalarySurveyVO
 }>()
 
-const router = useRouter() // 路由
 const canQuerySalary = checkPermi(['hrm:salary:month-record:query']) // 是否拥有薪资查询权限
-const canOpenSalary = computed(() => canQuerySalary && !!props.survey?.monthRecordId) // 是否可查看薪资详情
+/** 上月工资表详情；没有权限或没有工资表时不可点击 */
+const salaryRoute = computed(() =>
+  canQuerySalary && props.survey?.monthRecordId
+    ? { name: 'HrmSalaryHistoryDetail', params: { id: props.survey.monthRecordId } }
+    : undefined
+)
 const surveyItems = computed(() => [
   {
     label: '计薪人员',
@@ -25,28 +29,17 @@ const surveyItems = computed(() => [
 ])
 
 const salaryDeptChartOptions = computed<EChartsOption>(() => ({
-  title: {
-    text: '部门薪资占比',
-    left: 'center',
-    textStyle: {
-      fontSize: 14,
-      fontWeight: 500
-    }
-  },
   tooltip: {
     trigger: 'item',
     formatter: '{b}：{c}%'
   },
-  legend: {
-    type: 'scroll',
-    bottom: 0,
-    left: 'center'
-  },
+  legend: { type: 'scroll', orient: 'vertical', right: 0, top: 'middle' },
   series: [
     {
       type: 'pie',
-      radius: '48%',
-      center: ['50%', '46%'],
+      radius: ['52%', '80%'],
+      center: ['32%', '50%'],
+      label: { show: false },
       stillShowZeroSum: false,
       data: (props.survey?.deptProportions || []).map((item) => ({
         name: item.deptName,
@@ -55,57 +48,24 @@ const salaryDeptChartOptions = computed<EChartsOption>(() => ({
     }
   ]
 })) // 部门薪资占比图表
-
-/** 打开上月工资表详情 */
-function goSalaryRecord() {
-  if (!canOpenSalary.value) {
-    return
-  }
-  router.push({
-    name: 'HrmSalaryHistoryDetail',
-    params: { id: props.survey?.monthRecordId }
-  })
-}
 </script>
 
 <template>
-  <ContentWrap title="上月薪资概况">
-    <div class="flex items-stretch">
-      <div class="w-34% grid grid-cols-2 items-center">
-        <button
-          v-for="(item, index) in surveyItems"
-          :key="item.label"
-          :disabled="!canOpenSalary"
-          class="min-h-88px flex flex-col items-center justify-center border-0 bg-transparent"
-          :class="[
-            canOpenSalary ? 'group cursor-pointer' : 'cursor-default',
-            index < surveyItems.length - 1
-              ? 'border-r border-r-solid border-r-[var(--el-border-color-lighter)]'
-              : ''
-          ]"
-          type="button"
-          @click="goSalaryRecord"
-        >
-          <strong
-            class="text-24px text-[var(--el-text-color-primary)] leading-32px group-hover:text-[var(--el-color-primary)]"
-          >
-            {{ item.value }}
-          </strong>
-          <span
-            class="mt-8px text-13px text-[var(--el-text-color-secondary)] group-hover:text-[var(--el-color-primary)]"
-          >
-            {{ item.label }}
-          </span>
-        </button>
-      </div>
-      <div class="min-w-0 flex-1">
+  <section class="mb-20px">
+    <h2 class="m-0 mb-10px text-15px font-600">上月薪资</h2>
+    <div class="grid gap-16px lg:grid-cols-[240px_1fr]">
+      <StatGroup :min-width="200">
+        <StatItem v-for="item in surveyItems" :key="item.label" :to="salaryRoute" v-bind="item" />
+      </StatGroup>
+      <ElCard shadow="never">
+        <template #header>部门薪资占比</template>
         <Echart
           v-if="survey?.deptProportions.length"
           :height="220"
           :options="salaryDeptChartOptions"
         />
-        <ElEmpty v-else :image-size="72" description="暂无数据" />
-      </div>
+        <EmptyState v-else compact title="上月还没有核算薪资" />
+      </ElCard>
     </div>
-  </ContentWrap>
+  </section>
 </template>

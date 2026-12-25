@@ -189,7 +189,6 @@ onMounted(init)
 </script>
 
 <template>
-  <DocAlert title="【凭证】凭证管理" url="https://doc.iocoder.cn/fms/voucher/" />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

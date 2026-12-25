@@ -176,7 +176,13 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.oqcCheckFlag" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="120" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn v-if="isUpdate" label="操作" align="center" width="120" fixed="right">
         <template #default="scope">
           <ElButton v-if="isUpdate" link type="primary" @click="handleForm('update', scope.row.id)">
@@ -245,8 +251,8 @@ onMounted(handleRefresh)
       </ElRow>
     </ElForm>
     <template #footer>
-      <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="submitForm" type="primary" :disabled="formLoading">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

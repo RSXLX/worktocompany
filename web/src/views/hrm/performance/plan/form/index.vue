@@ -606,7 +606,7 @@ onMounted(initForm)
         <span class="truncate text-16px font-600" :title="pageTitle">{{ pageTitle }}</span>
       </div>
       <div>
-        <ElButton @click="close">返 回</ElButton>
+        <ElButton @click="close">返回</ElButton>
         <ElButton v-if="currentStep > 0" :disabled="formLoading" @click="handlePreviousStep">
           上一步
         </ElButton>
@@ -624,7 +624,7 @@ onMounted(initForm)
           type="primary"
           @click="submitForm"
         >
-          保 存
+          保存
         </ElButton>
       </div>
     </div>

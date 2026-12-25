@@ -451,9 +451,7 @@ defineExpose({ refresh: getPlanningData })
                   <ElTag :type="getWorkItemStatusTagType(element.status)" size="small">
                     {{ element.statusName }}
                   </ElTag>
-                  <ElAvatar :size="24">
-                    {{ element.assigneeUserName?.slice(0, 1) || '未' }}
-                  </ElAvatar>
+                  <UserAvatar :name="element.assigneeUserName || '未'" :size="24" />
                   <ElDropdown v-if="editable" @command="handleWorkItemCommand($event, element)">
                     <ElButton link @click.stop><Icon icon="ep:more-filled" /></ElButton>
                     <template #dropdown>
@@ -603,9 +601,7 @@ defineExpose({ refresh: getPlanningData })
                     <ElTag :type="getWorkItemStatusTagType(element.status)" size="small">
                       {{ element.statusName }}
                     </ElTag>
-                    <ElAvatar :size="24">
-                      {{ element.assigneeUserName?.slice(0, 1) || '未' }}
-                    </ElAvatar>
+                    <UserAvatar :name="element.assigneeUserName || '未'" :size="24" />
                     <ElDropdown v-if="editable" @command="handleWorkItemCommand($event, element)">
                       <ElButton link @click.stop><Icon icon="ep:more-filled" /></ElButton>
                       <template #dropdown>

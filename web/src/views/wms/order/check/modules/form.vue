@@ -519,7 +519,7 @@ defineExpose({ open })
     </ElForm>
     <template #footer>
       <ElButton type="primary" @click="handleStartCheck">开始盘库</ElButton>
-      <ElButton @click="warehouseDialogVisible = false">取 消</ElButton>
+      <ElButton @click="warehouseDialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 
@@ -714,7 +714,7 @@ defineExpose({ open })
           >
             保存
           </ElButton>
-          <ElButton @click="dialogVisible = false">取 消</ElButton>
+          <ElButton @click="dialogVisible = false">取消</ElButton>
         </div>
       </div>
     </template>

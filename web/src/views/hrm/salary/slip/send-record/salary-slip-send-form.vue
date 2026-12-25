@@ -425,7 +425,7 @@ defineExpose({ open })
           全部发放
         </ElButton>
       </template>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 

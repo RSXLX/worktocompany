@@ -205,10 +205,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="定时任务" url="https://doc.iocoder.cn/job/" />
-  <DocAlert title="异步任务" url="https://doc.iocoder.cn/async-task/" />
-  <DocAlert title="消息队列" url="https://doc.iocoder.cn/message-queue/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -305,7 +301,7 @@ onMounted(handleQuery)
       <ElTableColumn label="处理器的名字" align="center" prop="handlerName" />
       <ElTableColumn label="处理器的参数" align="center" prop="handlerParam" />
       <ElTableColumn label="CRON 表达式" align="center" prop="cronExpression" />
-      <ElTableColumn label="操作" align="center" width="200">
+      <ElTableColumn label="操作" align="center" width="240">
         <template #default="scope">
           <ElButton
             type="primary"
@@ -335,7 +331,7 @@ onMounted(handleQuery)
             @command="(command: string) => handleCommand(command, scope.row)"
             v-hasPermi="['infra:job:trigger', 'infra:job:query']"
           >
-            <ElButton type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</ElButton>
+            <ElButton type="primary" link>更多</ElButton>
             <template #dropdown>
               <ElDropdownMenu>
                 <ElDropdownItem command="handleRun" v-if="checkPermi(['infra:job:trigger'])">

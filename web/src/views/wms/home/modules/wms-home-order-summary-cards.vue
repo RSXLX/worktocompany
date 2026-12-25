@@ -35,42 +35,42 @@ const statusList: StatusItem[] = [
   {
     label: getOrderStatusLabel(OrderStatusEnum.PREPARE, '草稿'),
     value: OrderStatusEnum.PREPARE,
-    color: '#409eff'
+    color: 'var(--app-chart-1)'
   },
   {
     label: getOrderStatusLabel(OrderStatusEnum.FINISHED, '已完成'),
     value: OrderStatusEnum.FINISHED,
-    color: '#67c23a'
+    color: 'var(--app-chart-3)'
   },
   {
     label: getOrderStatusLabel(OrderStatusEnum.CANCELED, '已作废'),
     value: OrderStatusEnum.CANCELED,
-    color: '#909399'
+    color: 'var(--el-border-color-darker)'
   }
 ]
 const orderDefinitions: OrderSummaryItem[] = [
   {
     orderType: OrderTypeEnum.RECEIPT,
     title: getDictLabel(DICT_TYPE.WMS_ORDER_TYPE, OrderTypeEnum.RECEIPT).replace(/单$/, ''),
-    color: '#2f7df6',
+    color: 'var(--app-chart-1)',
     routeName: 'WmsReceiptOrder'
   },
   {
     orderType: OrderTypeEnum.SHIPMENT,
     title: getDictLabel(DICT_TYPE.WMS_ORDER_TYPE, OrderTypeEnum.SHIPMENT).replace(/单$/, ''),
-    color: '#18a058',
+    color: 'var(--app-chart-3)',
     routeName: 'WmsShipmentOrder'
   },
   {
     orderType: OrderTypeEnum.MOVEMENT,
     title: getDictLabel(DICT_TYPE.WMS_ORDER_TYPE, OrderTypeEnum.MOVEMENT).replace(/单$/, ''),
-    color: '#f59e0b',
+    color: 'var(--app-chart-5)',
     routeName: 'WmsMovementOrder'
   },
   {
     orderType: OrderTypeEnum.CHECK,
     title: getDictLabel(DICT_TYPE.WMS_ORDER_TYPE, OrderTypeEnum.CHECK).replace(/单$/, ''),
-    color: '#7c3aed',
+    color: 'var(--app-chart-4)',
     routeName: 'WmsCheckOrder'
   }
 ]
@@ -141,8 +141,7 @@ defineExpose({ load })
       <div
         v-for="item in summaryList"
         :key="item.orderType"
-        class="min-h-154px border border-t-3 border-[var(--el-border-color-light)] border-t-[var(--theme-color)] border-solid rounded-[var(--wms-card-radius)] bg-[var(--el-bg-color)] px-18px py-16px shadow-[0_8px_24px_rgba(15,23,42,0.04)]"
-        :style="{ '--theme-color': item.color }"
+        class="min-h-154px border border-[var(--el-border-color-light)] border-solid rounded-[var(--wms-card-radius)] bg-[var(--app-surface-color)] px-18px py-16px shadow-[0_8px_24px_rgba(15,23,42,0.04)]"
       >
         <div class="flex items-center justify-between gap-12px">
           <div
@@ -155,7 +154,7 @@ defineExpose({ load })
         </div>
         <div class="mt-18px flex items-baseline gap-8px">
           <em class="not-italic text-[var(--el-text-color-secondary)]">合计</em>
-          <span class="text-32px font-700 leading-38px text-[var(--el-text-color-primary)]">
+          <span class="text-26px font-600 leading-32px text-[var(--el-text-color-primary)]">
             {{ item.total?.toLocaleString() }}
           </span>
           <em class="not-italic text-[var(--el-text-color-secondary)]">单</em>
@@ -178,7 +177,7 @@ defineExpose({ load })
             <span class="block truncate text-12px text-[var(--el-text-color-secondary)]">
               {{ status.label }}
             </span>
-            <strong class="mt-2px block text-16px" :style="{ color: status.color }">
+            <strong class="mt-2px block text-15px font-600">
               {{ item.statusCounts?.[status.value] }}
             </strong>
           </div>

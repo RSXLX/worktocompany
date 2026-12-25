@@ -152,10 +152,6 @@ onMounted(() => {
 </script>
 
 <template>
-  <DocAlert
-    title="【协作】日程、任务、计划与汇报"
-    url="https://doc.iocoder.cn/oa/collaboration/work/"
-  />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm
@@ -294,8 +290,8 @@ onMounted(() => {
       </ElFormItem>
     </ElForm>
     <template #footer>
-      <ElButton type="primary" :disabled="commentLoading" @click="submitComment">确 定</ElButton>
-      <ElButton @click="commentDialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" :disabled="commentLoading" @click="submitComment">确定</ElButton>
+      <ElButton @click="commentDialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

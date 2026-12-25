@@ -6,6 +6,7 @@ import { getRegularApplyPage, submitRegularApply } from '@/api/oa/regular'
 import { getIntDictOptions } from '@/utils/dict'
 import { dateTimeColumnFormatter } from '@/utils/date'
 import { DICT_TYPE, BpmProcessInstanceStatus } from '@/utils/constants'
+import { useCreateAction } from '@/hooks/web/useCreateAction'
 
 import OaRegularApplyForm from './modules/oa-regular-apply-form.vue'
 import OaRegularApplyDetail from './modules/oa-regular-apply-detail.vue'
@@ -57,6 +58,8 @@ function handleForm(id?: number) {
   formRef.value?.open(id)
 }
 
+useCreateAction(() => handleForm()) // 从工作台「发起申请」进入时直接新建
+
 /** 查看转正申请详情 */
 function handleDetail(id: number) {
   detailRef.value?.open(id)
@@ -92,10 +95,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【流程】考勤、请假、加班、转正与离职"
-    url="https://doc.iocoder.cn/oa/attendance-application/"
-  />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm

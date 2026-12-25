@@ -411,9 +411,9 @@ defineExpose({ open })
         type="primary"
         :disabled="formLoading"
       >
-        确 定
+        确定
       </ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

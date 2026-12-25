@@ -106,11 +106,6 @@ onMounted(loadConfig)
 </script>
 
 <template>
-  <DocAlert
-    title="【薪资】计薪设置、薪资档案、月度工资、工资条"
-    url="https://doc.iocoder.cn/hrm/salary/config/"
-  />
-
   <!-- 计薪配置 -->
   <ContentWrap>
     <ElAlert

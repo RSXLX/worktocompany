@@ -81,11 +81,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【绩效】绩效考核、绩效档案"
-    url="https://doc.iocoder.cn/hrm/performance/assessment/"
-  />
-
   <ContentWrap>
     <ElForm
       ref="queryFormRef"

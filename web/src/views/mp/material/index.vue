@@ -86,7 +86,6 @@ async function handleDelete(id: number) {
 </script>
 
 <template>
-  <DocAlert title="公众号素材" url="https://doc.iocoder.cn/mp/material/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm class="-mb-15px" :inline="true" label-width="68px">

@@ -263,7 +263,13 @@ onMounted(handleRefresh)
       <ElTableColumn label="ID" align="center" prop="id" width="80" />
       <ElTableColumn label="数据集编码" align="center" prop="code" min-width="140" />
       <ElTableColumn label="数据集名称" align="center" prop="name" min-width="140" />
-      <ElTableColumn label="描述" align="center" prop="description" min-width="160" />
+      <ElTableColumn
+        label="描述"
+        align="center"
+        prop="description"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="数据源编码" align="center" prop="sourceCode" min-width="140" />
       <ElTableColumn label="数据集类型" align="center" prop="type" width="110">
         <template #default="scope">
@@ -293,7 +299,7 @@ onMounted(handleRefresh)
               'report:aj:data-set:delete'
             ]"
           >
-            <ElButton type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</ElButton>
+            <ElButton type="primary" link>更多</ElButton>
             <template #dropdown>
               <ElDropdownMenu>
                 <ElDropdownItem command="preview" v-if="checkPermi(['report:aj:data-set:query'])">

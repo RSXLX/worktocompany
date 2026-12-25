@@ -94,7 +94,7 @@ function getDescription(item: AiMusicRespVO) {
         </div>
         <div
           v-if="isAiMusicRunning(item.status)"
-          class="absolute inset-0 flex items-center justify-center bg-white/70"
+          class="absolute inset-0 flex items-center justify-center bg-[var(--el-mask-color)]"
         >
           <Icon icon="ep:loading" :size="22" class="is-loading text-[var(--el-color-primary)]" />
         </div>

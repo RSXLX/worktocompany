@@ -132,7 +132,7 @@ defineExpose({ open })
     </ElRadioGroup>
     <div class="mt-10px text-12px text-[#909399]">导入会替换整个工作簿，保存才写库</div>
     <template #footer>
-      <ElButton @click="modeVisible = false">取 消</ElButton>
+      <ElButton @click="modeVisible = false">取消</ElButton>
       <ElButton type="primary" @click="chooseFile">选择文件</ElButton>
     </template>
   </ElDialog>

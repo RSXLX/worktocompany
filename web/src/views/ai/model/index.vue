@@ -130,9 +130,6 @@ async function handleTest(row: AiModelRespVO) {
 </script>
 
 <template>
-  <DocAlert title="AI 手册" url="https://doc.iocoder.cn/ai/build/" />
-  <DocAlert title="AI 模型" url="https://doc.iocoder.cn/ai/model-config/" />
-
   <ElRow :gutter="20">
     <!-- 左侧：模型供应商 -->
     <ElCol :xs="24" :sm="24" :md="8" :lg="6" :xl="5">

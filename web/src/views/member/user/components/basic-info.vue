@@ -15,11 +15,9 @@ withDefaults(defineProps<{ user: Partial<MemberUserRespVO>; mode?: string }>(), 
     <template #header>
       <slot name="header"></slot>
     </template>
-    <ElRow v-if="mode === 'member'">
-      <ElCol :span="4">
-        <ElAvatar :size="140" :src="user.avatar || undefined" shape="square" />
-      </ElCol>
-      <ElCol :span="20">
+    <div v-if="mode === 'member'" class="flex gap-24px">
+      <UserAvatar :name="user.nickname" :size="72" :src="user.avatar" />
+      <div class="min-w-0 flex-1">
         <ElDescriptions :column="2">
           <ElDescriptionsItem>
             <template #label>
@@ -82,10 +80,10 @@ withDefaults(defineProps<{ user: Partial<MemberUserRespVO>; mode?: string }>(), 
             {{ user.loginDate ? formatDateTime(user.loginDate as any) : '空' }}
           </ElDescriptionsItem>
         </ElDescriptions>
-      </ElCol>
-    </ElRow>
+      </div>
+    </div>
     <template v-if="mode === 'kefu'">
-      <ElAvatar :size="140" :src="user.avatar || undefined" shape="square" />
+      <UserAvatar :name="user.nickname" :size="64" class="mb-12px" :src="user.avatar" />
       <ElDescriptions :column="1" class="kefu-descriptions">
         <ElDescriptionsItem>
           <template #label>

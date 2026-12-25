@@ -709,7 +709,7 @@ onBeforeUnmount(() => {
           <ElTableColumn prop="code" label="数据集编码" show-overflow-tooltip />
         </ElTable>
         <template #footer>
-          <ElButton @click="dataSetVisible = false">取 消</ElButton>
+          <ElButton @click="dataSetVisible = false">取消</ElButton>
           <ElButton type="primary" @click="addSelectedDataSets">确定</ElButton>
         </template>
       </ElDialog>
@@ -728,7 +728,7 @@ onBeforeUnmount(() => {
           导入的文件作为新模板的底图（保留页数、页尺寸），替换当前全部内容，点「保存」才写库；处理失败时提示错误、当前内容不变，不会自动换另一种方式；已加入的数据集保持不变
         </div>
         <template #footer>
-          <ElButton @click="importVisible = false">取 消</ElButton>
+          <ElButton @click="importVisible = false">取消</ElButton>
           <ElButton type="primary" @click="chooseImportFile">选择文件</ElButton>
         </template>
       </ElDialog>

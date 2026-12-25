@@ -122,7 +122,7 @@ async function loadReadUsers() {
   >
     <template #reference>
       <span
-        class="text-12px whitespace-nowrap cursor-pointer text-[var(--el-text-color-secondary)] hover:text-[#409eff]"
+        class="text-12px whitespace-nowrap cursor-pointer text-[var(--el-text-color-secondary)] hover:text-[var(--app-blue-color)]"
       >
         {{ label }}
       </span>

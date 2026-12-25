@@ -6,7 +6,7 @@ import type { BpmProcessDefinitionRespVO } from '@/api/bpm/definition'
 import { getSimpleCategoryList } from '@/api/bpm/category'
 import { getProcessDefinitionList as getProcessDefinitionListApi } from '@/api/bpm/definition'
 import { getProcessInstance } from '@/api/bpm/process-instance'
-import { groupBy, truncate } from '@/utils'
+import { groupBy } from '@/utils'
 import { CommonStatusEnum } from '@/utils/constants'
 
 import ProcessDefinitionDetail from './modules/form.vue'
@@ -19,6 +19,7 @@ const message = useMessage()
 
 const searchName = ref('')
 const processInstanceId: any = route.query.processInstanceId // 流程实例编号。场景：重新发起时
+const processDefinitionKey = route.query.processDefinitionKey // 流程标识。场景：从工作台直接发起某个流程
 const loading = ref(true)
 const categoryList: any = ref([])
 const categoryActive: any = ref({})
@@ -81,6 +82,11 @@ async function getList() {
         return
       }
       await handleSelect(processDefinition, processInstance.formVariables)
+    } else if (processDefinitionKey) {
+      const processDefinition = processDefinitionList.value.find(
+        (item) => item.key === processDefinitionKey
+      )
+      processDefinition && (await handleSelect(processDefinition))
     }
   } finally {
     loading.value = false
@@ -216,7 +222,11 @@ onMounted(getList)
               v-for="category in availableCategories"
               :key="category.code"
               class="flex items-center p-10px cursor-pointer text-14px rounded-md"
-              :class="categoryActive.code === category.code ? 'text-#3e7bff bg-#e8eeff' : ''"
+              :class="
+                categoryActive.code === category.code
+                  ? 'text-[var(--app-blue-color)] bg-[var(--app-blue-tint)]'
+                  : ''
+              "
               @click="handleCategoryClick(category)"
             >
               {{ category.name }}
@@ -243,23 +253,20 @@ onMounted(getList)
                   placement="top"
                 >
                   <ElCard
-                    shadow="hover"
+                    shadow="never"
                     class="cursor-pointer definition-item-card"
                     @click="handleSelect(definition)"
                   >
                     <template #default>
-                      <div class="flex">
-                        <ElImage
-                          v-if="definition.icon"
+                      <div class="flex items-center gap-12px">
+                        <ProcessIcon
+                          :name="definition.name"
+                          :process-key="definition.key"
                           :src="definition.icon"
-                          class="w-32px h-32px"
                         />
-                        <div v-else class="flow-icon">
-                          <span style="font-size: 12px; color: #fff">
-                            {{ truncate(definition.name, 0, 2) }}
-                          </span>
-                        </div>
-                        <ElText class="!ml-10px" size="large">{{ definition.name }}</ElText>
+                        <span class="min-w-0 truncate text-14px font-500">{{
+                          definition.name
+                        }}</span>
                       </div>
                     </template>
                   </ElCard>
@@ -283,22 +290,11 @@ onMounted(getList)
 </template>
 
 <style lang="scss" scoped>
-.flow-icon {
-  display: flex;
-  width: 32px;
-  height: 32px;
-  margin-right: 10px;
-  background-color: var(--el-color-primary);
-  border-radius: 0.25rem;
-  align-items: center;
-  justify-content: center;
-}
-
 .process-definition-container::before {
   position: absolute;
   left: 20.8%;
   height: 100%;
-  border-left: 1px solid #e6e6e6;
+  border-left: 1px solid var(--el-border-color-light);
   content: '';
 }
 

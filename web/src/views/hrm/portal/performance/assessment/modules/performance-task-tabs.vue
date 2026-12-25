@@ -63,7 +63,7 @@ const mainTabs = computed(() => [
             {{ item.label }}
             <i
               v-if="item.count"
-              class="ml-6px h-18px min-w-18px inline-flex items-center justify-center rounded-9px bg-[var(--el-color-primary)] px-5px text-11px text-white not-italic"
+              class="ml-6px h-18px min-w-18px inline-flex items-center justify-center rounded-9px bg-[var(--el-color-primary)] px-5px text-11px text-[var(--app-on-primary)] not-italic"
             >
               {{ item.count }}
             </i>

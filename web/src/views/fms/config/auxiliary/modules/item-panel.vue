@@ -248,7 +248,7 @@ watch(
     />
     <ElTableColumn label="编码" min-width="130" prop="code" />
     <ElTableColumn label="名称" min-width="180" prop="name" />
-    <ElTableColumn label="备注" min-width="180" prop="remark" />
+    <ElTableColumn label="备注" prop="remark" min-width="160" show-overflow-tooltip />
     <template v-if="isInventory">
       <ElTableColumn label="规格" min-width="130" prop="specification" />
       <ElTableColumn label="单位" min-width="100" prop="unit" />

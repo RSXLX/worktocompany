@@ -7,6 +7,7 @@ const { getPrefixCls } = useDesign()
 
 const prefixCls = getPrefixCls('content-wrap')
 
+// 内容块：筛选栏、表格、普通内容的外观由 src/styles/page.scss 按内部结构决定
 withDefaults(
   defineProps<{
     title?: string
@@ -16,23 +17,27 @@ withDefaults(
   {
     title: '',
     message: '',
-    bodyStyle: () => ({ padding: '10px', overflow: 'hidden' }) // 每个实例新建默认对象
+    bodyStyle: undefined
   }
 )
 </script>
 
 <template>
-  <ElCard :body-style="bodyStyle" :class="[prefixCls, 'mb-15px']" shadow="never">
-    <template v-if="title" #header>
-      <div class="flex items-center">
-        <span class="text-16px font-700">{{ title }}</span>
-        <ElTooltip v-if="message" effect="dark" placement="right">
+  <ElCard :body-style="bodyStyle" :class="prefixCls" shadow="never">
+    <template v-if="title || $slots.header" #header>
+      <div class="flex items-center gap-8px">
+        <span v-if="title">{{ title }}</span>
+        <ElTooltip v-if="message" placement="right">
           <template #content>
-            <div class="max-w-200px">{{ message }}</div>
+            <div class="max-w-240px">{{ message }}</div>
           </template>
-          <Icon :size="14" class="ml-5px" icon="ep:question-filled" />
+          <Icon
+            :size="14"
+            class="text-[var(--el-text-color-placeholder)]"
+            icon="lucide:circle-question-mark"
+          />
         </ElTooltip>
-        <div class="flex flex-grow pl-20px">
+        <div class="min-w-0 flex flex-1 items-center">
           <slot name="header"></slot>
         </div>
       </div>

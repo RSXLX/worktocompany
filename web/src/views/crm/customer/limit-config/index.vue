@@ -8,9 +8,6 @@ defineOptions({ name: 'CrmCustomerLimitConfig' })
 </script>
 
 <template>
-  <DocAlert title="【客户】客户管理、公海客户" url="https://doc.iocoder.cn/crm/customer/" />
-  <DocAlert title="【通用】数据权限" url="https://doc.iocoder.cn/crm/permission/" />
-
   <!-- 列表 -->
   <ContentWrap>
     <ElTabs>

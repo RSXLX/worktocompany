@@ -142,8 +142,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【销售】销售订单、出库、退货" url="https://doc.iocoder.cn/erp/sale/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

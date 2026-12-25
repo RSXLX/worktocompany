@@ -165,13 +165,7 @@ watch(() => props.workItemId, loadCommentList, { immediate: true })
   <div v-loading="loading">
     <!-- 发表评论 -->
     <div v-if="editable" class="mb-20px flex items-start gap-12px">
-      <ElAvatar
-        class="shrink-0 !bg-[var(--el-color-primary)] !text-white"
-        :size="34"
-        :src="loginUser.avatar"
-      >
-        {{ loginUser.nickname?.slice(0, 1) }}
-      </ElAvatar>
+      <UserAvatar class="shrink-0" :name="loginUser.nickname" :size="34" :src="loginUser.avatar" />
       <div class="min-w-0 flex-1">
         <ElInput
           v-model="newContent"
@@ -195,9 +189,7 @@ watch(() => props.workItemId, loadCommentList, { immediate: true })
       :key="comment.id"
       class="flex gap-12px border-b-1 border-b-solid border-b-[var(--el-border-color-lighter)] py-16px text-14px leading-[1.6]"
     >
-      <ElAvatar class="shrink-0 !bg-[var(--el-color-primary)] !text-white" :size="32">
-        {{ comment.userName?.slice(0, 1) }}
-      </ElAvatar>
+      <UserAvatar class="shrink-0" :name="comment.userName" :size="32" />
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-10px">
           <span class="font-500">{{ comment.userName }}</span>
@@ -253,9 +245,7 @@ watch(() => props.workItemId, loadCommentList, { immediate: true })
           :key="reply.id"
           class="mt-12px flex gap-10px rounded-4px bg-[var(--el-fill-color-light)] px-16px py-12px"
         >
-          <ElAvatar class="shrink-0 !bg-[var(--el-color-primary)] !text-white" :size="28">
-            {{ reply.userName?.slice(0, 1) }}
-          </ElAvatar>
+          <UserAvatar class="shrink-0" :name="reply.userName" :size="28" />
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-10px">
               <span class="font-500">{{ reply.userName }}</span>

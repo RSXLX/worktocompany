@@ -13,7 +13,6 @@ defineOptions({ name: 'WmsHomeOrderTrendChart' })
 interface OrderDefinition {
   orderType: number
   title: string
-  color: string
   trendField: keyof Pick<
     WmsHomeOrderTrendRespVO,
     'receiptCount' | 'shipmentCount' | 'movementCount' | 'checkCount'
@@ -24,25 +23,21 @@ const orderDefinitions: OrderDefinition[] = [
   {
     orderType: OrderTypeEnum.RECEIPT,
     title: getDictLabel(DICT_TYPE.WMS_ORDER_TYPE, OrderTypeEnum.RECEIPT).replace(/单$/, ''),
-    color: '#2f7df6',
     trendField: 'receiptCount'
   },
   {
     orderType: OrderTypeEnum.SHIPMENT,
     title: getDictLabel(DICT_TYPE.WMS_ORDER_TYPE, OrderTypeEnum.SHIPMENT).replace(/单$/, ''),
-    color: '#18a058',
     trendField: 'shipmentCount'
   },
   {
     orderType: OrderTypeEnum.MOVEMENT,
     title: getDictLabel(DICT_TYPE.WMS_ORDER_TYPE, OrderTypeEnum.MOVEMENT).replace(/单$/, ''),
-    color: '#f59e0b',
     trendField: 'movementCount'
   },
   {
     orderType: OrderTypeEnum.CHECK,
     title: getDictLabel(DICT_TYPE.WMS_ORDER_TYPE, OrderTypeEnum.CHECK).replace(/单$/, ''),
-    color: '#7c3aed',
     trendField: 'checkCount'
   }
 ]
@@ -61,24 +56,6 @@ const trendSeriesMap = reactive<Record<number, number[]>>({
   [OrderTypeEnum.MOVEMENT]: [],
   [OrderTypeEnum.CHECK]: []
 })
-
-const chartFontFamily =
-  "Inter, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif"
-const chartTextStyle = {
-  color: '#303133',
-  fontFamily: chartFontFamily,
-  fontSize: 12,
-  fontWeight: 400,
-  textBorderWidth: 0,
-  textShadowBlur: 0
-}
-const chartAxisLabelStyle = {
-  color: '#8a9099',
-  fontFamily: chartFontFamily,
-  fontSize: 12,
-  textBorderWidth: 0,
-  textShadowBlur: 0
-}
 
 /** 加载单据趋势数据 */
 async function load(selectedWarehouseId?: number) {
@@ -106,25 +83,18 @@ async function handleTrendDaysChange() {
 }
 
 const chartOptions = computed<EChartsOption>(() => ({
-  color: orderDefinitions.map((item) => item.color),
   grid: { top: 48, left: 28, right: 24, bottom: 24, containLabel: true },
-  textStyle: chartTextStyle,
-  legend: { top: 6, itemWidth: 10, itemHeight: 10, textStyle: chartTextStyle },
+  legend: { top: 6, itemWidth: 10, itemHeight: 10 },
   tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
   xAxis: {
     type: 'category',
     data: trendLabels.value,
-    axisLabel: chartAxisLabelStyle,
-    axisTick: { show: false },
-    axisLine: { lineStyle: { color: '#dcdfe6' } }
+    axisTick: { show: false }
   },
   yAxis: {
     type: 'value',
     name: '单据数',
-    nameTextStyle: chartAxisLabelStyle,
-    axisLabel: chartAxisLabelStyle,
-    minInterval: 1,
-    splitLine: { lineStyle: { color: '#eef2f7' } }
+    minInterval: 1
   },
   series: orderDefinitions.map((item) => ({
     name: item.title,

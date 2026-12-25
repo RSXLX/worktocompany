@@ -300,7 +300,7 @@ onMounted(async () => {
             <ElInput v-model="formData.reason" placeholder="请输入请假原因" type="textarea" />
           </ElFormItem>
           <ElFormItem>
-            <ElButton :disabled="formLoading" type="primary" @click="submitForm"> 确 定 </ElButton>
+            <ElButton :disabled="formLoading" type="primary" @click="submitForm"> 确定 </ElButton>
           </ElFormItem>
         </ElForm>
       </ContentWrap>

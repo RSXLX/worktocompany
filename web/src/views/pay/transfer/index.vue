@@ -240,7 +240,7 @@ onMounted(handleRefresh)
       <ElTableColumn label="收款人姓名" align="center" prop="userName" width="120" />
       <ElTableColumn label="收款账号" align="left" prop="userAccount" width="200" />
       <ElTableColumn label="转账标题" align="center" prop="subject" width="120" />
-      <ElTableColumn label="转账渠道" align="center" prop="channelCode">
+      <ElTableColumn label="转账渠道" min-width="110" align="center" prop="channelCode">
         <template #default="scope">
           <DictTag
             v-if="scope.row.channelCode"

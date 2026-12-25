@@ -131,7 +131,13 @@ watch(
         width="180px"
       />
       <ElTableColumn label="负责人" prop="ownerUserName" width="120" />
-      <ElTableColumn align="center" label="备注" prop="remark" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn align="center" fixed="right" label="操作" width="200px">
         <template #default="scope">
           <ElButton

@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
 
 /* 定义滚动条轨道 内阴影+圆角 */
 ::-webkit-scrollbar-track {
-  background-color: #fff;
+  background-color: var(--el-bg-color);
   border-radius: 10px;
   box-shadow: inset 0 0 0 rgb(240 240 240 / 50%);
 }

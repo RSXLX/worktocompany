@@ -1,23 +1,22 @@
 <script lang="ts" setup>
 import { useAppStore } from '@/store/modules/app'
-import { useDesign } from '@/hooks/web/useDesign'
 
 defineOptions({ name: 'Footer' })
 
-const { getPrefixCls } = useDesign()
-
-const prefixCls = getPrefixCls('footer')
-
 const appStore = useAppStore()
-
-const title = computed(() => appStore.getTitle)
+const year = new Date().getFullYear()
 </script>
 
 <template>
-  <div
-    :class="prefixCls"
-    class="h-[var(--app-footer-height)] bg-[var(--app-content-bg-color)] text-center leading-[var(--app-footer-height)] text-[var(--el-text-color-placeholder)] overflow-hidden"
-  >
-    Copyright ©2021-present {{ title }}
-  </div>
+  <footer class="v-footer">© {{ year }} {{ appStore.getTitle }}</footer>
 </template>
+
+<style lang="scss" scoped>
+.v-footer {
+  height: var(--app-footer-height);
+  font-size: 12px;
+  line-height: var(--app-footer-height);
+  color: var(--el-text-color-secondary);
+  text-align: center;
+}
+</style>

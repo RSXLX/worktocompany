@@ -105,8 +105,6 @@ onDeactivated(stopPlay)
 </script>
 
 <template>
-  <DocAlert title="AI 音乐生成" url="https://doc.iocoder.cn/ai/music/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm
@@ -215,13 +213,13 @@ onDeactivated(stopPlay)
               <ElImage v-if="row.coverUrl" :src="row.coverUrl" fit="cover" class="h-full w-full" />
               <div
                 v-if="isAiMusicRunning(row.status)"
-                class="absolute inset-0 flex items-center justify-center bg-white/70"
+                class="absolute inset-0 flex items-center justify-center bg-[var(--el-mask-color)]"
               >
                 <Icon icon="ep:loading" class="is-loading text-[var(--el-color-primary)]" />
               </div>
               <div
                 v-else-if="row.status === AiMusicStatusEnum.FAIL"
-                class="absolute inset-0 flex items-center justify-center bg-white/80"
+                class="absolute inset-0 flex items-center justify-center bg-[var(--el-mask-color)]"
               >
                 <Icon icon="ep:warning-filled" class="text-[var(--el-color-danger)]" />
               </div>

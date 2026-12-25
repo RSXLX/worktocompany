@@ -55,7 +55,7 @@ function goProfile() {
     布局：顶部头像 → 中间两个 Tab（消息 / 通讯录）→ 底部设置
   -->
   <div
-    class="flex flex-col items-center w-14 pt-4 pb-3 gap-2 flex-shrink-0 select-none bg-[#2b2b2b]"
+    class="flex flex-col items-center w-14 pt-4 pb-3 gap-2 flex-shrink-0 select-none border-0 border-r border-solid border-[var(--el-border-color-lighter)] bg-[var(--app-canvas-color)]"
   >
     <!-- 顶部用户头像，点击跳个人中心；走 UserAvatar 统一首字 / 哈希配色规则 -->
     <div class="mb-2 cursor-pointer" @click="goProfile">
@@ -72,8 +72,12 @@ function goProfile() {
       <div
         v-for="item in tabs"
         :key="item.name"
-        class="flex items-center justify-center w-10 h-10 rounded-lg text-[#a0a0a0] cursor-pointer transition-all hover:text-white hover:bg-white/10"
-        :class="{ 'bg-white/15 text-white': isActive(item.name) }"
+        class="flex items-center justify-center w-10 h-10 rounded-lg text-[var(--el-text-color-secondary)] cursor-pointer transition-all hover:text-[var(--el-text-color-primary)] hover:bg-[var(--el-fill-color)]"
+        :class="{
+          '!bg-[var(--el-fill-color-dark)] !text-[var(--el-text-color-primary)]': isActive(
+            item.name
+          )
+        }"
         @click="goTab(item.name)"
       >
         <ElBadge
@@ -99,7 +103,7 @@ function goProfile() {
     <!-- 底部设置按钮：点击跳个人中心 -->
     <div class="flex flex-col items-center gap-2 w-full">
       <div
-        class="flex items-center justify-center w-10 h-10 rounded-lg text-[#a0a0a0] cursor-pointer transition-all hover:text-white hover:bg-white/10"
+        class="flex items-center justify-center w-10 h-10 rounded-lg text-[var(--el-text-color-secondary)] cursor-pointer transition-all hover:text-[var(--el-text-color-primary)] hover:bg-[var(--el-fill-color)]"
         @click="goProfile"
       >
         <Icon icon="ant-design:setting-outlined" :size="22" />

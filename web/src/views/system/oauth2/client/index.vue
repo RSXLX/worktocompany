@@ -100,8 +100,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="OAuth 2.0（SSO 单点登录)" url="https://doc.iocoder.cn/oauth2/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -160,7 +158,13 @@ onMounted(handleQuery)
       <ElTableColumn type="selection" width="55" />
       <ElTableColumn label="客户端编号" align="center" prop="clientId" />
       <ElTableColumn label="客户端密钥" align="center" prop="secret" />
-      <ElTableColumn label="应用名" align="center" prop="name" />
+      <ElTableColumn
+        label="应用名"
+        align="center"
+        prop="name"
+        min-width="140"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="应用图标" align="center" prop="logo">
         <template #default="scope">
           <img width="40px" height="40px" :src="scope.row.logo" />
@@ -197,7 +201,7 @@ onMounted(handleQuery)
         width="180"
         :formatter="dateTimeColumnFormatter"
       />
-      <ElTableColumn label="操作" align="center">
+      <ElTableColumn label="操作" align="center" width="130">
         <template #default="scope">
           <ElButton
             link

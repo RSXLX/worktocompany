@@ -242,7 +242,7 @@ defineExpose({ open })
             </ElSelect>
           </template>
         </ElTableColumn>
-        <ElTableColumn label="备注" min-width="180">
+        <ElTableColumn label="备注" min-width="160" show-overflow-tooltip>
           <template #default="{ row }">
             <ElInput v-model="row.remark" placeholder="请输入备注" />
           </template>
@@ -261,9 +261,9 @@ defineExpose({ open })
         type="primary"
         @click="submitForm"
       >
-        保 存
+        保存
       </ElButton>
-      <ElButton :disabled="formLoading" @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

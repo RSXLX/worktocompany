@@ -105,8 +105,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="【交易】售后退款" url="https://doc.iocoder.cn/mall/trade-aftersale/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm ref="queryFormRef" :inline="true" :model="queryParams" label-width="68px">
@@ -252,7 +250,7 @@ onMounted(async () => {
           <DictTag :type="DICT_TYPE.TRADE_AFTER_SALE_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" label="售后方式">
+      <ElTableColumn align="center" label="售后方式" min-width="110">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.TRADE_AFTER_SALE_WAY" :value="scope.row.way" />
         </template>

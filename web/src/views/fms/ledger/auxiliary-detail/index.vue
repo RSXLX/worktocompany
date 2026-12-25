@@ -198,7 +198,6 @@ onMounted(init)
 </script>
 
 <template>
-  <DocAlert title="【账簿】账簿管理" url="https://doc.iocoder.cn/fms/ledger/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm class="-mb-15px" :inline="true" label-width="68px">
@@ -260,7 +259,7 @@ onMounted(init)
         :row-class-name="getRowClassName"
         border
         stripe
-        height="calc(100vh - 300px)"
+        height="max(360px, calc(var(--app-page-height) - 110px))"
         class="flex-1"
       >
         <ElTableColumn align="center" label="日期" prop="accountDate" width="110" />
@@ -291,7 +290,7 @@ onMounted(init)
       </ElTable>
       <div
         v-if="!quickPanelCollapsed"
-        class="h-[calc(100vh-300px)] flex-[0_0_240px] border-l border-l-[var(--el-border-color-lighter)] border-l-solid pl-14px"
+        class="h-[calc(var(--app-page-height)-110px)] flex-[0_0_240px] border-l border-l-[var(--el-border-color-lighter)] border-l-solid pl-14px"
       >
         <div class="mb-8px flex items-center justify-between">
           <span class="text-14px font-600">快捷项目</span>
@@ -322,7 +321,7 @@ onMounted(init)
       </div>
       <div
         v-else
-        class="h-[calc(100vh-300px)] flex-[0_0_36px] border-l border-l-[var(--el-border-color-lighter)] border-l-solid pl-8px"
+        class="h-[calc(var(--app-page-height)-110px)] flex-[0_0_36px] border-l border-l-[var(--el-border-color-lighter)] border-l-solid pl-8px"
       >
         <ElTooltip content="展开快捷项目" placement="top">
           <ElButton class="!h-28px !w-28px" circle plain @click="quickPanelCollapsed = false">

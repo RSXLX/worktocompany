@@ -159,7 +159,7 @@ defineExpose({ open })
 
     <template #footer>
       <template v-if="!importResult">
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
         <ElButton
           :disabled="!fileList.length"
           :loading="formLoading"
@@ -171,7 +171,7 @@ defineExpose({ open })
       </template>
       <template v-else>
         <ElButton @click="resetImport">继续导入</ElButton>
-        <ElButton type="primary" @click="dialogVisible = false">完 成</ElButton>
+        <ElButton type="primary" @click="dialogVisible = false">完成</ElButton>
       </template>
     </template>
   </Dialog>

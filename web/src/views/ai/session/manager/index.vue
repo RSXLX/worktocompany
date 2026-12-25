@@ -96,7 +96,6 @@ onMounted(() => {
 </script>
 
 <template>
-  <DocAlert title="Agent 对话" url="https://doc.iocoder.cn/ai/session/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

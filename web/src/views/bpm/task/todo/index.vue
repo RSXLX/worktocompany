@@ -107,17 +107,10 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="审批通过、不通过、驳回" url="https://doc.iocoder.cn/bpm/task-todo-done/" />
-  <DocAlert title="审批加签、减签" url="https://doc.iocoder.cn/bpm/sign/" />
-  <DocAlert title="审批转办、委派、抄送" url="https://doc.iocoder.cn/bpm/task-delegation-and-cc/" />
-  <DocAlert title="审批加签、减签" url="https://doc.iocoder.cn/bpm/sign/" />
-
-  <ContentWrap>
-    <ElTabs v-model="activeTab" @tab-change="handleTabChange">
-      <ElTabPane label="待我审批" name="approval" />
-      <ElTabPane label="待我修改" name="revision" />
-    </ElTabs>
-  </ContentWrap>
+  <ElTabs v-model="activeTab" @tab-change="handleTabChange">
+    <ElTabPane label="待我审批" name="approval" />
+    <ElTabPane label="待我修改" name="revision" />
+  </ElTabs>
 
   <!-- 搜索 -->
   <ContentWrap v-if="activeTab === 'approval'">
@@ -125,7 +118,7 @@ onMounted(handleRefresh)
       ref="queryFormRef"
       :inline="true"
       :model="queryParams"
-      class="-mb-15px"
+      class="-mb-15px flex flex-wrap"
       label-width="68px"
     >
       <ElFormItem label="" prop="name">
@@ -143,7 +136,7 @@ onMounted(handleRefresh)
           搜索
         </ElButton>
       </ElFormItem>
-      <ElFormItem label="" prop="category" class="absolute right-130px">
+      <ElFormItem label="" prop="category" class="sm:ml-auto!">
         <CategorySelect
           v-model="queryParams.category"
           clearable
@@ -152,7 +145,7 @@ onMounted(handleRefresh)
         />
       </ElFormItem>
       <!-- 高级筛选 -->
-      <ElFormItem class="absolute right-0">
+      <ElFormItem class="mr-0!">
         <ElPopover
           :visible="showPopover"
           persistent

@@ -794,7 +794,7 @@ defineExpose({ loadTodoTask })
 
 <template>
   <div
-    class="h-50px bottom-10 text-14px flex items-center color-#32373c dark:color-#fff font-bold btn-container"
+    class="h-50px bottom-10 text-14px flex items-center color-[var(--el-text-color-primary)] dark:color-#fff font-bold btn-container"
   >
     <!-- 【通过】按钮 -->
     <ElPopover
@@ -1351,7 +1351,9 @@ defineExpose({ loadTodoTask })
           label-width="100px"
         >
           <ElFormItem label="取消理由" prop="cancelReason">
-            <span class="text-#878c93 text-12px">&nbsp; 取消后，该审批流程将自动结束</span>
+            <span class="text-[var(--el-text-color-secondary)] text-12px"
+              >&nbsp; 取消后，该审批流程将自动结束</span
+            >
             <ElInput
               v-model="cancelForm.cancelReason"
               clearable
@@ -1400,7 +1402,7 @@ defineExpose({ loadTodoTask })
     align-items: center;
 
     &:hover {
-      color: #6db5ff;
+      color: var(--app-blue-color);
     }
   }
 }

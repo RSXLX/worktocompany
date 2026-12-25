@@ -154,7 +154,7 @@ onMounted(async () => {
           <Icon icon="ep:plus" class="mr-5px" />
           新增
         </ElButton>
-        <ElButton type="danger" plain @click="handleToggleExpandAll">
+        <ElButton @click="handleToggleExpandAll">
           <Icon icon="ep:sort" class="mr-5px" />
           展开/折叠
         </ElButton>

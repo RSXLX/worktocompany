@@ -93,8 +93,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="AI 语音生成" url="https://doc.iocoder.cn/ai/speech/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

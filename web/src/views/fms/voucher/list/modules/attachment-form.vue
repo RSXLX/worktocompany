@@ -68,10 +68,10 @@ defineExpose({ open })
     <ElEmpty v-else description="暂无附件" />
     <template #footer>
       <template v-if="editable">
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
-        <ElButton :loading="formLoading" type="primary" @click="submitForm">保 存</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
+        <ElButton :loading="formLoading" type="primary" @click="submitForm">保存</ElButton>
       </template>
-      <ElButton v-else type="primary" @click="dialogVisible = false">确 定</ElButton>
+      <ElButton v-else type="primary" @click="dialogVisible = false">确定</ElButton>
     </template>
   </Dialog>
 </template>

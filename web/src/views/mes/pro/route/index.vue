@@ -112,11 +112,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【生产】工序设置、工艺流程"
-    url="https://doc.iocoder.cn/mes/pro/process-route/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -201,7 +196,13 @@ onMounted(handleRefresh)
           />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="120" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="创建时间"
         align="center"

@@ -23,7 +23,6 @@ function handleTabChange() {
 </script>
 
 <template>
-  <DocAlert title="Agent 沙箱" url="https://doc.iocoder.cn/ai/sandbox/" />
   <ContentWrap>
     <ElTabs v-model="activeTab" @tab-change="handleTabChange">
       <ElTabPane label="沙箱配置" name="config">

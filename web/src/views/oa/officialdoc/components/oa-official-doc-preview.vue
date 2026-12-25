@@ -13,7 +13,7 @@ defineProps<{
 </script>
 
 <template>
-  <article class="mx-auto bg-white px-40px py-32px text-black">
+  <article class="app-force-light mx-auto rounded-9px bg-white px-40px py-32px text-black">
     <h1
       class="mb-24px text-center font-bold text-red-600"
       :style="{ fontSize: (template?.fontSize || 36) + 'px' }"

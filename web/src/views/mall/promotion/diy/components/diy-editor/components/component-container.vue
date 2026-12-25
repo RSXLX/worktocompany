@@ -230,7 +230,7 @@ $toolbar-position: -55px;
 
         /* 防止加了边框之后，位置移动 */
         left: $name-position - $active-border-width !important;
-        color: #fff;
+        color: var(--app-on-primary);
         background: var(--el-color-primary);
 
         &::after {

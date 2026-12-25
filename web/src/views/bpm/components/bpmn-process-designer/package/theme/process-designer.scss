@@ -30,8 +30,7 @@
         padding-right: 8px;
       }
       .el-button:hover {
-        background: rgba(64, 158, 255, 0.8);
-        color: #ffffff;
+        background: var(--el-fill-color-light);
       }
     }
     .align {
@@ -132,9 +131,9 @@
         text-decoration: inherit;
         font-variant: normal;
         text-transform: none;
-        background: #fafafa;
-        box-shadow: 0 0 6px #eeeeee;
-        border: 1px solid #cccccc;
+        background: var(--el-bg-color-overlay);
+        box-shadow: var(--el-box-shadow-light);
+        border: 1px solid var(--el-border-color-light);
         box-sizing: border-box;
         padding: 0 16px;
         border-radius: 4px;

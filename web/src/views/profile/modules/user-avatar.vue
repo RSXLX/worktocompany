@@ -11,8 +11,9 @@ defineOptions({ name: 'UserAvatar' })
 withDefaults(
   defineProps<{
     img?: string // 当前头像 URL
+    name?: string // 姓名，没有头像时显示文字头像
   }>(),
-  { img: '' }
+  { img: '', name: '' }
 )
 
 const userStore = useUserStore()
@@ -41,18 +42,9 @@ async function handleChange({ data }: CropperChangeResult) {
       :show-btn="false"
       :upload-api="uploadAvatar"
       :value="img"
-      :width="120"
+      :name="name"
+      :width="72"
       @change="handleChange"
     />
   </div>
 </template>
-
-<style lang="scss" scoped>
-.change-avatar {
-  img {
-    display: block;
-    margin-bottom: 15px;
-    border-radius: 50%;
-  }
-}
-</style>

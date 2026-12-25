@@ -108,7 +108,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="AI 消息渠道" url="https://doc.iocoder.cn/ai/channel/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm
@@ -186,7 +185,13 @@ onMounted(handleRefresh)
           />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="140" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="操作" align="right" width="180" fixed="right">
         <template #default="scope">
           <ElButton

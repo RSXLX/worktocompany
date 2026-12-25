@@ -52,8 +52,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【PMS】文档与协作" url="https://doc.iocoder.cn/pms/kb/document/" />
-
   <ContentWrap>
     <!-- 时间分组 -->
     <ElTabs v-model="activeTab">

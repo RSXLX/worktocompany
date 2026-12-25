@@ -45,14 +45,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <DocAlert title="【组织】工作台、组织架构" url="https://doc.iocoder.cn/hrm/organization/" />
-
   <div v-loading="loading">
-    <div class="mb-16px text-24px text-[var(--el-text-color-primary)] leading-28px">
-      团队工作台
-    </div>
     <ElRow :gutter="16" align="top">
-      <ElCol :lg="16" :md="24">
+      <ElCol :lg="16" :span="24">
         <HrmTeamOverview
           :leader-employee-id="summary?.leaderEmployeeId"
           :overview="summary?.teamOverview"
@@ -60,7 +55,7 @@ onMounted(() => {
         <HrmTeamSurvey :survey="summary?.teamSurvey" />
       </ElCol>
 
-      <ElCol :lg="8" :md="24">
+      <ElCol :lg="8" :span="24">
         <HrmHomeCalendar
           ref="calendarRef"
           :get-calendar-items="getTeamHomeCalendar"

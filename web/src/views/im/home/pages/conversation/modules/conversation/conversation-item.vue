@@ -198,7 +198,7 @@ function handleContextMenu(e: MouseEvent) {
 <template>
   <div
     class="relative flex items-center gap-2.5 px-4 py-3 cursor-pointer transition-colors hover:bg-[var(--el-fill-color)]"
-    :class="{ '!bg-[#d9ecff] dark:!bg-[var(--el-color-primary-light-8)]': isActive }"
+    :class="{ '!bg-[var(--app-blue-tint)] dark:!bg-[var(--el-color-primary-light-8)]': isActive }"
     :data-conversation-key="`${conversation.type}-${conversation.targetId}`"
     @click="handleClick"
     @contextmenu.prevent="handleContextMenu"
@@ -222,14 +222,14 @@ function handleContextMenu(e: MouseEvent) {
       <!-- 数字徽标：非免打扰且有未读时显示具体条数 -->
       <span
         v-show="!conversation.silent && conversation.unreadCount > 0"
-        class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1.5 text-11px leading-[18px] text-white text-center bg-[#f56c6c] border border-solid border-white dark:border-[var(--el-bg-color)] rounded-full box-border whitespace-nowrap"
+        class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1.5 text-11px leading-[18px] text-white text-center bg-[var(--app-danger-solid)] border border-solid border-white dark:border-[var(--el-bg-color)] rounded-full box-border whitespace-nowrap"
       >
         {{ conversation.unreadCount > 99 ? '99+' : conversation.unreadCount }}
       </span>
       <!-- 小红点：免打扰且有未读时提示存在新消息 -->
       <span
         v-show="conversation.silent && conversation.unreadCount > 0"
-        class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#f56c6c] border border-solid border-white dark:border-[var(--el-bg-color)] rounded-full box-border"
+        class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[var(--app-danger-solid)] border border-solid border-white dark:border-[var(--el-bg-color)] rounded-full box-border"
       ></span>
     </div>
 
@@ -257,14 +257,14 @@ function handleContextMenu(e: MouseEvent) {
         <!-- 进群申请红字前缀：群主 / 管理员看到自己管理的群下还有未处理申请时显示 -->
         <span
           v-if="requestText"
-          class="conversation-item__prefix flex-shrink overflow-hidden text-12px text-[#c70b0b] truncate whitespace-nowrap"
+          class="conversation-item__prefix flex-shrink overflow-hidden text-12px text-[var(--el-color-danger)] truncate whitespace-nowrap"
         >
           {{ requestText }}
         </span>
         <!-- @红字提示：atMe 优先于 atAll -->
         <span
           v-if="atText"
-          class="conversation-item__prefix flex-shrink overflow-hidden text-12px text-[#c70b0b] truncate whitespace-nowrap"
+          class="conversation-item__prefix flex-shrink overflow-hidden text-12px text-[var(--el-color-danger)] truncate whitespace-nowrap"
         >
           {{ atText }}
         </span>

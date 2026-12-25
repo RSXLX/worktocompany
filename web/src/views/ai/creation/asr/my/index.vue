@@ -342,10 +342,7 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- 高度占满可视区域（与 AI 图片识别一致）：左侧输入、右侧识别结果 -->
-  <div
-    class="h-[calc(100vh-var(--top-tool-height)-var(--tags-view-height)-var(--app-content-padding)-var(--app-content-padding))] flex flex-col overflow-hidden"
-  >
-    <DocAlert title="AI 语音识别" url="https://doc.iocoder.cn/ai/asr/" />
+  <div class="h-[var(--app-page-height)] flex flex-col overflow-hidden">
     <div class="min-h-0 flex flex-1 gap-16px">
       <!-- 左：输入（识别模型、音频、开始识别） -->
       <ContentWrap

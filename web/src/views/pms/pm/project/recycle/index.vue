@@ -83,11 +83,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【PMS】项目中心、工作台与项目管理"
-    url="https://doc.iocoder.cn/pms/pm/project/"
-  />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm

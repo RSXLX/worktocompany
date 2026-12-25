@@ -92,8 +92,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【基础】仓库" url="https://doc.iocoder.cn/wms/md/warehouse/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -153,7 +151,13 @@ onMounted(handleRefresh)
     <ElTable v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <ElTableColumn align="center" label="仓库名称" prop="name" />
       <ElTableColumn align="center" label="仓库编号" prop="code" />
-      <ElTableColumn align="center" label="备注" prop="remark" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn align="center" label="排序" prop="sort" width="100" />
       <ElTableColumn
         :formatter="dateTimeColumnFormatter"

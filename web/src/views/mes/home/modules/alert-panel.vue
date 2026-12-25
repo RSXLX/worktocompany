@@ -23,7 +23,7 @@ const alertItems = computed(() =>
       routeName: 'MesProAndonRecord',
       permission: 'mes:pro-andon-record:query',
       count: props.summary.andonActiveCount,
-      iconClass: 'bg-[rgba(245,108,108,0.1)] color-[#f56c6c]'
+      tone: 'plum' as const
     },
     {
       label: '设备维修',
@@ -32,7 +32,7 @@ const alertItems = computed(() =>
       routeName: 'MesDvRepair',
       permission: 'mes:dv-repair:query',
       count: props.summary.repairActiveCount,
-      iconClass: 'bg-[rgba(230,162,60,0.1)] color-[#e6a23c]'
+      tone: 'ochre' as const
     },
     {
       label: '待排产工单',
@@ -41,14 +41,14 @@ const alertItems = computed(() =>
       routeName: 'MesProWorkOrder',
       permission: 'mes:pro-work-order:query',
       count: props.summary.workOrderPrepareCount,
-      iconClass: 'bg-[rgba(64,158,255,0.1)] color-[#409eff]'
+      tone: 'blue' as const
     }
   ].filter((item) => checkPermi([item.permission]))
 ) // 待办提醒列表：每项包含标签、描述、图标、目标路由名称、数量，按目标页面的查询权限过滤
 </script>
 
 <template>
-  <ElCard shadow="hover" class="h-full alert-card">
+  <ElCard shadow="never" class="h-full alert-card">
     <template #header>
       <div class="flex justify-between items-center">
         <span class="text-16px font-600">待办与异常</span>
@@ -61,12 +61,7 @@ const alertItems = computed(() =>
         class="flex items-center gap-12px px-20px py-16px cursor-pointer border-b border-b-[var(--el-border-color-lighter)] last:border-b-0 transition-colors hover:bg-[var(--el-fill-color-light)]"
         @click="emit('navigate', item.routeName)"
       >
-        <div
-          class="w-40px h-40px rounded-10px flex items-center justify-center flex-shrink-0"
-          :class="item.iconClass"
-        >
-          <Icon :icon="item.icon" :size="20" />
-        </div>
+        <IconTile :icon="item.icon" :size="38" :tone="item.tone" />
         <div class="flex-1 flex flex-col gap-2px">
           <span class="text-14px font-500">{{ item.label }}</span>
           <span class="text-12px color-[var(--el-text-color-placeholder)]">{{ item.desc }}</span>

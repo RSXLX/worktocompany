@@ -480,7 +480,7 @@ defineExpose({
 
       <!-- Tab 行：文件 / 图片 / 语音 / 日期(popover) / 群成员(popover, 仅群聊)；底部一条分割线把 tab 区跟消息列表分开，对齐微信观感 -->
       <div
-        class="flex gap-5 px-2 pb-2 text-sm flex-shrink-0 text-[#1989fa] border-b border-b-solid border-[var(--el-border-color-lighter)]"
+        class="flex gap-5 px-2 pb-2 text-sm flex-shrink-0 text-[var(--app-blue-color)] border-b border-b-solid border-[var(--el-border-color-lighter)]"
       >
         <span
           class="im-message-history__tab cursor-pointer"
@@ -690,7 +690,7 @@ defineExpose({
   right: 0;
   display: none;
   margin-top: 4px;
-  color: #1989fa;
+  color: var(--app-blue-color);
   white-space: nowrap;
   cursor: pointer;
   transition: color 0.15s;
@@ -701,19 +701,19 @@ defineExpose({
 }
 
 .im-message-history__locate:hover {
-  color: #146fc7;
+  color: var(--app-blue-color);
 }
 
 /* ::after 伪元素画激活下划线；tab 默认蓝色行内文字，激活态加下划线 */
 .im-message-history__tab {
   position: relative;
   padding: 4px 2px;
-  color: #1989fa;
+  color: var(--app-blue-color);
   transition: color 0.15s;
 }
 
 .im-message-history__tab:hover {
-  color: #2f81d4;
+  color: var(--app-blue-color);
 }
 
 .im-message-history__tab--active::after {
@@ -722,7 +722,7 @@ defineExpose({
   bottom: 0;
   left: 0;
   height: 2px;
-  background: #1989fa;
+  background: var(--app-chart-1);
   border-radius: 1px;
   content: '';
 }

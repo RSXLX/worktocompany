@@ -152,11 +152,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【薪资】计薪设置、薪资档案、月度工资、工资条"
-    url="https://doc.iocoder.cn/hrm/salary/config/"
-  />
-
   <!-- 列表 -->
   <ContentWrap>
     <div class="flex items-start justify-between">
@@ -240,10 +235,7 @@ onMounted(handleRefresh)
               trigger="click"
               @command="handleAddOption($event, scope.row)"
             >
-              <ElButton link type="primary">
-                <Icon class="mr-5px" icon="ep:plus" />添加薪资项
-                <Icon class="ml-5px" icon="ep:arrow-down" />
-              </ElButton>
+              <ElButton link type="primary"> 添加薪资项 </ElButton>
               <template #dropdown>
                 <ElDropdownMenu>
                   <ElDropdownItem

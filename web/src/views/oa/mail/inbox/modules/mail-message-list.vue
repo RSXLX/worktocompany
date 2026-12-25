@@ -27,7 +27,7 @@ const emit = defineEmits<{
 
 <template>
   <section
-    class="flex w-340px shrink-0 flex-col border-r border-r-solid border-[var(--el-border-color-light)]"
+    class="flex w-340px shrink-0 flex-col border-r border-r-solid border-[var(--el-border-color-light)] lt-md:w-full lt-md:max-h-560px lt-md:border-r-0 lt-md:border-b lt-md:border-b-solid"
   >
     <div class="border-b border-b-solid border-[var(--el-border-color-light)] p-16px">
       <ElInput

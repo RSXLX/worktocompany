@@ -40,9 +40,11 @@ defineExpose({ getWorkItemActivityList: loadActivityList })
         :key="activity.id"
         class="flex gap-10px border-b border-solid border-[var(--el-border-color-lighter)] py-10px last:border-b-0"
       >
-        <ElAvatar :size="32" :src="activity.operatorUserAvatar">
-          {{ activity.operatorUserName?.slice(0, 1) }}
-        </ElAvatar>
+        <UserAvatar
+          :name="activity.operatorUserName"
+          :size="32"
+          :src="activity.operatorUserAvatar"
+        />
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-8px">
             <span>{{ activity.operatorUserName }}</span>

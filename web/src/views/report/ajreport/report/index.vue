@@ -3,7 +3,6 @@
 import type { Component } from 'vue'
 import type { AjReportRespVO } from '@/api/report/ajreport/report'
 
-import { useAppStore } from '@/store/modules/app'
 import { getReportByCode } from '@/api/report/ajreport/report'
 import { AJ_REPORT_TYPE } from '@/utils/constants'
 
@@ -22,7 +21,6 @@ const viewers: Record<string, Component> = {
 } // 各查看器体积大，按类型异步加载
 
 const route = useRoute()
-const appStore = useAppStore()
 
 const loading = ref(false)
 const errorMessage = ref('')
@@ -34,17 +32,6 @@ const reportCode = computed(() => {
 })
 const viewerComponent = computed(() => (report.value ? viewers[report.value.type] : undefined))
 const viewerKey = computed(() => `${report.value?.type}:${report.value?.code}`)
-
-/**
- * 容器高度：视口高度减去顶部工具栏、标签栏、页脚（显示时）和内容区上下内边距，
- * 变量同 layout/components/AppView.vue
- */
-const hostHeight = computed(
-  () =>
-    `calc(100vh - var(--top-tool-height) - var(--tags-view-height) - ${
-      appStore.getFooter ? 'var(--app-footer-height) - ' : ''
-    }2 * var(--app-content-padding))`
-)
 
 /** 按编码取报表类型 */
 async function load(code: string) {
@@ -77,7 +64,10 @@ watch(reportCode, (code) => load(code), { immediate: true })
 
 <template>
   <!-- 看表宿主页：按报表编码取类型，再渲染对应类型的查看器（内嵌模式）。容器高度按布局的 CSS 变量计算 -->
-  <div class="overflow-hidden bg-white" :style="{ height: hostHeight }" v-loading="loading">
+  <div
+    v-loading="loading"
+    class="h-[var(--app-page-height)] overflow-hidden rounded-[var(--app-radius-lg)] bg-white"
+  >
     <ElEmpty
       v-if="!loading && errorMessage"
       class="h-full"

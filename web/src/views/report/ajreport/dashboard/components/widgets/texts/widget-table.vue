@@ -1044,7 +1044,7 @@ onBeforeUnmount(() => {
       </ElForm>
       <template #footer>
         <span class="dialog-footer">
-          <ElButton size="small" @click="exportDialogVisible = false">取 消</ElButton>
+          <ElButton size="small" @click="exportDialogVisible = false">取消</ElButton>
           <ElButton size="small" type="primary" @click="confirmExport" :loading="exporting"
             >确定导出</ElButton
           >

@@ -788,9 +788,11 @@ defineExpose({ refresh: handleRefresh })
                     {{ element.statusName }}
                   </ElTag>
                   <ElTooltip :content="element.assigneeUserName || '未分配'" placement="top">
-                    <ElAvatar :size="24" :src="memberMap.get(element.assigneeUserId || 0)?.avatar">
-                      {{ element.assigneeUserName?.slice(0, 1) || '未' }}
-                    </ElAvatar>
+                    <UserAvatar
+                      :name="element.assigneeUserName || '未'"
+                      :size="24"
+                      :src="memberMap.get(element.assigneeUserId || 0)?.avatar"
+                    />
                   </ElTooltip>
                 </div>
               </div>

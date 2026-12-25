@@ -287,7 +287,7 @@ $prefix-cls: #{$namespace}-cropper-am;
 
   &-cropper {
     height: 300px;
-    background: #eee;
+    background: var(--el-fill-color);
     background-image:
       linear-gradient(
         45deg,

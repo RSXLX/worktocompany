@@ -102,7 +102,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="Memory 记忆" url="https://doc.iocoder.cn/ai/memory/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm

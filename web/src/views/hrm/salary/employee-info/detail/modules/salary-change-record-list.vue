@@ -133,7 +133,7 @@ defineExpose({ handleRefresh })
           />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" min-width="160" prop="remark" />
+      <ElTableColumn label="备注" prop="remark" min-width="160" show-overflow-tooltip />
       <ElTableColumn align="center" fixed="right" label="操作" width="176">
         <template #default="scope">
           <ElButton

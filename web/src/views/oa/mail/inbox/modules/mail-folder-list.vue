@@ -26,7 +26,7 @@ const emit = defineEmits<{
 
 <template>
   <aside
-    class="flex w-220px shrink-0 flex-col border-r border-r-solid border-[var(--el-border-color-light)] p-12px"
+    class="flex w-220px shrink-0 flex-col border-r border-r-solid border-[var(--el-border-color-light)] p-12px lt-md:w-full lt-md:border-r-0 lt-md:border-b lt-md:border-b-solid"
   >
     <MailAccountSelect
       v-model="accountId"

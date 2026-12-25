@@ -423,7 +423,7 @@ defineExpose({ open })
       >
         驳回上一阶段
       </ElButton>
-      <ElButton @click="drawerVisible = false">取 消</ElButton>
+      <ElButton @click="drawerVisible = false">取消</ElButton>
       <ElButton :loading="submitting" type="primary" @click="submitReview">提交评分</ElButton>
     </template>
   </ElDrawer>

@@ -79,7 +79,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="Agent 自定义工具" url="https://doc.iocoder.cn/ai/tool/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm
@@ -193,7 +192,13 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="描述" align="center" prop="description" min-width="180" />
+      <ElTableColumn
+        label="描述"
+        align="center"
+        prop="description"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="创建时间"
         align="center"

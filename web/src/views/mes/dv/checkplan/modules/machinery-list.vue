@@ -141,7 +141,13 @@ watch(
         prop="machinerySpecification"
         min-width="120"
       />
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="120" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn v-if="isUpdate" label="操作" align="center" width="80">
         <template #default="scope">
           <ElButton link type="danger" @click="handleDelete(scope.row.id)">删除</ElButton>
@@ -166,8 +172,8 @@ watch(
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
+        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确定</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
       </template>
     </Dialog>
   </div>

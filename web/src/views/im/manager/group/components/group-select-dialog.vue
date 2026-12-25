@@ -258,9 +258,7 @@ defineExpose({ open })
         <ElTableColumn label="编号" align="center" prop="id" width="100" />
         <ElTableColumn label="头像" align="center" width="80">
           <template #default="{ row }">
-            <ElAvatar :src="row.avatar" :size="32">
-              {{ row.name?.charAt(0) ?? '?' }}
-            </ElAvatar>
+            <UserAvatar :name="row.name ?? '?'" :size="32" :src="row.avatar" />
           </template>
         </ElTableColumn>
         <ElTableColumn label="群名称" align="left" prop="name" min-width="160" />
@@ -285,8 +283,8 @@ defineExpose({ open })
       />
     </ContentWrap>
     <template #footer>
-      <ElButton type="primary" @click="confirmSelect">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" @click="confirmSelect">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

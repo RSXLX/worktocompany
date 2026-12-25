@@ -249,7 +249,6 @@ function itemClass(item: FmsReportItemRespVO | FmsCashFlowAdjustmentRespVO) {
 </script>
 
 <template>
-  <DocAlert title="【报表】财务报表" url="https://doc.iocoder.cn/fms/report/" />
   <!-- 工具栏 -->
   <ContentWrap>
     <ElForm v-if="statementAdjustmentMode || adjustmentMode" class="-mb-15px" :inline="true">
@@ -376,7 +375,7 @@ function itemClass(item: FmsReportItemRespVO | FmsCashFlowAdjustmentRespVO) {
       v-loading="loading"
       :data="tableList"
       border
-      height="calc(100vh - 240px)"
+      height="max(360px, calc(var(--app-page-height) - 80px))"
     >
       <ElTableColumn label="项目" min-width="480">
         <template #default="scope">

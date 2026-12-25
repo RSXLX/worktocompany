@@ -78,8 +78,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="三方登录" url="https://doc.iocoder.cn/social-user/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

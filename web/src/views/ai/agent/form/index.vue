@@ -324,7 +324,6 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <DocAlert title="Agent 配置" url="https://doc.iocoder.cn/ai/agent/" />
   <ContentWrap v-loading="formLoading">
     <!-- 顶栏 -->
     <div
@@ -345,7 +344,7 @@ onBeforeUnmount(() => {
         <Icon icon="ep:setting" class="mr-5px" /> 高级设置
       </ElButton>
       <ElButton type="primary" plain :disabled="formLoading" @click="submitForm(false)">
-        保 存
+        保存
       </ElButton>
       <ElButton type="primary" :disabled="formLoading || !chatable" @click="submitForm(true)">
         保存并去对话

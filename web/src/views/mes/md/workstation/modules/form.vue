@@ -263,9 +263,9 @@ defineExpose({ open })
         查看条码
       </ElButton>
       <ElButton @click="submitForm" type="primary" :disabled="formLoading" v-if="!isDetail">
-        确 定
+        确定
       </ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
   <!-- 条码详情弹窗（详情模式下展示） -->

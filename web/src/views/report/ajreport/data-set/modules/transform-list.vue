@@ -341,9 +341,9 @@ function confirmDict() {
       :readonly="!hasScript"
     />
     <template #footer>
-      <ElButton v-if="hasScript" type="primary" @click="confirmScript">保 存</ElButton>
+      <ElButton v-if="hasScript" type="primary" @click="confirmScript">保存</ElButton>
       <ElButton @click="scriptDialogVisible = false">
-        {{ hasScript ? '取 消' : '关 闭' }}
+        {{ hasScript ? '取消' : '关闭' }}
       </ElButton>
     </template>
   </ElDialog>
@@ -401,8 +401,8 @@ function confirmDict() {
       <Icon icon="ep:plus" class="mr-5px" /> 新增字段
     </ElButton>
     <template #footer>
-      <ElButton type="primary" @click="confirmDict">保 存</ElButton>
-      <ElButton @click="dictDialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" @click="confirmDict">保存</ElButton>
+      <ElButton @click="dictDialogVisible = false">取消</ElButton>
     </template>
   </ElDialog>
 </template>

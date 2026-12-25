@@ -42,15 +42,11 @@ const echartsData = computed(() => {
   return list.value.map((item) => [item.updateTime, item.value])
 })
 const echartsOption = reactive<any>({
-  title: {
-    text: '设备属性值',
-    left: 'center'
-  },
   grid: {
     left: 60,
     right: 40,
-    bottom: 80,
-    top: 80,
+    bottom: 60,
+    top: 40,
     containLabel: true
   },
   tooltip: {
@@ -77,13 +73,7 @@ const echartsOption = reactive<any>({
       smooth: true,
       symbol: 'circle',
       symbolSize: 6,
-      lineStyle: {
-        width: 2,
-        color: '#1890FF'
-      },
-      itemStyle: {
-        color: '#1890FF'
-      },
+      lineStyle: { width: 2 },
       data: []
     }
   ],

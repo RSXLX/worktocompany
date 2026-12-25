@@ -929,8 +929,8 @@ onMounted(() => {
     </div>
 
     <template #footer>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
-      <ElButton type="primary" @click="submit()">确 认</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
+      <ElButton type="primary" @click="submit()">确认</ElButton>
     </template>
   </ElDialog>
 </template>
@@ -967,7 +967,7 @@ onMounted(() => {
 }
 
 .sc-cron:deep(.el-tabs__item.is-active) .sc-cron-num h4 {
-  color: #fff;
+  color: var(--app-on-primary);
   background: var(--el-color-primary);
 }
 

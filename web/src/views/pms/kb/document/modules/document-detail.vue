@@ -214,14 +214,13 @@ async function handleDelete() {
       {{ document.likeStatus ? '取消点赞' : '点赞' }}
     </ElButton>
     <span v-if="likeSummary">{{ likeSummary }}</span>
-    <ElAvatar
+    <UserAvatar
       v-for="user in document.likeUsers?.slice(0, 5)"
       :key="user.id"
+      :name="user.nickname"
       :size="22"
       :src="user.avatar"
-    >
-      {{ user.nickname?.slice(0, 1) }}
-    </ElAvatar>
+    />
   </div>
 
   <!-- 文档评论 -->

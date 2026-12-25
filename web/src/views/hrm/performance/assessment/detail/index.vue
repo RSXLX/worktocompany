@@ -208,7 +208,7 @@ onMounted(getDetail)
     </div>
     <div class="mb-24px flex items-center justify-between gap-24px">
       <div class="flex min-w-0 items-center gap-12px">
-        <ElAvatar :size="48">{{ detail.employeeName?.slice(0, 1) }}</ElAvatar>
+        <UserAvatar :name="detail.employeeName" :size="48" />
         <div class="min-w-0">
           <div class="flex items-center gap-8px">
             <span class="truncate text-20px font-600">{{ detail.name }}</span>

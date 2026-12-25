@@ -145,14 +145,14 @@ function resetForm() {
       <ThingModelProperty v-model="formData.property" is-params />
     </ElForm>
     <template #footer>
-      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>
 
 <style lang="scss" scoped>
 .param-item {
-  background-color: #e4f2fd;
+  background-color: var(--app-blue-tint);
 }
 </style>

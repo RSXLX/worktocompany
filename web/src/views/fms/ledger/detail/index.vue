@@ -151,7 +151,6 @@ onMounted(init)
 </script>
 
 <template>
-  <DocAlert title="【账簿】账簿管理" url="https://doc.iocoder.cn/fms/ledger/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <FmsLedgerSearchBar
@@ -174,7 +173,7 @@ onMounted(init)
   <ContentWrap>
     <div class="flex gap-16px">
       <div
-        class="h-[calc(100vh-265px)] flex-[0_0_260px] overflow-auto border-r border-r-[var(--el-border-color-lighter)] border-r-solid pr-14px [&_.el-tree]:mt-12px"
+        class="h-[calc(var(--app-page-height)-80px)] flex-[0_0_260px] overflow-auto border-r border-r-[var(--el-border-color-lighter)] border-r-solid pr-14px [&_.el-tree]:mt-12px"
       >
         <ElInput v-model="subjectKeyword" clearable placeholder="搜索科目" prefix-icon="Search" />
         <ElTree
@@ -195,7 +194,7 @@ onMounted(init)
         :row-class-name="getRowClassName"
         border
         stripe
-        height="calc(100vh - 265px)"
+        height="max(360px, calc(var(--app-page-height) - 80px))"
         class="flex-1"
       >
         <ElTableColumn align="center" label="日期" prop="accountDate" width="110" />

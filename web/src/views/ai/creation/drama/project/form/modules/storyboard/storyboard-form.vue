@@ -60,8 +60,8 @@ defineExpose({ open })
   <Dialog v-model="dialogVisible" :title="editing ? '编辑镜头' : '新增镜头'" width="820px">
     <StoryboardFields ref="fieldsRef" :detail="detail" />
     <template #footer>
-      <ElButton type="primary" :loading="formLoading" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" :loading="formLoading" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

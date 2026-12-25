@@ -85,7 +85,7 @@ onMounted(init)
 </script>
 
 <template>
-  <ElForm ref="formRef" :label-width="200" :model="formData" :rules="rules" @submit.prevent>
+  <ElForm ref="formRef" :label-width="100" :model="formData" :rules="rules" @submit.prevent>
     <ElFormItem :label="t('profile.user.nickname')" prop="nickname">
       <ElInput
         v-model="formData.nickname"
@@ -113,9 +113,9 @@ onMounted(init)
         <ElRadio :value="2">{{ t('profile.user.woman') }}</ElRadio>
       </ElRadioGroup>
     </ElFormItem>
+    <ElFormItem>
+      <ElButton type="primary" @click="submit()">{{ t('common.save') }}</ElButton>
+      <ElButton @click="init()">{{ t('common.reset') }}</ElButton>
+    </ElFormItem>
   </ElForm>
-  <div style="text-align: center">
-    <ElButton type="primary" @click="submit()">{{ t('common.save') }}</ElButton>
-    <ElButton type="danger" @click="init()">{{ t('common.reset') }}</ElButton>
-  </div>
 </template>

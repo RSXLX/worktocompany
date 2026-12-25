@@ -155,7 +155,6 @@ onBeforeUnmount(stopPolling)
 
 <template>
   <div class="h-full flex flex-col overflow-hidden">
-    <DocAlert title="AI 音乐生成" url="https://doc.iocoder.cn/ai/music/" />
     <div class="min-h-0 flex flex-1 gap-16px">
       <!-- 左：创作面板 -->
       <div class="h-full w-360px flex-shrink-0">

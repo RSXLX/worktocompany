@@ -156,7 +156,13 @@ defineExpose({ open })
         </ElTableColumn>
         <ElTableColumn label="合格数量" align="center" prop="qualifiedQuantity" width="100" />
         <ElTableColumn label="检验单号" align="center" prop="iqcCode" width="140" />
-        <ElTableColumn label="备注" align="center" prop="remark" min-width="120" />
+        <ElTableColumn
+          label="备注"
+          align="center"
+          prop="remark"
+          min-width="160"
+          show-overflow-tooltip
+        />
       </ElTable>
       <Pagination
         :total="total"
@@ -166,8 +172,8 @@ defineExpose({ open })
       />
     </ContentWrap>
     <template #footer>
-      <ElButton type="primary" @click="confirmSelect">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" @click="confirmSelect">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

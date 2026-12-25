@@ -45,7 +45,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div>
+  <div class="lt-md:overflow-x-auto">
     <!-- 顶部：人员选择 -->
     <ElForm :inline="true" label-width="80px" class="mb-10px">
       <ElFormItem label="人员">
@@ -65,7 +65,7 @@ onMounted(async () => {
 
     <!-- 日历 -->
     <CalendarLegend />
-    <ElCalendar v-model="currentDate" v-loading="loading">
+    <ElCalendar v-model="currentDate" v-loading="loading" class="lt-md:min-w-640px">
       <template #date-cell="{ data }">
         <CalendarDateCell
           :day="data.day"

@@ -337,7 +337,7 @@ defineExpose({
 }
 
 .im-group-request-list__btn--primary {
-  color: #fff;
+  color: var(--app-on-primary);
   background-color: var(--el-color-primary);
   border-color: var(--el-color-primary);
 }

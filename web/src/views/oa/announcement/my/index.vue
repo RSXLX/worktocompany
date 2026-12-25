@@ -121,10 +121,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【协作】公告、讨论、通讯录与笔记"
-    url="https://doc.iocoder.cn/oa/collaboration/communication/"
-  />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -209,7 +205,7 @@ onMounted(handleRefresh)
           <ElTag v-if="scope.row.top" type="danger" effect="plain">置顶</ElTag>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="公告标题" prop="title" min-width="220" show-overflow-tooltip>
+      <ElTableColumn label="公告标题" prop="title" min-width="260" show-overflow-tooltip>
         <template #default="scope">
           <ElButton
             link

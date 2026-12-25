@@ -114,9 +114,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【商机】商机管理、商机状态" url="https://doc.iocoder.cn/crm/business/" />
-  <DocAlert title="【通用】数据权限" url="https://doc.iocoder.cn/crm/permission/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -170,14 +167,14 @@ onMounted(handleRefresh)
       <ElTabPane label="下属负责的" name="3" />
     </ElTabs>
     <ElTable v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <ElTableColumn align="center" fixed="left" label="商机名称" prop="name" width="160">
+      <ElTableColumn align="center" fixed="left" label="商机名称" prop="name" width="240">
         <template #default="scope">
           <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}
           </ElLink>
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" fixed="left" label="客户名称" prop="customerName" width="120">
+      <ElTableColumn align="center" fixed="left" label="客户名称" prop="customerName" width="220">
         <template #default="scope">
           <ElLink
             underline="never"
@@ -202,7 +199,13 @@ onMounted(handleRefresh)
         prop="dealTime"
         width="180px"
       />
-      <ElTableColumn align="center" label="备注" prop="remark" width="200" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         :formatter="dateTimeColumnFormatter"
         align="center"

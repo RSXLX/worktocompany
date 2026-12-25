@@ -245,7 +245,7 @@ defineExpose({ open })
               :content="name"
               placement="top"
             >
-              <ElAvatar :size="26">{{ name.slice(0, 1) }}</ElAvatar>
+              <UserAvatar :name="name" :size="26" />
             </ElTooltip>
           </div>
         </div>

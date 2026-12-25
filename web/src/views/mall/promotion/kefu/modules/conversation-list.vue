@@ -148,7 +148,7 @@ defineExpose({ calculationLastMessageTime })
 
 <template>
   <ElAside class="kefu pt-5px h-100%" width="260px">
-    <div class="color-[#999] font-bold my-10px">
+    <div class="color-[var(--el-text-color-secondary)] font-bold my-10px">
       会话记录({{ kefuStore.getConversationList.length }})
     </div>
     <div
@@ -167,13 +167,13 @@ defineExpose({ calculationLastMessageTime })
             :max="99"
             :value="item.adminUnreadMessageCount"
           >
-            <ElAvatar :src="item.userAvatar" alt="avatar" />
+            <UserAvatar :name="item.userNickname" :size="36" :src="item.userAvatar" />
           </ElBadge>
         </div>
         <div class="ml-10px w-100%">
           <div class="flex justify-between items-center w-100%">
             <span class="username">{{ item.userNickname }}</span>
-            <span class="color-[#999]" style="font-size: 13px">
+            <span class="color-[var(--el-text-color-secondary)]" style="font-size: 13px">
               {{ lastMessageTimeMap.get(item.id) ?? '计算中' }}
             </span>
           </div>
@@ -182,7 +182,7 @@ defineExpose({ calculationLastMessageTime })
             v-dompurify-html="
               getConversationDisplayText(item.lastMessageContentType, item.lastMessageContent)
             "
-            class="last-message flex items-center color-[#999]"
+            class="last-message flex items-center color-[var(--el-text-color-secondary)]"
           >
           </div>
         </div>
@@ -225,7 +225,7 @@ defineExpose({ calculationLastMessageTime })
 
   &-conversation {
     height: 60px;
-    //background-color: #fff;
+    //background-color: var(--el-bg-color);
     //transition: border-left 0.05s ease-in-out; /* 设置过渡效果 */
 
     .username {

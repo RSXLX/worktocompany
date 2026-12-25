@@ -102,9 +102,6 @@ onMounted(loadConfig)
 </script>
 
 <template>
-  <DocAlert title="【交易】交易订单" url="https://doc.iocoder.cn/mall/trade-order/" />
-  <DocAlert title="【交易】购物车" url="https://doc.iocoder.cn/mall/trade-cart/" />
-
   <ContentWrap>
     <ElForm
       ref="formRef"

@@ -63,8 +63,7 @@ let secretKey = ref(''), //后端返回的ase加密秘钥
   }),
   tempPoints = reactive([]),
   text = ref(''),
-  barAreaColor = ref(undefined),
-  barAreaBorderColor = ref(undefined),
+  state = ref('idle'), //结果：idle 未提交、success 通过、error 未通过
   showRefresh = ref(true),
   bindingClick = ref(true)
 
@@ -112,8 +111,7 @@ function canvasClick(e) {
       }
       reqCheck(data).then((res) => {
         if (res.repCode == '0000') {
-          barAreaColor.value = '#4cae4c'
-          barAreaBorderColor.value = '#5cb85c'
+          state.value = 'success'
           text.value = t('captcha.success')
           bindingClick.value = false
           if (mode.value == 'pop') {
@@ -125,8 +123,7 @@ function canvasClick(e) {
           proxy.$parent.$emit('success', { captchaVerification })
         } else {
           proxy.$parent.$emit('error', proxy)
-          barAreaColor.value = '#d9534f'
-          barAreaBorderColor.value = '#d9534f'
+          state.value = 'error'
           text.value = t('captcha.fail')
           setTimeout(() => {
             refresh()
@@ -156,8 +153,7 @@ function createPoint(pos) {
 /** 刷新验证码 */
 async function refresh() {
   tempPoints.splice(0, tempPoints.length)
-  barAreaColor.value = '#000'
-  barAreaBorderColor.value = '#ddd'
+  state.value = 'idle'
   bindingClick.value = true
   fontPos.splice(0, fontPos.length)
   checkPosArr.splice(0, checkPosArr.length)
@@ -216,7 +212,7 @@ onMounted(() => {
         class="verify-img-panel"
       >
         <div v-show="showRefresh" class="verify-refresh" style="z-index: 3" @click="refresh">
-          <i class="iconfont icon-refresh"></i>
+          <Icon :size="16" icon="lucide:rotate-cw" />
         </div>
         <img
           ref="canvas"
@@ -229,33 +225,16 @@ onMounted(() => {
         <div
           v-for="(tempPoint, index) in tempPoints"
           :key="index"
-          :style="{
-            'background-color': '#1abd6c',
-            color: '#fff',
-            'z-index': 9999,
-            width: '20px',
-            height: '20px',
-            'text-align': 'center',
-            'line-height': '20px',
-            'border-radius': '50%',
-            position: 'absolute',
-            top: parseInt(tempPoint.y - 10) + 'px',
-            left: parseInt(tempPoint.x - 10) + 'px'
-          }"
-          class="point-area"
+          :style="{ top: `${tempPoint.y}px`, left: `${tempPoint.x}px` }"
+          class="verify-point"
         >
           {{ index + 1 }}
         </div>
       </div>
     </div>
-    <!-- 'height': this.barSize.height, -->
     <div
-      :style="{
-        width: setSize.imgWidth,
-        color: barAreaColor,
-        'border-color': barAreaBorderColor,
-        'line-height': barSize.height
-      }"
+      :class="`is-${state}`"
+      :style="{ width: setSize.imgWidth, 'line-height': barSize.height }"
       class="verify-bar-area"
     >
       <span class="verify-msg">{{ text }}</span>

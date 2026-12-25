@@ -118,8 +118,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="审批接入（业务表单）" url="https://doc.iocoder.cn/bpm/use-business-form/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

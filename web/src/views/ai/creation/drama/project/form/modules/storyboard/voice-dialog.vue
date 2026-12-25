@@ -129,7 +129,7 @@ defineExpose({ open })
     </div>
     <template #footer>
       <ElButton @click="handleAuto">恢复自动识别</ElButton>
-      <ElButton type="primary" :loading="saving" @click="handleSave">保 存</ElButton>
+      <ElButton type="primary" :loading="saving" @click="handleSave">保存</ElButton>
     </template>
   </Dialog>
 </template>

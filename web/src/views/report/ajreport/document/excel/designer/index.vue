@@ -826,7 +826,7 @@ onMounted(async () => {
           <ElTableColumn prop="code" label="数据集编码" show-overflow-tooltip />
         </ElTable>
         <template #footer>
-          <ElButton @click="dataSetVisible = false">取 消</ElButton>
+          <ElButton @click="dataSetVisible = false">取消</ElButton>
           <ElButton type="primary" @click="addSelectedDataSets">确定 </ElButton>
         </template>
       </ElDialog>

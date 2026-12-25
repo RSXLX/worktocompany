@@ -5,40 +5,45 @@ import type { EChartsOption } from 'echarts'
 import type { MesHomeWorkOrderStatusRespVO } from '@/api/mes/home'
 
 import { getWorkOrderStatusDistribution } from '@/api/mes/home'
+import { useChartTokens } from '@/hooks/web/useChartTokens'
 import { MesProWorkOrderStatusEnum } from '@/utils/constants'
 
 defineOptions({ name: 'HomeWorkOrderChart' })
 
-const statusColorMap: Record<number, string> = {
-  [MesProWorkOrderStatusEnum.PREPARE]: '#909399', // 草稿
-  [MesProWorkOrderStatusEnum.CONFIRMED]: '#409EFF', // 已确认
-  [MesProWorkOrderStatusEnum.FINISHED]: '#67C23A', // 已完成
-  [MesProWorkOrderStatusEnum.CANCELED]: '#F56C6C' // 已取消
+const tokens = useChartTokens()
+const getStatusColor = (status: number) => {
+  const { colors, muted } = tokens.value
+  return (
+    {
+      [MesProWorkOrderStatusEnum.PREPARE]: colors[4],
+      [MesProWorkOrderStatusEnum.CONFIRMED]: colors[0],
+      [MesProWorkOrderStatusEnum.FINISHED]: colors[2]
+    }[status] ?? muted
+  ) // 已取消及其它
 }
-const workOrderChartOptions = reactive<EChartsOption>({
-  tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+const list = ref<MesHomeWorkOrderStatusRespVO[]>([])
+
+const workOrderChartOptions = computed<EChartsOption>(() => ({
+  tooltip: { trigger: 'item', formatter: '{b}：{c}（{d}%）' },
   legend: { bottom: 0, type: 'scroll' },
   series: [
     {
       type: 'pie',
-      radius: ['40%', '70%'],
-      avoidLabelOverlap: true,
-      itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
-      label: { show: true, formatter: '{b}\n{c}' },
-      emphasis: { label: { show: true, fontSize: 14, fontWeight: 'bold' } },
-      data: []
+      radius: ['44%', '70%'],
+      center: ['50%', '44%'],
+      label: { formatter: '{b} {c}' },
+      data: list.value.map((item) => ({
+        name: item.statusName,
+        value: item.count,
+        itemStyle: { color: getStatusColor(item.status) }
+      }))
     }
   ]
-}) as EChartsOption
+}))
 
-/** 加载工单状态分布数据并更新饼图 */
+/** 加载工单状态分布 */
 async function loadData() {
-  const data: MesHomeWorkOrderStatusRespVO[] = await getWorkOrderStatusDistribution()
-  ;(workOrderChartOptions as any).series[0].data = data.map((d) => ({
-    name: d.statusName,
-    value: d.count,
-    itemStyle: { color: statusColorMap[d.status] || '#409EFF' }
-  }))
+  list.value = await getWorkOrderStatusDistribution()
 }
 
 /** 初始化 */
@@ -46,7 +51,7 @@ onMounted(loadData)
 </script>
 
 <template>
-  <ElCard shadow="hover" class="h-full">
+  <ElCard shadow="never" class="h-full">
     <template #header>
       <div class="flex justify-between items-center">
         <span class="text-16px font-600">工单状态分布</span>

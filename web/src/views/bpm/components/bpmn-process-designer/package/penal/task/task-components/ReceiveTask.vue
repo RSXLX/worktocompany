@@ -129,7 +129,7 @@ onBeforeUnmount(() => {
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton size="small" type="primary" @click="createNewMessage">确 认</ElButton>
+        <ElButton size="small" type="primary" @click="createNewMessage">确认</ElButton>
       </template>
     </ElDialog>
   </div>

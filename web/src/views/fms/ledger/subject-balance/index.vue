@@ -127,7 +127,6 @@ onMounted(init)
 </script>
 
 <template>
-  <DocAlert title="【账簿】账簿管理" url="https://doc.iocoder.cn/fms/ledger/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <FmsLedgerSearchBar
@@ -143,7 +142,7 @@ onMounted(init)
       @search="handleQuery"
     >
       <template #actions>
-        <ElButton type="danger" plain @click="handleToggleExpandAll">
+        <ElButton @click="handleToggleExpandAll">
           <Icon icon="ep:sort" class="mr-5px" /> 展开/折叠
         </ElButton>
       </template>
@@ -162,7 +161,7 @@ onMounted(init)
       row-key="nodeKey"
       border
       stripe
-      height="calc(100vh - 245px)"
+      height="max(360px, calc(var(--app-page-height) - 62px))"
     >
       <ElTableColumn label="科目编码" prop="subjectCode" min-width="125">
         <template #default="scope">

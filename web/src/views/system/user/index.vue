@@ -205,10 +205,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="用户体系" url="https://doc.iocoder.cn/user-center/" />
-  <DocAlert title="三方登陆" url="https://doc.iocoder.cn/social-user/" />
-  <DocAlert title="Excel 导入导出" url="https://doc.iocoder.cn/excel-import-and-export/" />
-
   <ElRow :gutter="20">
     <!-- 左侧部门树 -->
     <ElCol :span="4" :xs="24">
@@ -361,7 +357,7 @@ onMounted(handleQuery)
                   @click="handleForm(scope.row.id)"
                   v-hasPermi="['system:user:update']"
                 >
-                  <Icon icon="ep:edit" />修改
+                  修改
                 </ElButton>
                 <ElDropdown
                   @command="(command) => handleCommand(command, scope.row)"
@@ -371,7 +367,7 @@ onMounted(handleQuery)
                     'system:permission:assign-user-role'
                   ]"
                 >
-                  <ElButton type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</ElButton>
+                  <ElButton type="primary" link>更多</ElButton>
                   <template #dropdown>
                     <ElDropdownMenu>
                       <ElDropdownItem

@@ -7,20 +7,19 @@ import type {
 } from '@/api/crm/statistics/funnel'
 
 import { getBusinessSummaryByStatus } from '@/api/crm/statistics/funnel'
+import { useChartTokens } from '@/hooks/web/useChartTokens'
 import { formatYuan, yuanFormatter } from '@/utils'
 
 defineOptions({ name: 'FunnelBusiness' })
 
 const props = defineProps<{ queryParams: CrmStatisticsFunnelReqVO }>()
 
+const chart = useChartTokens()
 const active = ref(true) // 是否为阶段视角
 const loading = ref(false)
 const list = ref<CrmStatisticsBusinessSummaryByStatusRespVO[]>([])
 
 const echartsOption = reactive<EChartsOption>({
-  title: {
-    text: '销售漏斗'
-  },
   tooltip: {
     trigger: 'item',
     formatter: (params: any) => {
@@ -33,54 +32,34 @@ const echartsOption = reactive<EChartsOption>({
       ].join('<br/>')
     }
   },
-  toolbox: {
-    feature: {
-      dataView: { readOnly: false },
-      restore: {},
-      saveAsImage: {}
-    }
-  },
-  legend: {
+  legend: { show: false },
+  grid: { left: 8, right: 96, top: 8, bottom: 8, containLabel: true },
+  xAxis: { type: 'value', show: false },
+  yAxis: {
+    type: 'category',
+    inverse: true, // 阶段从上到下
+    axisLine: { show: false },
+    axisTick: { show: false },
     data: []
   },
   series: [
     {
       name: '销售漏斗',
-      type: 'funnel',
-      left: '10%',
-      top: 60,
-      bottom: 60,
-      width: '80%',
-      min: 0,
-      max: 100,
-      minSize: '0%',
-      maxSize: '100%',
-      sort: 'none',
-      gap: 2,
+      type: 'bar',
+      barMaxWidth: 24,
+      showBackground: true,
       label: {
         show: true,
-        position: 'inside'
-      },
-      labelLine: {
-        length: 10,
-        lineStyle: {
-          width: 1,
-          type: 'solid'
-        }
-      },
-      itemStyle: {
-        borderColor: '#fff',
-        borderWidth: 1
-      },
-      emphasis: {
-        label: {
-          fontSize: 20
-        }
+        position: 'right',
+        formatter: ({ data }: any) =>
+          active.value ? `${data.businessCount || 0} 个` : `${formatYuan(data.totalPrice || 0)} 元`
       },
       data: []
     }
   ]
 }) as EChartsOption // 销售漏斗
+
+const isEmpty = computed(() => !list.value.some((item) => item.businessCount)) // 所选条件下没有商机
 
 /** 切换漏斗视角：阶段数量或金额 */
 async function handleActive(val: boolean) {
@@ -93,18 +72,24 @@ function fillChart(data: CrmStatisticsBusinessSummaryByStatusRespVO[]) {
   if (!echartsOption.series || !echartsOption.series[0]) {
     return
   }
+  const names = data.map((item) => item.statusName)
   const chartData = data.map((item) => ({
+    itemStyle: { color: chart.value.colors[0], borderRadius: 4 },
     value: active.value ? Number(item.businessCount || 0) : Number(item.totalPrice || 0),
-    name: `${item.statusName}-${item.businessCount || 0}个`,
     statusName: item.statusName,
     statusPercent: item.statusPercent,
     businessCount: item.businessCount,
     totalPrice: item.totalPrice
   }))
-  const maxValue = Math.max(...chartData.map((item) => Number(item.value || 0)), 1)
-  echartsOption.legend = { data: chartData.map((item) => item.name) }
-  echartsOption.series[0]['max'] = maxValue
-  echartsOption.series[0]['data'] = chartData
+  // 不同商机组会有同名阶段，用序号做类目，标签再换回名称
+  echartsOption.yAxis = {
+    ...echartsOption.yAxis,
+    data: names.map((_, index) => String(index)),
+    axisLabel: { formatter: (value: string) => names[Number(value)] || '' }
+  } as EChartsOption['yAxis']
+  const series = echartsOption.series[0]
+  series.backgroundStyle = { color: chart.value.fill, borderRadius: 4 }
+  series.data = chartData
 }
 
 /** 加载统计数据 */
@@ -125,23 +110,20 @@ defineExpose({ loadData })
 </script>
 
 <template>
-  <!-- Echarts图 -->
   <ElCard shadow="never">
-    <ElRow>
-      <ElCol :span="24">
-        <ElButtonGroup class="mb-10px">
-          <ElButton :type="active ? 'primary' : 'default'" @click="handleActive(true)">
-            阶段视角
-          </ElButton>
-          <ElButton :type="!active ? 'primary' : 'default'" @click="handleActive(false)">
-            金额视角
-          </ElButton>
-        </ElButtonGroup>
-        <ElSkeleton :loading="loading" animated>
-          <Echart :height="500" :options="echartsOption" />
-        </ElSkeleton>
-      </ElCol>
-    </ElRow>
+    <template #header>
+      <div class="flex items-center justify-between">
+        <span>销售漏斗</span>
+        <ElRadioGroup :model-value="active" size="small" @change="handleActive($event as boolean)">
+          <ElRadioButton :value="true">按商机数</ElRadioButton>
+          <ElRadioButton :value="false">按金额</ElRadioButton>
+        </ElRadioGroup>
+      </div>
+    </template>
+    <ElSkeleton :loading="loading" animated>
+      <EmptyState v-if="isEmpty" description="换个时间范围或部门试试" title="没有商机" />
+      <Echart v-else :height="Math.max(240, list.length * 40)" :options="echartsOption" />
+    </ElSkeleton>
   </ElCard>
 
   <!-- 统计列表 -->

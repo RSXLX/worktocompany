@@ -244,7 +244,7 @@ onMounted(loadTree)
     <!-- 文件树 -->
     <div
       v-loading="loading"
-      class="max-h-[calc(100vh-260px)] min-h-420px flex-1 overflow-auto px-6px py-8px"
+      class="max-h-[calc(var(--app-page-height)-70px)] min-h-420px flex-1 overflow-auto px-6px py-8px"
     >
       <ElTree
         ref="treeRef"

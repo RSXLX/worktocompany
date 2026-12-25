@@ -131,9 +131,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="功能权限" url="https://doc.iocoder.cn/resource-permission" />
-  <DocAlert title="数据权限" url="https://doc.iocoder.cn/data-permission" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -232,7 +229,13 @@ onMounted(handleQuery)
       </ElTableColumn>
       <ElTableColumn align="center" label="角色标识" prop="code" />
       <ElTableColumn align="center" label="显示顺序" prop="sort" />
-      <ElTableColumn align="center" label="备注" prop="remark" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn align="center" label="状态" prop="status">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />

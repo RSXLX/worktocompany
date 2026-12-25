@@ -70,10 +70,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【设置】凭证字、常用摘要、凭证模板"
-    url="https://doc.iocoder.cn/fms/config/voucher/"
-  />
   <!-- 操作工作栏 -->
   <ContentWrap>
     <ElForm class="-mb-15px" :inline="true">
@@ -117,7 +113,7 @@ onMounted(handleRefresh)
             v-hasPermi="['fms:config:voucher-word:update']"
             v-if="fmsStore.isAccountSetWritable"
           >
-            <Icon icon="ep:edit" />编辑
+            编辑
           </ElButton>
           <ElButton
             link
@@ -126,7 +122,7 @@ onMounted(handleRefresh)
             v-hasPermi="['fms:config:voucher-word:delete']"
             v-if="fmsStore.isAccountSetWritable"
           >
-            <Icon icon="ep:delete" />删除
+            删除
           </ElButton>
         </template>
       </ElTableColumn>

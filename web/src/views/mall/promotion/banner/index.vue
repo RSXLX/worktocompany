@@ -84,8 +84,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【营销】内容管理" url="https://doc.iocoder.cn/mall/promotion-content/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -175,7 +173,13 @@ onMounted(handleRefresh)
         width="180px"
       />
       <ElTableColumn align="center" label="排序" prop="sort" />
-      <ElTableColumn align="center" label="描述" prop="memo" />
+      <ElTableColumn
+        align="center"
+        label="描述"
+        prop="memo"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn align="center" label="操作">
         <template #default="scope">
           <ElButton

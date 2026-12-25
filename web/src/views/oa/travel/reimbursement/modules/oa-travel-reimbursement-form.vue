@@ -302,9 +302,9 @@ defineExpose({ open })
         type="primary"
         @click="submitForm"
       >
-        保 存
+        保存
       </ElButton>
-      <ElButton :disabled="formLoading" @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" @click="dialogVisible = false">取消</ElButton>
     </template>
 
     <OaTravelApplySelect ref="applySelectRef" @select="handleApplySelect" />

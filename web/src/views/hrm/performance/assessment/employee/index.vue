@@ -128,18 +128,13 @@ onMounted(() => {
 </script>
 
 <template>
-  <DocAlert
-    title="【绩效】绩效考核、绩效档案"
-    url="https://doc.iocoder.cn/hrm/performance/assessment/"
-  />
-
   <ContentWrap>
     <div class="mb-16px flex items-center justify-between">
       <div class="flex items-center gap-12px">
         <ElButton link title="返回" @click="close">
           <Icon icon="ep:arrow-left" />
         </ElButton>
-        <ElAvatar :size="44">{{ employee.employeeName?.slice(0, 1) }}</ElAvatar>
+        <UserAvatar :name="employee.employeeName" :size="44" />
         <div class="text-20px font-600">{{ employee.employeeName }}的绩效档案</div>
       </div>
       <ElButton

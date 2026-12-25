@@ -108,8 +108,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="审批接入（流程表单）" url="https://doc.iocoder.cn/bpm/use-bpm-form/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -160,14 +158,20 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" label="备注" prop="remark" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         :formatter="dateTimeColumnFormatter"
         align="center"
         label="创建时间"
         prop="createTime"
       />
-      <ElTableColumn align="center" label="操作">
+      <ElTableColumn align="center" label="操作" width="240">
         <template #default="scope">
           <ElButton
             v-hasPermi="['bpm:form:update']"

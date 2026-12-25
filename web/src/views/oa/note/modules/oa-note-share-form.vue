@@ -63,8 +63,8 @@ defineExpose({ open })
       <div class="text-13px text-gray-500">清空接收人后保存，将取消这篇笔记的全部共享。</div>
     </ElForm>
     <template #footer>
-      <ElButton type="primary" :disabled="formLoading" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" :disabled="formLoading" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

@@ -120,7 +120,7 @@ defineExpose({ open })
     </ElForm>
     <template #footer>
       <ElButton type="primary" :loading="formLoading" @click="submitForm">生成草稿</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

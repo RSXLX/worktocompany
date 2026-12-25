@@ -224,10 +224,10 @@ defineExpose({ uploading })
       </ElButton>
       <template v-if="showDescription" #tip>
         <div v-if="maxSize > 0" class="text-8px">
-          大小不超过 <b class="text-[#f56c6c]">{{ maxSize }}MB</b>
+          大小不超过 <b class="text-[var(--el-color-danger)]">{{ maxSize }}MB</b>
         </div>
         <div v-if="accept.length" class="text-8px">
-          格式为 <b class="text-[#f56c6c]">{{ accept.join('/') }}</b> 的文件
+          格式为 <b class="text-[var(--el-color-danger)]">{{ accept.join('/') }}</b> 的文件
         </div>
       </template>
       <template #file="row">
@@ -270,7 +270,7 @@ defineExpose({ uploading })
   position: relative;
   margin-bottom: 10px;
   line-height: 2;
-  border: 1px solid #e4e7ed;
+  border: 1px solid var(--el-border-color-light);
 }
 
 :deep(.el-upload-list__item-file-name) {

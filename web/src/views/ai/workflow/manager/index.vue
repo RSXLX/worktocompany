@@ -83,7 +83,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="AI 工作流" url="https://doc.iocoder.cn/ai/workflow/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm
@@ -165,7 +164,7 @@ onMounted(handleRefresh)
       <ElTableColumn label="编号" align="center" prop="id" width="80" />
       <ElTableColumn label="名称" prop="name" min-width="140" />
       <ElTableColumn label="标识" prop="code" min-width="140" />
-      <ElTableColumn label="备注" prop="remark" min-width="160" />
+      <ElTableColumn label="备注" prop="remark" min-width="160" show-overflow-tooltip />
       <ElTableColumn label="所属用户" align="center" min-width="100">
         <template #default="scope">
           {{ scope.row.userNickname || scope.row.userId }}

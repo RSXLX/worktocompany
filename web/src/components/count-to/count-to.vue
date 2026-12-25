@@ -14,7 +14,7 @@ const prefixCls = getPrefixCls('count-to')
 const props = defineProps({
   startVal: { type: Number, default: 0 }, // 开始播放值
   endVal: { type: Number, default: 2021 }, // 最终值
-  duration: { type: Number, default: 3000 }, // 动画时长
+  duration: { type: Number, default: 600 }, // 动画时长
   autoplay: { type: Boolean, default: true }, // 是否自动播放动画, 默认播放
   decimals: { type: Number, default: 0, validator: (value: number) => value >= 0 }, // 显示的小数位数, 默认不显示小数
   decimal: { type: String, default: '.' }, // 小数分隔符号, 默认为点
@@ -92,6 +92,12 @@ function start() {
   state.localDuration = duration
   state.paused = false
   pause()
+  // 系统开启「减少动态效果」时直接显示结果
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    state.displayValue = formatNumber(props.endVal)
+    emit('callback')
+    return
+  }
   state.rAF = requestAnimationFrame(count)
 }
 

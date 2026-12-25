@@ -71,7 +71,7 @@ function onDelete() {
   width: 280px;
   padding: 10px;
   margin: 0 auto 10px;
-  border: 1px solid #eaeaea;
+  border: 1px solid var(--el-border-color-light);
 
   .ope-row {
     padding-top: 10px;

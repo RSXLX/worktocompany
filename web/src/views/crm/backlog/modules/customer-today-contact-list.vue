@@ -95,7 +95,7 @@ onMounted(handleRefresh)
   </ContentWrap>
   <ContentWrap>
     <ElTable v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <ElTableColumn align="center" label="客户名称" fixed="left" prop="name" width="160">
+      <ElTableColumn align="center" label="客户名称" fixed="left" prop="name" width="220">
         <template #default="scope">
           <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -127,7 +127,13 @@ onMounted(handleRefresh)
         prop="contactNextTime"
         width="180px"
       />
-      <ElTableColumn align="center" label="备注" prop="remark" width="200" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn align="center" label="锁定状态" prop="lockStatus">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.lockStatus" />

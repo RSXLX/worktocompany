@@ -217,10 +217,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【设置】币别、科目、辅助核算、初始余额"
-    url="https://doc.iocoder.cn/fms/config/accounting/"
-  />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm class="-mb-15px" :inline="true" label-width="68px">

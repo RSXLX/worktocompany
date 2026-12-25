@@ -96,14 +96,14 @@ defineExpose({ open })
       <i class="el-icon-upload"></i>
       <div class="el-upload__text"> 将文件拖到此处，或 <em>点击上传</em></div>
       <template #tip>
-        <div class="el-upload__tip" style="color: red">
+        <div class="el-upload__tip" style="color: var(--el-color-danger)">
           提示：仅允许导入 jpg、png、gif 格式文件！
         </div>
       </template>
     </ElUpload>
     <template #footer>
-      <ElButton :disabled="formLoading" type="primary" @click="submitFileForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" type="primary" @click="submitFileForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

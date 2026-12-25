@@ -55,11 +55,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【薪资】计薪设置、薪资档案、月度工资、工资条"
-    url="https://doc.iocoder.cn/hrm/salary/config/"
-  />
-
   <!-- 操作栏 -->
   <ContentWrap>
     <ElButton v-hasPermi="['hrm:salary:group:create']" plain type="primary" @click="handleForm()">
@@ -107,7 +102,7 @@ onMounted(handleRefresh)
             type="primary"
             @click="handleForm(scope.row.id!)"
           >
-            <Icon icon="ep:edit" />编辑
+            编辑
           </ElButton>
           <ElButton
             v-hasPermi="['hrm:salary:group:delete']"
@@ -115,7 +110,7 @@ onMounted(handleRefresh)
             type="danger"
             @click="handleDelete(scope.row.id!)"
           >
-            <Icon icon="ep:delete" />删除
+            删除
           </ElButton>
         </template>
       </ElTableColumn>

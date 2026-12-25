@@ -165,7 +165,7 @@ defineExpose({ open })
       <ElButton :disabled="formLoading" type="primary" @click="submitShare">
         {{ share ? '保存成员' : '开启分享' }}
       </ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

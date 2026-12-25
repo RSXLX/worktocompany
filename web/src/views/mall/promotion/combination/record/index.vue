@@ -84,8 +84,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="【营销】拼团活动" url="https://doc.iocoder.cn/mall/promotion-combination/" />
-
   <!-- 统计信息展示 -->
   <ElRow :gutter="12" class="mb-15px">
     <ElCol :span="6">
@@ -169,7 +167,7 @@ onMounted(async () => {
       <ElTableColumn align="center" label="编号" prop="id" min-width="50" />
       <ElTableColumn align="center" label="头像" prop="avatar" min-width="80">
         <template #default="scope">
-          <ElAvatar :src="scope.row.avatar" />
+          <UserAvatar :name="scope.row.nickname" :size="36" :src="scope.row.avatar" />
         </template>
       </ElTableColumn>
       <ElTableColumn align="center" label="昵称" prop="nickname" min-width="100" />
@@ -225,7 +223,7 @@ onMounted(async () => {
           />
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" fixed="right" label="操作">
+      <ElTableColumn align="center" fixed="right" label="操作" width="120">
         <template #default="scope">
           <ElButton
             v-hasPermi="['promotion:combination-record:query']"

@@ -77,10 +77,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【协作】日程、任务、计划与汇报"
-    url="https://doc.iocoder.cn/oa/collaboration/work/"
-  />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm ref="queryFormRef" :inline="true" :model="queryParams" class="-mb-15px">
@@ -147,7 +143,7 @@ onMounted(handleRefresh)
   <!-- 任务列表 -->
   <ContentWrap>
     <ElTable v-loading="loading" :data="list">
-      <ElTableColumn label="任务标题" prop="title" min-width="200" show-overflow-tooltip>
+      <ElTableColumn label="任务标题" prop="title" min-width="260" show-overflow-tooltip>
         <template #default="scope">
           <ElLink type="primary" underline="never" @click="handleDetail(scope.row.id)">
             {{ scope.row.title }}

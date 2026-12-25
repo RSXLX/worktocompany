@@ -95,7 +95,8 @@ watch(
     await nextTick()
     if (val) {
       const windowHeight = document.documentElement.offsetHeight
-      dialogHeight.value = `${windowHeight - 55 - 60 - (slots.footer ? 63 : 0)}px`
+      // 全屏时内容区高度：去掉标题栏、内容上下留白与底部操作栏
+      dialogHeight.value = `${windowHeight - 56 - 32 - (slots.footer ? 61 : 0)}px`
     } else {
       dialogHeight.value = isNumber(props.maxHeight) ? `${props.maxHeight}px` : props.maxHeight
     }
@@ -133,7 +134,7 @@ function closedHandler() {
 </script>
 
 <template>
-  <!-- 顺序即合并优先级：v-bind 之前是可被调用方 attrs 覆盖的默认值（与原自动透传后合并的效果一致），之后是组件自身决定的值 -->
+  <!-- 顺序即合并优先级：v-bind 之前是可被调用方 attrs 覆盖的默认值，之后是组件自身决定的值 -->
   <ElDialog
     destroy-on-close
     lock-scroll
@@ -148,46 +149,29 @@ function closedHandler() {
     @close="closeHandler"
     @closed="closedHandler"
   >
-    <template #header="{ close }">
-      <div class="relative h-54px flex items-center justify-between pl-15px pr-15px">
-        <slot name="title">
-          {{ title }}
-        </slot>
-        <div
-          class="absolute right-15px top-[50%] h-54px flex translate-y-[-50%] items-center justify-between"
-        >
-          <!-- 原生 button，可键盘聚焦并带可访问名称（与布局工具栏一致） -->
-          <button
-            v-if="fullscreen"
-            :aria-label="t(isFullscreen ? 'layout.exitFullscreen' : 'layout.enterFullscreen')"
-            :aria-pressed="isFullscreen"
-            class="mr-10px inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-inherit [font:inherit]"
-            type="button"
-            @click="toggleFull"
-          >
-            <Icon
-              class="is-hover cursor-pointer"
-              :icon="
-                isFullscreen ? 'radix-icons:exit-full-screen' : 'radix-icons:enter-full-screen'
-              "
-              color="var(--el-color-info)"
-              hover-color="var(--el-color-primary)"
-            />
-          </button>
-          <button
-            :aria-label="t('common.close')"
-            class="inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-inherit [font:inherit]"
-            type="button"
-            @click.stop="close"
-          >
-            <Icon
-              class="is-hover cursor-pointer"
-              icon="ep:close"
-              hover-color="var(--el-color-primary)"
-              color="var(--el-color-info)"
-            />
-          </button>
+    <template #header="{ close, titleId, titleClass }">
+      <div class="com-dialog__header">
+        <div :id="titleId" :class="['com-dialog__title', titleClass]">
+          <slot name="title">{{ title }}</slot>
         </div>
+        <button
+          v-if="fullscreen"
+          :aria-label="t(isFullscreen ? 'layout.exitFullscreen' : 'layout.enterFullscreen')"
+          :aria-pressed="isFullscreen"
+          class="com-dialog__tool lt-md:hidden"
+          type="button"
+          @click="toggleFull"
+        >
+          <Icon :icon="isFullscreen ? 'lucide:minimize-2' : 'lucide:maximize-2'" :size="14" />
+        </button>
+        <button
+          :aria-label="t('common.close')"
+          class="com-dialog__tool"
+          type="button"
+          @click.stop="close"
+        >
+          <Icon icon="lucide:x" :size="16" />
+        </button>
       </div>
     </template>
 
@@ -200,7 +184,7 @@ function closedHandler() {
       </template>
     </div>
     <template v-if="slots.footer" #footer>
-      <div :style="{ 'pointer-events': closing ? 'none' : 'auto' }">
+      <div :style="{ pointerEvents: closing ? 'none' : 'auto' }" class="com-dialog__footer">
         <slot name="footer"></slot>
       </div>
     </template>
@@ -208,33 +192,80 @@ function closedHandler() {
 </template>
 
 <style lang="scss">
-.com-dialog {
-  .#{$elNamespace}-overlay-dialog {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+// class 直接落在 .el-dialog 上：标题栏、内容、底部操作栏各自留白，分隔线通栏
+.#{$elNamespace}-dialog.com-dialog {
+  max-width: calc(100vw - 24px);
+  padding: 0;
+
+  > .#{$elNamespace}-dialog__header {
+    padding: 0;
+    margin: 0;
   }
 
-  .#{$elNamespace}-dialog {
-    margin: 0 !important;
+  > .#{$elNamespace}-dialog__body {
+    padding: 16px 20px;
+    color: var(--el-text-color-primary);
+  }
 
-    &__header {
-      height: 54px;
-      padding: 0;
-      margin-right: 0 !important;
-      border-bottom: 1px solid var(--el-border-color);
+  > .#{$elNamespace}-dialog__footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--el-border-color-lighter);
+  }
+}
+
+.com-dialog {
+  &__header {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    height: 56px;
+    padding: 0 14px 0 20px;
+    border-bottom: 1px solid var(--el-border-color-lighter);
+  }
+
+  &__title {
+    min-width: 0;
+    margin-right: auto;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__tool {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    color: var(--el-text-color-secondary);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      color: var(--el-text-color-primary);
+      background-color: var(--el-fill-color);
+    }
+  }
+
+  // 主操作固定在最右：页面里「确定」写在前或在后都一样
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+
+    .#{$elNamespace}-button + .#{$elNamespace}-button {
+      margin-left: 0;
     }
 
-    &__body {
-      padding: 15px !important;
-    }
-
-    &__footer {
-      border-top: 1px solid var(--el-border-color);
-    }
-
-    &__headerbtn {
-      top: 0;
+    > .#{$elNamespace}-button--primary {
+      order: 1;
     }
   }
 }

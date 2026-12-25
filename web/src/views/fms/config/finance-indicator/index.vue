@@ -67,10 +67,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【设置】账套管理、财务参数、财务指标"
-    url="https://doc.iocoder.cn/fms/config/account-set/"
-  />
   <!-- 操作工作栏 -->
   <ContentWrap>
     <ElForm class="-mb-15px" :inline="true">
@@ -114,7 +110,7 @@ onMounted(handleRefresh)
             v-hasPermi="['fms:config:finance-indicator:update']"
             v-if="fmsStore.isAccountSetWritable"
           >
-            <Icon icon="ep:edit" />编辑
+            编辑
           </ElButton>
           <ElButton
             link
@@ -123,7 +119,7 @@ onMounted(handleRefresh)
             v-hasPermi="['fms:config:finance-indicator:delete']"
             v-if="fmsStore.isAccountSetWritable"
           >
-            <Icon icon="ep:delete" />删除
+            删除
           </ElButton>
         </template>
       </ElTableColumn>

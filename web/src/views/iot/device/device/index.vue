@@ -324,8 +324,8 @@ onMounted(async () => {
               class="absolute top-0 left-0 right-0 h-[50px] pointer-events-none"
               :class="[
                 item.state === DeviceStateEnum.ONLINE
-                  ? 'bg-gradient-to-b from-[#eefaff] to-transparent'
-                  : 'bg-gradient-to-b from-[#fff1f1] to-transparent'
+                  ? 'bg-gradient-to-b from-[var(--app-blue-tint)] to-transparent'
+                  : 'bg-gradient-to-b from-[var(--app-danger-tint)] to-transparent'
               ]"
             >
             </div>
@@ -363,17 +363,20 @@ onMounted(async () => {
               <div class="flex items-center text-[14px]">
                 <div class="flex-1">
                   <div class="mb-2.5 last:mb-0">
-                    <span class="text-[#717c8e] mr-2.5">所属产品</span>
-                    <ElLink class="text-[#0070ff]" @click="openProductDetail(item.productId)">
+                    <span class="text-[var(--el-text-color-secondary)] mr-2.5">所属产品</span>
+                    <ElLink
+                      class="text-[var(--app-blue-color)]"
+                      @click="openProductDetail(item.productId)"
+                    >
                       {{ productSelectRef?.format(item.productId) }}
                     </ElLink>
                   </div>
                   <div class="mb-2.5 last:mb-0">
-                    <span class="text-[#717c8e] mr-2.5">设备类型</span>
+                    <span class="text-[var(--el-text-color-secondary)] mr-2.5">设备类型</span>
                     <DictTag :type="DICT_TYPE.IOT_PRODUCT_DEVICE_TYPE" :value="item.deviceType" />
                   </div>
                   <div class="mb-2.5 last:mb-0">
-                    <span class="text-[#717c8e] mr-2.5">备注名称</span>
+                    <span class="text-[var(--el-text-color-secondary)] mr-2.5">备注名称</span>
                     <span
                       class="text-[var(--el-text-color-primary)] inline-block align-middle overflow-hidden text-ellipsis whitespace-nowrap max-w-[130px]"
                     >
@@ -419,7 +422,7 @@ onMounted(async () => {
                   <Icon icon="ep:tickets" class="mr-1" />
                   数据
                 </ElButton>
-                <div class="mx-[10px] h-[20px] w-[1px] bg-[#dcdfe6]"></div>
+                <div class="mx-[10px] h-[20px] w-[1px] bg-[var(--el-fill-color)]"></div>
                 <ElButton
                   class="!px-2 !h-[32px] text-[13px]"
                   type="danger"

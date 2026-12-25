@@ -56,7 +56,7 @@ defineExpose({ open })
       </ElDescriptionsItem>
       <ElDescriptionsItem label="原始 JSON" :span="2">
         <pre
-          class="m-0 whitespace-pre-wrap break-all font-mono text-12px bg-[#f5f5f5] p-8px rounded-4px"
+          class="m-0 whitespace-pre-wrap break-all font-mono text-12px bg-[var(--el-fill-color-light)] p-8px rounded-4px"
           >{{ formatJson(detailData.content) }}</pre>
       </ElDescriptionsItem>
     </ElDescriptions>

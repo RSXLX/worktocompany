@@ -14,6 +14,7 @@ const router = useRouter()
 const mapContainerRef = ref<HTMLElement>()
 let mapInstance: any = null
 const loading = ref(true)
+const mapFailed = ref(false)
 const deviceList = ref<IotDeviceRespVO[]>([])
 
 const hasData = computed(() => deviceList.value.length > 0)
@@ -21,9 +22,9 @@ const hasData = computed(() => deviceList.value.length > 0)
 const stateOptions = computed(() => getIntDictOptions(DICT_TYPE.IOT_DEVICE_STATE)) // 状态图例列表（从字典获取）
 
 const stateColorMap: Record<number, string> = {
-  [DeviceStateEnum.INACTIVE]: '#EAB308', // 待激活 - 黄色
-  [DeviceStateEnum.ONLINE]: '#22C55E', // 在线 - 绿色
-  [DeviceStateEnum.OFFLINE]: '#9CA3AF' // 离线 - 灰色
+  [DeviceStateEnum.INACTIVE]: '#a8790f', // 待激活 - 黄色
+  [DeviceStateEnum.ONLINE]: '#0a8f72', // 在线 - 绿色
+  [DeviceStateEnum.OFFLINE]: '#8b95a7' // 离线 - 灰色
 }
 
 /** 获取设备状态配置（从字典获取） */
@@ -31,7 +32,7 @@ function getStateConfig(state: number): { name: string; color: string } {
   const dict = getDictObj(DICT_TYPE.IOT_DEVICE_STATE, state)
   return {
     name: dict?.label || '未知',
-    color: stateColorMap[state] || '#909399'
+    color: stateColorMap[state] || '#8b95a7'
   }
 }
 
@@ -87,12 +88,12 @@ function initMap() {
     const infoContent = `
       <div style="padding: 8px; min-width: 180px;">
         <div style="font-weight: bold; margin-bottom: 8px; font-size: 14px;">${device.nickname || device.deviceName}</div>
-        <div style="color: #666; font-size: 12px; line-height: 1.8;">
+        <div style="color: #46536a; font-size: 12px; line-height: 1.8;">
           <div>产品: ${device.productName ?? ''}</div>
           <div>状态: <span style="color: ${config.color}; font-weight: 500;">${config.name}</span></div>
         </div>
-        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #eee;">
-          <a href="javascript:void(0)" style="color: #409EFF; font-size: 12px; text-decoration: none;">点击查看详情 →</a>
+        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #eaedf3;">
+          <a href="javascript:void(0)" style="color: #4456d9; font-size: 12px; text-decoration: none;">点击查看详情 →</a>
         </div>
       </div>
     `
@@ -141,7 +142,12 @@ async function init() {
   if (!hasData.value) {
     return
   }
-  await loadBaiduMapSdk()
+  try {
+    await loadBaiduMapSdk()
+  } catch {
+    mapFailed.value = true // 没有配置地图 Key，或地图服务加载失败
+    return
+  }
   await nextTick()
   initMap()
 }
@@ -162,7 +168,7 @@ onUnmounted(() => {
   <ElCard class="chart-card" shadow="never">
     <template #header>
       <div class="flex items-center justify-between">
-        <span class="text-base font-medium text-gray-600">设备分布地图</span>
+        <span>设备分布</span>
         <div class="flex items-center gap-4 text-sm">
           <span v-for="item in stateOptions" :key="item.value" class="flex items-center gap-1">
             <span
@@ -174,12 +180,19 @@ onUnmounted(() => {
         </div>
       </div>
     </template>
-    <div v-if="loading" class="h-[500px] flex justify-center items-center">
-      <ElEmpty description="加载中..." />
-    </div>
-    <div v-else-if="!hasData" class="h-[500px] flex justify-center items-center">
-      <ElEmpty description="暂无设备位置数据" />
-    </div>
-    <div v-show="hasData && !loading" ref="mapContainerRef" class="h-[500px] w-full"></div>
+    <ElSkeleton v-if="loading" :rows="6" animated class="h-240px" />
+    <EmptyState v-else-if="!hasData" class="h-240px" compact title="还没有设备上报位置" />
+    <EmptyState
+      v-else-if="mapFailed"
+      class="h-240px"
+      compact
+      description="在环境变量 VITE_BAIDU_MAP_KEY 中填写百度地图 Key 后，这里会显示设备分布"
+      title="地图没有加载"
+    />
+    <div
+      v-show="hasData && !loading && !mapFailed"
+      ref="mapContainerRef"
+      class="h-[500px] w-full"
+    ></div>
   </ElCard>
 </template>

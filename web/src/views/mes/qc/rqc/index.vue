@@ -101,8 +101,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【质量】退货检验（RQC）" url="https://doc.iocoder.cn/mes/qc/rqc/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

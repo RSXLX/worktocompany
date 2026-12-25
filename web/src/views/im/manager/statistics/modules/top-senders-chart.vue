@@ -1,66 +1,56 @@
+<!-- 消息发送数量前 10 名，从上到下递减 -->
 <script lang="ts" setup>
 import type { ImStatisticsManagerTopSenderRespVO } from '@/api/im/manager/statistics'
-
-import * as echarts from 'echarts'
+import type { EChartsOption } from 'echarts'
 
 import { getTopSenders } from '@/api/im/manager/statistics'
 
 defineOptions({ name: 'ImStatisticsTopSendersChart' })
 
-const chartRef = ref<HTMLElement>()
 const loading = ref(false)
-let chart: echarts.ECharts | null = null
+const list = ref<ImStatisticsManagerTopSenderRespVO[]>([])
 
-/** 渲染横向条形图（从下到上排名） */
-function render(data: ImStatisticsManagerTopSenderRespVO[]) {
-  const sorted = [...data].sort((a, b) => a.messageCount - b.messageCount)
-  chart?.setOption({
+const options = computed<EChartsOption>(() => {
+  const sorted = [...list.value].sort((a, b) => a.messageCount - b.messageCount)
+  return {
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    grid: { left: '3%', right: '4%', bottom: '3%', top: 20, containLabel: true },
-    xAxis: { type: 'value', name: '消息数' },
+    grid: { left: 0, right: 40, bottom: 0, top: 0, containLabel: true },
+    xAxis: { type: 'value', axisLabel: { show: false }, splitLine: { show: false } },
     yAxis: {
       type: 'category',
-      data: sorted.map((d) => `${d.nickname || d.userId}(${d.userId})`),
+      data: sorted.map((item) => item.nickname || `用户 ${item.userId}`),
+      axisLine: { show: false },
       axisLabel: { width: 110, overflow: 'truncate' }
     },
     series: [
       {
+        name: '消息数',
         type: 'bar',
-        data: sorted.map((d) => d.messageCount),
-        itemStyle: { color: '#409EFF', borderRadius: [0, 4, 4, 0] },
-        barMaxWidth: 18
+        barMaxWidth: 14,
+        data: sorted.map((item) => item.messageCount),
+        label: { show: true, position: 'right' }
       }
     ]
-  })
-}
+  }
+})
 
 /** 加载图表数据 */
 async function loadData() {
   loading.value = true
   try {
-    const data = await getTopSenders()
-    render(data)
+    list.value = await getTopSenders()
   } finally {
     loading.value = false
   }
 }
 
 /** 初始化 */
-onMounted(async () => {
-  await nextTick()
-  if (chartRef.value) {
-    chart = echarts.init(chartRef.value)
-    await loadData()
-  }
-})
-
-/** 卸载 */
-onUnmounted(() => chart?.dispose())
+onMounted(loadData)
 </script>
 
 <template>
-  <ElCard shadow="never" class="!rounded-8px mb-16px">
-    <template #header>消息发送 TOP 10</template>
-    <div ref="chartRef" v-loading="loading" style="width: 100%; height: 320px"></div>
+  <ElCard v-loading="loading" class="mb-16px" shadow="never">
+    <template #header>发送最多的 10 人</template>
+    <Echart :options="options" />
   </ElCard>
 </template>

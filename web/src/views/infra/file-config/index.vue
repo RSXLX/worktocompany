@@ -127,8 +127,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="上传下载" url="https://doc.iocoder.cn/file/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -208,7 +206,13 @@ onMounted(handleQuery)
           <DictTag :type="DICT_TYPE.INFRA_FILE_STORAGE" :value="scope.row.storage" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="主配置" align="center" prop="primary">
         <template #default="scope">
           <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />

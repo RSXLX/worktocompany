@@ -85,8 +85,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="系统日志" url="https://doc.iocoder.cn/system-log/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -207,7 +205,7 @@ onMounted(handleQuery)
           <DictTag :type="DICT_TYPE.INFRA_OPERATE_TYPE" :value="scope.row.operateType" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="操作" align="center" fixed="right" width="60">
+      <ElTableColumn label="操作" align="center" fixed="right" width="88">
         <template #default="scope">
           <ElButton
             link

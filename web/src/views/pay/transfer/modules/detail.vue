@@ -87,7 +87,7 @@ defineExpose({ open })
     </ElDescriptions>
     <ElDivider />
     <div style="text-align: right">
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </div>
   </Dialog>
 </template>

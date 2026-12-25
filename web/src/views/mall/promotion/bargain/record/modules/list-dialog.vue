@@ -62,7 +62,7 @@ defineExpose({ open })
         <ElTableColumn label="用户编号" prop="userId" min-width="80px" />
         <ElTableColumn label="用户头像" prop="avatar" min-width="80px">
           <template #default="scope">
-            <ElAvatar :src="scope.row.avatar" />
+            <UserAvatar :name="scope.row.nickname" :size="36" :src="scope.row.avatar" />
           </template>
         </ElTableColumn>
         <ElTableColumn label="用户昵称" prop="nickname" min-width="100px" />

@@ -48,14 +48,13 @@ function isLastAgent(agent: AiAgentRespVO, index: number) {
           :class="{ 'is-last': isLastAgent(agent, index) }"
           @click="emit('open-agent', agent.id!)"
         >
-          <ElAvatar
-            :size="36"
-            :src="agent.avatar || undefined"
+          <UserAvatar
+            class="shrink-0 font-600"
             :style="getAvatarStyle(agent.id, agent.avatar)"
-            class="shrink-0 !text-15px font-600"
-          >
-            {{ formatAgentAvatarText(agent.name) }}
-          </ElAvatar>
+            :name="formatAgentAvatarText(agent.name)"
+            :size="36"
+            :src="agent.avatar"
+          />
           <div class="min-w-0 flex-1">
             <div class="truncate text-14px font-500 text-[var(--el-text-color-primary)]">
               {{ agent.name }}

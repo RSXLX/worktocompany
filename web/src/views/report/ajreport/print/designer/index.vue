@@ -813,7 +813,7 @@ onBeforeUnmount(() => {
       </div>
       <ElInput v-model="sampleDraft" type="textarea" :rows="16" />
       <template #footer>
-        <ElButton @click="sampleDialogVisible = false">取 消</ElButton>
+        <ElButton @click="sampleDialogVisible = false">取消</ElButton>
         <ElButton type="primary" @click="applySample">应 用</ElButton>
       </template>
     </Dialog>
@@ -864,7 +864,7 @@ onBeforeUnmount(() => {
       </ElTable>
       <template #footer>
         <ElButton data-testid="aj-print-dataset-cancel" @click="dataSetVisible = false">
-          取 消
+          取消
         </ElButton>
         <ElButton type="primary" data-testid="aj-print-dataset-confirm" @click="applyDataSet">
           确定

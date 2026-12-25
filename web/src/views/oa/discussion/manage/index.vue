@@ -98,10 +98,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【协作】公告、讨论、通讯录与笔记"
-    url="https://doc.iocoder.cn/oa/collaboration/communication/"
-  />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

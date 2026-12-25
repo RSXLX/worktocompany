@@ -59,7 +59,7 @@ defineExpose({
 .news-home {
   width: 100%;
   margin: auto;
-  background-color: #fff;
+  background-color: var(--el-bg-color);
 }
 
 .news-main {
@@ -70,7 +70,7 @@ defineExpose({
 .news-content {
   position: relative;
   width: 100%;
-  background-color: #acadae;
+  background-color: var(--el-fill-color);
 }
 
 .news-content-title {
@@ -90,8 +90,8 @@ defineExpose({
 
 .news-main-item {
   padding: 5px 0;
-  background-color: #fff;
-  border-top: 1px solid #eaeaea;
+  background-color: var(--el-bg-color);
+  border-top: 1px solid var(--el-border-color-light);
 }
 
 .news-content-item {
@@ -110,7 +110,7 @@ defineExpose({
   display: inline-block;
   width: 25%;
   margin-right: 1%;
-  background-color: #acadae;
+  background-color: var(--el-fill-color);
 }
 
 .material-img {

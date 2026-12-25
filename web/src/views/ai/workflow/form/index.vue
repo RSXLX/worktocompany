@@ -10,7 +10,6 @@ import { onBeforeRouteLeave } from 'vue-router'
 
 import { useEventListener } from '@vueuse/core'
 
-import { useAppStore } from '@/store/modules/app'
 import { useTagsViewStore } from '@/store/modules/tagsView'
 import { parseId } from '@/utils'
 import { CommonStatusEnum } from '@/utils/constants'
@@ -35,7 +34,6 @@ const COPY_NAME_SUFFIX = ' 副本' // 复制时名称的后缀
 
 const router = useRouter()
 const route = useRoute()
-const appStore = useAppStore()
 const { delView } = useTagsViewStore()
 const message = useMessage()
 const { t } = useI18n()
@@ -61,12 +59,6 @@ const loaded = ref(false) // 数据是否加载完成
 const fullscreen = ref(false) // 是否全屏：设计页铺满整个窗口
 
 const isUpdate = computed(() => !!formData.value.id) // 是否已保存过（有编号）：发布、版本、运行记录、自动保存都需要
-const pageHeight = computed(
-  () =>
-    `calc(100vh - var(--top-tool-height) - var(--tags-view-height) - ${
-      appStore.getFooter ? 'var(--app-footer-height) - ' : ''
-    }2 * var(--app-content-padding))`
-) // 页面高度：视口高度减去顶部工具栏、标签栏、页脚（显示时）和内容区上下内边距，变量同 layout/components/AppView.vue
 
 // ========== 加载 ==========
 
@@ -472,8 +464,7 @@ onBeforeUnmount(cancelAutoSave)
 </script>
 
 <template>
-  <div class="flex flex-col" :style="{ height: pageHeight }">
-    <DocAlert title="AI 工作流" url="https://doc.iocoder.cn/ai/workflow/" />
+  <div class="flex flex-col" style="height: var(--app-page-height)">
     <div
       class="min-h-0 flex flex-1 flex-col overflow-hidden bg-[var(--el-bg-color)]"
       :class="
@@ -620,7 +611,7 @@ onBeforeUnmount(cancelAutoSave)
   <Dialog v-model="basicInfoVisible" title="基本信息" width="560px">
     <BasicInfo ref="basicInfoRef" v-model="formData" />
     <template #footer>
-      <ElButton type="primary" @click="confirmBasicInfo">确 定</ElButton>
+      <ElButton type="primary" @click="confirmBasicInfo">确定</ElButton>
     </template>
   </Dialog>
   <!-- 发布：校验已保存的草稿，填写发布说明 -->

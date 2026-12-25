@@ -204,15 +204,15 @@ onMounted(() => {
             <div class="flex items-center text-[14px]">
               <div class="flex-1">
                 <div class="mb-2.5 last:mb-0">
-                  <span class="text-[#717c8e] mr-2.5">产品分类</span>
-                  <span class="text-[#0070ff]">{{ item.categoryName }}</span>
+                  <span class="text-[var(--el-text-color-secondary)] mr-2.5">产品分类</span>
+                  <span class="text-[var(--app-blue-color)]">{{ item.categoryName }}</span>
                 </div>
                 <div class="mb-2.5 last:mb-0">
-                  <span class="text-[#717c8e] mr-2.5">产品类型</span>
+                  <span class="text-[var(--el-text-color-secondary)] mr-2.5">产品类型</span>
                   <DictTag :type="DICT_TYPE.IOT_PRODUCT_DEVICE_TYPE" :value="item.deviceType" />
                 </div>
                 <div class="mb-2.5 last:mb-0">
-                  <span class="text-[#717c8e] mr-2.5">产品标识</span>
+                  <span class="text-[var(--el-text-color-secondary)] mr-2.5">产品标识</span>
                   <span
                     class="text-[var(--el-text-color-primary)] inline-block align-middle overflow-hidden text-ellipsis whitespace-nowrap max-w-[140px]"
                   >
@@ -258,7 +258,7 @@ onMounted(() => {
                 <Icon class="mr-1" icon="ep:scale-to-original" />
                 物模型
               </ElButton>
-              <div class="mx-[10px] h-[20px] w-[1px] bg-[#dcdfe6]"></div>
+              <div class="mx-[10px] h-[20px] w-[1px] bg-[var(--el-fill-color)]"></div>
               <ElButton
                 v-hasPermi="['iot:product:delete']"
                 :disabled="item.status === ProductStatusEnum.PUBLISHED"

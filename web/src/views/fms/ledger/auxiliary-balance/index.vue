@@ -123,7 +123,6 @@ onMounted(init)
 </script>
 
 <template>
-  <DocAlert title="【账簿】账簿管理" url="https://doc.iocoder.cn/fms/ledger/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm class="-mb-15px" :inline="true" label-width="68px">
@@ -188,7 +187,7 @@ onMounted(init)
       :data="list"
       border
       stripe
-      height="calc(100vh - 245px)"
+      height="max(360px, calc(var(--app-page-height) - 62px))"
     >
       <ElTableColumn align="center" label="编码" min-width="120" prop="code" fixed="left" />
       <ElTableColumn label="项目名称" min-width="180" prop="name" fixed="left" />

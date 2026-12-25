@@ -142,8 +142,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【采购】采购订单、入库、退货" url="https://doc.iocoder.cn/erp/purchase/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -295,7 +293,7 @@ onMounted(handleRefresh)
         prop="paymentPrice"
         :formatter="yuanFormatter"
       />
-      <ElTableColumn label="未付金额" align="center">
+      <ElTableColumn label="未付金额" min-width="120" align="center">
         <template #default="scope">
           <span v-if="scope.row.paymentPrice === scope.row.totalPrice">0</span>
           <ElTag type="danger" v-else>

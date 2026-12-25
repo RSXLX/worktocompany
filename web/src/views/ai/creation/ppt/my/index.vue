@@ -146,7 +146,6 @@ onBeforeUnmount(stopPolling)
 
 <template>
   <div class="h-full flex flex-col overflow-hidden">
-    <DocAlert title="AI PPT 生成" url="https://doc.iocoder.cn/ai/ppt/" />
     <div class="min-h-0 flex flex-1 gap-16px">
       <!-- 左：创建表单 -->
       <div class="h-full w-420px flex-shrink-0">

@@ -79,8 +79,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【PMS】项目模板" url="https://doc.iocoder.cn/pms/pm/project/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

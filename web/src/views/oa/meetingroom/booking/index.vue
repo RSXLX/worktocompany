@@ -15,6 +15,7 @@ import { DeptSelect } from '@/views/system/dept/components'
 import { getIntDictOptions } from '@/utils/dict'
 import { dateTimeColumnFormatter } from '@/utils/date'
 import { BpmProcessInstanceStatus, DICT_TYPE, OaMeetingRoomUseStatus } from '@/utils/constants'
+import { useCreateAction } from '@/hooks/web/useCreateAction'
 
 import OaMeetingRoomBookingDetail from './modules/oa-meeting-room-booking-detail.vue'
 import OaMeetingRoomBookingForm from './modules/oa-meeting-room-booking-form.vue'
@@ -73,6 +74,8 @@ function handleReset() {
 function handleForm(id?: number) {
   formRef.value?.open(id)
 }
+
+useCreateAction(() => handleForm()) // 从工作台「发起申请」进入时直接新建
 
 /** 查看会议室预定详情 */
 function handleDetail(id: number) {
@@ -154,10 +157,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【行政】会议室、车辆管理"
-    url="https://doc.iocoder.cn/oa/administration/meeting-vehicle/"
-  />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

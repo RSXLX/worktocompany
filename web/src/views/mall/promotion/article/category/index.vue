@@ -90,8 +90,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【营销】内容管理" url="https://doc.iocoder.cn/mall/promotion-content/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -176,7 +174,7 @@ onMounted(handleRefresh)
         prop="createTime"
         width="180px"
       />
-      <ElTableColumn align="center" label="操作">
+      <ElTableColumn align="center" label="操作" min-width="140">
         <template #default="scope">
           <ElButton
             v-hasPermi="['promotion:article-category:update']"

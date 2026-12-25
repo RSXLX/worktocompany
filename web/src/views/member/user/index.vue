@@ -119,8 +119,6 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <DocAlert title="会员用户、标签、分组" url="https://doc.iocoder.cn/member/user/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -271,10 +269,7 @@ onMounted(handleQuery)
               ]"
               @command="(command) => handleCommand(command, scope.row)"
             >
-              <ElButton link type="primary">
-                <Icon icon="ep:d-arrow-right" />
-                更多
-              </ElButton>
+              <ElButton link type="primary"> 更多 </ElButton>
               <template #dropdown>
                 <ElDropdownMenu>
                   <ElDropdownItem v-if="checkPermi(['member:user:update'])" command="handleUpdate">

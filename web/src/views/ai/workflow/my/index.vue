@@ -178,7 +178,6 @@ onActivated(handleActivated)
 </script>
 
 <template>
-  <DocAlert title="AI 工作流" url="https://doc.iocoder.cn/ai/workflow/" />
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <ElForm
@@ -268,7 +267,7 @@ onActivated(handleActivated)
       <ElTableColumn label="编号" align="center" prop="id" width="80" />
       <ElTableColumn label="名称" prop="name" min-width="140" />
       <ElTableColumn label="标识" prop="code" min-width="140" />
-      <ElTableColumn label="备注" prop="remark" min-width="160" />
+      <ElTableColumn label="备注" prop="remark" min-width="160" show-overflow-tooltip />
       <ElTableColumn label="节点 / 连线" align="center" width="100">
         <template #default="scope">
           {{ scope.row.nodeCount ?? 0 }} / {{ scope.row.edgeCount ?? 0 }}
@@ -326,7 +325,7 @@ onActivated(handleActivated)
               运行记录
             </ElButton>
             <ElDropdown class="ml-12px" @command="(command) => handleCommand(command, scope.row)">
-              <ElButton type="primary" link> <Icon icon="ep:d-arrow-right" /> 更多 </ElButton>
+              <ElButton type="primary" link> 更多 </ElButton>
               <template #dropdown>
                 <ElDropdownMenu>
                   <ElDropdownItem command="version">版本</ElDropdownItem>

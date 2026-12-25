@@ -76,7 +76,7 @@ watch(
         <div
           class="flex flex-wrap items-center gap-12px text-13px text-[var(--el-text-color-secondary)]"
         >
-          <ElAvatar :size="36">{{ detail.userName?.slice(0, 1) }}</ElAvatar>
+          <UserAvatar :name="detail.userName" :size="36" />
           <span class="text-[var(--el-text-color-primary)]">{{ detail.userName }}</span>
           <span>{{ formatDateTime(detail.createTime) }}</span>
         </div>

@@ -11,16 +11,12 @@ export const CACHE_KEY = {
   ROLE_ROUTERS: 'roleRouters',
   USER: 'user',
   VisitTenantId: 'visitTenantId',
-  // 系统设置
+  // 外观：true 深色、false 浅色、'system' 跟随系统，没有该项时为深色；index.html 首屏脚本同样读取它，修改格式时两处同步
   IS_DARK: 'isDark',
   LANG: 'lang',
-  THEME: 'theme',
-  // 主题中用户显式自定义过的部分（primary / menu / header），与 THEME 一起写入
-  THEME_CUSTOM_PARTS: 'themeCustomParts',
-  LAYOUT: 'layout',
-  CURRENT_SIZE: 'currentSize',
-  FIXED_MENU: 'fixedMenu',
-  // 侧栏折叠状态（仅桌面端写入）
+  // 界面偏好：布局、主题色、标签页等，见 store/modules/app.ts
+  PREFERENCES: 'preferences',
+  // 侧栏折叠状态
   COLLAPSE: 'collapse',
   DICT_CACHE: 'dictCache',
   // 登录表单

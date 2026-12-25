@@ -94,8 +94,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【营销】积分商城活动" url="https://doc.iocoder.cn/mall/promotion-point/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm

@@ -36,16 +36,14 @@ const emit = defineEmits<{
     </ElTableColumn>
     <ElTableColumn label="操作" align="center" class-name="small-padding fixed-width">
       <template #default="scope">
-        <ElButton type="primary" link @click="emit('delete', scope.row.id)">
-          <Icon icon="ep:download" />下载
-        </ElButton>
+        <ElButton type="primary" link @click="emit('delete', scope.row.id)"> 下载 </ElButton>
         <ElButton
           type="primary"
           link
           @click="emit('delete', scope.row.id)"
           v-hasPermi="['mp:material:delete']"
         >
-          <Icon icon="ep:delete" />删除
+          删除
         </ElButton>
       </template>
     </ElTableColumn>

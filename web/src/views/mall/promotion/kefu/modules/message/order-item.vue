@@ -157,24 +157,24 @@ function formatOrderStatus(order: any) {
 .warning-color {
   font-size: 11px;
   font-weight: bold;
-  color: #faad14;
+  color: var(--el-color-warning);
 }
 
 .danger-color {
   font-size: 11px;
   font-weight: bold;
-  color: #ff3000;
+  color: var(--el-color-danger);
 }
 
 .success-color {
   font-size: 11px;
   font-weight: bold;
-  color: #52c41a;
+  color: var(--el-color-success);
 }
 
 .info-color {
   font-size: 11px;
   font-weight: bold;
-  color: #999;
+  color: var(--el-text-color-secondary);
 }
 </style>

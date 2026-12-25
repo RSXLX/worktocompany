@@ -139,16 +139,16 @@ defineExpose({ refresh: refreshCalendar })
             </span>
             <i
               v-if="calendarDateSet.has(data.day)"
-              class="absolute bottom-3px right-3px h-5px w-5px rounded-full bg-[var(--el-color-primary)]"
+              class="absolute bottom-3px right-3px h-5px w-5px rounded-full bg-[var(--app-chart-1)]"
             ></i>
           </div>
         </template>
       </ElCalendar>
 
       <div
-        class="mt-16px flex items-center rounded-4px bg-[var(--el-color-primary-light-9)] px-14px py-10px"
+        class="mt-16px flex items-center rounded-12px bg-[var(--el-fill-color-light)] px-14px py-10px"
       >
-        <div class="mr-10px text-38px text-[var(--el-text-color-primary)] font-700 leading-none">
+        <div class="mr-10px text-28px text-[var(--el-text-color-primary)] font-650 leading-none">
           {{ formatDate(selectedDate, 'DD') }}
         </div>
         <div>
@@ -188,7 +188,7 @@ defineExpose({ refresh: refreshCalendar })
             class="min-w-0 flex-1 truncate border-0 bg-transparent p-0 text-left text-[var(--el-text-color-regular)] font-inherit"
             :class="
               canOpenItem(item)
-                ? 'cursor-pointer !text-[var(--el-color-primary)] hover:underline'
+                ? 'cursor-pointer !text-[var(--app-link-color)] hover:underline'
                 : 'cursor-default'
             "
             type="button"

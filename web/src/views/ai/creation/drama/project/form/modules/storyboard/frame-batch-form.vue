@@ -90,7 +90,7 @@ defineExpose({ open })
       一次最多 40 个镜头；已有关键帧、出图中、镜头视频生成中的跳过，需要重画时请在镜头上单独生成
     </div>
     <template #footer>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
       <ElButton type="primary" :loading="saving" @click="submitForm">生 成</ElButton>
     </template>
   </Dialog>

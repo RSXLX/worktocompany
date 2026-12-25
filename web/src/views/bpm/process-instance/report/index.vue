@@ -170,8 +170,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="工作流手册" url="https://doc.iocoder.cn/bpm/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

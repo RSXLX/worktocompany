@@ -43,10 +43,10 @@ const lineChartOptions = reactive<EChartsOption>({
     top: 50
   },
   series: [
-    { name: '商品浏览量', type: 'line', smooth: true, itemStyle: { color: '#B37FEB' } },
-    { name: '商品访客数', type: 'line', smooth: true, itemStyle: { color: '#FFAB2B' } },
-    { name: '支付金额', type: 'bar', yAxisIndex: 1, itemStyle: { color: '#1890FF' } },
-    { name: '退款金额', type: 'bar', yAxisIndex: 1, itemStyle: { color: '#00C050' } }
+    { name: '商品浏览量', type: 'line' },
+    { name: '商品访客数', type: 'line' },
+    { name: '支付金额', type: 'bar', yAxisIndex: 1 },
+    { name: '退款金额', type: 'bar', yAxisIndex: 1 }
   ],
   toolbox: {
     feature: {
@@ -77,40 +77,22 @@ const lineChartOptions = reactive<EChartsOption>({
   yAxis: [
     {
       type: 'value',
-      name: '金额',
+      name: '次数、人数',
       axisLine: {
         show: false
       },
       axisTick: {
         show: false
-      },
-      axisLabel: {
-        color: '#7F8B9C'
-      },
-      splitLine: {
-        show: true,
-        lineStyle: {
-          color: '#F5F7F9'
-        }
       }
     },
     {
       type: 'value',
-      name: '数量',
+      name: '金额（元）',
       axisLine: {
         show: false
       },
       axisTick: {
         show: false
-      },
-      axisLabel: {
-        color: '#7F8B9C'
-      },
-      splitLine: {
-        show: true,
-        lineStyle: {
-          color: '#F5F7F9'
-        }
       }
     }
   ]

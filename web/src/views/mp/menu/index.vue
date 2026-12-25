@@ -241,7 +241,6 @@ function menuToBackend(menu: any) {
 </script>
 
 <template>
-  <DocAlert title="公众号菜单" url="https://doc.iocoder.cn/mp/menu/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm class="-mb-15px" ref="queryFormRef" :inline="true" label-width="68px">
@@ -254,7 +253,7 @@ function menuToBackend(menu: any) {
   <ContentWrap>
     <div class="clearfix public-account-management" v-loading="loading">
       <!--左边配置菜单-->
-      <div class="left">
+      <div class="left app-force-light">
         <div class="weixin-hd">
           <div class="weixin-title">{{ accountName }}</div>
         </div>
@@ -269,10 +268,10 @@ function menuToBackend(menu: any) {
           />
         </div>
         <div class="save_div">
-          <ElButton class="save_btn" type="success" @click="onSave" v-hasPermi="['mp:menu:save']">
+          <ElButton class="save_btn" type="primary" @click="onSave" v-hasPermi="['mp:menu:save']">
             保存并发布菜单
           </ElButton>
-          <ElButton class="save_btn" type="danger" @click="onClear" v-hasPermi="['mp:menu:delete']">
+          <ElButton class="save_btn" @click="onClear" v-hasPermi="['mp:menu:delete']">
             清空菜单
           </ElButton>
         </div>
@@ -288,7 +287,7 @@ function menuToBackend(menu: any) {
       </div>
       <!-- 一进页面就显示的默认页面，当点击左边按钮的时候，就不显示了-->
       <div v-else class="right">
-        <p>请选择菜单配置</p>
+        <EmptyState description="在左侧手机里点选一个菜单" title="还没有选择菜单" />
       </div>
     </div>
   </ContentWrap>
@@ -305,10 +304,6 @@ function menuToBackend(menu: any) {
   display: table;
   clear: both;
   content: '';
-}
-
-div {
-  text-align: left;
 }
 
 .weixin-hd {
@@ -341,15 +336,15 @@ div {
 }
 
 .public-account-management {
-  width: 1200px;
-  // min-width: 1200px;
-  margin: 0 auto;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
 
   .left {
     position: relative;
-    display: block;
-    float: left;
     width: 350px;
+    flex: none;
     height: 715px;
     padding: 518px 25px 88px;
     background: url('./assets/iphone-back-img.png') no-repeat;
@@ -369,40 +364,12 @@ div {
 
   /* 右边菜单内容 */
   .right {
-    float: left;
-    width: 63%;
+    min-width: 320px;
     padding: 20px;
-    margin-left: 20px;
-    background-color: #e8e7e7;
+    background-color: var(--el-fill-color-lighter);
+    border-radius: var(--app-radius-lg);
+    flex: 1;
     box-sizing: border-box;
   }
-}
-</style>
-
-<!--素材样式-->
-<style lang="scss" scoped>
-.pagination {
-  margin-right: 25px;
-  text-align: right;
-}
-
-.select-item {
-  width: 280px;
-  padding: 10px;
-  margin: 0 auto 10px;
-  border: 1px solid #eaeaea;
-}
-
-.ope-row {
-  padding-top: 10px;
-  text-align: center;
-}
-
-.item-name {
-  overflow: hidden;
-  font-size: 12px;
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 </style>

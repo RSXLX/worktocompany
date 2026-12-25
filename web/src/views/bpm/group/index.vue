@@ -83,8 +83,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="工作流手册" url="https://doc.iocoder.cn/bpm/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -139,7 +137,13 @@ onMounted(async () => {
     <ElTable v-loading="loading" :data="list">
       <ElTableColumn label="编号" align="center" prop="id" />
       <ElTableColumn label="组名" align="center" prop="name" />
-      <ElTableColumn label="描述" align="center" prop="description" />
+      <ElTableColumn
+        label="描述"
+        align="center"
+        prop="description"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn label="成员" align="center">
         <template #default="scope">
           <span v-for="userId in scope.row.userIds" :key="userId" class="pr-5px">

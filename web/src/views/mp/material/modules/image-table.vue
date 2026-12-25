@@ -15,19 +15,19 @@ const emit = defineEmits<{
   <div class="waterfall" v-loading="props.loading">
     <div class="waterfall-item" v-for="item in props.list" :key="item.id">
       <a target="_blank" :href="item.url">
-        <img class="material-img" :src="item.url" />
-        <div class="item-name">{{ item.name }}</div>
+        <img class="material-img" :src="item.url" :alt="item.name" />
       </a>
-      <ElRow justify="center">
+      <div class="mt-8px flex items-center gap-8px text-13px">
+        <span class="min-w-0 flex-1 truncate">{{ item.name }}</span>
         <ElButton
-          type="danger"
-          circle
-          @click="emit('delete', item.id)"
           v-hasPermi="['mp:material:delete']"
+          link
+          type="danger"
+          @click="emit('delete', item.id)"
         >
-          <Icon icon="ep:delete" />
+          删除
         </ElButton>
-      </ElRow>
+      </div>
     </div>
   </div>
 </template>
@@ -37,19 +37,11 @@ const emit = defineEmits<{
   .waterfall {
     column-count: 3;
   }
-
-  p {
-    color: red;
-  }
 }
 
 @media (width >= 768px) and (width <= 991px) {
   .waterfall {
     column-count: 2;
-  }
-
-  p {
-    color: orange;
   }
 }
 
@@ -64,22 +56,19 @@ const emit = defineEmits<{
   column-gap: 10px;
   column-count: 5;
   margin-top: 10px;
-
-  /* 芋道源码：增加 10px，避免顶着上面 */
 }
 
 .waterfall-item {
   padding: 10px;
   margin-bottom: 10px;
   break-inside: avoid;
-  border: 1px solid #eaeaea;
+  border: 1px solid var(--el-border-color-light);
+  border-radius: var(--app-radius-lg);
 }
 
 .material-img {
+  display: block;
   width: 100%;
-}
-
-p {
-  line-height: 30px;
+  border-radius: var(--app-radius);
 }
 </style>

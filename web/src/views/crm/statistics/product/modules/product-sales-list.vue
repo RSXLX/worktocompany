@@ -314,12 +314,12 @@ defineExpose({ loadData })
 <style scoped>
 :deep(.product-summary-row > td) {
   font-weight: 600;
-  background-color: #fff9f2 !important;
+  background-color: var(--app-warning-tint) !important;
 }
 
 :deep(.category-summary-row > td) {
   font-weight: 600;
-  background-color: #fff3e8 !important;
+  background-color: var(--app-warning-tint) !important;
 }
 
 :deep(.is-link-cell) {

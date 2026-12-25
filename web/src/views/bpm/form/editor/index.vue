@@ -149,9 +149,7 @@ onMounted(async () => {
 <template>
   <ContentWrap :body-style="{ padding: '0px' }" class="!mb-0">
     <!-- 表单设计器 -->
-    <div
-      class="h-[calc(100vh-var(--top-tool-height)-var(--tags-view-height)-var(--app-content-padding)-var(--app-content-padding)-2px)]"
-    >
+    <div class="h-[var(--app-page-height)]">
       <fc-designer class="my-designer" ref="designer" :config="designerConfig">
         <template #handle>
           <ElButton size="small" type="success" plain @click="handleSave">
@@ -185,8 +183,8 @@ onMounted(async () => {
       </ElFormItem>
     </ElForm>
     <template #footer>
-      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

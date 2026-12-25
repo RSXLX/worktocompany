@@ -166,8 +166,6 @@ onMounted(getTradeStatisticsSummary)
 </script>
 
 <template>
-  <DocAlert title="【统计】会员、商品、交易统计" url="https://doc.iocoder.cn/mall/statistics/" />
-
   <div class="flex flex-col">
     <ElRow :gutter="16" class="summary">
       <ElCol :sm="6" :xs="12">

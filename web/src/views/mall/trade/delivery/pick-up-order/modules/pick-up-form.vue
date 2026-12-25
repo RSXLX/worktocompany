@@ -112,7 +112,7 @@ defineExpose({ open })
       <ElButton type="primary" :disabled="formLoading" @click="getOrderByPickUpVerifyCodeClick">
         查询
       </ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
   <!-- 核销确认对话框 -->
@@ -120,7 +120,7 @@ defineExpose({ open })
     <TradeOrderDetail v-if="orderDetails.id" :id="orderDetails.id" :show-pick-up="false" />
     <template #footer>
       <ElButton type="primary" :disabled="formLoading" @click="submitForm"> 确认核销 </ElButton>
-      <ElButton @click="detailDialogVisible = false">取 消</ElButton>
+      <ElButton @click="detailDialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

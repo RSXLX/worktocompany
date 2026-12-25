@@ -124,8 +124,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert title="邮件配置" url="https://doc.iocoder.cn/mail" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

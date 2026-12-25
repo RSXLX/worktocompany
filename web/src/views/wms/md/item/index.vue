@@ -150,8 +150,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【基础】商品、SKU、分类、品牌" url="https://doc.iocoder.cn/wms/md/item/" />
-
   <ElRow :gutter="20">
     <ElCol :span="4" :xs="24">
       <ContentWrap class="h-1/1">

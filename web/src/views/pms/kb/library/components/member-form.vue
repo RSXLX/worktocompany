@@ -135,9 +135,11 @@ defineExpose({ open })
               v-if="scope.row.level === PmsKnowledgeLibraryMemberLevel.CREATOR"
               class="flex items-center gap-8px"
             >
-              <ElAvatar :size="28" :src="scope.row.avatar">
-                {{ (scope.row.nickname || `用户 ${scope.row.userId}`).slice(0, 1) }}
-              </ElAvatar>
+              <UserAvatar
+                :name="scope.row.nickname || `用户 ${scope.row.userId}`"
+                :size="28"
+                :src="scope.row.avatar"
+              />
               <span>{{ scope.row.nickname || `用户 ${scope.row.userId}` }}</span>
             </div>
             <UserDialogSelect
@@ -185,8 +187,8 @@ defineExpose({ open })
       <ElButton class="mt-12px" @click="handleMemberAdd"> 添加成员 </ElButton>
     </div>
     <template #footer>
-      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
 </template>

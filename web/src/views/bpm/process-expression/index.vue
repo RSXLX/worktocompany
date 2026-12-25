@@ -79,8 +79,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="流程表达式" url="https://doc.iocoder.cn/bpm/expression/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

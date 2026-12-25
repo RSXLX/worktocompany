@@ -1,8 +1,8 @@
 .process-panel__container {
   box-sizing: border-box;
   padding: 0 8px;
-  border-left: 1px solid #eeeeee;
-  box-shadow: 0 0 8px #cccccc;
+  border-left: 1px solid var(--el-border-color-light);
+
   max-height: 100%;
   overflow-y: scroll;
 }
@@ -19,7 +19,7 @@
 .panel-tab__content {
   width: 100%;
   box-sizing: border-box;
-  border-top: 1px solid #eeeeee;
+  border-top: 1px solid var(--el-border-color-light);
   padding: 8px 16px;
   .panel-tab__content--title {
     display: flex;
@@ -97,7 +97,7 @@
   padding-bottom: 0;
 }
 .el-input.is-disabled .el-input__inner {
-  color: #999999;
+  color: var(--el-text-color-secondary);
 }
 .el-form-item.el-form-item--mini {
   margin-bottom: 0;

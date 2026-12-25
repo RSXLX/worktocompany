@@ -116,8 +116,8 @@ const onUploadSuccess: UploadProps['onSuccess'] = () => {
       </ElFormItem>
     </ElForm>
     <template #footer>
-      <ElButton @click="showDialog = false">取 消</ElButton>
-      <ElButton type="primary" @click="submitVideo">提 交</ElButton>
+      <ElButton @click="showDialog = false">取消</ElButton>
+      <ElButton type="primary" @click="submitVideo">提交</ElButton>
     </template>
   </ElDialog>
 </template>

@@ -189,8 +189,8 @@ defineExpose({ open })
     </div>
     <!-- 底部对话框操作按钮 -->
     <template #footer>
-      <ElButton type="primary" @click="handleSubmit">确 定</ElButton>
-      <ElButton @click="dialogVisible = false">取 消</ElButton>
+      <ElButton type="primary" @click="handleSubmit">确定</ElButton>
+      <ElButton @click="dialogVisible = false">取消</ElButton>
     </template>
   </Dialog>
   <Dialog v-model="detailSelectDialog.visible" title="" width="50%">

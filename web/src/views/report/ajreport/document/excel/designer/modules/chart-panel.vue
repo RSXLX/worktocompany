@@ -338,8 +338,8 @@ function applyAdvanced() {
       </div>
       <ElInput v-model="advancedText" type="textarea" :rows="22" spellcheck="false" />
       <template #footer>
-        <ElButton @click="advancedVisible = false">取 消</ElButton>
-        <ElButton type="primary" @click="applyAdvanced">确 定</ElButton>
+        <ElButton @click="advancedVisible = false">取消</ElButton>
+        <ElButton type="primary" @click="applyAdvanced">确定</ElButton>
       </template>
     </ElDialog>
   </ElForm>

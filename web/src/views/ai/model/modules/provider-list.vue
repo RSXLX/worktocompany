@@ -148,15 +148,13 @@ onMounted(async () => {
         @click="handleSelect(item.id!)"
         @keydown.enter.self="handleSelect(item.id!)"
       >
-        <ElAvatar
-          :size="36"
-          shape="square"
+        <UserAvatar
+          class="flex-shrink-0 border border-solid border-[var(--el-border-color-lighter)] [&_img]:box-border [&_img]:p-[12%]"
           fit="contain"
-          :src="item.avatar || undefined"
-          class="flex-shrink-0 !bg-white !text-[var(--el-color-primary)] border border-solid border-[var(--el-border-color-lighter)] [&_img]:box-border [&_img]:p-[12%]"
-        >
-          {{ item.name?.charAt(0) }}
-        </ElAvatar>
+          :name="item.name"
+          :size="36"
+          :src="item.avatar"
+        />
         <div class="min-w-0 flex-1">
           <div class="flex items-center justify-between gap-8px">
             <span class="truncate font-500" :title="item.name">{{ item.name }}</span>
@@ -218,7 +216,7 @@ onMounted(async () => {
 
 <style scoped>
 .provider-list {
-  max-height: calc(100vh - 330px);
+  max-height: calc(var(--app-page-height) - 130px);
   min-height: 120px;
   overflow-y: auto;
 }

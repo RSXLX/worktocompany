@@ -120,8 +120,8 @@ function handleRemove(index) {
       </ElForm>
       <template #footer>
         <span class="dialog-footer">
-          <ElButton size="small" @click="dialogVisible = false">取 消</ElButton>
-          <ElButton size="small" type="primary" @click="handleSaveClick">确 定</ElButton>
+          <ElButton size="small" @click="dialogVisible = false">取消</ElButton>
+          <ElButton size="small" type="primary" @click="handleSaveClick">确定</ElButton>
         </span>
       </template>
     </ElDialog>

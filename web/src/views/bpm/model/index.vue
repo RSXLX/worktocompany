@@ -176,7 +176,7 @@ onActivated(handleRefresh)
         </ElFormItem>
       </ElForm>
       <div class="mr-20px" v-else>
-        <ElButton @click="handleCategorySortCancel"> 取 消 </ElButton>
+        <ElButton @click="handleCategorySortCancel"> 取消 </ElButton>
         <ElButton type="primary" @click="handleCategorySortSubmit"> 保存排序 </ElButton>
       </div>
     </div>

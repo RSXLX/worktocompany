@@ -106,11 +106,6 @@ onMounted(async () => {
 </script>
 
 <template>
-  <DocAlert
-    title="【仓库】仓库与库区库位、条码赋码、SN码"
-    url="https://doc.iocoder.cn/mes/wm/warehouse-setup/"
-  />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -162,7 +157,7 @@ onMounted(async () => {
   <!-- 列表 -->
   <ContentWrap>
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <ElTableColumn label="仓库编码" align="center" prop="code" min-width="120">
+      <ElTableColumn label="仓库编码" align="center" prop="code" min-width="230">
         <template #default="scope">
           <ElLink type="primary" @click="handleForm('detail', scope.row.id)">
             {{ scope.row.code }}
@@ -186,7 +181,13 @@ onMounted(async () => {
           <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.frozen" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="180" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="创建时间"
         align="center"

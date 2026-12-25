@@ -98,10 +98,13 @@ defineExpose({ getList })
             <div
               class="flex items-center gap-8px shrink-0 font-bold text-[var(--el-text-color-primary)]"
             >
-              <ElAvatar v-if="comment.user?.avatar" :size="28" :src="comment.user.avatar" />
-              <ElAvatar v-else :size="28">
-                {{ comment.user?.nickname?.substring(0, 1) || '?' }}
-              </ElAvatar>
+              <UserAvatar
+                v-if="comment.user?.avatar"
+                :name="comment.user.nickname"
+                :size="28"
+                :src="comment.user.avatar"
+              />
+              <UserAvatar v-else :name="comment.user?.nickname || '?'" :size="28" />
               <span>{{ comment.user?.nickname || '系统' }}</span>
             </div>
             <DictTag class="shrink-0" :type="DICT_TYPE.BPM_COMMENT_TYPE" :value="comment.type" />

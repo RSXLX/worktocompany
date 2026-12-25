@@ -300,8 +300,8 @@ function confirm() {
       默认值不填时用数据集参数的示例值；多选的默认值用英文逗号分隔。确定后点击工具栏的“保存”生效
     </div>
     <template #footer>
-      <ElButton @click="emit('update:modelValue', false)">取 消</ElButton>
-      <ElButton type="primary" @click="confirm">确 定</ElButton>
+      <ElButton @click="emit('update:modelValue', false)">取消</ElButton>
+      <ElButton type="primary" @click="confirm">确定</ElButton>
     </template>
   </ElDialog>
 </template>

@@ -12,6 +12,7 @@ import {
 import { getIntDictOptions, getDictLabel } from '@/utils/dict'
 import { dateTimeColumnFormatter } from '@/utils/date'
 import { DICT_TYPE, BpmProcessInstanceStatus, OA_VEHICLE_RETURN_STATUS } from '@/utils/constants'
+import { useCreateAction } from '@/hooks/web/useCreateAction'
 
 import OaVehicleApplyForm from './modules/oa-vehicle-apply-form.vue'
 import OaVehicleApplyDetail from './modules/oa-vehicle-apply-detail.vue'
@@ -73,6 +74,8 @@ function handleReset() {
 function handleForm(id?: number) {
   formRef.value?.open(id)
 }
+
+useCreateAction(() => handleForm()) // 从工作台「发起申请」进入时直接新建
 
 /** 审批进度 */
 function handleProcessDetail(row: OaVehicleApplyRespVO) {
@@ -141,10 +144,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【行政】会议室、车辆管理"
-    url="https://doc.iocoder.cn/oa/administration/meeting-vehicle/"
-  />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm

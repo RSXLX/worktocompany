@@ -98,8 +98,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【营销】商城装修" url="https://doc.iocoder.cn/mall/diy/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -167,7 +165,13 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.used" />
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="180" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="创建时间"
         align="center"

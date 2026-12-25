@@ -1,44 +1,43 @@
+import SHA256 from 'crypto-js/sha256'
 import { defineStore } from 'pinia'
 
 import { store } from '@/store'
 
-interface lockInfo {
+interface LockInfo {
   isLock?: boolean
-  password?: string
+  password?: string // 锁屏密码的摘要，不保存原文
 }
 
 interface LockState {
-  lockInfo: lockInfo
+  lockInfo: LockInfo
 }
 
+const digest = (password: string) => SHA256(password).toString()
+
 export const useLockStore = defineStore('lock', {
-  state: (): LockState => {
-    return {
-      lockInfo: {
-        // isLock: false, // 是否锁定屏幕
-        // password: '' // 锁屏密码
-      }
-    }
-  },
+  state: (): LockState => ({
+    lockInfo: {}
+  }),
   getters: {
-    getLockInfo(): lockInfo {
+    getLockInfo(): LockInfo {
       return this.lockInfo
     }
   },
   actions: {
-    setLockInfo(lockInfo: lockInfo) {
-      this.lockInfo = lockInfo
+    /** 锁定屏幕 */
+    lock(password: string) {
+      this.lockInfo = { isLock: true, password: digest(password) }
+    },
+    /** 解锁；密码不正确返回 false */
+    unLock(password: string) {
+      if (this.lockInfo?.password !== digest(password)) {
+        return false
+      }
+      this.resetLockInfo()
+      return true
     },
     resetLockInfo() {
       this.lockInfo = {}
-    },
-    unLock(password: string) {
-      if (this.lockInfo?.password === password) {
-        this.resetLockInfo()
-        return true
-      } else {
-        return false
-      }
     }
   },
   persist: true

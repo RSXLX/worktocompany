@@ -92,7 +92,6 @@ function openFormula(row: FmsBalanceSheetRowRespVO, asset: boolean) {
 </script>
 
 <template>
-  <DocAlert title="【报表】财务报表" url="https://doc.iocoder.cn/fms/report/" />
   <!-- 工具栏 -->
   <ContentWrap>
     <FmsReportPeriodBar @query="handleQuery">
@@ -125,7 +124,7 @@ function openFormula(row: FmsBalanceSheetRowRespVO, asset: boolean) {
       v-loading="loading"
       :data="list"
       border
-      height="calc(100vh - 250px)"
+      height="max(360px, calc(var(--app-page-height) - 90px))"
     >
       <ElTableColumn label="资产" min-width="210">
         <template #default="scope">

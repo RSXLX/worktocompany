@@ -213,7 +213,9 @@ defineExpose({
 
 <template>
   <div class="simple-process-model-container position-relative">
-    <div class="position-absolute top-0px right-0px bg-#fff z-index-button-group">
+    <div
+      class="position-absolute top-0px right-0px bg-[var(--app-surface-color)] z-index-button-group"
+    >
       <ElRow type="flex" justify="end">
         <ElButtonGroup key="scale-control" size="default">
           <ElButton v-if="!readonly" size="default" @click="exportJson">

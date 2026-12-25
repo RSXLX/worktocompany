@@ -6,13 +6,13 @@ import type { AiUsageMyRespVO } from '@/api/ai/usage'
 
 import dayjs from 'dayjs'
 
+import { useChartTokens } from '@/hooks/web/useChartTokens'
+
 import { formatRatioAsPercent } from '@/utils'
 import { formatDate } from '@/utils/date'
 import { getUsageMy } from '@/api/ai/usage'
 import { AI_HOME_USAGE_DAYS } from '@/utils/constants'
 import { formatHomeAgentName, formatHomeDelta, formatHomeTokens } from '@/views/ai/utils'
-
-import { CHART_COLORS } from '../utils'
 
 /** AI 首页：我的使用概览 */
 defineOptions({ name: 'AiHomeUsage' })
@@ -81,6 +81,8 @@ const usageMetrics = computed(() => {
   ] as { label: string; help: string; value: string; unit?: string; tip: string; delta?: string }[]
 })
 
+const tokens = useChartTokens()
+
 const trendEmpty = computed(
   () => !usage.value || usage.value.trends.every((item) => !item.messageCount)
 )
@@ -102,38 +104,17 @@ const trendOptions = computed<EChartsOption>(() => {
     xAxis: {
       type: 'category',
       boundaryGap: false,
-      data: trends.map((item) => (item.time === today ? '今天' : item.time.substring(5))),
-      axisTick: { show: false },
-      axisLine: { lineStyle: { color: '#e4e7ed' } },
-      axisLabel: { color: '#909399' }
+      data: trends.map((item) => (item.time === today ? '今天' : item.time.substring(5)))
     },
     yAxis: {
       type: 'value',
-      minInterval: 1,
-      axisLabel: { color: '#909399' },
-      splitLine: { lineStyle: { type: 'dashed', color: '#ebeef5' } }
+      minInterval: 1
     },
     series: [
       {
         name: '消息数',
         type: 'line',
-        smooth: true,
-        symbol: 'circle',
-        symbolSize: 6,
-        itemStyle: { color: CHART_COLORS[0] },
-        areaStyle: {
-          color: {
-            type: 'linear',
-            x: 0,
-            y: 0,
-            x2: 0,
-            y2: 1,
-            colorStops: [
-              { offset: 0, color: 'rgba(64, 158, 255, 0.24)' },
-              { offset: 1, color: 'rgba(64, 158, 255, 0.02)' }
-            ]
-          }
-        },
+        areaStyle: { opacity: 0.12 },
         data: trends.map((item) => item.messageCount)
       }
     ]
@@ -161,7 +142,7 @@ const agentShares = computed(() => {
   }
   return top.map((item, index) => ({
     ...item,
-    color: CHART_COLORS[index],
+    color: item.key === 'other' ? tokens.value.muted : tokens.value.colors[index],
     percent: `${formatRatioAsPercent(item.messageCount, total, 1)}%`
   }))
 }) // Agent 消息占比：前几个单独展示，其余合并为「其他」
@@ -176,8 +157,7 @@ const shareOptions = computed<EChartsOption>(() => {
       subtext: '条消息',
       left: 'center',
       top: '36%',
-      textStyle: { fontSize: 22, fontWeight: 600, color: '#303133' },
-      subtextStyle: { fontSize: 12, color: '#909399' },
+      textStyle: { fontSize: 22, fontWeight: 600 },
       itemGap: 4
     },
     series: [
@@ -188,7 +168,6 @@ const shareOptions = computed<EChartsOption>(() => {
         avoidLabelOverlap: false,
         label: { show: false },
         labelLine: { show: false },
-        itemStyle: { borderColor: '#fff', borderWidth: 2 },
         data: shares.map((item) => ({
           name: item.name,
           value: item.messageCount,

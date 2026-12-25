@@ -190,7 +190,9 @@ defineExpose({ open, openByBusiness })
   <Dialog title="查看条码" v-model="dialogVisible" width="500px">
     <div v-loading="loading">
       <!-- 条码显示区域 -->
-      <div class="flex justify-center items-center min-h-200px p-20px bg-[#f5f7fa] rounded mb-20px">
+      <div
+        class="flex justify-center items-center min-h-200px p-20px bg-[var(--el-fill-color-light)] rounded mb-20px"
+      >
         <div v-if="barcodeData.content" class="flex justify-center items-center">
           <Barcode
             ref="barcodeRef"
@@ -261,7 +263,7 @@ defineExpose({ open, openByBusiness })
       <ElButton :disabled="loading" @click="handleDownload">
         <Icon icon="ep:download" class="mr-5px" /> 下载
       </ElButton>
-      <ElButton @click="dialogVisible = false">关 闭</ElButton>
+      <ElButton @click="dialogVisible = false">关闭</ElButton>
     </template>
   </Dialog>
 

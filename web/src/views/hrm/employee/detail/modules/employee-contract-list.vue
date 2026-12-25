@@ -91,7 +91,7 @@ onMounted(handleRefresh)
         <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="row.expireRemind" />
       </template>
     </ElTableColumn>
-    <ElTableColumn label="备注" prop="remark" min-width="160" />
+    <ElTableColumn label="备注" prop="remark" min-width="160" show-overflow-tooltip />
     <ElTableColumn label="附件" min-width="180">
       <template #default="{ row }">
         <div v-if="row.fileUrls?.length" class="flex flex-col items-start">

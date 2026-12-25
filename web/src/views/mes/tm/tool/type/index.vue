@@ -95,8 +95,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【工具】工具类型、工装夹具台账" url="https://doc.iocoder.cn/mes/tm/tool/" />
-
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -207,7 +205,13 @@ onMounted(handleRefresh)
           </span>
         </template>
       </ElTableColumn>
-      <ElTableColumn label="备注" align="center" prop="remark" min-width="150" />
+      <ElTableColumn
+        label="备注"
+        align="center"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         label="创建时间"
         align="center"

@@ -148,7 +148,7 @@ function handleCloneComponent(component: DiyComponent<any>) {
 
   .component.active,
   .component:hover {
-    color: var(--el-color-white);
+    color: var(--app-on-primary);
     background: var(--el-color-primary);
 
     .el-icon {

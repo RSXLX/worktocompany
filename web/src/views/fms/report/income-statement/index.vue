@@ -84,7 +84,6 @@ function openFormula(item: FmsReportItemRespVO) {
 </script>
 
 <template>
-  <DocAlert title="【报表】财务报表" url="https://doc.iocoder.cn/fms/report/" />
   <!-- 工具栏 -->
   <ContentWrap>
     <FmsReportPeriodBar @query="handleQuery">
@@ -117,7 +116,7 @@ function openFormula(item: FmsReportItemRespVO) {
       v-loading="loading"
       :data="list"
       border
-      height="calc(100vh - 220px)"
+      height="max(360px, calc(var(--app-page-height) - 62px))"
     >
       <ElTableColumn label="项目" min-width="420">
         <template #default="scope">

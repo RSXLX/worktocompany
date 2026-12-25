@@ -149,10 +149,7 @@ onMounted(getPage)
         />
         <ElTableColumn label="操作" align="center" fixed="right">
           <template #default="scope">
-            <ElButton type="primary" link @click="selectMaterialFun(scope.row)">
-              选择
-              <Icon icon="ep:plus" />
-            </ElButton>
+            <ElButton type="primary" link @click="selectMaterialFun(scope.row)"> 选择 </ElButton>
           </template>
         </ElTableColumn>
       </ElTable>
@@ -191,10 +188,7 @@ onMounted(getPage)
           class-name="small-padding fixed-width"
         >
           <template #default="scope">
-            <ElButton type="primary" link @click="selectMaterialFun(scope.row)">
-              选择
-              <Icon icon="akar-icons:circle-plus" />
-            </ElButton>
+            <ElButton type="primary" link @click="selectMaterialFun(scope.row)"> 选择 </ElButton>
           </template>
         </ElTableColumn>
       </ElTable>
@@ -237,19 +231,11 @@ onMounted(getPage)
   .waterfall {
     column-count: 3;
   }
-
-  p {
-    color: red;
-  }
 }
 
 @media (width >= 768px) and (width <= 991px) {
   .waterfall {
     column-count: 2;
-  }
-
-  p {
-    color: orange;
   }
 }
 
@@ -270,7 +256,8 @@ onMounted(getPage)
   padding: 10px;
   margin-bottom: 10px;
   break-inside: avoid;
-  border: 1px solid #eaeaea;
+  border: 1px solid var(--el-border-color-light);
+  border-radius: var(--app-radius-lg);
 }
 
 .material-img {

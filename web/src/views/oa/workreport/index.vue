@@ -19,6 +19,7 @@ import {
 } from '@/api/oa/workreport'
 import { formatWorkReportWeek, getWorkReportWeekStart } from '@/views/oa/utils'
 import { DeptSelect } from '@/views/system/dept/components'
+import { useCreateAction } from '@/hooks/web/useCreateAction'
 
 import OaWorkReportForm from './oa-work-report-form.vue'
 
@@ -123,6 +124,8 @@ function handleForm(type: string, id?: number) {
   formRef.value?.open(type, id, activeType.value)
 }
 
+useCreateAction(() => handleForm('create')) // 从工作台「工作汇报」进入时直接新建
+
 /** 删除工作汇报 */
 async function handleDelete(id: number) {
   try {
@@ -142,10 +145,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert
-    title="【协作】日程、任务、计划与汇报"
-    url="https://doc.iocoder.cn/oa/collaboration/work/"
-  />
   <!-- 汇报类型与搜索工作栏 -->
   <ContentWrap>
     <ElTabs v-model="activeType" @tab-change="handleTypeChange">

@@ -377,7 +377,7 @@ onBeforeUnmount(() => {
     <div class="mx-auto">
       <!-- 头部导航栏 -->
       <div
-        class="absolute top-0 left-0 right-0 h-50px bg-white border-bottom z-10 flex items-center px-20px"
+        class="absolute top-0 left-0 right-0 h-50px bg-[var(--el-bg-color)] border-bottom z-10 flex items-center px-20px"
       >
         <!-- 左侧标题 -->
         <div class="w-200px flex items-center overflow-hidden">
@@ -396,7 +396,7 @@ onBeforeUnmount(() => {
               class="flex items-center cursor-pointer mx-15px relative h-full"
               :class="[
                 currentStep === index
-                  ? 'text-[#3473ff] border-[#3473ff] border-b-2 border-b-solid'
+                  ? 'text-[var(--app-blue-color)] border-[var(--app-blue-color)] border-b-2 border-b-solid'
                   : 'text-gray-500'
               ]"
               @click="handleStepClick(index)"
@@ -405,8 +405,8 @@ onBeforeUnmount(() => {
                 class="w-28px h-28px rounded-full flex items-center justify-center mr-8px border-2 border-solid text-15px"
                 :class="[
                   currentStep === index
-                    ? 'bg-[#3473ff] text-white border-[#3473ff]'
-                    : 'border-gray-300 bg-white text-gray-500'
+                    ? 'bg-[var(--app-chart-1)] text-white border-[var(--app-blue-color)]'
+                    : 'border-gray-300 bg-[var(--el-bg-color)] text-gray-500'
                 ]"
               >
                 {{ index + 1 }}
@@ -425,7 +425,7 @@ onBeforeUnmount(() => {
             :disabled="currentStep < 0"
             @click="handleDeploy"
           >
-            发 布
+            发布
           </ElButton>
           <ElButton
             type="primary"
@@ -434,7 +434,7 @@ onBeforeUnmount(() => {
             @click="handleSave"
           >
             <span v-if="actionType === 'definition'">恢 复</span>
-            <span v-else>保 存</span>
+            <span v-else>保存</span>
           </ElButton>
         </div>
       </div>
@@ -474,18 +474,18 @@ onBeforeUnmount(() => {
 
 <style lang="scss" scoped>
 .border-bottom {
-  border-bottom: 1px solid #dcdfe6;
+  border-bottom: 1px solid var(--el-border-color);
 }
 
 .text-primary {
-  color: #3473ff;
+  color: var(--app-blue-color);
 }
 
 .bg-primary {
-  background-color: #3473ff;
+  background-color: var(--app-chart-1);
 }
 
 .border-primary {
-  border-color: #3473ff;
+  border-color: var(--app-blue-color);
 }
 </style>

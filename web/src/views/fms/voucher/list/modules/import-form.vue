@@ -170,14 +170,14 @@ defineExpose({ open })
 
     <template #footer>
       <template v-if="step === 0">
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
         <ElButton type="primary" :disabled="!fileList.length" @click="submitImport">
           开始导入
         </ElButton>
       </template>
       <template v-else-if="step === 2">
         <ElButton @click="resetImport">继续导入</ElButton>
-        <ElButton type="primary" @click="dialogVisible = false">完 成</ElButton>
+        <ElButton type="primary" @click="dialogVisible = false">完成</ElButton>
       </template>
     </template>
   </Dialog>

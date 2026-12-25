@@ -149,7 +149,7 @@ onMounted(handleRefresh)
           <Icon class="mr-5px" icon="ep:plus" />
           新增
         </ElButton>
-        <ElButton plain type="danger" @click="handleToggleExpandAll">
+        <ElButton @click="handleToggleExpandAll">
           <Icon class="mr-5px" icon="ep:sort" />
           展开/折叠
         </ElButton>

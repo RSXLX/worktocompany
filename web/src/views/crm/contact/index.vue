@@ -120,9 +120,6 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <DocAlert title="【客户】客户管理、公海客户" url="https://doc.iocoder.cn/crm/customer/" />
-  <DocAlert title="【通用】数据权限" url="https://doc.iocoder.cn/crm/permission/" />
-
   <ContentWrap>
     <!-- 搜索 -->
     <ElForm
@@ -227,7 +224,7 @@ onMounted(handleRefresh)
           </ElLink>
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" fixed="left" label="客户名称" prop="customerName" width="120">
+      <ElTableColumn align="center" fixed="left" label="客户名称" prop="customerName" width="220">
         <template #default="scope">
           <ElLink
             underline="never"
@@ -268,7 +265,13 @@ onMounted(handleRefresh)
           <DictTag :type="DICT_TYPE.SYSTEM_USER_SEX" :value="scope.row.sex" />
         </template>
       </ElTableColumn>
-      <ElTableColumn align="center" label="备注" prop="remark" />
+      <ElTableColumn
+        align="center"
+        label="备注"
+        prop="remark"
+        min-width="160"
+        show-overflow-tooltip
+      />
       <ElTableColumn
         :formatter="dateTimeColumnFormatter"
         align="center"

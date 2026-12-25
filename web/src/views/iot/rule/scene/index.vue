@@ -227,273 +227,177 @@ onMounted(handleRefresh)
 
 <template>
   <ContentWrap>
-    <!-- 页面头部 -->
-    <div class="flex justify-between items-start mb-20px">
-      <div class="flex-1">
-        <h2 class="flex items-center m-0 mb-8px text-24px font-600 text-[#303133]">
-          <Icon icon="ep:connection" class="ml-5px mr-12px text-[#409eff]" />
-          场景联动规则
-        </h2>
-        <p class="m-0 text-[#606266] text-14px">
-          通过配置触发条件和执行动作，实现设备间的智能联动控制
-        </p>
-      </div>
-      <div>
-        <ElButton type="primary" @click="handleForm()" v-hasPermi="['iot:scene-rule:create']">
+    <ElForm
+      ref="queryFormRef"
+      :model="queryParams"
+      :inline="true"
+      label-width="80px"
+      @submit.prevent
+    >
+      <ElFormItem label="规则名称">
+        <ElInput
+          v-model="queryParams.name"
+          placeholder="请输入规则名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </ElFormItem>
+      <ElFormItem label="规则状态">
+        <ElSelect v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
+          <ElOption
+            v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </ElSelect>
+      </ElFormItem>
+      <ElFormItem label="创建时间">
+        <ElDatePicker
+          v-model="queryParams.createTime"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          type="daterange"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+          class="!w-240px"
+        />
+      </ElFormItem>
+      <ElFormItem>
+        <ElButton @click="handleQuery">
+          <Icon icon="ep:search" />
+          搜索
+        </ElButton>
+        <ElButton @click="handleReset">
+          <Icon icon="ep:refresh" />
+          重置
+        </ElButton>
+      </ElFormItem>
+      <ElFormItem>
+        <ElButton v-hasPermi="['iot:scene-rule:create']" type="primary" @click="handleForm()">
           <Icon icon="ep:plus" />
           新增规则
         </ElButton>
-      </div>
-    </div>
+      </ElFormItem>
+    </ElForm>
+  </ContentWrap>
 
-    <!-- 搜索和筛选 -->
-    <ElCard class="mb-16px" shadow="never">
-      <ElForm
-        ref="queryFormRef"
-        :model="queryParams"
-        :inline="true"
-        label-width="80px"
-        @submit.prevent
-      >
-        <ElFormItem label="规则名称">
-          <ElInput
-            v-model="queryParams.name"
-            placeholder="请输入规则名称"
-            clearable
-            @keyup.enter="handleQuery"
-            class="!w-240px"
-          />
-        </ElFormItem>
-        <ElFormItem label="规则状态">
-          <ElSelect
-            v-model="queryParams.status"
-            placeholder="请选择状态"
-            clearable
-            class="!w-240px"
+  <StatGroup class="mb-16px">
+    <StatItem label="全部规则" :value="statistics.total" />
+    <StatItem label="已启用" :value="statistics.enabled" />
+    <StatItem label="已停用" :value="statistics.disabled" />
+    <StatItem label="定时规则" :value="statistics.timerRules" />
+  </StatGroup>
+
+  <ContentWrap>
+    <ElTable v-loading="loading" :data="list" @selection-change="handleSelectionChange">
+      <ElTableColumn type="selection" width="55" />
+      <ElTableColumn label="规则名称" prop="name" min-width="200">
+        <template #default="{ row }">
+          <div class="flex items-center gap-8px">
+            <span class="font-500 text-[var(--el-text-color-primary)]">{{ row.name }}</span>
+            <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="row.status" />
+          </div>
+          <div
+            v-if="row.description"
+            class="text-12px text-[var(--el-text-color-secondary)] mt-4px"
           >
-            <ElOption
-              v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
-              :key="dict.value"
-              :label="dict.label"
-              :value="dict.value"
-            />
-          </ElSelect>
-        </ElFormItem>
-        <ElFormItem label="创建时间">
-          <ElDatePicker
-            v-model="queryParams.createTime"
-            value-format="YYYY-MM-DD HH:mm:ss"
-            type="daterange"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-            class="!w-240px"
-          />
-        </ElFormItem>
-        <ElFormItem>
-          <ElButton type="primary" @click="handleQuery">
-            <Icon icon="ep:search" />
-            搜索
-          </ElButton>
-          <ElButton @click="handleReset">
-            <Icon icon="ep:refresh" />
-            重置
-          </ElButton>
-        </ElFormItem>
-      </ElForm>
-    </ElCard>
-
-    <!-- 统计卡片 -->
-    <ElRow :gutter="16" class="mb-16px">
-      <ElCol :span="6">
-        <ElCard
-          class="cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-2px"
-          shadow="hover"
-        >
-          <div class="flex items-center">
-            <div
-              class="w-48px h-48px rounded-8px flex items-center justify-center text-24px text-white mr-16px bg-gradient-to-br from-[#667eea] to-[#764ba2]"
-            >
-              <Icon icon="ep:document" />
-            </div>
-            <div>
-              <div class="text-24px font-600 text-[#303133] leading-none">
-                {{ statistics.total }}
-              </div>
-              <div class="text-14px text-[#909399] mt-4px">总规则数</div>
-            </div>
+            {{ row.description }}
           </div>
-        </ElCard>
-      </ElCol>
-      <ElCol :span="6">
-        <ElCard
-          class="cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-2px"
-          shadow="hover"
-        >
-          <div class="flex items-center">
-            <div
-              class="w-48px h-48px rounded-8px flex items-center justify-center text-24px text-white mr-16px bg-gradient-to-br from-[#f093fb] to-[#f5576c]"
-            >
-              <Icon icon="ep:check" />
-            </div>
-            <div>
-              <div class="text-24px font-600 text-[#303133] leading-none">
-                {{ statistics.enabled }}
-              </div>
-              <div class="text-14px text-[#909399] mt-4px">启用规则</div>
-            </div>
-          </div>
-        </ElCard>
-      </ElCol>
-      <ElCol :span="6">
-        <ElCard
-          class="cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-2px"
-          shadow="hover"
-        >
-          <div class="flex items-center">
-            <div
-              class="w-48px h-48px rounded-8px flex items-center justify-center text-24px text-white mr-16px bg-gradient-to-br from-[#4facfe] to-[#00f2fe]"
-            >
-              <Icon icon="ep:close" />
-            </div>
-            <div>
-              <div class="text-24px font-600 text-[#303133] leading-none">
-                {{ statistics.disabled }}
-              </div>
-              <div class="text-14px text-[#909399] mt-4px">禁用规则</div>
-            </div>
-          </div>
-        </ElCard>
-      </ElCol>
-      <ElCol :span="6">
-        <ElCard
-          class="cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-2px"
-          shadow="hover"
-        >
-          <div class="flex items-center">
-            <div
-              class="w-48px h-48px rounded-8px flex items-center justify-center text-24px text-white mr-16px bg-gradient-to-br from-[#43e97b] to-[#38f9d7]"
-            >
-              <Icon icon="ep:timer" />
-            </div>
-            <div>
-              <div class="text-24px font-600 text-[#303133] leading-none">
-                {{ statistics.timerRules }}
-              </div>
-              <div class="text-14px text-[#909399] mt-4px">定时规则</div>
-            </div>
-          </div>
-        </ElCard>
-      </ElCol>
-    </ElRow>
-
-    <!-- 数据表格 -->
-    <ElCard class="mb-20px" shadow="never">
-      <ElTable v-loading="loading" :data="list" stripe @selection-change="handleSelectionChange">
-        <ElTableColumn type="selection" width="55" />
-        <ElTableColumn label="规则名称" prop="name" min-width="200">
-          <template #default="{ row }">
-            <div class="flex items-center gap-8px">
-              <span class="font-500 text-[#303133]">{{ row.name }}</span>
-              <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="row.status" />
-            </div>
-            <div v-if="row.description" class="text-12px text-[#909399] mt-4px">
-              {{ row.description }}
-            </div>
-          </template>
-        </ElTableColumn>
-        <!-- 触发条件列 -->
-        <ElTableColumn label="触发条件" min-width="280">
-          <template #default="{ row }">
-            <div class="space-y-4px">
-              <div class="flex flex-wrap gap-4px">
-                <ElTag type="primary" size="small" class="m-0">
-                  {{ getTriggerSummary(row) }}
-                </ElTag>
-              </div>
-              <!-- 显示定时触发器的额外信息 -->
-              <div v-if="hasTimerTrigger(row)" class="mt-4px">
-                <ElTooltip :content="getCronExpression(row)" placement="top">
-                  <ElTag size="small" type="info" class="mr-4px">
-                    <Icon icon="ep:timer" class="mr-2px" />
-                    {{ getCronFrequency(row) }}
-                  </ElTag>
-                </ElTooltip>
-                <div v-if="getNextExecutionTime(row)" class="text-12px text-[#909399] mt-2px">
-                  <Icon icon="ep:clock" class="mr-2px" />
-                  下次执行: {{ formatDateTime(getNextExecutionTime(row)!) }}
-                </div>
-              </div>
-            </div>
-          </template>
-        </ElTableColumn>
-        <!-- 执行动作列 -->
-        <ElTableColumn label="执行动作" min-width="250">
-          <template #default="{ row }">
+        </template>
+      </ElTableColumn>
+      <!-- 触发条件列 -->
+      <ElTableColumn label="触发条件" min-width="280">
+        <template #default="{ row }">
+          <div class="space-y-4px">
             <div class="flex flex-wrap gap-4px">
-              <ElTag type="success" size="small" class="m-0">
-                {{ getActionSummary(row) }}
+              <ElTag type="primary" size="small" class="m-0">
+                {{ getTriggerSummary(row) }}
               </ElTag>
             </div>
-          </template>
-        </ElTableColumn>
-        <ElTableColumn label="最近触发" prop="lastTriggerTime" width="180">
-          <template #default="{ row }">
-            <span v-if="row.lastTriggerTime">
-              {{ formatDateTime(row.lastTriggerTime) }}
-            </span>
-            <span v-else class="text-gray-400">未触发</span>
-          </template>
-        </ElTableColumn>
-        <ElTableColumn label="创建时间" prop="createTime" width="180">
-          <template #default="{ row }">
-            {{ formatDateTime(row.createTime) }}
-          </template>
-        </ElTableColumn>
-        <ElTableColumn label="操作" width="210" fixed="right">
-          <template #default="{ row }">
-            <div>
-              <ElButton
-                type="primary"
-                link
-                @click="handleForm(row)"
-                v-hasPermi="['iot:scene-rule:update']"
+            <!-- 显示定时触发器的额外信息 -->
+            <div v-if="hasTimerTrigger(row)" class="mt-4px">
+              <ElTooltip :content="getCronExpression(row)" placement="top">
+                <ElTag size="small" type="info" class="mr-4px">
+                  <Icon icon="ep:timer" class="mr-2px" />
+                  {{ getCronFrequency(row) }}
+                </ElTag>
+              </ElTooltip>
+              <div
+                v-if="getNextExecutionTime(row)"
+                class="text-12px text-[var(--el-text-color-secondary)] mt-2px"
               >
-                <Icon icon="ep:edit" />
-                编辑
-              </ElButton>
-              <ElButton
-                :type="row.status === 0 ? 'warning' : 'success'"
-                link
-                @click="handleToggleStatus(row)"
-                v-hasPermi="['iot:scene-rule:update']"
-              >
-                <Icon :icon="row.status === 0 ? 'ep:video-pause' : 'ep:video-play'" />
-                {{ getDictLabel(DICT_TYPE.COMMON_STATUS, row.status) }}
-              </ElButton>
-              <ElButton
-                type="danger"
-                class="!mr-10px"
-                link
-                @click="handleDelete(row.id)"
-                v-hasPermi="['iot:scene-rule:delete']"
-              >
-                <Icon icon="ep:delete" />
-                删除
-              </ElButton>
+                <Icon icon="ep:clock" class="mr-2px" />
+                下次执行: {{ formatDateTime(getNextExecutionTime(row)!) }}
+              </div>
             </div>
-          </template>
-        </ElTableColumn>
-      </ElTable>
+          </div>
+        </template>
+      </ElTableColumn>
+      <!-- 执行动作列 -->
+      <ElTableColumn label="执行动作" min-width="250">
+        <template #default="{ row }">
+          <div class="flex flex-wrap gap-4px">
+            <ElTag type="success" size="small" class="m-0">
+              {{ getActionSummary(row) }}
+            </ElTag>
+          </div>
+        </template>
+      </ElTableColumn>
+      <ElTableColumn label="最近触发" prop="lastTriggerTime" width="180">
+        <template #default="{ row }">
+          <span v-if="row.lastTriggerTime">
+            {{ formatDateTime(row.lastTriggerTime) }}
+          </span>
+          <span v-else class="text-gray-400">未触发</span>
+        </template>
+      </ElTableColumn>
+      <ElTableColumn label="创建时间" prop="createTime" width="180">
+        <template #default="{ row }">
+          {{ formatDateTime(row.createTime) }}
+        </template>
+      </ElTableColumn>
+      <ElTableColumn label="操作" width="210" fixed="right">
+        <template #default="{ row }">
+          <div>
+            <ElButton
+              type="primary"
+              link
+              @click="handleForm(row)"
+              v-hasPermi="['iot:scene-rule:update']"
+            >
+              编辑
+            </ElButton>
+            <ElButton
+              :type="row.status === 0 ? 'warning' : 'success'"
+              link
+              @click="handleToggleStatus(row)"
+              v-hasPermi="['iot:scene-rule:update']"
+            >
+              {{ getDictLabel(DICT_TYPE.COMMON_STATUS, row.status) }}
+            </ElButton>
+            <ElButton
+              type="danger"
+              class="!mr-10px"
+              link
+              @click="handleDelete(row.id)"
+              v-hasPermi="['iot:scene-rule:delete']"
+            >
+              删除
+            </ElButton>
+          </div>
+        </template>
+      </ElTableColumn>
+    </ElTable>
 
-      <!-- 分页 -->
-      <Pagination
-        :total="total"
-        v-model:page="queryParams.pageNo"
-        v-model:limit="queryParams.pageSize"
-        @pagination="handleRefresh"
-      />
-    </ElCard>
+    <!-- 分页 -->
+    <Pagination
+      :total="total"
+      v-model:page="queryParams.pageNo"
+      v-model:limit="queryParams.pageSize"
+      @pagination="handleRefresh"
+    />
 
     <!-- 表单对话框 -->
     <RuleSceneForm v-model="formVisible" :rule-scene="currentRule" @success="handleRefresh" />

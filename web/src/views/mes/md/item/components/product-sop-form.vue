@@ -170,7 +170,7 @@ watch(
             <ElImage v-if="item.url" :src="item.url" fit="cover" class="w-full h-160px block" />
             <div
               v-else
-              class="w-full h-160px flex items-center justify-center bg-#f5f7fa color-#c0c4cc"
+              class="w-full h-160px flex items-center justify-center bg-[var(--el-fill-color-light)] color-[var(--el-text-color-placeholder)]"
             >
               <Icon icon="ep:picture" :size="32" />
             </div>
@@ -250,8 +250,8 @@ watch(
         </ElFormItem>
       </ElForm>
       <template #footer>
-        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
-        <ElButton @click="dialogVisible = false">取 消</ElButton>
+        <ElButton @click="submitForm" type="primary" :disabled="formLoading">确定</ElButton>
+        <ElButton @click="dialogVisible = false">取消</ElButton>
       </template>
     </Dialog>
   </div>
