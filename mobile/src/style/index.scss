@@ -1,0 +1,105 @@
+@import './tokens.scss';
+
+// ==================== 全局公共样式 ====================
+
+// 页面容器：页面底色 + 最小全屏高度
+.yd-page-container {
+  @apply min-h-screen;
+  background-color: var(--app-page-color);
+}
+
+// 分页容器：配合 yd-page-container 与 z-paging 的 fixed=false 布局
+.yd-page-container-paging {
+  @apply h-screen flex flex-col overflow-hidden;
+}
+
+// ==================== 详情页底部操作按钮 ====================
+.yd-detail-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  // 高于图表遮罩（lime-echart__mask 是 z-index:1），避免内容区图表盖住底部按钮
+  z-index: 10;
+  background-color: var(--app-page-color);
+  border-top: 1px solid var(--app-border-color-lighter);
+  padding: 24rpx;
+
+  // 按钮容器
+  &-actions {
+    @apply w-full flex gap-24rpx;
+  }
+}
+
+// ==================== 搜索表单弹窗样式 ====================
+.yd-search-form {
+  // 弹窗圆角
+  &-popup {
+    @apply rounded-t-24rpx;
+  }
+
+  // 弹窗容器
+  &-container {
+    @apply p-32rpx;
+  }
+
+  // 弹窗标题
+  &-title {
+    @apply mb-24rpx text-32rpx font-semibold;
+    color: var(--app-text-color-primary);
+  }
+
+  // 表单项
+  &-item {
+    @apply mt-24rpx;
+
+    &:first-child {
+      @apply mt-0;
+    }
+  }
+
+  // 表单项标签
+  &-label {
+    @apply mb-12rpx text-28rpx;
+    color: var(--app-text-color-regular);
+  }
+
+  // 底部按钮组
+  &-actions {
+    @apply w-full flex justify-center gap-24rpx mt-24rpx;
+  }
+
+  // 日期范围选择器
+  &-date-range {
+    // 容器
+    &-container {
+      @apply flex items-center gap-16rpx;
+    }
+
+    // 日期选择框
+    &-picker {
+      @apply h-72rpx flex flex-1 items-center justify-center rounded-8rpx px-24rpx text-28rpx;
+      background-color: var(--app-fill-color);
+    }
+
+    // 确认按钮组
+    &-actions {
+      @apply mt-16rpx flex justify-end gap-16rpx;
+    }
+  }
+}
+
+// ==================== 分组单元格 ====================
+.yd-cell-group {
+  overflow: hidden;
+  border-radius: var(--app-card-radius);
+  box-shadow: var(--app-ring);
+}
+
+// ==================== 分页组件的提示文字 ====================
+// z-paging 把灰色写在行内样式里，深浅两套外观下都看不清，这里改用次要文字色
+.zp-l-text-rpx,
+.zp-l-text-px,
+.zp-main-title {
+  color: var(--app-text-color-secondary) !important;
+}

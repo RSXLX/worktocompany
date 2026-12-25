@@ -1,0 +1,119 @@
+@use './process-designer.scss';
+@use './process-panel.scss';
+
+$success-color: var(--el-color-success);
+$primary-color: var(--app-chart-1);
+$danger-color: var(--el-color-danger);
+$cancel-color: var(--el-text-color-secondary);
+
+.process-viewer {
+  position: relative;
+  border: 1px solid var(--el-border-color-light);
+  background: radial-gradient(var(--el-border-color) 1px, transparent 1px) 0 0 / 20px 20px !important;
+
+  .success-arrow {
+    fill: $success-color;
+    stroke: $success-color;
+  }
+
+  .success-conditional {
+    fill: var(--app-surface-color);
+    stroke: $success-color;
+  }
+
+  .success.djs-connection {
+    .djs-visual path {
+      stroke: $success-color !important;
+      //marker-end: url(#sequenceflow-end-white-success)!important;
+    }
+  }
+
+  .success.djs-connection.condition-expression {
+    .djs-visual path {
+      //marker-start: url(#conditional-flow-marker-white-success)!important;
+    }
+  }
+
+  .success.djs-shape {
+    .djs-visual rect {
+      stroke: $success-color !important;
+      fill: $success-color !important;
+      fill-opacity: 0.15 !important;
+    }
+
+    .djs-visual polygon {
+      stroke: $success-color !important;
+    }
+
+    .djs-visual path:nth-child(2) {
+      stroke: $success-color !important;
+      fill: $success-color !important;
+    }
+
+    .djs-visual circle {
+      stroke: $success-color !important;
+      fill: $success-color !important;
+      fill-opacity: 0.15 !important;
+    }
+  }
+
+  .primary.djs-shape {
+    .djs-visual rect {
+      stroke: $primary-color !important;
+      fill: $primary-color !important;
+      fill-opacity: 0.15 !important;
+    }
+
+    .djs-visual polygon {
+      stroke: $primary-color !important;
+    }
+
+    .djs-visual circle {
+      stroke: $primary-color !important;
+      fill: $primary-color !important;
+      fill-opacity: 0.15 !important;
+    }
+  }
+
+  .danger.djs-shape {
+    .djs-visual rect {
+      stroke: $danger-color !important;
+      fill: $danger-color !important;
+      fill-opacity: 0.15 !important;
+    }
+
+    .djs-visual polygon {
+      stroke: $danger-color !important;
+    }
+
+    .djs-visual circle {
+      stroke: $danger-color !important;
+      fill: $danger-color !important;
+      fill-opacity: 0.15 !important;
+    }
+  }
+
+  .cancel.djs-shape {
+    .djs-visual rect {
+      stroke: $cancel-color !important;
+      fill: $cancel-color !important;
+      fill-opacity: 0.15 !important;
+    }
+
+    .djs-visual polygon {
+      stroke: $cancel-color !important;
+    }
+
+    .djs-visual circle {
+      stroke: $cancel-color !important;
+      fill: $cancel-color !important;
+      fill-opacity: 0.15 !important;
+    }
+  }
+}
+
+.process-viewer .djs-tooltip-container,
+.process-viewer .djs-overlay-container,
+.process-viewer .djs-palette {
+  display: none;
+}

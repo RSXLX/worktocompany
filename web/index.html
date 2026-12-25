@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="%VITE_APP_TITLE% · %VITE_APP_SUBTITLE%" />
+    <title>%VITE_APP_TITLE%</title>
+    <script>
+      // 首屏渲染前应用已保存的明暗主题（没有选择过时为深色），避免闪烁
+      try {
+        const saved = JSON.parse(localStorage.getItem('isDark') || 'null')
+        const mode = saved ? JSON.parse(saved.v) : true
+        const dark =
+          mode === 'system' ? window.matchMedia('(prefers-color-scheme: dark)').matches : mode
+        document.documentElement.classList.toggle('dark', !!dark)
+      } catch {
+        document.documentElement.classList.add('dark')
+      }
+    </script>
+    <style>
+      html {
+        background: #eff1f6;
+      }
+
+      html.dark {
+        background: #050506;
+      }
+
+      .app-loading {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .app-loading__logo {
+        width: 44px;
+        height: 44px;
+      }
+
+      .app-loading__bar {
+        position: relative;
+        width: 120px;
+        height: 3px;
+        overflow: hidden;
+        background: rgb(38 54 93 / 12%);
+        border-radius: 3px;
+      }
+
+      .app-loading__bar::after {
+        position: absolute;
+        inset: 0;
+        width: 40%;
+        content: '';
+        background: #4456d9;
+        border-radius: 3px;
+        animation: app-loading 1.1s ease-in-out infinite;
+      }
+
+      html.dark .app-loading__bar {
+        background: rgb(255 255 255 / 14%);
+      }
+
+      html.dark .app-loading__bar::after {
+        background: #fff;
+      }
+
+      @keyframes app-loading {
+        from {
+          transform: translateX(-100%);
+        }
+
+        to {
+          transform: translateX(260%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .app-loading__bar::after {
+          width: 100%;
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="app-loading" role="status" aria-label="%VITE_APP_TITLE%">
+        <img class="app-loading__logo" src="/logo.svg" alt="" />
+        <div class="app-loading__bar"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

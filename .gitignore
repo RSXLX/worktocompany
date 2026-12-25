@@ -1,0 +1,23 @@
+# 本机运行时（数据库、缓存、工具、日志、截图），由脚本生成
+.runtime/
+.claude/
+
+# 依赖与构建产物
+node_modules/
+target/
+dist/
+dist-*/
+*.tsbuildinfo
+.pnpm-store/
+
+# 日志
+*.log
+logs/
+
+# 本机配置
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+.env.*.local
