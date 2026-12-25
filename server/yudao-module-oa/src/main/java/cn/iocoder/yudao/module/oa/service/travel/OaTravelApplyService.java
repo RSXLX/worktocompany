@@ -88,6 +88,15 @@ public interface OaTravelApplyService {
     Map<Long, Integer> getApprovedTravelDaysMap(Collection<Long> userIds, LocalDateTime[] startTime);
 
     /**
+     * 获得与指定时间段有重叠的、审批通过的出差申请
+     *
+     * @param userIds 用户编号集合
+     * @param timeRange 时间段，包含边界
+     * @return 出差申请列表
+     */
+    List<OaTravelApplyDO> getApprovedTravelApplyList(Collection<Long> userIds, LocalDateTime[] timeRange);
+
+    /**
      * 更新出差申请审批状态
      *
      * @param id 单据编号

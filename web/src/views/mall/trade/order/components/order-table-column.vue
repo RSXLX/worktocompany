@@ -177,7 +177,7 @@ onUnmounted(() => {
         :span-method="spanMethod"
         style="width: 100%"
       >
-        <ElTableColumn min-width="300" prop="spuName">
+        <ElTableColumn min-width="220" prop="spuName">
           <template #header>
             <div
               class="h-[35px] flex items-center -mx-[10px] px-[20px]"
@@ -235,12 +235,12 @@ onUnmounted(() => {
             </div>
           </template>
         </ElTableColumn>
-        <ElTableColumn label="商品原价*数量" prop="price" width="150">
+        <ElTableColumn label="商品原价*数量" prop="price" width="132">
           <template #default="{ row }">
             {{ formatFenToYuan(row.price) }} 元 / {{ row.count }}
           </template>
         </ElTableColumn>
-        <ElTableColumn label="售后状态" prop="afterSaleStatus" width="120">
+        <ElTableColumn label="售后状态" prop="afterSaleStatus" width="104">
           <template #default="{ row }">
             <DictTag
               :type="DICT_TYPE.TRADE_ORDER_ITEM_AFTER_SALE_STATUS"
@@ -248,7 +248,7 @@ onUnmounted(() => {
             />
           </template>
         </ElTableColumn>
-        <ElTableColumn align="center" label="实际支付" min-width="120" prop="payPrice">
+        <ElTableColumn align="center" label="实际支付" min-width="104" prop="payPrice">
           <template #default>
             {{ formatFenToYuan(scope.row.payPrice) + '元' }}
           </template>
@@ -286,17 +286,17 @@ onUnmounted(() => {
             </div>
           </template>
         </ElTableColumn>
-        <ElTableColumn align="center" label="配送方式" width="120">
+        <ElTableColumn align="center" label="配送方式" width="122">
           <template #default>
             <DictTag :type="DICT_TYPE.TRADE_DELIVERY_TYPE" :value="scope.row.deliveryType" />
           </template>
         </ElTableColumn>
-        <ElTableColumn align="center" label="订单状态" width="120">
+        <ElTableColumn align="center" label="订单状态" width="108">
           <template #default>
             <DictTag :type="DICT_TYPE.TRADE_ORDER_STATUS" :value="scope.row.status" />
           </template>
         </ElTableColumn>
-        <ElTableColumn align="center" fixed="right" label="操作" width="160">
+        <ElTableColumn align="center" fixed="right" label="操作" width="146">
           <template #default>
             <slot :row="scope.row"></slot>
           </template>

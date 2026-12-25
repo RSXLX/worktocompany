@@ -10,6 +10,8 @@ import cn.iocoder.yudao.module.oa.controller.admin.attendance.vo.OaAttendanceUpd
 import cn.iocoder.yudao.module.oa.controller.admin.attendance.vo.OaAttendanceWeekReportReqVO;
 import cn.iocoder.yudao.module.oa.controller.admin.attendance.vo.OaAttendanceWeekReportRespVO;
 import cn.iocoder.yudao.module.oa.dal.dataobject.attendance.OaAttendanceDO;
+import cn.iocoder.yudao.module.oa.dal.dataobject.leave.OaLeaveApplyDO;
+import cn.iocoder.yudao.module.oa.dal.dataobject.travel.OaTravelApplyDO;
 import cn.iocoder.yudao.module.oa.dal.mysql.attendance.OaAttendanceMapper;
 import cn.iocoder.yudao.module.oa.enums.attendance.OaAttendanceStatusEnum;
 import cn.iocoder.yudao.module.oa.enums.attendance.OaAttendanceTypeEnum;
@@ -46,6 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.CALLS_REAL_METHODS;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.verify;
@@ -342,11 +345,11 @@ public class OaAttendanceServiceImplTest extends BaseDbUnitTest {
 
 
     @ParameterizedTest
-    @CsvSource({"2026, 8, 0, 22, 22", "2026, 8, 1, 22, 21", "2026, 8, 23, 22, -1",
+    @CsvSource({"2026, 8, 0, 22, 22", "2026, 8, 1, 22, 21", "2026, 8, 23, 22, 0",
             "2026, 9, 0, 22, 0", "2026, 10, 0, 22, 0", "2026, 8, 1, 20, 19"})
     public void testGetAttendanceMonthReport_absentDays(int year, int month, int clockOutCount,
                                                        int monthlyWorkDays, int expectedDays) {
-        // mock 数据：旷工天数按每月工作天数减下班次数计算，结果允许为负数
+        // mock 数据：旷工天数按每月工作天数减下班次数计算，结果不小于 0
         properties.getAttendance().setMonthlyWorkDays(monthlyWorkDays);
         for (int i = 0; i < clockOutCount; i++) {
             attendanceMapper.insert(randomAttendanceDO(1L, OaAttendanceTypeEnum.CLOCK_OUT,
@@ -362,6 +365,26 @@ public class OaAttendanceServiceImplTest extends BaseDbUnitTest {
         // 断言
         assertEquals(expectedDays, report.getAbsentDays());
         assertEquals(clockOutCount, report.getClockOutCount());
+    }
+
+    @Test
+    public void testGetAttendanceMonthReport_absentDaysExcludeLeaveAndTravel() {
+        // mock 数据：应出勤 22 天，下班打卡 10 天，请假 5 天，出差 4 天
+        for (int i = 0; i < 10; i++) {
+            attendanceMapper.insert(randomAttendanceDO(1L, OaAttendanceTypeEnum.CLOCK_OUT,
+                    OaAttendanceStatusEnum.NORMAL, LocalDateTime.of(2026, 8, i + 1, 17, 0)));
+        }
+        // mock 方法
+        when(adminUserApi.getUserListBySubordinate(10L))
+                .thenReturn(Collections.singletonList(new AdminUserRespDTO().setId(1L)));
+        when(leaveApplyService.getApprovedLeaveDaysMap(any(), any())).thenReturn(Collections.singletonMap(1L, 5));
+        when(travelApplyService.getApprovedTravelDaysMap(any(), any())).thenReturn(Collections.singletonMap(1L, 4));
+
+        // 调用
+        OaAttendanceMonthReportRespVO report = CollUtil.getFirst(attendanceService.getAttendanceMonthReport(
+                new OaAttendanceMonthReportReqVO().setYear(2026).setMonth(8), 10L));
+        // 断言
+        assertEquals(3, report.getAbsentDays());
     }
 
     @Test
@@ -492,6 +515,31 @@ public class OaAttendanceServiceImplTest extends BaseDbUnitTest {
         // 断言
         assertEquals(1L, result.getTotal());
         assertEquals(1L, CollUtil.getFirst(result.getList()).getUserId());
+    }
+
+    @Test
+    public void testGetAttendanceWeekReport_awayStatus() {
+        // mock 方法：周一下午到周二请假，周二到周四零点出差
+        when(adminUserApi.getUserListBySubordinate(10L))
+                .thenReturn(Collections.singletonList(new AdminUserRespDTO().setId(1L)));
+        OaLeaveApplyDO leave = new OaLeaveApplyDO().setStartTime(LocalDateTime.of(2026, 8, 31, 13, 0))
+                .setEndTime(LocalDateTime.of(2026, 9, 1, 18, 0));
+        leave.setCreator("1");
+        when(leaveApplyService.getApprovedLeaveApplyList(any(), any())).thenReturn(Collections.singletonList(leave));
+        OaTravelApplyDO travel = new OaTravelApplyDO().setStartTime(LocalDateTime.of(2026, 9, 1, 9, 0))
+                .setEndTime(LocalDateTime.of(2026, 9, 3, 0, 0));
+        travel.setCreator("1");
+        when(travelApplyService.getApprovedTravelApplyList(any(), any())).thenReturn(Collections.singletonList(travel));
+
+        // 调用
+        List<OaAttendanceWeekReportRespVO> reports = attendanceService.getAttendanceWeekReport(
+                new OaAttendanceWeekReportReqVO().setStartDate(LocalDate.of(2026, 9, 1)), 10L);
+        // 断言
+        List<OaAttendanceWeekReportRespVO.DailyAttendance> days = CollUtil.getFirst(reports).getDailyAttendances();
+        assertEquals(OaAttendanceStatusEnum.LEAVE.getStatus(), days.get(0).getAwayStatus());
+        assertEquals(OaAttendanceStatusEnum.LEAVE.getStatus(), days.get(1).getAwayStatus());
+        assertEquals(OaAttendanceStatusEnum.TRAVEL.getStatus(), days.get(2).getAwayStatus());
+        assertNull(days.get(3).getAwayStatus());
     }
 
     @Test

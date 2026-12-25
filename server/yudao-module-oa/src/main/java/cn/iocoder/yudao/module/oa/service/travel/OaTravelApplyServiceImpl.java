@@ -71,6 +71,15 @@ public class OaTravelApplyServiceImpl implements OaTravelApplyService {
     }
 
     @Override
+    public List<OaTravelApplyDO> getApprovedTravelApplyList(Collection<Long> userIds, LocalDateTime[] timeRange) {
+        if (CollUtil.isEmpty(userIds)) {
+            return Collections.emptyList();
+        }
+        return travelApplyMapper.selectListByCreatorsAndStatusAndOverlap(
+                userIds, BpmProcessInstanceStatusEnum.APPROVE.getStatus(), timeRange);
+    }
+
+    @Override
     @Transactional(rollbackFor = Exception.class)
     public Long createTravelApply(OaTravelApplySaveReqVO reqVO, Long userId) {
         // 1.1 查询并校验申请人

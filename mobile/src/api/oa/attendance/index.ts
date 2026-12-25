@@ -25,6 +25,7 @@ export interface AttendanceDaily {
   clockOutId?: number // 下班考勤记录编号
   clockOutTime?: Date // 下班打卡时间
   clockOutStatus?: number // 下班打卡状态
+  awayStatus?: number // 外出状态：当天有已批准的请假或出差
 }
 
 /** OA 考勤周报行 */

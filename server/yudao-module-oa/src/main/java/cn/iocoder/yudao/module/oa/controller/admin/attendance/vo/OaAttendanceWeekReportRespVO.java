@@ -58,6 +58,9 @@ public class OaAttendanceWeekReportRespVO {
         @Schema(description = "下班打卡状态", example = "1")
         private Integer clockOutStatus;
 
+        @Schema(description = "外出状态，当天有已批准的请假或出差时返回", example = "4")
+        private Integer awayStatus;
+
     }
 
 }

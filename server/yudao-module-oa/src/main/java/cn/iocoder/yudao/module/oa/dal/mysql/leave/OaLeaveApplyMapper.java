@@ -37,6 +37,15 @@ public interface OaLeaveApplyMapper extends BaseMapperX<OaLeaveApplyDO> {
         return convertMap(days, row -> MapUtil.getLong(row, "userId"), row -> MapUtil.getInt(row, "days"));
     }
 
+    default List<OaLeaveApplyDO> selectListByCreatorsAndStatusAndOverlap(
+            Collection<Long> userIds, Integer status, LocalDateTime[] timeRange) {
+        return selectList(new LambdaQueryWrapperX<OaLeaveApplyDO>()
+                .in(OaLeaveApplyDO::getCreator, convertList(userIds, String::valueOf))
+                .eq(OaLeaveApplyDO::getStatus, status)
+                .le(OaLeaveApplyDO::getStartTime, timeRange[1])
+                .ge(OaLeaveApplyDO::getEndTime, timeRange[0]));
+    }
+
     default PageResult<OaLeaveApplyDO> selectPage(Long userId, OaLeaveApplyPageReqVO reqVO) {
         return selectPage(reqVO, new LambdaQueryWrapperX<OaLeaveApplyDO>()
                 .eq(OaLeaveApplyDO::getCreator, userId.toString())

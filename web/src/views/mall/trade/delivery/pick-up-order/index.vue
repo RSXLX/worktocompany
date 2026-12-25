@@ -64,7 +64,7 @@ const ports = ref<SerialPort[]>([])
 const reader = ref<SerialReader>()
 
 const loading = ref(true)
-const total = ref(2)
+const total = ref(0)
 const list = ref<TradeOrderDetailRespVO[]>([])
 const queryFormRef = ref<FormInstance>()
 const queryParams = ref({ ...INIT_QUERY_PARAMS })
@@ -258,10 +258,11 @@ onMounted(async () => {
       </ElFormItem>
       <ElFormItem label="自提门店" prop="pickUpStoreIds">
         <PickUpStoreSelect
-          v-model="queryParams.pickUpStoreIds"
+          :model-value="queryParams.pickUpStoreIds === -1 ? undefined : queryParams.pickUpStoreIds"
+          placeholder="没有可核销的门店"
+          @update:model-value="(value) => (queryParams.pickUpStoreIds = value as number)"
           :options="pickUpStoreList"
           class="!w-280px"
-          placeholder="全部"
           @change="handleQuery"
         />
       </ElFormItem>

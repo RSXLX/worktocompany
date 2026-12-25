@@ -8,6 +8,7 @@ import cn.iocoder.yudao.module.oa.dal.dataobject.leave.OaLeaveApplyDO;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -66,6 +67,15 @@ public interface OaLeaveApplyService {
      * @return 用户编号与请假天数的映射，无申请的用户不返回
      */
     Map<Long, Integer> getApprovedLeaveDaysMap(Collection<Long> userIds, LocalDateTime[] startTime);
+
+    /**
+     * 获得与指定时间段有重叠的、审批通过的请假申请
+     *
+     * @param userIds 用户编号集合
+     * @param timeRange 时间段，包含边界
+     * @return 请假申请列表
+     */
+    List<OaLeaveApplyDO> getApprovedLeaveApplyList(Collection<Long> userIds, LocalDateTime[] timeRange);
 
     /**
      * 更新请假申请审批状态

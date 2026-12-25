@@ -146,6 +146,16 @@
         width: 148px !important;
       }
 
+      // 带前置下拉的搜索框要放得下两个控件
+      > .el-input-group--prepend {
+        width: 260px !important;
+
+        .el-input-group__prepend {
+          background-color: transparent;
+          box-shadow: none;
+        }
+      }
+
       > .el-date-editor {
         width: 148px !important;
       }

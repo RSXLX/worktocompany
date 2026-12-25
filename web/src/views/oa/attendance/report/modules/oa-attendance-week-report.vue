@@ -146,10 +146,15 @@ onMounted(handleRefresh)
         :key="day.date"
         :label="`${day.label} ${day.date.slice(5)}`"
         align="center"
-        min-width="150"
+        min-width="196"
       >
         <template #default="scope">
           <div class="leading-24px">
+            <DictTag
+              v-if="scope.row.dailyAttendances[index].awayStatus"
+              :type="DICT_TYPE.OA_ATTENDANCE_STATUS"
+              :value="scope.row.dailyAttendances[index].awayStatus"
+            />
             <div>
               上班：
               <ElButton

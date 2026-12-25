@@ -33,6 +33,7 @@ import java.time.YearMonth;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -179,11 +180,13 @@ public class OaAttendanceServiceImpl implements OaAttendanceService {
             return Collections.emptyList();
         }
 
-        // 2. 查询指定周的考勤记录
+        // 2.1 查询指定周的考勤记录
         LocalDate startDate = reqVO.getStartDate().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         LocalDate endDate = startDate.plusDays(6);
         List<OaAttendanceDO> attendances = attendanceMapper.selectListByUserIdsAndAttendanceTime(
                 userIds, LocalDateTimeUtils.getDateTimeRange(startDate, endDate));
+        // 2.2 查询指定周内审批通过的请假和出差
+        Map<Long, Map<LocalDate, Integer>> awayStatusMap = getAwayStatusMap(userIds, startDate, endDate);
 
         // 3. 按用户和日期组装周报
         Map<Long, List<OaAttendanceDO>> userAttendanceMap = convertMultiMap(attendances, OaAttendanceDO::getUserId);
@@ -196,7 +199,8 @@ public class OaAttendanceServiceImpl implements OaAttendanceService {
             for (int i = 0; i < 7; i++) {
                 LocalDate date = startDate.plusDays(i);
                 dailyAttendances.add(buildDailyAttendance(
-                        date, dailyAttendanceMap.getOrDefault(date, Collections.emptyList())));
+                        date, dailyAttendanceMap.getOrDefault(date, Collections.emptyList()))
+                        .setAwayStatus(awayStatusMap.getOrDefault(userId, Collections.emptyMap()).get(date)));
             }
             reports.add(new OaAttendanceWeekReportRespVO().setUserId(userId).setDailyAttendances(dailyAttendances));
         }
@@ -233,9 +237,24 @@ public class OaAttendanceServiceImpl implements OaAttendanceService {
                     .setEarlyCount(countAttendanceByStatus(userAttendances, OaAttendanceStatusEnum.EARLY))
                     .setLeaveDays(leaveDaysMap.getOrDefault(userId, 0))
                     .setTravelDays(travelDaysMap.getOrDefault(userId, 0))
-                    .setAbsentDays(pastMonth ? properties.getAttendance().getMonthlyWorkDays() - countAttendanceByType(userAttendances, OaAttendanceTypeEnum.CLOCK_OUT) : 0));
+                    .setAbsentDays(pastMonth ? calculateAbsentDays(userAttendances,
+                            leaveDaysMap.getOrDefault(userId, 0), travelDaysMap.getOrDefault(userId, 0)) : 0));
         }
         return reports;
+    }
+
+    /**
+     * 计算旷工天数：应出勤天数，减去有下班卡的天数，再减去已批准的请假和出差天数
+     *
+     * @param attendances 用户当月的考勤记录
+     * @param leaveDays 请假天数
+     * @param travelDays 出差天数
+     * @return 旷工天数，不小于 0
+     */
+    private int calculateAbsentDays(List<OaAttendanceDO> attendances, int leaveDays, int travelDays) {
+        int workDays = properties.getAttendance().getMonthlyWorkDays();
+        int clockOutDays = countAttendanceByType(attendances, OaAttendanceTypeEnum.CLOCK_OUT);
+        return Math.max(0, workDays - clockOutDays - leaveDays - travelDays);
     }
 
     /**
@@ -327,6 +346,35 @@ public class OaAttendanceServiceImpl implements OaAttendanceService {
     private List<OaAttendanceDO> getAttendanceListByUserIdAndDate(Long userId, LocalDate date) {
         return attendanceMapper.selectListByUserIdAndAttendanceTime(
                 userId, LocalDateTimeUtils.getDateTimeRange(date, date));
+    }
+
+    /**
+     * 获得用户每天的外出状态，同一天既有请假又有出差时，按请假处理
+     *
+     * @param userIds 用户编号列表
+     * @param startDate 开始日期
+     * @param endDate 结束日期
+     * @return 用户编号、日期与外出状态的映射
+     */
+    private Map<Long, Map<LocalDate, Integer>> getAwayStatusMap(
+            List<Long> userIds, LocalDate startDate, LocalDate endDate) {
+        LocalDateTime[] timeRange = LocalDateTimeUtils.getDateTimeRange(startDate, endDate);
+        Map<Long, Map<LocalDate, Integer>> result = new HashMap<>();
+        travelApplyService.getApprovedTravelApplyList(userIds, timeRange).forEach(apply -> putAwayStatus(result,
+                apply.getCreator(), apply.getStartTime(), apply.getEndTime(), OaAttendanceStatusEnum.TRAVEL));
+        leaveApplyService.getApprovedLeaveApplyList(userIds, timeRange).forEach(apply -> putAwayStatus(result,
+                apply.getCreator(), apply.getStartTime(), apply.getEndTime(), OaAttendanceStatusEnum.LEAVE));
+        return result;
+    }
+
+    private void putAwayStatus(Map<Long, Map<LocalDate, Integer>> result, String creator,
+                               LocalDateTime startTime, LocalDateTime endTime, OaAttendanceStatusEnum status) {
+        Map<LocalDate, Integer> dateMap = result.computeIfAbsent(Long.valueOf(creator), key -> new HashMap<>());
+        // 结束时间正好是零点时，不算当天
+        LocalDate lastDate = endTime.isAfter(startTime) ? endTime.minusNanos(1).toLocalDate() : startTime.toLocalDate();
+        for (LocalDate date = startTime.toLocalDate(); !date.isAfter(lastDate); date = date.plusDays(1)) {
+            dateMap.put(date, status.getStatus());
+        }
     }
 
     /**

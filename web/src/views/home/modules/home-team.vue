@@ -33,11 +33,10 @@ const groups = computed(() => {
   >
   members.value.forEach((member) => {
     const name = member.userName ?? ''
-    const status = member.dailyAttendances.find((item) => item.date === today)?.clockInStatus
-    if (status === OA_ATTENDANCE_STATUS.LATE) result.late.push(name)
-    else if (status === OA_ATTENDANCE_STATUS.LEAVE || status === OA_ATTENDANCE_STATUS.TRAVEL)
-      result.away.push(name)
-    else if (status) result.normal.push(name)
+    const day = member.dailyAttendances.find((item) => item.date === today)
+    if (day?.clockInStatus === OA_ATTENDANCE_STATUS.LATE) result.late.push(name)
+    else if (day?.clockInStatus) result.normal.push(name)
+    else if (day?.awayStatus) result.away.push(name)
     else result.missing.push(name)
   })
   return result

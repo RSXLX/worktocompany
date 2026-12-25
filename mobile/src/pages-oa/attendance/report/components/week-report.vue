@@ -110,7 +110,10 @@ onBeforeUnmount(() => {
           :key="day.date"
           class="flex items-center justify-between border-0 border-b border-[#f5f5f5] border-solid py-12rpx text-26rpx last:border-b-0"
         >
-          <text class="w-180rpx shrink-0 text-[#666]">{{ formatDate(day.date) }} {{ getWeekDayText(day.date) }}</text>
+          <view class="w-180rpx shrink-0">
+            <text class="text-[#666]">{{ formatDate(day.date, 'MM-DD') }} {{ getWeekDayText(day.date) }}</text>
+            <dict-tag v-if="day.awayStatus" :type="DICT_TYPE.OA_ATTENDANCE_STATUS" :value="day.awayStatus" />
+          </view>
           <view class="flex flex-1 items-center gap-8rpx">
             <text class="shrink-0 text-22rpx text-[#999]">上班</text>
             <text

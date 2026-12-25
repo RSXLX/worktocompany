@@ -4,6 +4,7 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import cn.iocoder.yudao.framework.common.biz.system.permission.PermissionCommonApi;
 import cn.iocoder.yudao.module.crm.dal.dataobject.permission.CrmPermissionDO;
+import cn.iocoder.yudao.module.crm.dal.mysql.permission.CrmPermissionMapper;
 import cn.iocoder.yudao.module.crm.enums.common.CrmBizTypeEnum;
 import cn.iocoder.yudao.module.crm.enums.common.CrmSceneTypeEnum;
 import cn.iocoder.yudao.module.crm.enums.permission.CrmPermissionLevelEnum;
@@ -13,7 +14,9 @@ import cn.iocoder.yudao.module.system.enums.permission.RoleCodeEnum;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.github.yulichang.wrapper.MPJLambdaWrapper;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.convertSet;
 import static cn.iocoder.yudao.framework.security.core.util.SecurityFrameworkUtils.getLoginUserId;
@@ -72,6 +75,20 @@ public class CrmPermissionUtils {
             } else {
                 query.in(ownerUserIdField, convertSet(subordinateUsers, AdminUserRespDTO::getId));
             }
+        }
+        // 没有指定场景：CRM 管理员看全部，其他人只看自己负责、参与，或者下属负责的数据
+        if (sceneType == null && !isCrmAdmin()) {
+            List<AdminUserRespDTO> subordinateUsers = SpringUtil.getBean(AdminUserApi.class).getUserListBySubordinate(userId);
+            Set<Long> ownerUserIds = new HashSet<>(convertSet(subordinateUsers, AdminUserRespDTO::getId));
+            ownerUserIds.add(userId);
+            Set<Long> bizIds = convertSet(SpringUtil.getBean(CrmPermissionMapper.class)
+                    .selectListByBizTypeAndUserId(bizType, userId), CrmPermissionDO::getBizId);
+            query.and(sub -> {
+                sub.in(ownerUserIdField, ownerUserIds);
+                if (CollUtil.isNotEmpty(bizIds)) {
+                    sub.or().in(query.getAlias() + ".id", bizIds);
+                }
+            });
         }
     }
 

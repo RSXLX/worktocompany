@@ -28,6 +28,7 @@ import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
@@ -122,6 +123,15 @@ public class OaLeaveApplyServiceImpl implements OaLeaveApplyService {
         }
         return leaveApplyMapper.selectDaysMapByCreatorsAndStatusAndStartTime(
                 userIds, BpmProcessInstanceStatusEnum.APPROVE.getStatus(), startTime);
+    }
+
+    @Override
+    public List<OaLeaveApplyDO> getApprovedLeaveApplyList(Collection<Long> userIds, LocalDateTime[] timeRange) {
+        if (CollUtil.isEmpty(userIds)) {
+            return Collections.emptyList();
+        }
+        return leaveApplyMapper.selectListByCreatorsAndStatusAndOverlap(
+                userIds, BpmProcessInstanceStatusEnum.APPROVE.getStatus(), timeRange);
     }
 
     /**
