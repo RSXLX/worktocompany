@@ -85,7 +85,7 @@ defineExpose({ refresh })
 </script>
 
 <template>
-  <StatGroup :min-width="180">
+  <StatGroup :min-width="136">
     <StatItem
       v-if="canTodo"
       :hint="revisionCount ? `另有 ${revisionCount} 项退回待修改` : '等你处理的审批'"
@@ -115,7 +115,7 @@ defineExpose({ refresh })
       :loading="!ready"
       :to="link('PmsWorkbench')"
       :value="workItemCount"
-      hint="我负责的需求、任务与缺陷"
+      hint="我负责、还没完成"
       label="项目事项"
     />
     <StatItem
