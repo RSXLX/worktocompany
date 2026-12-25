@@ -236,9 +236,9 @@ service.interceptors.response.use(
           return service(config)
         } catch (e) {
           // 为什么需要 catch 异常呢？刷新失败时，请求因为 Promise.reject 触发异常。
-          // 2.2 刷新失败，只回放队列的请求
+          // 2.2 刷新失败，队列里的请求也按未认证结束。回放它们只会再次 401，每个请求又各刷新一次
           requestList.forEach((cb: any) => {
-            cb()
+            cb(false)
           })
           // 提示是否要登出。即不回放当前请求！不然会形成递归
           return handleAuthorized()
@@ -249,7 +249,11 @@ service.interceptors.response.use(
       } else {
         // 添加到队列，等待刷新获取到新的令牌
         return new Promise((resolve) => {
-          requestList.push(() => {
+          requestList.push((refreshed = true) => {
+            if (!refreshed) {
+              resolve(handleAuthorized())
+              return
+            }
             config.headers!.Authorization = 'Bearer ' + getAccessToken() // 让每个请求携带自定义token 请根据实际情况自行修改
             // 回放时请求体已是首次发送的密文，标记已加密，避免请求拦截器二次加密
             if ((config!.headers || {}).isEncrypt) {
