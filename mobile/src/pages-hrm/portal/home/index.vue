@@ -76,7 +76,7 @@ onMounted(async () => {
 
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <view class="p-24rpx space-y-24rpx">
-        <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="flex items-center justify-between border-b border-b-[#f0f0f0] px-24rpx py-20rpx">
             <text class="text-30rpx text-[#333] font-semibold">
               员工工作台
@@ -89,7 +89,7 @@ onMounted(async () => {
 
         <view
           v-if="loading && !employee"
-          class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm"
+          class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
         >
           <wd-loading size="32rpx" />
           <view class="mt-12rpx">

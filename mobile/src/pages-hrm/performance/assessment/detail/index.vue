@@ -263,7 +263,7 @@ onMounted(getDetail)
         <view
           v-for="row in scoreRows"
           :key="row.key"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-8rpx text-28rpx text-[#333] font-semibold">
             {{ row.dimensionName }} / {{ row.quotaName }}
@@ -296,7 +296,7 @@ onMounted(getDetail)
         <view
           v-for="(stage, index) in stageList"
           :key="stage.id || index"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           :class="index === activeStage ? 'ring-2 ring-[#1677ff]' : ''"
         >
           <view class="mb-8rpx flex items-center justify-between gap-16rpx">
@@ -321,7 +321,7 @@ onMounted(getDetail)
         <view
           v-for="(record, index) in processRecordList"
           :key="index"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-8rpx flex items-center justify-between gap-16rpx">
             <text class="min-w-0 flex-1 text-28rpx text-[#333] font-semibold">{{ record.title }}</text>
@@ -343,7 +343,7 @@ onMounted(getDetail)
     <!-- 底部删除：归档考核可删 -->
     <view v-if="canDelete" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

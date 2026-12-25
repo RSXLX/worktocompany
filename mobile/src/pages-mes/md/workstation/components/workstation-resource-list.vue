@@ -408,7 +408,7 @@ onUnmounted(() => {
   <view class="min-h-0 flex flex-1 flex-col">
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <!-- 设备资源 -->
-      <view v-if="shouldShow('machine')" class="mx-24rpx mt-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+      <view v-if="shouldShow('machine')" class="mx-24rpx mt-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
         <view class="flex items-center justify-between border-b border-[#f0f0f0] px-24rpx py-20rpx">
           <view class="text-30rpx text-[#333] font-semibold">
             设备资源
@@ -450,7 +450,7 @@ onUnmounted(() => {
       </view>
 
       <!-- 工装夹具 -->
-      <view v-if="shouldShow('tool')" class="mx-24rpx mt-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+      <view v-if="shouldShow('tool')" class="mx-24rpx mt-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
         <view class="flex items-center justify-between border-b border-[#f0f0f0] px-24rpx py-20rpx">
           <view class="text-30rpx text-[#333] font-semibold">
             工装夹具
@@ -495,7 +495,7 @@ onUnmounted(() => {
       </view>
 
       <!-- 人力资源 -->
-      <view v-if="shouldShow('worker')" class="mx-24rpx mt-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+      <view v-if="shouldShow('worker')" class="mx-24rpx mt-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
         <view class="flex items-center justify-between border-b border-[#f0f0f0] px-24rpx py-20rpx">
           <view class="text-30rpx text-[#333] font-semibold">
             人力资源

@@ -141,7 +141,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="p-24rpx">
@@ -163,7 +163,7 @@ onUnmounted(() => {
               <text>{{ formatFileSize(item.size) }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">上传时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">上传时间：</text>
               <text>{{ formatDateTime(item.createTime) }}</text>
             </view>
             <view v-if="item.type && item.type.includes('image')" class="mb-12rpx">
@@ -186,7 +186,7 @@ onUnmounted(() => {
               </wd-button>
               <wd-button
                 v-if="hasAccessByCodes(['infra:file:delete'])"
-                size="small" type="danger" @click.stop="handleDelete(item)"
+                size="small" type="danger" variant="soft" @click.stop="handleDelete(item)"
               >
                 删除
               </wd-button>

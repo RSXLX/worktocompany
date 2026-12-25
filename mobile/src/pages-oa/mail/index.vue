@@ -203,9 +203,9 @@ onUnload(() => {
     >
       <template #left>
         <view class="flex items-center gap-24rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
-          <wd-icon name="sync" size="40rpx" color="#333" @click="handleSync" />
-          <wd-icon name="settings" size="40rpx" color="#333" @click="handleAccountManage" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
+          <wd-icon name="sync" size="40rpx" color="var(--app-text-color-primary)" @click="handleSync" />
+          <wd-icon name="settings" size="40rpx" color="var(--app-text-color-primary)" @click="handleAccountManage" />
         </view>
       </template>
     </wd-navbar>
@@ -213,7 +213,7 @@ onUnload(() => {
     <!-- 无可用账号引导 -->
     <view v-if="accountLoaded && !accounts.length" class="m-24rpx rounded-20rpx bg-white px-32rpx py-64rpx text-center">
       <view class="mx-auto mb-24rpx h-104rpx w-104rpx flex items-center justify-center rounded-full bg-[#edf4ff]">
-        <wd-icon name="email" size="52rpx" color="#4380d9" />
+        <wd-icon name="email" size="52rpx" color="var(--app-link-color)" />
       </view>
       <view class="mb-12rpx text-32rpx text-[#1f2937] font-medium">
         还没有可用的邮箱账号
@@ -229,9 +229,9 @@ onUnload(() => {
     <template v-else>
       <!-- 当前账号 -->
       <view class="shrink-0 bg-white px-24rpx pb-20rpx pt-12rpx">
-        <view class="flex items-center gap-16rpx rounded-16rpx bg-[#f7f8fa] p-20rpx" @click="accountVisible = true">
-          <view class="h-72rpx w-72rpx flex shrink-0 items-center justify-center rounded-16rpx bg-[#edf4ff]">
-            <wd-icon name="email" size="36rpx" color="#4380d9" />
+        <view class="flex items-center gap-16rpx bg-[#f7f8fa] p-20rpx rounded-16rpx" @click="accountVisible = true">
+          <view class="h-72rpx w-72rpx flex shrink-0 items-center justify-center bg-[#edf4ff] rounded-16rpx">
+            <wd-icon name="email" size="36rpx" color="var(--app-link-color)" />
           </view>
           <view class="min-w-0 flex-1">
             <view class="mb-6rpx flex items-center gap-12rpx text-22rpx text-[#94a3b8]">
@@ -242,7 +242,7 @@ onUnload(() => {
               {{ currentAccount?.mail || '请选择邮箱账号' }}
             </view>
           </view>
-          <wd-icon name="arrow-down" size="28rpx" color="#94a3b8" />
+          <wd-icon name="arrow-down" size="28rpx" color="var(--app-text-color-secondary)" />
         </view>
       </view>
 

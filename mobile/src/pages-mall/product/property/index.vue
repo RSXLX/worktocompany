@@ -110,7 +110,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="mb-12rpx truncate text-32rpx text-[#333] font-semibold">
@@ -127,7 +127,7 @@ onUnload(() => {
           <view class="mt-16rpx flex items-center justify-end border-t border-[#f0f0f0] pt-16rpx">
             <view class="flex items-center" @click.stop="handleViewValues(item)">
               <text class="text-26rpx text-[#1890ff]">属性值</text>
-              <wd-icon name="arrow-right" size="12px" color="#1890ff" />
+              <wd-icon name="arrow-right" size="12px" color="var(--app-link-color)" />
             </view>
           </view>
         </view>

@@ -15,9 +15,9 @@ const enabled = defineModel<boolean>('enabled') // 是否启用
 
 <template>
   <!-- Agent 编排台的资源卡片：标题、已选数量、开关，卡片内容由默认插槽给出 -->
-  <view class="mx-24rpx mb-20rpx overflow-hidden rounded-12rpx bg-white">
+  <view class="mx-24rpx mb-20rpx overflow-hidden bg-white rounded-12rpx">
     <view class="flex items-center gap-12rpx px-24rpx pt-24rpx">
-      <wd-icon :name="icon" size="36rpx" color="#1677ff" />
+      <wd-icon :name="icon" size="36rpx" color="var(--app-link-color)" />
       <text class="truncate text-28rpx text-[#333] font-semibold">{{ title }}</text>
       <wd-tag v-if="count" type="primary" variant="light" round>
         {{ count }}

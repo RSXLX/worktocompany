@@ -211,7 +211,7 @@ onUnload(() => {
         <view
           v-for="share in detailData.shares"
           :key="share.id"
-          class="mb-16rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-16rpx bg-white p-24rpx rounded-12rpx"
         >
           <view class="mb-8rpx flex items-center justify-between">
             <text class="text-28rpx text-[#333] font-semibold">{{ share.userName }}</text>
@@ -236,13 +236,13 @@ onUnload(() => {
           <template v-if="isOwner">
             <wd-button
               v-if="hasAccessByCodes(['oa:contact:update'])"
-              class="flex-1" type="warning" @click="handleEdit"
+              class="flex-1" type="info" variant="soft" @click="handleEdit"
             >
               编辑
             </wd-button>
             <wd-button
               v-if="hasAccessByCodes(['oa:contact:delete'])"
-              class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+              class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
             >
               删除
             </wd-button>
@@ -251,7 +251,7 @@ onUnload(() => {
             <wd-button class="flex-1" type="primary" @click="handleOpenCategoryPopup">
               移动
             </wd-button>
-            <wd-button class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+            <wd-button class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
               删除
             </wd-button>
           </template>
@@ -263,7 +263,7 @@ onUnload(() => {
           >
             处理
           </wd-button>
-          <wd-button class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+          <wd-button class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
             删除
           </wd-button>
         </template>

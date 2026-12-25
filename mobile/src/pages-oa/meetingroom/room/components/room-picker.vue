@@ -50,7 +50,7 @@ function handleSelect(item: OaMeetingRoomRespVO) {
     <view class="h-full flex flex-col">
       <view class="flex items-center justify-between px-24rpx py-20rpx">
         <text class="text-32rpx text-[#333] font-semibold">选择会议室</text>
-        <wd-icon name="close" size="32rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="32rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view class="px-24rpx pb-16rpx">
         <wd-search v-model="keyword" placeholder="搜索会议室名称" hide-cancel @search="handleSearch" @clear="handleSearch" />
@@ -68,7 +68,7 @@ function handleSelect(item: OaMeetingRoomRespVO) {
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-16rpx flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-24rpx"
+            class="mb-16rpx flex items-center justify-between bg-[#f7f8fa] p-24rpx rounded-12rpx"
             @click="handleSelect(item)"
           >
             <view class="min-w-0 flex-1">
@@ -81,7 +81,7 @@ function handleSelect(item: OaMeetingRoomRespVO) {
             </view>
             <view class="flex shrink-0 items-center gap-16rpx">
               <text class="text-24rpx text-[#1677ff]" @click.stop="emit('schedule', item)">占用</text>
-              <wd-icon v-if="item.id === selectedId" name="check" size="32rpx" color="#1677ff" />
+              <wd-icon v-if="item.id === selectedId" name="check" size="32rpx" color="var(--app-link-color)" />
             </view>
           </view>
         </view>

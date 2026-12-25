@@ -251,14 +251,14 @@ onUnload(() => {
       </view>
       <view
         v-else-if="activeList.length === 0"
-        class="rounded-12rpx bg-white py-80rpx text-center text-28rpx text-[#999] shadow-sm"
+        class="bg-white py-80rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
       >
         暂无薪资项
       </view>
       <view
         v-for="category in activeList"
         :key="category.id"
-        class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+        class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
       >
         <!-- 分类 -->
         <view class="flex items-center justify-between gap-16rpx border-b border-[#f0f0f0] px-24rpx py-24rpx">
@@ -341,11 +341,11 @@ onUnload(() => {
           </view>
           <view class="flex flex-wrap items-center gap-16rpx text-24rpx text-[#666]">
             <view class="flex items-center gap-8rpx">
-              <text class="text-[#999]">加减：</text>
+              <text class="shrink-0 text-[#999]">加减：</text>
               <text>{{ formatHrmSalaryOptionType(item.type) }}</text>
             </view>
             <view class="flex items-center gap-8rpx">
-              <text class="text-[#999]">计税：</text>
+              <text class="shrink-0 text-[#999]">计税：</text>
               <dict-tag
                 :type="DICT_TYPE.HRM_SALARY_YES_NO"
                 :value="item.taxEnabled ? 1 : 0"

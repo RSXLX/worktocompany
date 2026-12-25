@@ -506,6 +506,7 @@ onUnload(() => {
           v-if="formData.id && hasAccessByCodes(['ai:workflow:update'])"
           class="flex-1"
           type="success"
+          variant="soft"
           @click="handlePublish"
         >
           发布
@@ -530,12 +531,12 @@ onUnload(() => {
       <view class="px-24rpx pb-32rpx pt-24rpx">
         <view class="mb-20rpx flex items-center justify-between">
           <text class="text-32rpx text-[#222] font-semibold">校验未通过（{{ validateErrors.length }}）</text>
-          <wd-icon name="close" size="36rpx" color="#999" @click="validateVisible = false" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="validateVisible = false" />
         </view>
         <view
           v-for="(item, index) in validateErrors"
           :key="index"
-          class="mb-12rpx rounded-12rpx bg-[#fff1f0] p-20rpx text-24rpx text-[#f5222d] leading-36rpx"
+          class="mb-12rpx bg-[#fff1f0] p-20rpx text-24rpx text-[#f5222d] leading-36rpx rounded-12rpx"
         >
           <view class="break-all">
             {{ index + 1 }}. {{ item.message }}

@@ -46,18 +46,18 @@ onMounted(loadData)
 </script>
 
 <template>
-  <view class="rounded-12rpx bg-[linear-gradient(135deg,#fa8c16,#ffa940)] p-24rpx text-white" @click="handleGo('/pages-oa/task/my/index')">
+  <view class="bg-white p-24rpx shadow-sm rounded-12rpx" @click="handleGo('/pages-oa/task/my/index')">
     <view v-if="loadError" class="py-24rpx text-center text-26rpx" @click.stop="loadData">
       新任务加载失败，点击重试
     </view>
     <template v-else>
-      <view class="mb-8rpx text-26rpx opacity-90">
+      <view class="mb-8rpx text-26rpx text-[#999]">
         新任务
       </view>
-      <view class="truncate text-36rpx font-semibold">
+      <view class="truncate text-44rpx text-[#333] font-semibold">
         {{ newTaskCount }}
       </view>
-      <view v-if="hasAccessByCodes(['oa:announcement:query'])" class="mt-4rpx truncate text-22rpx opacity-85">
+      <view v-if="hasAccessByCodes(['oa:announcement:query'])" class="mt-4rpx truncate text-24rpx text-[#999]">
         未读公告 {{ unreadAnnouncementTotal }} 条
       </view>
     </template>

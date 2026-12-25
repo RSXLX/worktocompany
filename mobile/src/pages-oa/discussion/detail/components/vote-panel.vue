@@ -147,7 +147,7 @@ watch(
       <view class="h-12rpx overflow-hidden rounded-full bg-[#f5f5f5]">
         <view
           class="h-full rounded-full"
-          :style="{ width: `${getVotePercentage(option)}%`, backgroundColor: option.color || '#409EFF' }"
+          :style="{ width: `${getVotePercentage(option)}%`, backgroundColor: option.color || 'var(--app-link-color)' }"
         />
       </view>
       <view

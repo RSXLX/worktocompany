@@ -100,7 +100,7 @@ onUnload(() => {
     <!-- 设备列表 -->
     <z-paging ref="pagingRef" v-model="list" :fixed="false" class="min-h-0 flex-1" :default-page-size="10" :refresher-enabled="true" :inside-more="true" :loading-more-default-as-loading="true" empty-view-text="暂无设备数据" @query="queryList">
       <view class="p-24rpx">
-        <view v-for="item in list" :key="item.id" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm" @click="handleDetail(item)">
+        <view v-for="item in list" :key="item.id" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx" @click="handleDetail(item)">
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1">
               <view class="truncate text-32rpx text-[#333] font-semibold">
@@ -113,10 +113,10 @@ onUnload(() => {
             <dict-tag :type="DICT_TYPE.IOT_DEVICE_STATE" :value="item.state" />
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">所属产品：</text>{{ productLabel(item) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">所属产品：</text>{{ productLabel(item) }}
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">设备类型：</text><dict-tag :type="DICT_TYPE.IOT_PRODUCT_DEVICE_TYPE" :value="item.deviceType" />
+            <text class="mr-8rpx shrink-0 text-[#999]">设备类型：</text><dict-tag :type="DICT_TYPE.IOT_PRODUCT_DEVICE_TYPE" :value="item.deviceType" />
           </view>
           <view class="text-24rpx text-[#999]">
             创建时间：{{ formatDateTime(item.createTime) }}

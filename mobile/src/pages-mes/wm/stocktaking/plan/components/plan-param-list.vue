@@ -364,7 +364,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1">
@@ -375,13 +375,13 @@ onUnmounted(() => {
             </view>
           </view>
           <view class="mb-10rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">条件值编码：</text>{{ item.valueCode }}
+            <text class="shrink-0 text-[#999]">条件值编码：</text>{{ item.valueCode }}
           </view>
           <view class="mb-10rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">条件值名称：</text>{{ item.valueName }}
+            <text class="shrink-0 text-[#999]">条件值名称：</text>{{ item.valueName }}
           </view>
           <view class="text-26rpx text-[#666]">
-            <text class="text-[#999]">备注：</text>{{ item.remark }}
+            <text class="shrink-0 text-[#999]">备注：</text>{{ item.remark }}
           </view>
           <view v-if="!readonly" class="mt-16rpx flex justify-end gap-16rpx">
             <wd-button size="small" type="warning" variant="plain" @click.stop="openUpdateForm(item)">

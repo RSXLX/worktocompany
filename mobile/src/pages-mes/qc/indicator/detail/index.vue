@@ -138,7 +138,8 @@ onShow(getDetail)
         <wd-button
           v-if="hasAccessByCodes(['mes:qc-indicator:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -147,6 +148,7 @@ onShow(getDetail)
           v-if="hasAccessByCodes(['mes:qc-indicator:delete'])"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >

@@ -285,7 +285,8 @@ onShow(getDetail)
         <wd-button
           v-if="hasAccessByCodes(['iot:product:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           :disabled="isPublished || deleting || statusLoading"
           @click="handleEdit"
         >
@@ -295,6 +296,7 @@ onShow(getDetail)
           v-if="hasAccessByCodes(['iot:product:delete'])"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           :disabled="isPublished || statusLoading"
           @click="handleDelete"

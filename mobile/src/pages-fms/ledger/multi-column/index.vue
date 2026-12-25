@@ -157,7 +157,7 @@ onMounted(async () => {
             <!-- 加载状态 -->
             <view
               v-if="loading || !searchReady"
-              class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm"
+              class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
             >
               <wd-loading size="32rpx" />
               <view class="mt-12rpx">
@@ -165,7 +165,7 @@ onMounted(async () => {
               </view>
             </view>
 
-            <view v-else-if="result.rows.length" class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+            <view v-else-if="result.rows.length" class="overflow-hidden bg-white shadow-sm rounded-12rpx">
               <!-- 科目标题 -->
               <view class="border-0 border-b border-[#eee] border-b-solid px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
                 {{ result.rows[0].subjectCode }} {{ result.rows[0].subjectName }}
@@ -235,7 +235,7 @@ onMounted(async () => {
             </view>
 
             <!-- 空状态 -->
-            <view v-else class="rounded-12rpx bg-white py-96rpx shadow-sm">
+            <view v-else class="bg-white py-96rpx shadow-sm rounded-12rpx">
               <wd-empty icon="content" :tip="subjectOptions.length ? '暂无多栏账数据' : '暂无含下级科目的科目'" />
             </view>
           </view>

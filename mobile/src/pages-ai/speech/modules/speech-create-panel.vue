@@ -40,7 +40,7 @@ const textOverflow = computed(() => !!currentModel.value && textLength.value > c
 const modelActions = computed(() => props.models.map(item => ({
   name: item.name,
   description: getDictLabel(DICT_TYPE.AI_PLATFORM, item.platform) || item.platform,
-  color: item.id === formData.value.modelId ? '#1677ff' : undefined,
+  color: item.id === formData.value.modelId ? 'var(--app-link-color)' : undefined,
   value: item.id,
 })))
 
@@ -152,16 +152,16 @@ defineExpose({ fill })
     </view>
 
     <!-- 模型加载中 / 无模型 -->
-    <view v-if="modelLoading" class="flex justify-center rounded-12rpx bg-white py-80rpx shadow-sm">
+    <view v-if="modelLoading" class="flex justify-center bg-white py-80rpx shadow-sm rounded-12rpx">
       <wd-loading size="48rpx" />
     </view>
-    <view v-else-if="models.length === 0" class="rounded-12rpx bg-white px-32rpx py-60rpx text-center text-26rpx text-[#999] leading-40rpx shadow-sm">
+    <view v-else-if="models.length === 0" class="bg-white px-32rpx py-60rpx text-center text-26rpx text-[#999] leading-40rpx shadow-sm rounded-12rpx">
       暂无可用的语音模型，请在「AI 模型」中添加类型为「音频」的模型，并配置对应平台的密钥
     </view>
 
     <template v-else>
       <!-- 模型 -->
-      <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+      <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
         <wd-cell title="模型" :value="currentModel?.name || '请选择模型'" is-link center @click="modelPickerVisible = true" />
       </view>
       <view v-if="currentModel?.async" class="px-8rpx pt-12rpx text-22rpx text-[#999] leading-34rpx">
@@ -169,7 +169,7 @@ defineExpose({ fill })
       </view>
 
       <!-- 朗读文本 -->
-      <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           朗读文本
         </view>
@@ -186,7 +186,7 @@ defineExpose({ fill })
       </view>
 
       <!-- 音色：可选推荐音色，也可输入服务商的其它音色 -->
-      <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           音色
         </view>
@@ -208,7 +208,7 @@ defineExpose({ fill })
       </view>
 
       <!-- 音频格式 -->
-      <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           音频格式
         </view>
@@ -220,7 +220,7 @@ defineExpose({ fill })
       </view>
 
       <!-- 语速 -->
-      <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           语速
         </view>

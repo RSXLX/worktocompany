@@ -30,24 +30,24 @@ const alertType = computed(() => {
   margin: 20rpx 24rpx;
   border-radius: 12rpx;
   padding: 20rpx 24rpx;
-  background: #f2f3f5;
-  color: #4e5969;
+  background: var(--app-fill-color);
+  color: var(--app-text-color-regular);
 }
 
 .fc-display-alert--success {
-  background: #f0f9eb;
-  color: #389e0d;
+  background: var(--app-success-tint);
+  color: var(--app-color-success);
 }
 
 .fc-display-alert--warning {
   background: #fff7e8;
-  color: #d46b08;
+  color: var(--app-color-warning);
 }
 
 .fc-display-alert--error,
 .fc-display-alert--danger {
-  background: #fff1f0;
-  color: #cf1322;
+  background: var(--app-danger-tint);
+  color: var(--app-color-danger);
 }
 
 .fc-display-alert__title {

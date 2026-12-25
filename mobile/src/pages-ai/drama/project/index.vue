@@ -206,7 +206,7 @@ onUnload(stopPolling)
     <wd-navbar placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <!-- 画布：已有项目进入画布；新建时从空白画布开始 -->
           <text v-if="!isCreate" class="text-28rpx text-[#333]" @click="handleOpenCanvas">画布</text>
           <text v-else class="text-28rpx text-[#333]" @click="handleCreateCanvas">空白画布</text>

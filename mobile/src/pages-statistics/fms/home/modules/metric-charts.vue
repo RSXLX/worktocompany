@@ -25,7 +25,7 @@ const trendChartOptions = computed(() => {
     grid: { left: 8, right: 16, top: 40, bottom: 8, containLabel: true },
     legend: { top: 0, type: 'scroll' },
     tooltip: { trigger: 'axis', confine: true, valueFormatter: (value: unknown) => formatFmsAmount(value as DecimalValue) },
-    yAxis: { type: 'value', axisLabel: { color: '#999', fontSize: 10, formatter: (value: number) => formatCompactAmount(value) } },
+    yAxis: { type: 'value', axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10, formatter: (value: number) => formatCompactAmount(value) } },
   }
   if (props.metricDetail) {
     return {
@@ -34,7 +34,7 @@ const trendChartOptions = computed(() => {
         type: 'category',
         boundaryGap: false,
         data: props.metricDetail.trends.map(item => item.month),
-        axisLabel: { color: '#999', fontSize: 10 },
+        axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 },
         axisTick: { show: false },
       },
       series: [
@@ -54,7 +54,7 @@ const trendChartOptions = computed(() => {
       type: 'category',
       boundaryGap: false,
       data: props.home?.trends.map(item => item.month) || [],
-      axisLabel: { color: '#999', fontSize: 10 },
+      axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 },
       axisTick: { show: false },
     },
     series: (props.home?.metrics || []).map(metric => ({
@@ -86,7 +86,7 @@ const structureChartOptions = computed(() => ({
       type: 'pie',
       radius: ['46%', '72%'],
       center: ['50%', '44%'],
-      label: { formatter: '{b}\n{d}%', color: '#666', fontSize: 10 },
+      label: { formatter: '{b}\n{d}%', color: 'var(--app-text-color-regular)', fontSize: 10 },
       data: structureChartData.value,
     },
   ],
@@ -137,7 +137,7 @@ function formatCompactAmount(amount: number) {
 <template>
   <!-- 指标图表：趋势折线图 + 结构饼图 -->
   <view class="space-y-24rpx">
-    <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+    <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
       <view class="border-b border-b-[#f0f0f0] px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
         {{ metricDetail ? `${metricDetail.name}变化趋势（单位：元）` : '财务指标趋势（单位：元）' }}
       </view>
@@ -151,7 +151,7 @@ function formatCompactAmount(amount: number) {
       </view>
     </view>
 
-    <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+    <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
       <view class="border-b border-b-[#f0f0f0] px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
         {{ metricDetail ? `${currentMonthText} ${metricDetail.name}结构分析（单位：元）` : '本期指标结构（单位：元）' }}
       </view>

@@ -433,7 +433,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx flex items-start gap-16rpx">
             <view
@@ -461,19 +461,19 @@ onUnload(() => {
                 面试{{ getDictLabel(DICT_TYPE.HRM_RECRUIT_INTERVIEW_RESULT, item.interviewResult) }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">职位：</text>{{ item.postName }}
+                <text class="mr-8rpx shrink-0 text-[#999]">职位：</text>{{ item.postName }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">部门：</text>{{ item.deptName }}
+                <text class="mr-8rpx shrink-0 text-[#999]">部门：</text>{{ item.deptName }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">手机：</text>{{ item.mobile }}
+                <text class="mr-8rpx shrink-0 text-[#999]">手机：</text>{{ item.mobile }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">负责人：</text>{{ item.ownerEmployeeName }}
+                <text class="mr-8rpx shrink-0 text-[#999]">负责人：</text>{{ item.ownerEmployeeName }}
               </view>
               <view class="text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">渠道：</text>{{ item.channelName }}
+                <text class="mr-8rpx shrink-0 text-[#999]">渠道：</text>{{ item.channelName }}
               </view>
             </view>
           </view>

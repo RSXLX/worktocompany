@@ -112,7 +112,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-24rpx bg-white p-24rpx rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-12rpx">
@@ -120,7 +120,7 @@ onUnload(() => {
             <dict-tag :type="DICT_TYPE.OA_SEAL_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">印章编码：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">印章编码：</text>
             <text>{{ item.no }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
@@ -128,7 +128,7 @@ onUnload(() => {
             <dict-tag class="ml-16rpx" :type="DICT_TYPE.OA_SEAL_CATEGORY" :value="item.category" />
           </view>
           <view class="flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">保管人：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">保管人：</text>
             <text>{{ item.keeperName }}</text>
             <text class="ml-16rpx mr-8rpx text-[#999]">所属部门：</text>
             <text class="line-clamp-1 min-w-0 flex-1">{{ item.deptName }}</text>

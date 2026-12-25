@@ -136,7 +136,7 @@ onMounted(async () => {
         <view
           v-for="(entry, index) in detailData.entries"
           :key="index"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx text-28rpx text-[#333] font-semibold">
             分录 {{ index + 1 }}
@@ -181,7 +181,7 @@ onMounted(async () => {
         <wd-button v-if="canEdit" class="flex-1" type="primary" @click="handleEdit">
           编辑
         </wd-button>
-        <wd-button v-if="canDelete" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="canDelete" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

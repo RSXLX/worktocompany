@@ -33,22 +33,6 @@ const isTabClicking = ref(false) // 是否正在通过点击 tab 触发滚动（
 
 const definitionList = ref<BpmProcessDefinitionRespVO[]>([])
 
-/** 根据流程名称获取图标背景色 */
-function getIconColor(name: string): string {
-  const iconColors = ['#D98469', '#7BC67C', '#4A7FEB', '#9B7FEB', '#4A9DEB']
-  // 根据名称 hashcode 取模选择颜色
-  let hash = 0
-  for (let i = 0; i < name.length; i++) {
-    hash = (hash * 31 + name.charCodeAt(i)) | 0
-  }
-  return iconColors[Math.abs(hash) % iconColors.length]
-}
-
-/** 获取流程名称的前两个字符作为图标文字 */
-function getIconText(name: string): string {
-  return name?.slice(0, 2) || ''
-}
-
 const filteredDefinitions = computed(() => {
   if (!searchName.value.trim()) {
     return definitionList.value
@@ -262,29 +246,14 @@ onLoad(async (options) => {
           <text class="text-28rpx text-[#333] font-bold">{{ item.name }}</text>
         </view>
         <!-- 流程列表 -->
-        <view class="overflow-hidden rounded-16rpx bg-white">
+        <view class="overflow-hidden bg-white rounded-16rpx">
           <view
             v-for="definition in groupedDefinitions[item.code]"
             :key="definition.id"
-            class="flex items-center border-b border-[#f5f5f5] p-24rpx last:border-b-0"
+            class="flex items-center gap-20rpx border-b border-[#f5f5f5] p-24rpx last:border-b-0"
             @click="handleSelect(definition)"
           >
-            <wd-img
-              v-if="definition.icon"
-              :src="definition.icon"
-              width="64rpx"
-              height="64rpx"
-              mode="aspectFit"
-              radius="24rpx"
-              class="mr-16rpx"
-            />
-            <view
-              v-else
-              class="mr-16rpx h-64rpx w-64rpx flex items-center justify-center rounded-12rpx"
-              :style="{ backgroundColor: getIconColor(definition.name) }"
-            >
-              <text class="text-24rpx text-white font-bold">{{ getIconText(definition.name) }}</text>
-            </view>
+            <yd-avatar :name="definition.name?.slice(0, 2)" :src="definition.icon" :size="72" />
             <text class="text-28rpx text-[#333]">{{ definition.name }}</text>
           </view>
         </view>

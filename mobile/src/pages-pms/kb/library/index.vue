@@ -215,10 +215,10 @@ onUnload(() => {
     <wd-navbar title="知识库" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-24rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <wd-icon
             v-if="hasAccessByCodes(['pms:kb:library:update'])"
-            name="menu-fold" size="38rpx" color="#333"
+            name="menu-fold" size="38rpx" color="var(--app-text-color-primary)"
             @click="handleGroupManage"
           />
         </view>
@@ -257,7 +257,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start gap-16rpx">
@@ -269,7 +269,7 @@ onUnload(() => {
                 height="88rpx"
                 mode="aspectFill"
               />
-              <wd-icon v-else name="book" size="44rpx" color="#1677ff" />
+              <wd-icon v-else name="book" size="44rpx" color="var(--app-link-color)" />
             </view>
             <view class="min-w-0 flex-1">
               <view class="flex items-center justify-between gap-12rpx">
@@ -281,10 +281,10 @@ onUnload(() => {
                   <wd-icon
                     :name="item.favoriteStatus ? 'star-fill' : 'star'"
                     size="36rpx"
-                    :color="item.favoriteStatus ? '#fa8c16' : '#999'"
+                    :color="item.favoriteStatus ? 'var(--app-color-warning)' : 'var(--app-text-color-secondary)'"
                     @click.stop="handleFavorite(item)"
                   />
-                  <wd-icon name="more-vertical" size="36rpx" color="#666" @click.stop="handleMore(item)" />
+                  <wd-icon name="more-vertical" size="36rpx" color="var(--app-text-color-regular)" @click.stop="handleMore(item)" />
                 </view>
               </view>
               <view class="mt-8rpx truncate text-24rpx text-[#999]">

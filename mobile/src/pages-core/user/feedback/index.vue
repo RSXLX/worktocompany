@@ -105,7 +105,7 @@ function mockSubmitFeedback(data: FeedbackData): Promise<{ code: number, message
     <!-- 表单区域 -->
     <view class="p-24rpx">
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
-        <wd-cell-group custom-class="cell-group" border>
+        <wd-cell-group custom-class="yd-cell-group" border>
           <wd-form-item title="反馈内容" title-width="180rpx" prop="content">
             <wd-textarea
               v-model="formData.content"
@@ -138,12 +138,6 @@ function mockSubmitFeedback(data: FeedbackData): Promise<{ code: number, message
 </template>
 
 <style lang="scss" scoped>
-:deep(.cell-group) {
-  border-radius: 12rpx;
-  overflow: hidden;
-  box-shadow: 0 3rpx 8rpx rgba(24, 144, 255, 0.06);
-}
-
 .safe-area-inset-bottom {
   padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
 }

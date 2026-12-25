@@ -149,7 +149,7 @@ defineExpose({ open })
       <!-- 标题 -->
       <view class="flex items-center justify-between px-24rpx py-24rpx">
         <text class="text-32rpx text-[#222] font-semibold">AI 配乐</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
 
       <scroll-view scroll-y class="min-h-0 flex-1">
@@ -199,7 +199,7 @@ defineExpose({ open })
           <view v-else-if="!list.length" class="py-40rpx text-center text-26rpx text-[#999]">
             暂无 AI 音乐，可先生成
           </view>
-          <view v-for="item in list" :key="item.id" class="mt-16rpx rounded-12rpx bg-[#f8f8f8] p-20rpx">
+          <view v-for="item in list" :key="item.id" class="mt-16rpx bg-[#f8f8f8] p-20rpx rounded-12rpx">
             <view class="flex items-center justify-between gap-12rpx">
               <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ getMusicTitle(item.title) }}</text>
               <dict-tag :type="DICT_TYPE.AI_MUSIC_STATUS" :value="item.status" />

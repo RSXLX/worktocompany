@@ -243,7 +243,7 @@ defineExpose({ submit, applySame })
 <template>
   <view class="p-24rpx">
     <!-- 表单区域 -->
-    <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+    <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
         <wd-cell-group border>
           <!-- 创作类型 -->

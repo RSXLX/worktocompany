@@ -126,7 +126,7 @@ onUnload(() => {
         <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
           调薪项
         </view>
-        <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <view v-if="(detailData.options || []).length" class="flex flex-wrap gap-12rpx">
             <view
               v-for="option in detailData.options"
@@ -149,7 +149,8 @@ onUnload(() => {
         <wd-button
           v-if="hasAccessByCodes(['hrm:salary:change-template:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -158,6 +159,7 @@ onUnload(() => {
           v-if="hasAccessByCodes(['hrm:salary:change-template:delete'])"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >

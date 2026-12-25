@@ -264,7 +264,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 内容摘要 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           内容摘要
         </view>
@@ -277,7 +277,7 @@ onUnload(() => {
       </view>
 
       <!-- 领导批示 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           领导批示
         </view>
@@ -290,7 +290,7 @@ onUnload(() => {
       </view>
 
       <!-- 办理结果 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           办理结果
         </view>
@@ -303,7 +303,7 @@ onUnload(() => {
       </view>
 
       <!-- 附件 -->
-      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           附件（{{ detailData.fileUrls.length }}）
         </view>
@@ -321,21 +321,21 @@ onUnload(() => {
       <!-- 正式公文 -->
       <view
         v-if="detailData?.formalFileUrl"
-        class="mt-20rpx flex items-center justify-between rounded-12rpx bg-white p-24rpx"
+        class="mt-20rpx flex items-center justify-between bg-white p-24rpx rounded-12rpx"
         @click="openAttachment(detailData.formalFileUrl)"
       >
         <text class="text-28rpx text-[#333]">正式公文</text>
-        <wd-icon name="arrow-right" size="28rpx" color="#999" />
+        <wd-icon name="arrow-right" size="28rpx" color="var(--app-text-color-secondary)" />
       </view>
 
       <!-- 关联发文入口 -->
       <view
         v-if="detailData?.sendId"
-        class="mt-20rpx flex items-center justify-between rounded-12rpx bg-white p-24rpx"
+        class="mt-20rpx flex items-center justify-between bg-white p-24rpx rounded-12rpx"
         @click="handleViewSend"
       >
         <text class="text-28rpx text-[#333]">关联发文</text>
-        <wd-icon name="arrow-right" size="28rpx" color="#999" />
+        <wd-icon name="arrow-right" size="28rpx" color="var(--app-text-color-secondary)" />
       </view>
     </view>
 
@@ -344,13 +344,13 @@ onUnload(() => {
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="canEdit && hasAccessByCodes(['oa:officialdoc-receive:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>
         <wd-button
           v-if="canDelete && hasAccessByCodes(['oa:officialdoc-receive:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>
@@ -362,7 +362,7 @@ onUnload(() => {
         </wd-button>
         <wd-button
           v-if="canCancel && hasAccessByCodes(['oa:officialdoc-receive:update'])"
-          class="flex-1" type="danger" :loading="cancelling" @click="handleCancel"
+          class="flex-1" type="danger" variant="soft" :loading="cancelling" @click="handleCancel"
         >
           撤销收文
         </wd-button>

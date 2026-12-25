@@ -119,7 +119,7 @@ onMounted(async () => {
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             @click="handleDetail(item)"
           >
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -134,7 +134,7 @@ onMounted(async () => {
               </view>
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">实发工资：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">实发工资：</text>
               <text class="text-[#1677ff] font-semibold">{{ formatYuan(item.realPaySalary) }}</text>
             </view>
             <view v-if="item.remark" class="text-26rpx text-[#999]">

@@ -314,7 +314,7 @@ onUnload(() => {
               v-if="canUpdate"
               name="arrow-right"
               size="28rpx"
-              color="#1677ff"
+              color="var(--app-link-color)"
             />
           </view>
         </wd-cell>
@@ -407,7 +407,7 @@ onUnload(() => {
         <view
           v-for="(url, index) in detailData.fileUrls"
           :key="`${url}-${index}`"
-          class="mb-16rpx flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-20rpx"
+          class="mb-16rpx flex items-center justify-between bg-[#f7f8fa] p-20rpx rounded-12rpx"
           @click="openAttachment(url)"
         >
           <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">

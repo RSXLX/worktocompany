@@ -153,10 +153,10 @@ defineExpose({ openSaleOutPicker, openSaleReturnPicker, validate })
 
 <template>
   <view class="w-full">
-    <view v-if="!items.length" class="rounded-12rpx bg-white py-40rpx text-center text-26rpx text-[#999] shadow-sm">
+    <view v-if="!items.length" class="bg-white py-40rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx">
       请选择销售出库或销售退货单
     </view>
-    <view v-for="(item, index) in items" :key="index" class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view v-for="(item, index) in items" :key="index" class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-20rpx flex items-start justify-between gap-16rpx">
         <view class="min-w-0 flex-1">
           <text class="text-28rpx text-[#333] font-semibold">收款明细 {{ index + 1 }}</text>

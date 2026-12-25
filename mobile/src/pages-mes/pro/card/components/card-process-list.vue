@@ -184,7 +184,7 @@ onUnmounted(() => {
       @query="queryList"
     >
       <view class="pb-8rpx">
-        <view v-for="item in list" :key="item.id" class="mb-16rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view v-for="item in list" :key="item.id" class="mb-16rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="p-20rpx">
             <view class="mb-12rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1">

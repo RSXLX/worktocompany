@@ -104,7 +104,7 @@ defineExpose({ getList })
     <view
       v-for="item in list"
       :key="item.id"
-      class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+      class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
     >
       <view class="mb-12rpx flex items-center justify-between gap-16rpx">
         <text class="text-30rpx text-[#333] font-semibold">
@@ -117,7 +117,7 @@ defineExpose({ getList })
         />
       </view>
       <view class="mb-8rpx flex items-center gap-12rpx text-26rpx text-[#666]">
-        <text class="text-[#999]">调整原因：</text>
+        <text class="shrink-0 text-[#999]">调整原因：</text>
         <dict-tag
           :type="DICT_TYPE.HRM_SALARY_CHANGE_REASON"
           :value="item.changeReason"

@@ -104,7 +104,7 @@ function handleOpen() {
       </view>
 
       <!-- 未配置管理后台地址：链接无法补全，不创建 -->
-      <view v-if="!adminWebReady" class="rounded-12rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#d46b08] leading-40rpx">
+      <view v-if="!adminWebReady" class="bg-[#fff7e6] p-24rpx text-26rpx text-[#d46b08] leading-40rpx rounded-12rpx">
         分享链接由管理后台的分享页打开，当前未配置管理后台地址（VITE_ADMIN_WEB_BASEURL），无法生成可访问的链接。请联系管理员配置，或在电脑端管理后台创建分享。
       </view>
 

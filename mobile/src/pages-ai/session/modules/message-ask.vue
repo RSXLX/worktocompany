@@ -115,7 +115,7 @@ function handleSkip() {
 
 <template>
   <!-- 向用户提问：待回答时逐题选择、填写或跳过后一次提交；已回答、已失效时只读概览 -->
-  <view class="my-8rpx border border-[#e8e8e8] rounded-16rpx border-solid bg-[#fafafa] px-24rpx py-20rpx">
+  <view class="my-8rpx border border-[#e8e8e8] border-solid bg-[#fafafa] px-24rpx py-20rpx rounded-16rpx">
     <!-- 已回答：统计 -->
     <view v-if="ask.answers?.length" class="mb-12rpx text-22rpx text-[#999]">
       提问 · {{ answeredCount }}/{{ total }} 已回答
@@ -140,7 +140,7 @@ function handleSkip() {
       <!-- 已回答：按题序展示回答，跳过的题为未回答 -->
       <view v-if="answered" class="flex items-start gap-8rpx text-25rpx leading-40rpx">
         <template v-if="getAnswerText(index)">
-          <wd-icon name="check" size="26rpx" color="#52c41a" custom-class="mt-6rpx" />
+          <wd-icon name="check" size="26rpx" color="var(--app-color-success)" custom-class="mt-6rpx" />
           <text class="min-w-0 flex-1 break-all text-[#666]">{{ getAnswerText(index) }}</text>
         </template>
         <text v-else class="text-[#999]">{{ ask.answers?.length ? '未回答' : '回答已提交，详情待同步' }}</text>
@@ -159,7 +159,7 @@ function handleSkip() {
             <text v-if="option.description" class="mt-4rpx text-22rpx text-[#999] leading-34rpx">{{ option.description }}</text>
           </view>
         </view>
-        <view class="mt-12rpx rounded-12rpx bg-white">
+        <view class="mt-12rpx bg-white rounded-12rpx">
           <wd-input
             :model-value="drafts[index]?.text"
             :maxlength="ANSWER_MAX_LENGTH"
@@ -178,9 +178,9 @@ function handleSkip() {
     <!-- 待回答：左侧翻题，右侧跳过、下一题、提交回答 -->
     <view v-else-if="paged" class="mt-20rpx flex items-center gap-12rpx">
       <view v-if="total > 1" class="flex items-center gap-12rpx">
-        <wd-icon name="arrow-left" size="32rpx" :color="current === 0 ? '#ccc' : '#666'" @click="handlePage(-1)" />
+        <wd-icon name="arrow-left" size="32rpx" :color="current === 0 ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-regular)'" @click="handlePage(-1)" />
         <text class="text-22rpx text-[#999]">{{ current + 1 }}/{{ total }}</text>
-        <wd-icon name="arrow-right" size="32rpx" :color="isLast ? '#ccc' : '#666'" @click="handlePage(1)" />
+        <wd-icon name="arrow-right" size="32rpx" :color="isLast ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-regular)'" @click="handlePage(1)" />
       </view>
       <view class="ml-auto flex items-center gap-16rpx">
         <wd-button size="small" variant="plain" :disabled="!editable" @click="handleSkip">
@@ -202,14 +202,14 @@ function handleSkip() {
   display: flex;
   flex-direction: column;
   padding: 16rpx 20rpx;
-  background: #fff;
-  border: 2rpx solid #e8e8e8;
+  background: var(--app-surface-color);
+  border: 2rpx solid var(--app-border-color);
   border-radius: 12rpx;
 }
 
 .ask-option-selected {
-  background: #e6f4ff;
-  border-color: #1677ff;
+  background: var(--app-link-tint);
+  border-color: var(--app-solid-color);
 }
 
 .ask-option-disabled {

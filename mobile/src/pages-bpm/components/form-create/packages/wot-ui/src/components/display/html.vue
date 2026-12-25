@@ -17,7 +17,7 @@ const html = computed(() => String(props.rule.props?.html || props.rule.props?.c
 
 <style lang="scss" scoped>
 .fc-display-html {
-  color: #333;
+  color: var(--app-text-color-primary);
   font-size: 28rpx;
   line-height: 1.7;
   padding: 20rpx 24rpx;

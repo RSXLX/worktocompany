@@ -292,7 +292,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-20rpx rounded-12rpx bg-[#f8f9fb] p-20rpx last:mb-0"
+          class="mb-20rpx bg-[#f8f9fb] p-20rpx rounded-12rpx last:mb-0"
         >
           <view class="mb-12rpx">
             <view class="truncate text-28rpx text-[#333] font-semibold">
@@ -303,7 +303,7 @@ onUnmounted(() => {
             </view>
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">备注：</text>{{ item.remark }}
+            <text class="shrink-0 text-[#999]">备注：</text>{{ item.remark }}
           </view>
           <view class="text-24rpx text-[#999]">
             创建时间：{{ formatDateTime(item.createTime) }}
@@ -356,7 +356,7 @@ onUnmounted(() => {
             <view
               v-for="item in detailItems"
               :key="item.indicatorId || item.id"
-              class="mb-20rpx rounded-12rpx bg-white p-20rpx last:mb-0"
+              class="mb-20rpx bg-white p-20rpx rounded-12rpx last:mb-0"
             >
               <view class="mb-10rpx flex items-center justify-between gap-16rpx">
                 <view class="min-w-0 flex-1 truncate text-28rpx text-[#333] font-semibold">
@@ -365,7 +365,7 @@ onUnmounted(() => {
                 <dict-tag v-if="item.valueType != null" :type="DICT_TYPE.MES_QC_RESULT_TYPE" :value="item.valueType" />
               </view>
               <view class="mb-8rpx text-26rpx text-[#666]">
-                <text class="text-[#999]">检测值：</text>{{ formatResultValue(item) }}
+                <text class="shrink-0 text-[#999]">检测值：</text>{{ formatResultValue(item) }}
               </view>
               <view v-if="item.valueSpecification" class="mb-8rpx text-24rpx text-[#999]">
                 值属性：{{ item.valueSpecification }}
@@ -432,7 +432,7 @@ onUnmounted(() => {
               <view
                 v-for="(item, index) in formData.items"
                 :key="item.indicatorId || item.id || index"
-                class="mb-20rpx rounded-12rpx bg-white p-20rpx last:mb-0"
+                class="mb-20rpx bg-white p-20rpx rounded-12rpx last:mb-0"
               >
                 <view class="mb-16rpx flex items-center justify-between gap-16rpx">
                   <view class="min-w-0 flex-1 truncate text-28rpx text-[#333] font-semibold">

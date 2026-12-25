@@ -31,7 +31,7 @@ const resolutionColumns = computed(() => props.resolutions.map(item => ({ label:
     <view class="pb-24rpx pt-24rpx">
       <view class="mb-12rpx flex items-center justify-between px-24rpx">
         <text class="text-32rpx text-[#222] font-semibold">默认模型</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <wd-form :model="{}">
         <wd-cell-group border>

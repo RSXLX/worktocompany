@@ -116,7 +116,7 @@ function buildBarcodeSvg(content: string, bars: Array<{ active: boolean, width: 
 </script>
 
 <template>
-  <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+  <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
     <view class="mb-16rpx flex items-center justify-between gap-16rpx">
       <view class="text-30rpx text-[#333] font-semibold">
         条码预览
@@ -124,10 +124,11 @@ function buildBarcodeSvg(content: string, bars: Array<{ active: boolean, width: 
       <dict-tag v-if="format != null" :type="DICT_TYPE.MES_WM_BARCODE_FORMAT" :value="format" />
     </view>
 
-    <view class="flex flex-col items-center rounded-12rpx bg-[#f7faff] p-24rpx">
+    <view class="flex flex-col items-center bg-[#f7f8fa] p-24rpx rounded-12rpx">
       <view
         v-if="content"
-        class="flex items-center justify-center border-2rpx border-[#dbeafe] rounded-12rpx bg-white p-24rpx"
+        class="flex items-center justify-center border-2rpx border-[#eee] p-24rpx rounded-12rpx"
+        style="background: #fff"
         :class="isQrCode ? 'h-280rpx w-280rpx' : 'h-180rpx w-full'"
       >
         <view v-if="isQrCode" class="grid grid-cols-[repeat(11,1fr)] grid-rows-[repeat(11,1fr)] h-220rpx w-220rpx gap-4rpx">
@@ -135,14 +136,14 @@ function buildBarcodeSvg(content: string, bars: Array<{ active: boolean, width: 
             v-for="(dot, index) in qrDots"
             :key="index"
             class="rounded-3rpx"
-            :class="dot ? 'bg-[#111827]' : 'bg-white'"
+            :class="dot ? 'bg-black' : ''"
           />
         </view>
         <view v-else class="h-120rpx w-full flex items-stretch justify-center gap-4rpx">
           <view
             v-for="(bar, index) in barcodeBars"
             :key="index"
-            class="h-full bg-[#111827]"
+            class="h-full bg-black"
             :style="{ width: `${bar.width}rpx`, opacity: bar.active ? 1 : 0.12 }"
           />
         </view>

@@ -301,7 +301,7 @@ onMounted(async () => {
       left-arrow placeholder safe-area-inset-top fixed
       @click-left="handleBack"
     />
-    <view class="mx-24rpx mt-24rpx overflow-hidden rounded-16rpx bg-white">
+    <view class="mx-24rpx mt-24rpx overflow-hidden bg-white rounded-16rpx">
       <!-- 表单 -->
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
         <wd-cell-group border title="请假信息">
@@ -354,7 +354,7 @@ onMounted(async () => {
       </wd-form>
     </view>
     <!-- 流程预览卡片 -->
-    <view v-if="!isUpdate" class="mx-24rpx mb-120rpx mt-24rpx rounded-16rpx bg-white">
+    <view v-if="!isUpdate" class="mx-24rpx mb-120rpx mt-24rpx bg-white rounded-16rpx">
       <view class="p-24rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-28rpx text-[#333] font-bold">流程预览</text>

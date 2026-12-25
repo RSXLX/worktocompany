@@ -104,18 +104,18 @@ function handleReturn(item: OaSupplyIssueRespVO) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-24rpx bg-white p-24rpx rounded-12rpx"
         >
           <view class="mb-16rpx flex items-center justify-between gap-12rpx">
             <text class="line-clamp-1 min-w-0 flex-1 text-32rpx text-[#333] font-semibold">{{ item.itemName }}</text>
             <dict-tag :type="DICT_TYPE.OA_SUPPLY_ITEM_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">申请单号：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">申请单号：</text>
             <text class="line-clamp-1 min-w-0 flex-1">{{ item.no }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">申请人：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">申请人：</text>
             <text>{{ item.creatorName }}</text>
             <text v-if="item.deptName" class="ml-16rpx text-[#999]">{{ item.deptName }}</text>
           </view>
@@ -137,7 +137,7 @@ function handleReturn(item: OaSupplyIssueRespVO) {
               </wd-button>
               <wd-button
                 v-if="item.status === OA_SUPPLY_ISSUE_STATUS.PENDING_RETURN && hasAccessByCodes(['oa:supply-issue:return'])"
-                size="small" type="warning" @click="handleReturn(item)"
+                size="small" type="warning" variant="soft" @click="handleReturn(item)"
               >
                 归还
               </wd-button>

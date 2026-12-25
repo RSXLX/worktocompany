@@ -112,7 +112,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-24rpx bg-white p-24rpx rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-12rpx">
@@ -120,17 +120,17 @@ onUnload(() => {
             <dict-tag :type="DICT_TYPE.OA_VEHICLE_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">车牌号：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">车牌号：</text>
             <text>{{ item.no }}</text>
             <text v-if="item.brandModel" class="ml-16rpx text-[#999]">{{ item.brandModel }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">车辆分类：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">车辆分类：</text>
             <dict-tag :type="DICT_TYPE.OA_VEHICLE_CATEGORY" :value="item.category" />
             <text v-if="item.seatCount != null" class="ml-16rpx text-[#999]">{{ item.seatCount }} 座</text>
           </view>
           <view class="flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">所属部门：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">所属部门：</text>
             <text>{{ item.deptName }}</text>
           </view>
         </view>

@@ -176,13 +176,13 @@ onMounted(getDetail)
         <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
           缴费项目
         </view>
-        <view v-if="!projectList.length" class="rounded-12rpx bg-white p-48rpx text-center text-28rpx text-[#999]">
+        <view v-if="!projectList.length" class="bg-white p-48rpx text-center text-28rpx text-[#999] rounded-12rpx">
           请先选择参保方案
         </view>
         <view
           v-for="(item, index) in projectList"
           :key="item.schemeProjectId || index"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
             <view class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">

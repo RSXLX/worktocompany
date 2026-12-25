@@ -205,24 +205,11 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="scene === 'sent' ? `${item.id}-${item.share?.id ?? 0}` : item.id"
-          class="mb-24rpx rounded-12rpx bg-white"
+          class="mb-24rpx bg-white rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="flex items-center gap-20rpx p-24rpx">
-            <wd-img
-              v-if="item.avatar"
-              :src="item.avatar"
-              :width="44"
-              :height="44"
-              mode="aspectFill"
-              round
-            />
-            <view
-              v-else
-              class="h-88rpx w-88rpx flex shrink-0 items-center justify-center rounded-full bg-[#1890ff] text-32rpx text-white"
-            >
-              {{ item.name?.charAt(0) }}
-            </view>
+            <yd-avatar class="shrink-0" :src="item.avatar" :name="item.name" :size="88" />
             <view class="min-w-0 flex-1">
               <view class="mb-8rpx flex items-center justify-between">
                 <text class="line-clamp-1 text-32rpx text-[#333] font-semibold">{{ item.name }}</text>

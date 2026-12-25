@@ -99,7 +99,7 @@ function handleDetail(item: HrmAttendanceMonthRecordRespVO) {
         <view
           v-for="item in list"
           :key="`${item.employeeId}-${item.year}-${item.month}`"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -119,29 +119,29 @@ function handleDetail(item: HrmAttendanceMonthRecordRespVO) {
             </view>
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">岗位：</text>{{ item.postName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">岗位：</text>{{ item.postName }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">应出勤：</text>{{ item.attendDays ?? 0 }} 天
+            <text class="mr-8rpx shrink-0 text-[#999]">应出勤：</text>{{ item.attendDays ?? 0 }} 天
             <text class="mx-8rpx text-[#ddd]">|</text>
-            <text class="mr-8rpx text-[#999]">实出勤：</text>{{ formatHrmDays(item.actualDays) }} 天
+            <text class="mr-8rpx shrink-0 text-[#999]">实出勤：</text>{{ formatHrmDays(item.actualDays) }} 天
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">迟到：</text>{{ item.lateCount ?? 0 }} 次 / {{ item.lateMinute ?? 0 }} 分
+            <text class="mr-8rpx shrink-0 text-[#999]">迟到：</text>{{ item.lateCount ?? 0 }} 次 / {{ item.lateMinute ?? 0 }} 分
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">早退：</text>{{ item.earlyCount ?? 0 }} 次 / {{ item.earlyMinute ?? 0 }} 分
+            <text class="mr-8rpx shrink-0 text-[#999]">早退：</text>{{ item.earlyCount ?? 0 }} 次 / {{ item.earlyMinute ?? 0 }} 分
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">旷工：</text>{{ formatHrmDays(item.absenteeismDays) }} 天
+            <text class="mr-8rpx shrink-0 text-[#999]">旷工：</text>{{ formatHrmDays(item.absenteeismDays) }} 天
             <text class="mx-8rpx text-[#ddd]">|</text>
-            <text class="mr-8rpx text-[#999]">缺卡：</text>{{ item.misscardCount ?? 0 }} 次
+            <text class="mr-8rpx shrink-0 text-[#999]">缺卡：</text>{{ item.misscardCount ?? 0 }} 次
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">请假：</text>{{ formatHrmDays(item.leaveDays) }} 天
+            <text class="mr-8rpx shrink-0 text-[#999]">请假：</text>{{ formatHrmDays(item.leaveDays) }} 天
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">考勤扣款：</text>{{ formatYuan(item.attendanceDeductAmount ?? 0) }} 元
+            <text class="mr-8rpx shrink-0 text-[#999]">考勤扣款：</text>{{ formatYuan(item.attendanceDeductAmount ?? 0) }} 元
           </view>
         </view>
       </view>

@@ -30,7 +30,7 @@ defineExpose({ getStatistics, loading })
 <template>
   <!-- 统计：后端按同一筛选条件统计全部匹配记录 -->
   <view class="grid grid-cols-2 mb-24rpx gap-16rpx">
-    <view class="rounded-12rpx bg-white p-20rpx shadow-sm">
+    <view class="bg-white p-20rpx shadow-sm rounded-12rpx">
       <view class="text-22rpx text-[#999]">
         请求总数
       </view>
@@ -43,7 +43,7 @@ defineExpose({ getStatistics, loading })
         </template>
       </view>
     </view>
-    <view class="rounded-12rpx bg-white p-20rpx shadow-sm">
+    <view class="bg-white p-20rpx shadow-sm rounded-12rpx">
       <view class="text-22rpx text-[#999]">
         已知输入 Token 合计
       </view>
@@ -54,7 +54,7 @@ defineExpose({ getStatistics, loading })
         仅累加已返回输入用量的请求
       </view>
     </view>
-    <view class="rounded-12rpx bg-white p-20rpx shadow-sm">
+    <view class="bg-white p-20rpx shadow-sm rounded-12rpx">
       <view class="text-22rpx text-[#999]">
         已知输出 Token 合计
       </view>
@@ -65,7 +65,7 @@ defineExpose({ getStatistics, loading })
         仅累加已返回输出用量的请求
       </view>
     </view>
-    <view class="rounded-12rpx bg-white p-20rpx shadow-sm">
+    <view class="bg-white p-20rpx shadow-sm rounded-12rpx">
       <view class="text-22rpx text-[#999]">
         完整用量合计 Token
       </view>

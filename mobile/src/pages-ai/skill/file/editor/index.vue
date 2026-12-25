@@ -184,7 +184,7 @@ onMounted(getDetail)
     <scroll-view scroll-y class="min-h-0 flex-1">
       <!-- 有保存按钮时，底部留出固定保存栏的高度，内容可以滚动到底 -->
       <view class="p-24rpx" :class="{ 'pb-160rpx': canUpdate }">
-        <view v-show="tabIndex === 0" class="rounded-12rpx bg-white p-16rpx">
+        <view v-show="tabIndex === 0" class="bg-white p-16rpx rounded-12rpx">
           <wd-textarea
             v-model="content"
             auto-height
@@ -194,7 +194,7 @@ onMounted(getDetail)
             custom-style="--wot-textarea-inner-min-height: 640rpx; --wot-textarea-inner-font-size: 26rpx; --wot-textarea-inner-line-height: 42rpx;"
           />
         </view>
-        <view v-if="isMarkdown && tabIndex === 1" class="rounded-12rpx bg-white p-24rpx">
+        <view v-if="isMarkdown && tabIndex === 1" class="bg-white p-24rpx rounded-12rpx">
           <!-- SKILL.md 头信息：按纯文本逐行展示，避免 name、description 被 Markdown 解析成标题 -->
           <view
             v-if="preview.frontmatter !== null"

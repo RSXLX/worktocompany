@@ -111,7 +111,7 @@ defineExpose({ open })
       <!-- 标题 -->
       <view class="flex items-center justify-between px-24rpx py-24rpx">
         <text class="text-32rpx text-[#222] font-semibold">镜头声音 · #{{ storyboard?.sceneNo ?? '' }}</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
 
       <scroll-view scroll-y class="min-h-0 flex-1">
@@ -128,7 +128,7 @@ defineExpose({ open })
             <view v-if="!speakerIds.length" class="py-24rpx text-24rpx text-[#999]">
               未指定，保存后按台词自动识别
             </view>
-            <view v-for="(characterId, index) in speakerIds" :key="characterId" class="mt-12rpx flex items-center gap-12rpx rounded-12rpx bg-[#f8f8f8] p-16rpx">
+            <view v-for="(characterId, index) in speakerIds" :key="characterId" class="mt-12rpx flex items-center gap-12rpx bg-[#f8f8f8] p-16rpx rounded-12rpx">
               <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ index + 1 }}. {{ getCharacterName(characterId) }}</text>
               <wd-button size="small" variant="plain" :disabled="index === 0" @click="handleMove(index, -1)">
                 上移
@@ -153,7 +153,7 @@ defineExpose({ open })
             <view v-if="!voice?.speakers.length && !voice?.referenceAudios.length" class="py-32rpx text-center text-24rpx text-[#999]">
               没有发言角色和参考音频
             </view>
-            <view v-for="item in voice?.speakers || []" :key="item.characterId" class="mt-12rpx rounded-12rpx bg-[#f8f8f8] p-16rpx">
+            <view v-for="item in voice?.speakers || []" :key="item.characterId" class="mt-12rpx bg-[#f8f8f8] p-16rpx rounded-12rpx">
               <view class="flex items-center justify-between gap-12rpx">
                 <view class="min-w-0 flex-1">
                   <text class="text-28rpx text-[#333] font-semibold">{{ item.name }}</text>
@@ -167,7 +167,7 @@ defineExpose({ open })
                 {{ item.voiceDescription || '未设置声音描述' }}
               </view>
             </view>
-            <view v-for="item in voice?.referenceAudios || []" :key="item.url" class="mt-12rpx flex items-center justify-between gap-12rpx rounded-12rpx bg-[#f8f8f8] p-16rpx">
+            <view v-for="item in voice?.referenceAudios || []" :key="item.url" class="mt-12rpx flex items-center justify-between gap-12rpx bg-[#f8f8f8] p-16rpx rounded-12rpx">
               <text class="min-w-0 flex-1 break-all text-24rpx text-[#333]">{{ item.description }}</text>
               <AudioPlayButton :url="item.url" />
             </view>

@@ -124,13 +124,13 @@ function open(item: Message) {
     } else {
       menu.push({ name: '设置禁言', value: 'muteSender' })
     }
-    menu.push({ name: '移出群聊', value: 'removeSender', color: '#fa5151' })
+    menu.push({ name: '移出群聊', value: 'removeSender', color: 'var(--app-color-danger)' })
   }
   if (!isChannel.value && canForward) {
     menu.push({ name: '多选', value: 'multiSelect' })
   }
   if (!canRecallMessage(item, props.conversationType, userStore.userInfo.userId)) {
-    menu.push({ name: '删除', value: 'delete', color: '#fa5151' })
+    menu.push({ name: '删除', value: 'delete', color: 'var(--app-color-danger)' })
   }
   if (menu.length === 0) {
     return

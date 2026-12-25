@@ -533,7 +533,7 @@ onMounted(getDetail)
     <!-- 测试结果 -->
     <view
       v-if="testResult"
-      class="mx-24rpx mt-24rpx rounded-12rpx px-20rpx py-16rpx text-24rpx leading-38rpx"
+      class="mx-24rpx mt-24rpx px-20rpx py-16rpx text-24rpx leading-38rpx rounded-12rpx"
       :class="testResult.success ? 'bg-[#f6ffed] text-[#52c41a]' : 'bg-[#fff1f0] text-[#f5222d]'"
     >
       <view class="font-semibold">

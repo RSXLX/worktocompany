@@ -223,27 +223,27 @@ onShow(getDetail)
 
       <ProductIssueLineList v-if="currentId" :issue-id="currentId" readonly />
 
-      <view v-if="hasFooter" class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="hasFooter" class="mx-24rpx mt-24rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-20rpx text-28rpx text-[#333] font-semibold">
           领料操作
         </view>
         <view class="flex flex-wrap gap-16rpx text-28rpx">
-          <wd-button v-if="canUpdatePrepare" class="min-w-180rpx flex-1" type="warning" @click="handleEdit">
+          <wd-button v-if="canUpdatePrepare" class="min-w-180rpx flex-1" type="info" variant="soft" @click="handleEdit">
             编辑
           </wd-button>
-          <wd-button v-if="canSubmitPrepare" class="min-w-180rpx flex-1" type="warning" :loading="submitting" @click="handleSubmitIssue">
+          <wd-button v-if="canSubmitPrepare" class="min-w-180rpx flex-1" type="warning" variant="soft" :loading="submitting" @click="handleSubmitIssue">
             提交
           </wd-button>
-          <wd-button v-if="canStockApproving" class="min-w-180rpx flex-1" type="success" @click="handleStock">
+          <wd-button v-if="canStockApproving" class="min-w-180rpx flex-1" type="success" variant="soft" @click="handleStock">
             执行拣货
           </wd-button>
-          <wd-button v-if="canFinishApproved" class="min-w-180rpx flex-1" type="success" @click="handleFinish">
+          <wd-button v-if="canFinishApproved" class="min-w-180rpx flex-1" type="success" variant="soft" @click="handleFinish">
             完成
           </wd-button>
-          <wd-button v-if="canDeletePrepare" class="min-w-180rpx flex-1" type="danger" :loading="deleting" @click="handleDelete">
+          <wd-button v-if="canDeletePrepare" class="min-w-180rpx flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
             删除
           </wd-button>
-          <wd-button v-if="canCancelActive" class="min-w-180rpx flex-1" type="danger" :loading="canceling" @click="handleCancelIssue">
+          <wd-button v-if="canCancelActive" class="min-w-180rpx flex-1" type="danger" variant="soft" :loading="canceling" @click="handleCancelIssue">
             取消
           </wd-button>
         </view>
@@ -254,16 +254,16 @@ onShow(getDetail)
     <!-- 底部操作 -->
     <view v-if="hasFooter" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="canUpdatePrepare" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="canUpdatePrepare" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
-        <wd-button v-if="canSubmitPrepare" class="flex-1" type="warning" :loading="submitting" @click="handleSubmitIssue">
+        <wd-button v-if="canSubmitPrepare" class="flex-1" type="warning" variant="soft" :loading="submitting" @click="handleSubmitIssue">
           提交
         </wd-button>
-        <wd-button v-if="canStockApproving" class="flex-1" type="success" @click="handleStock">
+        <wd-button v-if="canStockApproving" class="flex-1" type="success" variant="soft" @click="handleStock">
           执行拣货
         </wd-button>
-        <wd-button v-if="canFinishApproved" class="flex-1" type="success" @click="handleFinish">
+        <wd-button v-if="canFinishApproved" class="flex-1" type="success" variant="soft" @click="handleFinish">
           完成
         </wd-button>
       </view>

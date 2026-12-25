@@ -192,7 +192,7 @@ onMounted(loadData)
           <wd-tab title="交易趋势" />
         </wd-tabs>
         <!-- 交易状况 -->
-        <view v-if="activeTab === 0" class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-if="activeTab === 0" class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <text class="mb-20rpx block text-30rpx text-[#333] font-semibold">交易状况</text>
           <SummaryGrid :items="trendItems" reference-label="较前一周期" />
         </view>

@@ -120,7 +120,7 @@ function handleOpenWebPage(page: SessionMessageWebPage) {
           {{ (activeType === AiSessionSourceTypeEnum.WEB ? webLabel : knowledgeLabel) || '来源' }}
         </text>
         <view class="ml-auto" @click="emit('close')">
-          <wd-icon name="close" size="36rpx" color="#666" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-regular)" />
         </view>
       </view>
       <!-- 内容：独立滚动 -->
@@ -165,10 +165,10 @@ function handleOpenWebPage(page: SessionMessageWebPage) {
               <view
                 v-for="doc in knowledge.documents"
                 :key="doc.key"
-                class="mb-16rpx overflow-hidden border border-[#f0f0f0] rounded-12rpx border-solid"
+                class="mb-16rpx overflow-hidden border border-[#f0f0f0] border-solid rounded-12rpx"
               >
                 <view class="flex items-start gap-12rpx bg-[#f7f8fa] px-20rpx py-16rpx">
-                  <wd-icon name="file" size="28rpx" color="#999" />
+                  <wd-icon name="file" size="28rpx" color="var(--app-text-color-secondary)" />
                   <text class="min-w-0 flex-1 break-all text-26rpx text-[#333] font-semibold">{{ doc.name || '未命名文档' }}</text>
                   <text class="shrink-0 text-22rpx text-[#bbb]">{{ doc.chunks.length }} 个分段</text>
                 </view>

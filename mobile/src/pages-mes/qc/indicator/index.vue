@@ -110,7 +110,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -129,16 +129,16 @@ onUnload(() => {
             <dict-tag :type="DICT_TYPE.MES_INDICATOR_TYPE" :value="item.type" />
           </view>
           <view v-if="item.tool" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">检测工具：</text>{{ item.tool }}
+            <text class="mr-8rpx shrink-0 text-[#999]">检测工具：</text>{{ item.tool }}
           </view>
           <view v-if="item.resultSpecification" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">结果值属性：</text>{{ formatResultSpecification(item) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">结果值属性：</text>{{ formatResultSpecification(item) }}
           </view>
           <view v-if="item.remark" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">备注：</text>{{ item.remark }}
+            <text class="mr-8rpx shrink-0 text-[#999]">备注：</text>{{ item.remark }}
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">创建时间：</text>{{ formatDateTime(item.createTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">创建时间：</text>{{ formatDateTime(item.createTime) }}
           </view>
         </view>
       </view>

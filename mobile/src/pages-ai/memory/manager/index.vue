@@ -162,7 +162,7 @@ onUnload(() => {
     <wd-navbar title="记忆管理" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <text v-if="hasAccessByCodes(['ai:memory:delete'])" class="text-28rpx text-[#333]" @click="toggleSelecting">
             {{ selecting ? '取消' : '批量' }}
           </text>
@@ -193,14 +193,14 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx flex items-start gap-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx flex items-start gap-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleItemClick(item)"
         >
           <view v-if="selecting" class="pt-4rpx">
             <wd-icon
               :name="checkedIds.includes(item.id) ? 'check-circle-fill' : 'check-circle'"
               size="40rpx"
-              :color="checkedIds.includes(item.id) ? '#1677ff' : '#c0c4cc'"
+              :color="checkedIds.includes(item.id) ? 'var(--app-link-color)' : 'var(--app-text-color-disabled)'"
             />
           </view>
           <view class="min-w-0 flex-1">
@@ -238,7 +238,7 @@ onUnload(() => {
 
     <!-- 批量删除 -->
     <view v-if="selecting" class="yd-detail-footer">
-      <wd-button type="danger" block :disabled="checkedIds.length === 0" :loading="deleting" @click="handleDeleteBatch">
+      <wd-button type="danger" variant="soft" block :disabled="checkedIds.length === 0" :loading="deleting" @click="handleDeleteBatch">
         批量删除（已选 {{ checkedIds.length }} 项）
       </wd-button>
     </view>

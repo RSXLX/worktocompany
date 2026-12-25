@@ -414,7 +414,7 @@ onMounted(() => {
     </wd-form>
 
     <!-- 解析设置（只读） -->
-    <view v-if="knowledge" class="mt-16rpx rounded-12rpx bg-[#f7f8fa] px-20rpx py-16rpx text-24rpx text-[#666] leading-38rpx">
+    <view v-if="knowledge" class="mt-16rpx bg-[#f7f8fa] px-20rpx py-16rpx text-24rpx text-[#666] leading-38rpx rounded-12rpx">
       解析设置（只读，来自知识库）：{{ parseSummary }}
       <view class="text-22rpx text-[#999]">
         {{ parseEngineTip }}
@@ -422,21 +422,21 @@ onMounted(() => {
     </view>
 
     <!-- 分段预览 -->
-    <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
         分段预览
       </view>
       <view
         v-if="formData.list.length"
-        class="mb-16rpx flex items-center rounded-12rpx bg-[#f7f8fa] px-20rpx py-16rpx"
+        class="mb-16rpx flex items-center bg-[#f7f8fa] px-20rpx py-16rpx rounded-12rpx"
         @click="fileSheetVisible = true"
       >
-        <wd-icon name="file" size="32rpx" color="#f5222d" />
+        <wd-icon name="file" size="32rpx" color="var(--app-color-danger)" />
         <text class="ml-8rpx min-w-0 flex-1 break-all text-26rpx text-[#333]">
           {{ currentFile?.name || '请选择文件' }}
           <text v-if="currentFile?.chunks" class="text-22rpx text-[#999]">（{{ currentFile.chunks.length }}个分段）</text>
         </text>
-        <wd-icon name="arrow-down" size="28rpx" color="#999" />
+        <wd-icon name="arrow-down" size="28rpx" color="var(--app-text-color-secondary)" />
       </view>
       <view v-else class="mb-16rpx text-26rpx text-[#999]">
         暂无文件
@@ -448,7 +448,7 @@ onMounted(() => {
         <view
           v-for="(chunk, index) in currentFile.chunks"
           :key="index"
-          class="mb-16rpx rounded-12rpx bg-[#f8fafc] p-20rpx last:mb-0"
+          class="mb-16rpx bg-[#f8fafc] p-20rpx rounded-12rpx last:mb-0"
         >
           <view class="mb-8rpx text-22rpx text-[#999]">
             分段-{{ index + 1 }} · {{ chunk.contentLength || 0 }} 字符数 · {{ chunk.tokens || 0 }} Token
@@ -493,7 +493,7 @@ onMounted(() => {
         </view>
         <scroll-view scroll-y class="min-h-0 flex-1">
           <view class="px-32rpx pb-24rpx">
-            <view v-if="previewChanged" class="mb-16rpx rounded-12rpx bg-[#fff7e6] p-20rpx text-24rpx text-[#fa8c16] leading-38rpx">
+            <view v-if="previewChanged" class="mb-16rpx bg-[#fff7e6] p-20rpx text-24rpx text-[#fa8c16] leading-38rpx rounded-12rpx">
               提交时发现以下文件的判重结果或知识库的去重设置已变化，这些文件尚未导入。请按最新结果重新确认。
               <text v-if="formData.documentIds.length">
                 其余文件已按原结果处理，其中 {{ formData.documentIds.length }} 个已导入，不会重复提交。
@@ -515,7 +515,7 @@ onMounted(() => {
             <view
               v-for="(item, index) in previewList"
               :key="`${item.url}-${index}`"
-              class="mb-16rpx rounded-12rpx bg-[#f7f8fa] p-20rpx"
+              class="mb-16rpx bg-[#f7f8fa] p-20rpx rounded-12rpx"
             >
               <view class="mb-8rpx flex items-start justify-between gap-12rpx">
                 <text class="min-w-0 flex-1 break-all text-26rpx text-[#333]">{{ item.name }}</text>

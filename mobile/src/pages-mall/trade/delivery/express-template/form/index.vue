@@ -152,7 +152,7 @@ onMounted(async () => {
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
         <view class="p-24rpx">
-          <view class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <wd-cell-group border>
               <wd-form-item title="模板名称" title-width="200rpx" prop="name">
                 <wd-input v-model="formData.name" clearable placeholder="请输入模板名称" />
@@ -175,7 +175,7 @@ onMounted(async () => {
           </view>
 
           <!-- 计费区域 -->
-          <view class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <view class="border-b border-[#f0f0f0] px-24rpx py-18rpx text-30rpx text-[#333] font-semibold">
               计费区域
             </view>
@@ -185,7 +185,7 @@ onMounted(async () => {
           </view>
 
           <!-- 包邮区域 -->
-          <view class="mb-160rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view class="mb-160rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <view class="border-b border-[#f0f0f0] px-24rpx py-18rpx text-30rpx text-[#333] font-semibold">
               包邮区域（可选）
             </view>

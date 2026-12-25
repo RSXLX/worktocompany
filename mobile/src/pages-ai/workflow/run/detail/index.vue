@@ -246,7 +246,7 @@ onUnload(() => {
           <wd-cell title="耗时" :value="formatMsDuration(detailData.duration)" />
         </wd-cell-group>
       </view>
-      <view v-if="detailData.errorMessage" class="mt-24rpx whitespace-pre-wrap break-all rounded-12rpx bg-[#fff1f0] p-20rpx text-24rpx text-[#f5222d]">
+      <view v-if="detailData.errorMessage" class="mt-24rpx whitespace-pre-wrap break-all bg-[#fff1f0] p-20rpx text-24rpx text-[#f5222d] rounded-12rpx">
         {{ detailData.errorMessage }}
       </view>
 
@@ -267,13 +267,13 @@ onUnload(() => {
       <view class="mb-12rpx mt-24rpx text-28rpx text-[#333] font-semibold">
         调用参数
       </view>
-      <view class="whitespace-pre-wrap break-all rounded-12rpx bg-white p-20rpx text-24rpx text-[#666] font-mono">
+      <view class="whitespace-pre-wrap break-all bg-white p-20rpx text-24rpx text-[#666] font-mono rounded-12rpx">
         {{ formatJson(detailData.inputs, '') }}
       </view>
       <view class="mb-12rpx mt-24rpx text-28rpx text-[#333] font-semibold">
         输出
       </view>
-      <view class="whitespace-pre-wrap break-all rounded-12rpx bg-white p-20rpx text-24rpx text-[#666] font-mono">
+      <view class="whitespace-pre-wrap break-all bg-white p-20rpx text-24rpx text-[#666] font-mono rounded-12rpx">
         {{ formatJson(detailData.outputs, '') }}
       </view>
 
@@ -296,7 +296,7 @@ onUnload(() => {
       <view v-else-if="graphText">
         <GraphEditor :model-value="graphText" readonly />
       </view>
-      <view v-else class="rounded-12rpx bg-white py-48rpx text-center text-26rpx text-[#999]">
+      <view v-else class="bg-white py-48rpx text-center text-26rpx text-[#999] rounded-12rpx">
         暂无编排
       </view>
     </view>
@@ -310,7 +310,7 @@ onUnload(() => {
           </wd-button>
         </view>
         <view v-if="active && hasAccessByCodes(['ai:workflow:test'])" class="flex-1">
-          <wd-button block type="danger" :loading="stopping" @click="handleStop">
+          <wd-button block type="danger" variant="soft" :loading="stopping" @click="handleStop">
             停止运行
           </wd-button>
         </view>

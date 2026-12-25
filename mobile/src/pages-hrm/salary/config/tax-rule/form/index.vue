@@ -204,7 +204,7 @@ onMounted(getDetail)
                 :precision="0"
               />
             </wd-form-item>
-            <view class="mx-24rpx mb-16rpx rounded-12rpx bg-[#f0f5ff] px-24rpx py-20rpx text-24rpx text-[#1677ff]">
+            <view class="mx-24rpx mb-16rpx bg-[#f0f5ff] px-24rpx py-20rpx text-24rpx text-[#1677ff] rounded-12rpx">
               工资薪金默认起征点为 5000 元，劳务报酬默认 800 元，起征点不得小于 0；小数位决定个税计算结果保留 0～4 位。
             </view>
           </template>

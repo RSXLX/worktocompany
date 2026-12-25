@@ -88,7 +88,7 @@ function handleReset() {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="p-24rpx">
             <view class="mb-16rpx flex items-center justify-between">
@@ -98,15 +98,15 @@ function handleReset() {
               <text class="text-32rpx text-[#1890ff] font-semibold">{{ formatQuantity(item.quantity) || '0.00' }}</text>
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">规格：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">规格：</text>
               <text>{{ item.skuName }}</text>
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">仓库：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">仓库：</text>
               <text>{{ item.warehouseName }}</text>
             </view>
             <view class="text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">编号：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">编号：</text>
               <text>{{ item.itemCode }} / {{ item.skuCode }}</text>
             </view>
           </view>

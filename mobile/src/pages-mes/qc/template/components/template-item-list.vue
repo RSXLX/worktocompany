@@ -231,7 +231,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-20rpx rounded-12rpx bg-[#f8f9fb] p-20rpx last:mb-0"
+          class="mb-20rpx bg-[#f8f9fb] p-20rpx rounded-12rpx last:mb-0"
         >
           <view class="mb-12rpx">
             <view class="truncate text-28rpx text-[#333] font-semibold">
@@ -242,16 +242,16 @@ onUnmounted(() => {
             </view>
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">规格型号：</text>{{ item.specification }}
+            <text class="shrink-0 text-[#999]">规格型号：</text>{{ item.specification }}
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">最低检测数：</text>{{ formatValueWithUnit(item.quantityCheck, item.unitMeasureName) }}
+            <text class="shrink-0 text-[#999]">最低检测数：</text>{{ formatValueWithUnit(item.quantityCheck, item.unitMeasureName) }}
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">最大不合格数：</text>{{ formatQuantityUnqualified(item.quantityUnqualified) }}
+            <text class="shrink-0 text-[#999]">最大不合格数：</text>{{ formatQuantityUnqualified(item.quantityUnqualified) }}
           </view>
           <view class="mb-16rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">缺陷率：</text>致命 {{ formatDisplayPercent(item.criticalRate) }} / 严重 {{ formatDisplayPercent(item.majorRate) }} / 轻微 {{ formatDisplayPercent(item.minorRate) }}
+            <text class="shrink-0 text-[#999]">缺陷率：</text>致命 {{ formatDisplayPercent(item.criticalRate) }} / 严重 {{ formatDisplayPercent(item.majorRate) }} / 轻微 {{ formatDisplayPercent(item.minorRate) }}
           </view>
           <view v-if="hasAccessByCodes(['mes:qc-template:update'])" class="flex gap-16rpx">
             <wd-button class="flex-1" size="small" variant="plain" @click="handleEdit(item)">

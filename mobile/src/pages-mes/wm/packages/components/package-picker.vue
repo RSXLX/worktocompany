@@ -199,7 +199,7 @@ defineExpose({ open })
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="tempSelected?.id === item.id ? 'ring-2 ring-[#1677ff]' : ''"
             @click="tempSelected = item"
           >
@@ -215,13 +215,13 @@ defineExpose({ open })
               <dict-tag v-if="item.status != null" :type="DICT_TYPE.MES_WM_PACKAGE_STATUS" :value="item.status" />
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">客户：</text>{{ getClientText(item) }}
+              <text class="shrink-0 text-[#999]">客户：</text>{{ getClientText(item) }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">销售订单：</text>{{ item.salesOrderCode }}
+              <text class="shrink-0 text-[#999]">销售订单：</text>{{ item.salesOrderCode }}
             </view>
             <view class="text-26rpx text-[#666]">
-              <text class="text-[#999]">尺寸/重量：</text>{{ getSizeText(item) }}，{{ getWeightText(item) }}
+              <text class="shrink-0 text-[#999]">尺寸/重量：</text>{{ getSizeText(item) }}，{{ getWeightText(item) }}
             </view>
           </view>
         </view>

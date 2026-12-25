@@ -214,7 +214,7 @@ onMounted(async () => {
       <view v-if="!detail.characters.length" class="py-60rpx text-center text-26rpx text-[#999]">
         暂无角色，可在剧本步骤「分析资产」自动提取
       </view>
-      <view v-for="character in detail.characters" :key="character.id" class="mt-16rpx rounded-12rpx bg-white p-20rpx shadow-sm">
+      <view v-for="character in detail.characters" :key="character.id" class="mt-16rpx bg-white p-20rpx shadow-sm rounded-12rpx">
         <view class="mb-8rpx flex items-center justify-between gap-12rpx">
           <text class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">{{ character.name }}</text>
           <view class="flex shrink-0 items-center">
@@ -280,7 +280,7 @@ onMounted(async () => {
         暂无场景
       </view>
       <view class="mt-16rpx flex flex-wrap gap-16rpx">
-        <view v-for="location in detail.locations" :key="location.id" class="w-[calc(50%-8rpx)] rounded-12rpx bg-white p-16rpx shadow-sm">
+        <view v-for="location in detail.locations" :key="location.id" class="w-[calc(50%-8rpx)] bg-white p-16rpx shadow-sm rounded-12rpx">
           <AssetImage
             :url="getSelectedImageUrl(location.imageUrls, location.selectedIndex)"
             :status="location.status"
@@ -331,7 +331,7 @@ onMounted(async () => {
         暂无道具
       </view>
       <view class="mt-16rpx flex flex-wrap gap-16rpx">
-        <view v-for="asset in propList" :key="asset.id" class="w-[calc(50%-8rpx)] rounded-12rpx bg-white p-16rpx shadow-sm">
+        <view v-for="asset in propList" :key="asset.id" class="w-[calc(50%-8rpx)] bg-white p-16rpx shadow-sm rounded-12rpx">
           <AssetImage
             :url="asset.imageUrl"
             :status="asset.status"

@@ -690,7 +690,7 @@ defineExpose<YdTreeSelectExpose>({
   width: 100vw;
   height: 70vh;
   flex-direction: column;
-  background-color: #fff;
+  background-color: var(--app-surface-color);
 
   &__header {
     position: relative;
@@ -698,14 +698,14 @@ defineExpose<YdTreeSelectExpose>({
     height: 88rpx;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1rpx solid #f0f0f0;
+    border-bottom: 1rpx solid var(--app-border-color-lighter);
     padding: 0 24rpx;
   }
 
   &__title {
     max-width: 420rpx;
     overflow: hidden;
-    color: #1f1f1f;
+    color: var(--app-text-color-primary);
     font-size: 32rpx;
     font-weight: 600;
     text-align: center;
@@ -718,7 +718,7 @@ defineExpose<YdTreeSelectExpose>({
     font-size: 28rpx;
 
     &--cancel {
-      color: #8c8c8c;
+      color: var(--app-text-color-secondary);
     }
 
     &--confirm {
@@ -728,8 +728,8 @@ defineExpose<YdTreeSelectExpose>({
   }
 
   &__toolbar {
-    border-bottom: 1rpx solid #f5f5f5;
-    background-color: #fff;
+    border-bottom: 1rpx solid var(--app-border-color-lighter);
+    background-color: var(--app-surface-color);
   }
 
   &__toolbar-actions {
@@ -747,9 +747,9 @@ defineExpose<YdTreeSelectExpose>({
     display: flex;
     min-height: 88rpx;
     align-items: center;
-    border-bottom: 1rpx solid #f7f7f7;
+    border-bottom: 1rpx solid var(--app-border-color-lighter);
     padding-right: 24rpx;
-    background-color: #fff;
+    background-color: var(--app-surface-color);
 
     &--disabled {
       opacity: 0.45;
@@ -767,7 +767,7 @@ defineExpose<YdTreeSelectExpose>({
   &__caret {
     width: 16rpx;
     height: 16rpx;
-    border-color: #8c8c8c;
+    border-color: var(--app-border-color);
     border-style: solid;
     border-width: 0 3rpx 3rpx 0;
     transform: rotate(-45deg);
@@ -783,7 +783,7 @@ defineExpose<YdTreeSelectExpose>({
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2rpx solid #d9d9d9;
+    border: 2rpx solid var(--app-border-color);
     border-radius: 6rpx;
     color: #fff;
     font-size: 24rpx;
@@ -791,12 +791,12 @@ defineExpose<YdTreeSelectExpose>({
 
     &--checked,
     &--half {
-      border-color: var(--wot-color-theme, #2f7dff);
-      background-color: var(--wot-color-theme, #2f7dff);
+      border-color: var(--app-color-primary);
+      background-color: var(--wot-color-theme, var(--app-solid-color));
     }
 
     &--disabled {
-      background-color: #f5f5f5;
+      background-color: var(--app-page-color);
     }
   }
 
@@ -804,7 +804,7 @@ defineExpose<YdTreeSelectExpose>({
     width: 18rpx;
     height: 4rpx;
     border-radius: 999rpx;
-    background-color: #fff;
+    background-color: var(--app-surface-color);
   }
 
   &__checkbox-check {
@@ -822,7 +822,7 @@ defineExpose<YdTreeSelectExpose>({
     flex: 1;
     overflow: hidden;
     margin-left: 20rpx;
-    color: #333;
+    color: var(--app-text-color-primary);
     font-size: 30rpx;
     text-overflow: ellipsis;
     white-space: nowrap;

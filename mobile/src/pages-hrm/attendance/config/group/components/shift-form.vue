@@ -127,7 +127,7 @@ defineExpose({ open })
                   </wd-checkbox>
                 </wd-checkbox-group>
               </wd-form-item>
-              <view class="mx-24rpx mb-16rpx rounded-12rpx bg-[#e6f4ff] px-24rpx py-16rpx text-24rpx text-[#1677ff]">
+              <view class="mx-24rpx mb-16rpx bg-[#e6f4ff] px-24rpx py-16rpx text-24rpx text-[#1677ff] rounded-12rpx">
                 打卡窗口需覆盖对应上下班时间；结束早于开始按次日计算。
               </view>
               <wd-form-item

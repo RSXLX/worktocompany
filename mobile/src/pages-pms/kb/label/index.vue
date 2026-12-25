@@ -149,10 +149,10 @@ onMounted(getLabelList)
     <wd-navbar title="文档标签" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-24rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <wd-icon
             v-if="hasAccessByCodes(['pms:kb:library:update'])"
-            name="settings" size="38rpx" color="#333"
+            name="settings" size="38rpx" color="var(--app-text-color-primary)"
             @click="manageVisible = true"
           />
         </view>
@@ -194,7 +194,7 @@ onMounted(getLabelList)
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-8rpx truncate text-32rpx text-[#333] font-semibold">
@@ -226,7 +226,7 @@ onMounted(getLabelList)
           <view
             v-for="item in labelList"
             :key="item.id"
-            class="mb-20rpx flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-20rpx"
+            class="mb-20rpx flex items-center justify-between bg-[#f7f8fa] p-20rpx rounded-12rpx"
           >
             <wd-tag :custom-style="getColorTagStyle(item.color)">
               {{ item.name }}

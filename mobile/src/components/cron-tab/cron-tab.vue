@@ -313,9 +313,9 @@ watch(() => cronValue.day.type, (value) => {
     <view class="bg-white pb-[calc(24rpx+env(safe-area-inset-bottom))]">
       <view class="flex items-center justify-between px-28rpx pt-28rpx">
         <text class="text-32rpx text-[#333] font-semibold">cron规则生成器</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="dialogVisible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="dialogVisible = false" />
       </view>
-      <view class="mx-28rpx mt-20rpx break-all rounded-12rpx bg-[#f7f7f7] px-20rpx py-16rpx text-28rpx text-[#333]">
+      <view class="mx-28rpx mt-20rpx break-all bg-[#f7f7f7] px-20rpx py-16rpx text-28rpx text-[#333] rounded-12rpx">
         {{ expression }}
       </view>
       <wd-tabs v-model="activeTab" slidable="always">

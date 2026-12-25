@@ -131,7 +131,7 @@ function handleWorkflowRun(runId: number) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx flex items-center justify-between gap-16rpx">
             <view class="flex flex-wrap items-center gap-12rpx">
@@ -202,7 +202,7 @@ function handleWorkflowRun(runId: number) {
       <view class="bg-white px-28rpx pb-[calc(24rpx+env(safe-area-inset-bottom))] pt-24rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-31rpx text-[#333] font-semibold">结果摘要 #{{ summaryLog?.id }}</text>
-          <wd-icon name="close" size="36rpx" color="#666" @click="summaryLog = undefined" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-regular)" @click="summaryLog = undefined" />
         </view>
         <scroll-view scroll-y class="max-h-[60vh]">
           <view class="whitespace-pre-wrap break-all text-26rpx text-[#333] leading-42rpx">

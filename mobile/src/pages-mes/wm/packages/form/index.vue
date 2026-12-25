@@ -361,10 +361,10 @@ onMounted(async () => {
         <SubPackageList :package-id="formData.id" :editable="isEditable" />
         <PackageLineList :package-id="formData.id" :editable="isEditable" />
       </view>
-      <view v-else class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx text-26rpx text-[#8c8c8c] leading-40rpx">
+      <view v-else class="mx-24rpx mt-24rpx bg-white p-24rpx text-26rpx text-[#8c8c8c] leading-40rpx rounded-12rpx">
         请先保存装箱单主表，保存后可继续维护子箱和装箱清单。
       </view>
-      <view v-if="isFinish" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#f6ffed] p-24rpx text-26rpx text-[#389e0d] leading-42rpx">
+      <view v-if="isFinish" class="mx-24rpx mt-24rpx bg-[#f6ffed] p-24rpx text-26rpx text-[#389e0d] leading-42rpx rounded-12rpx">
         完成后装箱单将不可编辑；H5 验证仅打开确认框并取消，不确认真实完成。
       </view>
       <view class="h-180rpx" />
@@ -385,6 +385,7 @@ onMounted(async () => {
           v-if="canFinish"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="finishLoading" @click="handleFinishPackage"
         >
           完成

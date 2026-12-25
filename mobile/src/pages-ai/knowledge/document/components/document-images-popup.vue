@@ -87,7 +87,7 @@ defineExpose({ open })
           <template v-else>
             <!-- 统计 -->
             <view class="grid grid-cols-3 mb-20rpx gap-16rpx">
-              <view v-for="item in stats" :key="item.label" class="rounded-12rpx bg-[#f7f8fa] px-16rpx py-12rpx">
+              <view v-for="item in stats" :key="item.label" class="bg-[#f7f8fa] px-16rpx py-12rpx rounded-12rpx">
                 <view class="text-34rpx text-[#333] font-semibold">
                   {{ item.value }}
                 </view>
@@ -98,14 +98,14 @@ defineExpose({ open })
             </view>
 
             <!-- 当前图片：原图、来源与 OCR -->
-            <view v-if="current" class="mb-24rpx rounded-12rpx bg-white">
+            <view v-if="current" class="mb-24rpx bg-white rounded-12rpx">
               <view class="mb-12rpx flex items-center justify-between gap-16rpx">
                 <text class="min-w-0 flex-1 break-all text-28rpx text-[#333] font-semibold">{{ getTitle(current) }}</text>
                 <wd-tag :type="current.ocrText ? 'success' : 'default'" variant="light">
                   {{ current.ocrText ? '有 OCR 文本' : '无 OCR 文本' }}
                 </wd-tag>
               </view>
-              <view class="rounded-12rpx bg-[#f7f8fa] p-12rpx">
+              <view class="bg-[#f7f8fa] p-12rpx rounded-12rpx">
                 <wd-img :src="current.url" width="100%" height="420rpx" mode="aspectFit" enable-preview />
               </view>
               <wd-cell-group border custom-class="mt-16rpx">
@@ -119,7 +119,7 @@ defineExpose({ open })
                 <view class="mb-8rpx mt-20rpx text-26rpx text-[#333] font-semibold">
                   OCR 文本
                 </view>
-                <view class="whitespace-pre-wrap break-all rounded-12rpx bg-[#f7f8fa] px-20rpx py-16rpx text-24rpx text-[#666] leading-40rpx">
+                <view class="whitespace-pre-wrap break-all bg-[#f7f8fa] px-20rpx py-16rpx text-24rpx text-[#666] leading-40rpx rounded-12rpx">
                   {{ current.ocrText }}
                 </view>
               </template>

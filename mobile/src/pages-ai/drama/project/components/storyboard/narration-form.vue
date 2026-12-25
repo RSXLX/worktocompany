@@ -77,7 +77,7 @@ onMounted(async () => {
 
 <template>
   <!-- 旁白：上传音频，或使用语音模型生成；有角色时为样音，这里没有角色，生成的是旁白 -->
-  <view class="mt-12rpx rounded-12rpx bg-[#f8f8f8] p-16rpx">
+  <view class="mt-12rpx bg-[#f8f8f8] p-16rpx rounded-12rpx">
     <wd-radio-group v-model="mode" type="button">
       <wd-radio value="upload">
         上传

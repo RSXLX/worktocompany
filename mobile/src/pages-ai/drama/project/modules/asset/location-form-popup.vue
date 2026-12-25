@@ -106,7 +106,7 @@ defineExpose({ open })
       <!-- 标题 -->
       <view class="flex items-center justify-between px-24rpx py-24rpx">
         <text class="text-32rpx text-[#222] font-semibold">{{ formData.id ? '编辑场景' : '新增场景' }}</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
 
       <!-- 表单区域 -->

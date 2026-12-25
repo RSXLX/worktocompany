@@ -100,7 +100,7 @@ defineExpose({ getResourceCounts })
 
 <template>
   <!-- 快捷入口与市场：按手机宽度上下排列，栅格自适应两列 -->
-  <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+  <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
     <!-- 快捷入口 -->
     <view class="mb-20rpx flex items-center gap-12rpx">
       <text class="shrink-0 text-30rpx text-[#333] font-semibold">快捷入口</text>
@@ -110,11 +110,11 @@ defineExpose({ getResourceCounts })
       <view
         v-for="entry in quickEntries"
         :key="entry.key"
-        class="flex items-center gap-16rpx border border-[#f0f0f0] rounded-12rpx border-solid bg-[#fafafa] p-18rpx"
+        class="flex items-center gap-16rpx border border-[#f0f0f0] border-solid bg-[#fafafa] p-18rpx rounded-12rpx"
         @click="handleOpen(entry.url)"
       >
-        <view class="h-64rpx w-64rpx flex shrink-0 items-center justify-center rounded-12rpx bg-[#ecf5ff]">
-          <wd-icon :name="entry.icon" size="34rpx" color="#1677ff" />
+        <view class="h-64rpx w-64rpx flex shrink-0 items-center justify-center bg-[#ecf5ff] rounded-12rpx">
+          <wd-icon :name="entry.icon" size="34rpx" color="var(--app-link-color)" />
         </view>
         <view class="min-w-0 flex-1">
           <view class="truncate text-26rpx text-[#333] font-medium">

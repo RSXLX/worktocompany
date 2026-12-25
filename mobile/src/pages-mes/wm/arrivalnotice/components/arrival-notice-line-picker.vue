@@ -111,7 +111,7 @@ defineExpose({ open })
           <view
             v-for="item in lineList"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="selectedLine?.id === item.id ? 'ring-2 ring-[#1677ff]' : ''"
             @click="selectedLine = item"
           >
@@ -127,19 +127,19 @@ defineExpose({ open })
               <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="String(item.iqcCheckFlag)" />
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">规格：</text>{{ item.specification }}
+              <text class="shrink-0 text-[#999]">规格：</text>{{ item.specification }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">单位：</text>{{ item.unitMeasureName }}
+              <text class="shrink-0 text-[#999]">单位：</text>{{ item.unitMeasureName }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">到货数量：</text>{{ item.arrivalQuantity }}
+              <text class="shrink-0 text-[#999]">到货数量：</text>{{ item.arrivalQuantity }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">合格数量：</text>{{ item.qualifiedQuantity }}
+              <text class="shrink-0 text-[#999]">合格数量：</text>{{ item.qualifiedQuantity }}
             </view>
             <view class="text-26rpx text-[#666]">
-              <text class="text-[#999]">检验单号：</text>{{ item.iqcCode }}
+              <text class="shrink-0 text-[#999]">检验单号：</text>{{ item.iqcCode }}
             </view>
           </view>
         </view>

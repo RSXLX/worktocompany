@@ -97,7 +97,7 @@ onShow(getDetail)
 
     <!-- 详情内容 -->
     <view class="pb-160rpx">
-      <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-12rpx truncate text-34rpx text-[#333] font-semibold">
           {{ detailData.employeeName }}
         </view>
@@ -128,14 +128,14 @@ onShow(getDetail)
         <view
           v-for="option in displayOptions"
           :key="option.code"
-          class="mb-16rpx flex items-center justify-between rounded-12rpx bg-white px-24rpx py-20rpx shadow-sm"
+          class="mb-16rpx flex items-center justify-between bg-white px-24rpx py-20rpx shadow-sm rounded-12rpx"
         >
           <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">
             {{ option.name || `编码 ${option.code}` }}
           </text>
           <text class="ml-16rpx shrink-0 text-28rpx text-[#333] font-semibold">{{ formatYuan(option.value) }}</text>
         </view>
-        <view v-if="!displayOptions.length" class="rounded-12rpx bg-white p-48rpx text-center text-28rpx text-[#999]">
+        <view v-if="!displayOptions.length" class="bg-white p-48rpx text-center text-28rpx text-[#999] rounded-12rpx">
           暂无工资项
         </view>
       </view>

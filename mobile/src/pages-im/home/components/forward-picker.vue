@@ -116,8 +116,8 @@ watch(visible, (value) => {
           class="flex items-center gap-20rpx border-b border-b-[#eee] px-24rpx py-18rpx active:bg-[#f5f5f5]"
           @click="createGroup"
         >
-          <view class="h-80rpx w-80rpx flex items-center justify-center rounded-12rpx bg-[#f0f2f5]">
-            <wd-icon name="user-add" size="44rpx" color="#576b95" />
+          <view class="h-80rpx w-80rpx flex items-center justify-center bg-[#f0f2f5] rounded-12rpx">
+            <wd-icon name="user-add" size="44rpx" color="var(--app-link-color)" />
           </view>
           <text class="min-w-0 flex-1 text-30rpx text-[#333]">新建群聊并转发</text>
         </view>
@@ -140,7 +140,7 @@ watch(visible, (value) => {
                   class="absolute right-4rpx -top-8rpx"
                   name="close"
                   size="28rpx"
-                  color="#999"
+                  color="var(--app-text-color-secondary)"
                   @click.stop="removeRecentForwardConversationKey(item.clientConversationId)"
                 />
                 <wd-icon
@@ -148,7 +148,7 @@ watch(visible, (value) => {
                   class="absolute bottom-30rpx right-6rpx"
                   name="check-circle-fill"
                   size="30rpx"
-                  color="#07c160"
+                  color="var(--app-color-success)"
                 />
               </view>
             </view>
@@ -163,7 +163,7 @@ watch(visible, (value) => {
           <wd-icon
             :name="selectedIds.includes(item.clientConversationId) ? 'check-circle-fill' : 'check-circle'"
             size="44rpx"
-            :color="selectedIds.includes(item.clientConversationId) ? '#07c160' : '#ccc'"
+            :color="selectedIds.includes(item.clientConversationId) ? 'var(--app-color-success)' : 'var(--app-text-color-disabled)'"
           />
           <ImAvatar :src="item.avatar" :name="item.name" :round="false" size="80rpx" />
           <text class="min-w-0 flex-1 truncate text-30rpx text-[#333]">{{ item.name || '未命名' }}</text>

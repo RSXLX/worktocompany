@@ -228,7 +228,7 @@ onMounted(() => {
         <UsageTrendCard ref="trendRef" :disabled="detailLoading" />
 
         <!-- 明细列表 -->
-        <view class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             明细
           </view>
@@ -251,7 +251,7 @@ onMounted(() => {
         <!-- 明细空态 / 错误提示 -->
         <view
           v-if="!detailLoading && list.length === 0"
-          class="rounded-12rpx bg-white py-80rpx text-center text-26rpx text-[#999] shadow-sm"
+          class="bg-white py-80rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
         >
           {{ detailError ? '明细暂不可用，请稍后重试' : '范围内暂无记录，请调整筛选条件' }}
         </view>
@@ -260,7 +260,7 @@ onMounted(() => {
         <view
           v-for="(item, index) in list"
           :key="getDetailKey(item, index)"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="flex items-center justify-between gap-16rpx">
             <text class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">

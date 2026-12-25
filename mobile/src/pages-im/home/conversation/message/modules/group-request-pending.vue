@@ -25,8 +25,8 @@ function handleOpen() {
     class="flex items-center gap-16rpx border-b border-b-[#eee] bg-[#fff8e8] px-24rpx py-18rpx"
     @click="handleOpen"
   >
-    <wd-icon name="user-add" size="32rpx" color="#d48806" />
+    <wd-icon name="user-add" size="32rpx" color="var(--app-color-warning)" />
     <text class="min-w-0 flex-1 text-26rpx text-[#8f5b00]">{{ count }} 条入群申请待处理</text>
-    <wd-icon name="arrow-right" size="30rpx" color="#b99a61" />
+    <wd-icon name="arrow-right" size="30rpx" color="var(--app-text-color-secondary)" />
   </view>
 </template>

@@ -191,7 +191,7 @@ onMounted(async () => {
         <view
           v-for="(status, index) in formData.statuses"
           :key="index"
-          class="mx-24rpx mb-20rpx rounded-12rpx bg-[#f7f8fa] p-24rpx"
+          class="mx-24rpx mb-20rpx bg-[#f7f8fa] p-24rpx rounded-12rpx"
         >
           <view class="mb-16rpx flex items-center justify-between">
             <text class="text-28rpx text-[#333] font-semibold">阶段 {{ index + 1 }}</text>

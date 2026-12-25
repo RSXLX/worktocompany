@@ -25,7 +25,7 @@ const selectedModel = computed(() => models.value.find(item => item.id === model
 const modelActions = computed(() => models.value.map(item => ({
   name: item.name,
   description: getDictLabel(DICT_TYPE.AI_PLATFORM, item.platform) || item.platform,
-  color: item.id === modelId.value ? '#1677ff' : undefined,
+  color: item.id === modelId.value ? 'var(--app-link-color)' : undefined,
   value: item.id,
 }))) // 识别服务选项
 
@@ -222,7 +222,7 @@ defineExpose({ currentId, openRecord, handleDeleted })
     </view>
 
     <!-- 识别服务 -->
-    <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+    <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
       <wd-cell
         title="识别服务"
         :value="selectedModel?.name || (modelLoaded ? '暂无可用的识别服务' : '加载中...')"
@@ -236,7 +236,7 @@ defineExpose({ currentId, openRecord, handleDeleted })
     </view>
 
     <!-- 原图 -->
-    <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-16rpx flex items-center justify-between gap-16rpx">
         <view class="min-w-0 flex items-center gap-12rpx">
           <text class="shrink-0 text-28rpx text-[#333] font-semibold">原图</text>
@@ -248,13 +248,13 @@ defineExpose({ currentId, openRecord, handleDeleted })
       </view>
       <view
         v-if="!imageSrc"
-        class="flex flex-col items-center justify-center gap-12rpx border-2rpx border-[#d9d9d9] rounded-12rpx border-dashed bg-[#fafafa] py-60rpx text-[#999]"
+        class="flex flex-col items-center justify-center gap-12rpx border-2rpx border-[#d9d9d9] border-dashed bg-[#fafafa] py-60rpx text-[#999] rounded-12rpx"
         @click="chooseImage"
       >
-        <wd-icon name="camera" size="64rpx" color="#1677ff" />
+        <wd-icon name="camera" size="64rpx" color="var(--app-link-color)" />
         <text class="text-26rpx">点击拍照或从相册选择图片</text>
       </view>
-      <view v-else class="flex items-start justify-center overflow-hidden rounded-12rpx bg-[#fafafa]">
+      <view v-else class="flex items-start justify-center overflow-hidden bg-[#fafafa] rounded-12rpx">
         <wd-img
           :src="imageSrc"
           width="100%"
@@ -278,7 +278,7 @@ defineExpose({ currentId, openRecord, handleDeleted })
     </view>
 
     <!-- 识别结果 -->
-    <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-16rpx flex flex-wrap items-center gap-12rpx">
         <text class="text-28rpx text-[#333] font-semibold">识别结果</text>
         <text v-if="record && phase === 'success'" class="text-22rpx text-[#999]">{{ resultMeta }}</text>

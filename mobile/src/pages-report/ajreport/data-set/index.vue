@@ -81,7 +81,7 @@ onUnload(() => {
       v-if="!hasAccessByCodes([AJ_DATA_SET_PERMISSION.QUERY])"
       class="flex flex-1 flex-col items-center px-48rpx pt-200rpx text-center"
     >
-      <wd-icon name="lock" size="96rpx" color="#faad14" />
+      <wd-icon name="lock" size="96rpx" color="var(--app-color-warning)" />
       <view class="mt-24rpx text-30rpx text-[#333]">
         暂无数据集查看权限
       </view>

@@ -34,7 +34,7 @@ export const WRITE_EXAMPLE: Record<AiWriteTypeEnum, AiWriteExample> = {
     sceneParams: { mode: '润色' },
   },
   [AiWriteTypeEnum.TRANSLATE]: {
-    originalContent: '芋道是一个开源的快速开发平台。\n\n- 支持多租户\n- 支持工作流',
+    originalContent: 'WorkToCompany 是一个开源的企业协同办公系统。\n\n- 支持多组织\n- 支持工作流',
     sceneParams: {
       sourceLanguage: AiWriteOptionEnum.AUTO,
       targetLanguage: 3,

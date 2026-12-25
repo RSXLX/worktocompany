@@ -131,9 +131,9 @@ const teamNames = computed(() => {
 })
 const TYPE_STATUS_COLORS = [
   // 事项分布状态配色（已完成/进行中/未开始）
-  { name: '已完成', key: PmsWorkItemStatusType.COMPLETED, color: '#36b37e' },
-  { name: '进行中', key: PmsWorkItemStatusType.PROCESSING, color: '#ffab00' },
-  { name: '未开始', key: PmsWorkItemStatusType.PENDING, color: '#0065ff' },
+  { name: '已完成', key: PmsWorkItemStatusType.COMPLETED, color: 'var(--app-chart-3)' },
+  { name: '进行中', key: PmsWorkItemStatusType.PROCESSING, color: 'var(--app-chart-5)' },
+  { name: '未开始', key: PmsWorkItemStatusType.PENDING, color: 'var(--app-text-color-placeholder)' },
 ] as const
 const typeStatusRows = computed(() =>
   // 事项类型 × 状态分布行
@@ -369,7 +369,7 @@ onUnload(() => {
             <view
               v-for="card in cards"
               :key="card.label"
-              class="rounded-12rpx bg-white p-20rpx text-center shadow-sm"
+              class="bg-white p-20rpx text-center shadow-sm rounded-12rpx"
             >
               <view class="text-24rpx text-[#999]">
                 {{ card.label }}
@@ -381,7 +381,7 @@ onUnload(() => {
           </view>
 
           <!-- 迭代进度 -->
-          <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-12rpx flex justify-between text-28rpx text-[#666]">
               <text>迭代进度</text>
               <text>{{ overview.progress }}%</text>
@@ -419,7 +419,7 @@ onUnload(() => {
           </wd-cell-group>
 
           <!-- 当前状态分布 -->
-          <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
               当前状态分布
             </view>
@@ -443,7 +443,7 @@ onUnload(() => {
           </view>
 
           <!-- 事项分布 -->
-          <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
               事项分布
             </view>
@@ -488,7 +488,7 @@ onUnload(() => {
           <!-- 事项状态趋势 -->
           <view
             v-if="overview.statusTrends.length"
-            class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-16rpx flex items-center justify-between">
               <text class="text-30rpx text-[#333] font-semibold">
@@ -499,7 +499,7 @@ onUnload(() => {
             <TrendBars
               :values="statusTrendCompletedValues"
               height="240rpx"
-              color="#36b37e"
+              color="var(--app-chart-3)"
             />
             <view class="mt-8rpx flex justify-between text-22rpx text-[#999]">
               <text>{{ statusTrendDateRange[0] }}</text>
@@ -519,7 +519,7 @@ onUnload(() => {
           <!-- 燃尽数据 -->
           <view
             v-if="overview.burnDowns.length"
-            class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-16rpx flex items-center justify-between">
               <text class="text-30rpx text-[#333] font-semibold">
@@ -540,7 +540,7 @@ onUnload(() => {
           </view>
 
           <!-- 最近活动 -->
-          <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
               最近活动
             </view>

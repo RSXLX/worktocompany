@@ -73,21 +73,21 @@ const empty = computed(() => list.value.length === 0 || list.value.every(item =>
 const currentLegends = computed(() => {
   if (trendTab.value === 'user') {
     return [
-      { label: '活跃用户', color: '#2fb38a', dot: false },
-      { label: '会话数', color: '#f0a23a', dot: false },
-      { label: '消息数', color: '#409eff', dot: false },
+      { label: '活跃用户', color: 'var(--app-chart-3)', dot: false },
+      { label: '会话数', color: 'var(--app-chart-5)', dot: false },
+      { label: '消息数', color: 'var(--app-chart-1)', dot: false },
     ]
   }
   if (trendTab.value === 'token') {
     return [
-      { label: '输入 Token', color: '#409eff', dot: false },
-      { label: '输出 Token', color: '#2fb38a', dot: false },
-      { label: '缓存命中率', color: '#f0a23a', dot: true },
+      { label: '输入 Token', color: 'var(--app-chart-1)', dot: false },
+      { label: '输出 Token', color: 'var(--app-chart-3)', dot: false },
+      { label: '缓存命中率', color: 'var(--app-chart-5)', dot: true },
     ]
   }
   return [
-    { label: '请求数', color: '#409eff', dot: false },
-    { label: '失败数', color: '#f5222d', dot: false },
+    { label: '请求数', color: 'var(--app-chart-1)', dot: false },
+    { label: '失败数', color: 'var(--app-danger-solid)', dot: false },
   ]
 }) // 当前页签的图例
 
@@ -265,7 +265,7 @@ defineExpose({ loadData, loading })
 
 <template>
   <!-- 趋势：按日 / 按小时切换，横轴按真实时间比例映射到 2%~98%，缺失值保留为空不画为 0 -->
-  <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+  <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
     <!-- 标题与粒度切换 -->
     <view class="mb-20rpx flex items-center justify-between gap-16rpx">
       <view class="flex items-center gap-12rpx">
@@ -375,7 +375,7 @@ defineExpose({ loadData, loading })
                 class="max-w-10rpx min-w-0 flex-1 rounded-t-2rpx"
                 :style="{
                   height: getScaleHeight(point.raw.activeUserCount, maxUserScale),
-                  backgroundColor: point.isActive ? '#2fb38a' : '#2fb38a99',
+                  backgroundColor: point.isActive ? 'var(--app-chart-3)' : 'color-mix(in srgb, var(--app-chart-3) 60%, transparent)',
                 }"
               />
               <view
@@ -383,7 +383,7 @@ defineExpose({ loadData, loading })
                 class="max-w-10rpx min-w-0 flex-1 rounded-t-2rpx"
                 :style="{
                   height: getScaleHeight(point.raw.sessionCount, maxUserScale),
-                  backgroundColor: point.isActive ? '#f0a23a' : '#f0a23a99',
+                  backgroundColor: point.isActive ? 'var(--app-chart-5)' : 'color-mix(in srgb, var(--app-chart-5) 60%, transparent)',
                 }"
               />
               <view
@@ -391,7 +391,7 @@ defineExpose({ loadData, loading })
                 class="max-w-10rpx min-w-0 flex-1 rounded-t-2rpx"
                 :style="{
                   height: getScaleHeight(point.raw.messageCount, maxUserScale),
-                  backgroundColor: point.isActive ? '#409eff' : '#409eff99',
+                  backgroundColor: point.isActive ? 'var(--app-link-color)' : 'color-mix(in srgb, var(--app-chart-1) 60%, transparent)',
                 }"
               />
             </view>
@@ -409,7 +409,7 @@ defineExpose({ loadData, loading })
                 class="w-full"
                 :style="{
                   flexGrow: point.raw.outputTokens,
-                  backgroundColor: point.isActive ? '#2fb38a' : '#2fb38ab3',
+                  backgroundColor: point.isActive ? 'var(--app-chart-3)' : 'color-mix(in srgb, var(--app-chart-3) 70%, transparent)',
                 }"
               />
               <view
@@ -417,7 +417,7 @@ defineExpose({ loadData, loading })
                 class="w-full"
                 :style="{
                   flexGrow: point.raw.inputTokens,
-                  backgroundColor: point.isActive ? '#409eff' : '#409effb3',
+                  backgroundColor: point.isActive ? 'var(--app-chart-1)' : 'color-mix(in srgb, var(--app-chart-1) 70%, transparent)',
                 }"
               />
               <view
@@ -445,7 +445,7 @@ defineExpose({ loadData, loading })
                 class="max-w-14rpx min-w-0 flex-1 rounded-t-2rpx"
                 :style="{
                   height: getScaleHeight(point.raw.requestCount, maxRequestScale),
-                  backgroundColor: point.isActive ? '#409eff' : '#409eff99',
+                  backgroundColor: point.isActive ? 'var(--app-link-color)' : 'color-mix(in srgb, var(--app-chart-1) 60%, transparent)',
                 }"
               />
               <view
@@ -453,7 +453,7 @@ defineExpose({ loadData, loading })
                 class="max-w-14rpx min-w-0 flex-1 rounded-t-2rpx"
                 :style="{
                   height: getScaleHeight(point.raw.failCount, maxRequestScale),
-                  backgroundColor: point.isActive ? '#f5222d' : '#f5222db3',
+                  backgroundColor: point.isActive ? 'var(--app-color-danger)' : 'color-mix(in srgb, var(--app-danger-solid) 70%, transparent)',
                 }"
               />
             </view>
@@ -491,7 +491,7 @@ defineExpose({ loadData, loading })
           <text>有记录时间点（{{ activeRows.length }} 条）</text>
           <view class="flex items-center gap-4rpx text-[#1677ff]">
             <text>{{ showTable ? '收起' : '展开' }}</text>
-            <wd-icon :name="showTable ? 'arrow-up' : 'arrow-down'" size="22rpx" color="#1677ff" />
+            <wd-icon :name="showTable ? 'arrow-up' : 'arrow-down'" size="22rpx" color="var(--app-link-color)" />
           </view>
         </view>
         <view v-if="showTable" class="mt-12rpx max-h-380rpx overflow-y-auto">

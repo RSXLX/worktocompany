@@ -14,6 +14,6 @@ withDefaults(defineProps<{
     :style="{ width: size, height: size }"
   >
     <wd-img v-if="avatar" :src="avatar" :width="size" :height="size" mode="aspectFill" />
-    <wd-icon v-else name="robot" :size="`calc(${size} / 2)`" color="#1677ff" />
+    <wd-icon v-else name="robot" :size="`calc(${size} / 2)`" color="var(--app-link-color)" />
   </view>
 </template>

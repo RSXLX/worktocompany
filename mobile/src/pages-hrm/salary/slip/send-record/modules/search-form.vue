@@ -79,10 +79,10 @@ function handleReset() {
             v-if="formData.month"
             name="close-circle-filled"
             size="32rpx"
-            color="#c8c9cc"
+            color="var(--app-text-color-disabled)"
             @click.stop="formData.month = ''"
           />
-          <wd-icon name="arrow-right" size="32rpx" color="#666" />
+          <wd-icon name="arrow-right" size="32rpx" color="var(--app-text-color-regular)" />
         </view>
         <wd-datetime-picker
           v-model="formData.month"

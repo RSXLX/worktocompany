@@ -119,7 +119,7 @@ async function handleDelete(item: PmsProjectRespVO) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
@@ -130,7 +130,7 @@ async function handleDelete(item: PmsProjectRespVO) {
             </wd-tag>
           </view>
           <view class="mb-16rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">删除时间：</text>{{ formatDateTime(item.recycleTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">删除时间：</text>{{ formatDateTime(item.recycleTime) }}
           </view>
           <view class="flex justify-end gap-16rpx">
             <wd-button

@@ -211,25 +211,25 @@ onShow(getDetail)
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="canUpdatePrepare"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>
         <wd-button
           v-if="canDeletePrepare"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>
         <wd-button
           v-if="canEnable"
-          class="flex-1" type="success" @click="handleEnable"
+          class="flex-1" type="success" variant="soft" @click="handleEnable"
         >
           启用
         </wd-button>
         <wd-button
           v-if="canDisable"
-          class="flex-1" type="warning" @click="handleDisable"
+          class="flex-1" type="warning" variant="soft" @click="handleDisable"
         >
           停用
         </wd-button>

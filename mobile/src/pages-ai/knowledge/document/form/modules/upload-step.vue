@@ -88,7 +88,7 @@ function handleNextStep() {
     </view>
 
     <!-- 本地文件 -->
-    <view v-show="sourceType === KnowledgeDocumentSourceEnum.UPLOAD" class="rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view v-show="sourceType === KnowledgeDocumentSourceEnum.UPLOAD" class="bg-white p-24rpx shadow-sm rounded-12rpx">
       <yd-upload-file
         v-model="uploadUrls"
         media-type="file"
@@ -121,7 +121,7 @@ function handleNextStep() {
     </view>
 
     <!-- 导入列表 -->
-    <view v-if="formData.list.length" class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view v-if="formData.list.length" class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view
         v-for="(file, index) in formData.list"
         :key="`${file.url}-${index}`"
@@ -132,7 +132,7 @@ function handleNextStep() {
           {{ file.source === KnowledgeDocumentSourceEnum.URL ? '远程链接' : '本地文件' }}
         </wd-tag>
         <view class="px-8rpx" @click="removeFile(index)">
-          <wd-icon name="delete" size="36rpx" color="#f5222d" />
+          <wd-icon name="delete" size="36rpx" color="var(--app-color-danger)" />
         </view>
       </view>
     </view>

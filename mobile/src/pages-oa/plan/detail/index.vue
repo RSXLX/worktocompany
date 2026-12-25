@@ -127,7 +127,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 计划内容 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           计划内容
         </view>
@@ -140,7 +140,7 @@ onUnload(() => {
       </view>
 
       <!-- 计划总结 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           计划总结
         </view>
@@ -153,7 +153,7 @@ onUnload(() => {
       </view>
 
       <!-- 计划点评 -->
-      <view v-if="detailData?.comment" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.comment" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           计划点评
         </view>
@@ -163,7 +163,7 @@ onUnload(() => {
       </view>
 
       <!-- 附件 -->
-      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           附件（{{ detailData.fileUrls.length }}）
         </view>
@@ -184,13 +184,13 @@ onUnload(() => {
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="hasAccessByCodes(['oa:plan:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['oa:plan:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

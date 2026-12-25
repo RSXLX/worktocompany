@@ -231,7 +231,7 @@ onMounted(loadData)
         </wd-tabs>
 
         <!-- 会员概览 -->
-        <view v-if="activeTab === 0" class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-if="activeTab === 0" class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-20rpx flex items-center justify-between">
             <text class="text-30rpx text-[#333] font-semibold">会员概览</text>
             <text class="text-26rpx text-[#999]">客单价 ￥{{ atvText }}</text>
@@ -240,7 +240,7 @@ onMounted(loadData)
             <view
               v-for="item in overviewItems"
               :key="item.label"
-              class="flex-1 rounded-12rpx bg-[#f7f8fa] px-16rpx py-20rpx"
+              class="flex-1 bg-[#f7f8fa] px-16rpx py-20rpx rounded-12rpx"
             >
               <text class="block text-24rpx text-[#999]">{{ item.label }}</text>
               <text class="mt-8rpx block text-36rpx text-[#333] font-semibold">{{ item.value }}</text>

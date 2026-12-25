@@ -97,6 +97,6 @@ watch(visible, (value) => {
   align-items: center;
   gap: 20rpx;
   padding: 20rpx 24rpx;
-  border-top: 1rpx solid #f2f3f5;
+  border-top: 1rpx solid var(--app-border-color-lighter);
 }
 </style>

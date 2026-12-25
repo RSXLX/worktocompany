@@ -116,7 +116,7 @@ onMounted(getList)
       <view
         v-for="item in list"
         :key="item.id"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         @click="handlePreview(item)"
       >
         <view class="flex items-center gap-12rpx">
@@ -147,7 +147,7 @@ onMounted(getList)
           <text class="min-w-0 flex-1 truncate text-32rpx text-[#222] font-semibold">
             v{{ current.version }} 画布快照
           </text>
-          <wd-icon name="close" size="36rpx" color="#999" @click="previewVisible = false" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="previewVisible = false" />
         </view>
         <view v-if="current.remark" class="px-24rpx text-24rpx text-[#666]">
           {{ current.remark }}

@@ -509,13 +509,13 @@ onMounted(async () => {
         :readonly="!isEditable"
         :stock-mode="isStock"
       />
-      <view v-if="isStock" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#ad6800]">
+      <view v-if="isStock" class="mx-24rpx mt-24rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#ad6800] rounded-12rpx">
         执行拣货会影响后续库存出库流程；H5 验证仅到拣货明细弹层、必填校验和确认提示，不在真实数据上确认保存或执行。
       </view>
-      <view v-if="isFinish" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#ad6800]">
+      <view v-if="isFinish" class="mx-24rpx mt-24rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#ad6800] rounded-12rpx">
         执行出库会扣减库存；H5 验证仅到确认提示，不在真实数据上确认执行。
       </view>
-      <view v-if="isCancel" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff1f0] p-24rpx text-26rpx text-[#cf1322]">
+      <view v-if="isCancel" class="mx-24rpx mt-24rpx bg-[#fff1f0] p-24rpx text-26rpx text-[#cf1322] rounded-12rpx">
         取消后不可恢复；H5 验证仅到确认提示，不在真实数据上确认取消。
       </view>
       <view class="h-180rpx" />
@@ -536,6 +536,7 @@ onMounted(async () => {
           v-if="canSubmit"
           class="flex-1"
           type="warning"
+          variant="soft"
           :loading="submitLoading" @click="handleSubmitProductSales"
         >
           提交
@@ -544,6 +545,7 @@ onMounted(async () => {
           v-if="isStock"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="actionLoading" @click="handleStockProductSales"
         >
           执行拣货
@@ -552,6 +554,7 @@ onMounted(async () => {
           v-if="isShipping"
           class="flex-1"
           type="warning"
+          variant="soft"
           :loading="actionLoading" @click="handleShippingProductSales"
         >
           确认填写
@@ -560,6 +563,7 @@ onMounted(async () => {
           v-if="isFinish"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="actionLoading" @click="handleFinishProductSales"
         >
           确认出库
@@ -568,6 +572,7 @@ onMounted(async () => {
           v-if="isCancel"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="actionLoading" @click="handleCancelProductSales"
         >
           确认取消

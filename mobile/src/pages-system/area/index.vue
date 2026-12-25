@@ -86,7 +86,7 @@ onMounted(handleRefresh)
         <view
           v-for="item in currentList"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleEnterChildren(item)"
         >
           <view class="flex items-center justify-between p-24rpx">
@@ -108,7 +108,7 @@ onMounted(handleRefresh)
               class="flex items-center"
             >
               <text class="text-24rpx text-[#1890ff]">下级 ({{ item.children.length }})</text>
-              <wd-icon name="arrow-right" size="12px" color="#1890ff" />
+              <wd-icon name="arrow-right" size="12px" color="var(--app-link-color)" />
             </view>
           </view>
         </view>

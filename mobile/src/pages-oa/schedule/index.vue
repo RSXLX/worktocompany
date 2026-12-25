@@ -116,8 +116,8 @@ onUnload(() => {
     >
       <template #left>
         <view class="flex items-center gap-24rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
-          <wd-icon name="calendar-line" size="40rpx" color="#333" @click="handleCalendar" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
+          <wd-icon name="calendar-line" size="40rpx" color="var(--app-text-color-primary)" @click="handleCalendar" />
         </view>
       </template>
     </wd-navbar>
@@ -151,7 +151,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white"
+          class="mb-24rpx bg-white rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="p-24rpx">
@@ -160,15 +160,15 @@ onUnload(() => {
               <dict-tag :type="DICT_TYPE.OA_PRIORITY" :value="item.priority" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">日程类型：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">日程类型：</text>
               <dict-tag :type="DICT_TYPE.OA_SCHEDULE_TYPE" :value="item.type" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">开始时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">开始时间：</text>
               <text>{{ formatDateTime(item.startTime) }}</text>
             </view>
             <view class="flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">结束时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">结束时间：</text>
               <text>{{ formatDateTime(item.endTime) }}</text>
             </view>
           </view>

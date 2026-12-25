@@ -23,7 +23,7 @@ function getImageUrl(article: NewsCardArticle) {
 </script>
 
 <template>
-  <view class="overflow-hidden border border-[#eee] rounded-12rpx bg-white">
+  <view class="overflow-hidden border border-[#eee] bg-white rounded-12rpx">
     <view
       v-for="(article, index) in safeArticles"
       :key="index"

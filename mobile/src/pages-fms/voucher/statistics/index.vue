@@ -161,14 +161,14 @@ onMounted(async () => {
         <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
           <view class="p-24rpx">
             <!-- 筛选区域 -->
-            <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+            <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
               <view class="yd-search-form-item">
                 <view class="yd-search-form-label">
                   会计期间
                 </view>
                 <view class="flex items-center gap-12rpx">
                   <view
-                    class="flex-1 rounded-12rpx bg-[#f7f8fa] p-24rpx text-28rpx"
+                    class="flex-1 bg-[#f7f8fa] p-24rpx text-28rpx rounded-12rpx"
                     :class="queryParams.startMonth ? 'text-[#333]' : 'text-[#999]'"
                     @click="startMonthVisible = true"
                   >
@@ -176,7 +176,7 @@ onMounted(async () => {
                   </view>
                   <text class="text-28rpx text-[#999]">至</text>
                   <view
-                    class="flex-1 rounded-12rpx bg-[#f7f8fa] p-24rpx text-28rpx"
+                    class="flex-1 bg-[#f7f8fa] p-24rpx text-28rpx rounded-12rpx"
                     :class="queryParams.endMonth ? 'text-[#333]' : 'text-[#999]'"
                     @click="endMonthVisible = true"
                   >
@@ -254,12 +254,12 @@ onMounted(async () => {
             </view>
 
             <!-- 汇总结果 -->
-            <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+            <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
               <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
                 {{ formatFmsPeriodLabel(queryParams.startMonth, queryParams.endMonth) }}
               </view>
               <view class="text-26rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">借方总计：</text>{{ formatFmsAmount(totalDebitAmount) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">借方总计：</text>{{ formatFmsAmount(totalDebitAmount) }}
                 <text class="mx-16rpx text-[#999]">贷方总计：</text>{{ formatFmsAmount(totalCreditAmount) }}
               </view>
             </view>
@@ -267,7 +267,7 @@ onMounted(async () => {
             <!-- 加载状态 -->
             <view
               v-if="loading && !list.length"
-              class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm"
+              class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
             >
               <wd-loading size="32rpx" />
               <view class="mt-12rpx">
@@ -279,7 +279,7 @@ onMounted(async () => {
             <view
               v-for="item in list"
               :key="item.subjectId"
-              class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+              class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             >
               <view class="mb-12rpx flex items-center justify-between gap-16rpx">
                 <view class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">
@@ -290,15 +290,15 @@ onMounted(async () => {
                 </wd-tag>
               </view>
               <view class="flex items-center justify-between text-26rpx text-[#666]">
-                <text><text class="mr-8rpx text-[#999]">借方：</text>{{ formatFmsAmount(item.debitAmount) }}</text>
-                <text><text class="mr-8rpx text-[#999]">贷方：</text>{{ formatFmsAmount(item.creditAmount) }}</text>
+                <text><text class="mr-8rpx shrink-0 text-[#999]">借方：</text>{{ formatFmsAmount(item.debitAmount) }}</text>
+                <text><text class="mr-8rpx shrink-0 text-[#999]">贷方：</text>{{ formatFmsAmount(item.creditAmount) }}</text>
               </view>
             </view>
 
             <!-- 空状态 -->
             <view
               v-if="!loading && !list.length"
-              class="rounded-12rpx bg-white py-64rpx text-center text-28rpx text-[#999] shadow-sm"
+              class="bg-white py-64rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
             >
               暂无凭证汇总数据
             </view>

@@ -164,10 +164,10 @@ onUnload(() => {
     <!-- 底部操作 -->
     <view v-if="hasAccessByCodes(['trade:delivery:express-template:update', 'trade:delivery:express-template:delete'])" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="hasAccessByCodes(['trade:delivery:express-template:update'])" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="hasAccessByCodes(['trade:delivery:express-template:update'])" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['trade:delivery:express-template:delete'])" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="hasAccessByCodes(['trade:delivery:express-template:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>
@@ -180,7 +180,7 @@ onUnload(() => {
           {{ regionPopupTitle }}
         </view>
         <view v-if="regionPopupItems.length" class="flex flex-col gap-16rpx">
-          <view v-for="(item, index) in regionPopupItems" :key="index" class="rounded-12rpx bg-[#f7f8fa] p-20rpx">
+          <view v-for="(item, index) in regionPopupItems" :key="index" class="bg-[#f7f8fa] p-20rpx rounded-12rpx">
             <view class="mb-8rpx text-28rpx text-[#333]">
               {{ item.areaText }}
             </view>

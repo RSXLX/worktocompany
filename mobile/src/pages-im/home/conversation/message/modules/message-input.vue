@@ -611,37 +611,37 @@ onUnmounted(() => {
         <view class="grid grid-cols-4 gap-x-18rpx gap-y-30rpx bg-[#f5f5f5] p-28rpx pb-[calc(32rpx+env(safe-area-inset-bottom))]">
           <view class="im-tool-item" @click="handleSendImage(['album'])">
             <view class="im-tool-icon">
-              <wd-icon name="image" size="52rpx" color="#555" />
+              <wd-icon name="image" size="52rpx" color="var(--app-text-color-regular)" />
             </view>
             <text>照片</text>
           </view>
           <view class="im-tool-item" @click="handleSendImage(['camera'])">
             <view class="im-tool-icon">
-              <wd-icon name="camera" size="52rpx" color="#555" />
+              <wd-icon name="camera" size="52rpx" color="var(--app-text-color-regular)" />
             </view>
             <text>拍摄</text>
           </view>
           <view class="im-tool-item" @click="handleSendVideo">
             <view class="im-tool-icon">
-              <wd-icon name="video-camera" size="52rpx" color="#555" />
+              <wd-icon name="video-camera" size="52rpx" color="var(--app-text-color-regular)" />
             </view>
             <text>{{ videoSending ? '发送中' : '视频' }}</text>
           </view>
           <view class="im-tool-item" @click="handleSendFile">
             <view class="im-tool-icon">
-              <wd-icon name="folder" size="52rpx" color="#555" />
+              <wd-icon name="folder" size="52rpx" color="var(--app-text-color-regular)" />
             </view>
             <text>{{ fileSending ? '发送中' : '文件' }}</text>
           </view>
           <view v-if="isGroup" class="im-tool-item" @click="openMentionPicker">
             <view class="im-tool-icon">
-              <wd-icon name="user-add" size="52rpx" color="#555" />
+              <wd-icon name="user-add" size="52rpx" color="var(--app-text-color-regular)" />
             </view>
             <text>@成员</text>
           </view>
           <view v-if="isGroup && MESSAGE_GROUP_READ_ENABLED" class="im-tool-item" @click="enableReceiptMode">
             <view class="im-tool-icon">
-              <wd-icon name="check-circle" size="52rpx" color="#555" />
+              <wd-icon name="check-circle" size="52rpx" color="var(--app-text-color-regular)" />
             </view>
             <text>回执消息</text>
           </view>
@@ -669,7 +669,7 @@ onUnmounted(() => {
   align-items: center;
   flex-direction: column;
   gap: 12rpx;
-  color: #777;
+  color: var(--app-text-color-regular);
   font-size: 23rpx;
 }
 
@@ -680,6 +680,6 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   border-radius: 18rpx;
-  background: #fff;
+  background: var(--app-surface-color);
 }
 </style>

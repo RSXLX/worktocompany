@@ -216,7 +216,7 @@ onMounted(getDetail)
       <view
         v-for="detail in detailRows"
         :key="detail.id || detail.skuId"
-        class="mx-24rpx mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+        class="mx-24rpx mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
       >
         <view class="border-b border-b-[#f5f5f5] px-24rpx py-20rpx">
           <view class="text-28rpx text-[#333] font-semibold">
@@ -239,7 +239,7 @@ onMounted(getDetail)
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="canUpdate && hasAccessByCodes(['wms:movement-order:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>

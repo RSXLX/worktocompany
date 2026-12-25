@@ -1,9 +1,9 @@
 import type { MenuModule } from '../types'
 
 const menu: MenuModule = {
-  order: 80,
+  order: 150,
   key: 'mp',
-  name: 'MP 公众号管理',
+  name: '公众号',
   subGroups: [
     {
       key: 'account',

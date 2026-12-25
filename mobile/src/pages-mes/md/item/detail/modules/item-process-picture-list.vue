@@ -221,7 +221,7 @@ onUnmounted(() => {
       <template v-else>
         <!-- 资料列表 -->
         <view class="p-24rpx">
-          <view v-for="item in list" :key="item.id" class="mb-20rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view v-for="item in list" :key="item.id" class="mb-20rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <wd-img v-if="item.url" :src="item.url" width="100%" height="320rpx" mode="aspectFill" enable-preview />
             <view class="p-24rpx">
               <view class="mb-12rpx truncate text-30rpx text-[#333] font-semibold">

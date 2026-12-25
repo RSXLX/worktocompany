@@ -244,7 +244,7 @@ onMounted(getDetail)
       />
 
       <!-- 领用明细 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-28rpx text-[#333] font-semibold">领用明细</text>
           <wd-button size="small" variant="plain" @click="openItemPicker">
@@ -257,11 +257,11 @@ onMounted(getDetail)
         <view
           v-for="(row, index) in items"
           :key="row.itemId"
-          class="mb-16rpx rounded-12rpx bg-[#f7f8fa] p-24rpx"
+          class="mb-16rpx bg-[#f7f8fa] p-24rpx rounded-12rpx"
         >
           <view class="mb-12rpx flex items-center justify-between gap-12rpx">
             <text class="line-clamp-1 min-w-0 flex-1 text-30rpx text-[#333] font-semibold">{{ row.itemName }}</text>
-            <wd-icon name="delete" size="32rpx" color="#ee0a24" @click="handleRemoveItem(index)" />
+            <wd-icon name="delete" size="32rpx" color="var(--app-color-danger)" @click="handleRemoveItem(index)" />
           </view>
           <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
             <text v-if="row.model" class="mr-16rpx">{{ row.model }}</text>

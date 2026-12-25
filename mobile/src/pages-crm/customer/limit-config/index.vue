@@ -162,7 +162,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
             <view class="text-32rpx text-[#333] font-semibold">
@@ -173,16 +173,16 @@ onUnload(() => {
             </wd-tag>
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="text-[#999]">适用人群：</text>{{ formatUserNames(item) }}
+            <text class="shrink-0 text-[#999]">适用人群：</text>{{ formatUserNames(item) }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="text-[#999]">适用部门：</text>{{ formatDeptNames(item) }}
+            <text class="shrink-0 text-[#999]">适用部门：</text>{{ formatDeptNames(item) }}
           </view>
           <view
             v-if="item.type === LimitConfType.CUSTOMER_QUANTITY_LIMIT"
             class="mb-16rpx text-28rpx text-[#666]"
           >
-            <text class="text-[#999]">成交占用：</text>{{ item.dealCountEnabled ? '是' : '否' }}
+            <text class="shrink-0 text-[#999]">成交占用：</text>{{ item.dealCountEnabled ? '是' : '否' }}
           </view>
           <view class="flex gap-16rpx">
             <wd-button v-if="hasAccessByCodes(['crm:customer-limit-config:update'])" size="small" type="primary" variant="plain" @click="handleEdit(item)">

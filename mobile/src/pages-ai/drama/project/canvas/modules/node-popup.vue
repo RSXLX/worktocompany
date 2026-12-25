@@ -258,7 +258,7 @@ function handleSelectImage(index: number) {
           </wd-tag>
           <text class="truncate text-32rpx text-[#222] font-semibold">{{ node.data.title || '未命名节点' }}</text>
         </view>
-        <wd-icon name="close" size="36rpx" color="#999" @click="emit('close')" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="emit('close')" />
       </view>
       <view v-if="businessText" class="flex items-center gap-12rpx px-24rpx pb-12rpx text-24rpx text-[#666]">
         <text>{{ businessText }}</text>

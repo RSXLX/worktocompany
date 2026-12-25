@@ -162,7 +162,7 @@ defineExpose({ open })
           <view
             v-for="item in userList"
             :key="item.id"
-            class="mb-20rpx flex items-center gap-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx flex items-center gap-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="isTempSelected(item.id) ? 'ring-2 ring-[#1677ff]' : ''"
             @click="toggleItem(item)"
           >
@@ -176,7 +176,7 @@ defineExpose({ open })
                 mode="aspectFill"
               />
               <view v-else class="h-80rpx w-80rpx flex items-center justify-center rounded-full bg-[#f0f0f0]">
-                <wd-icon name="user" size="40rpx" color="#999" />
+                <wd-icon name="user" size="40rpx" color="var(--app-text-color-secondary)" />
               </view>
             </view>
             <view class="min-w-0 flex-1">

@@ -113,7 +113,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-24rpx bg-white p-24rpx rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-12rpx">
@@ -122,17 +122,17 @@ onUnload(() => {
             <dict-tag v-else :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">来文字号：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">来文字号：</text>
             <text class="line-clamp-1 min-w-0 flex-1">{{ item.documentNo }}</text>
             <dict-tag v-if="item.handleStatus != null" :type="DICT_TYPE.OA_OFFICIAL_DOC_HANDLE_STATUS" :value="item.handleStatus" />
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">发文部门：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">发文部门：</text>
             <text class="line-clamp-1 min-w-0 flex-1">{{ item.sendDeptName }}</text>
             <dict-tag :type="DICT_TYPE.OA_OFFICIAL_DOC_RECEIVE_TYPE" :value="item.receiveType" />
           </view>
           <view class="flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">收文时间：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">收文时间：</text>
             <text>{{ formatDateTime(item.receiveTime) }}</text>
           </view>
         </view>

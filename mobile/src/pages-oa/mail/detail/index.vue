@@ -41,7 +41,7 @@ const moreActionVisible = ref(false) // 更多操作菜单
 const moreActions = computed(() => [
   { name: '回复全部', value: 'replyAll' },
   { name: detailData.value.readStatus ? '标记未读' : '标记已读', value: 'read' },
-  { name: '删除', value: 'delete', color: '#f56c6c' },
+  { name: '删除', value: 'delete', color: 'var(--app-color-danger)' },
 ]) // 次要操作集中展示
 
 /** 返回上一页 */
@@ -162,7 +162,7 @@ onMounted(getDetail)
     <scroll-view scroll-y class="min-h-0 flex-1">
       <view v-if="detailData.id" class="p-24rpx">
         <!-- 邮件头 -->
-        <view class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-32rpx text-[#333] font-semibold">
             {{ detailData.subject || '（无主题）' }}
           </view>
@@ -182,7 +182,7 @@ onMounted(getDetail)
               class="mb-8rpx flex items-center gap-8rpx text-26rpx text-[#1677ff]"
               @click="handleDownload(attachment)"
             >
-              <wd-icon name="link" size="26rpx" color="#1677ff" />
+              <wd-icon name="link" size="26rpx" color="var(--app-link-color)" />
               <text class="line-clamp-1">{{ attachment.name }}</text>
               <text class="shrink-0 text-22rpx text-[#999]">{{ formatFileSize(attachment.size) }}</text>
             </view>
@@ -190,7 +190,7 @@ onMounted(getDetail)
         </view>
 
         <!-- 邮件正文 -->
-        <view class="mail-content rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mail-content bg-white p-24rpx shadow-sm rounded-12rpx">
           <rich-text :nodes="sanitizeRichText(detailData.content || '')" />
         </view>
       </view>

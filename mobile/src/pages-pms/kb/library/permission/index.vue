@@ -153,7 +153,7 @@ onMounted(getDetail)
         </view>
 
         <!-- 访问范围 -->
-        <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-28rpx text-[#666]">
             访问范围
           </view>
@@ -185,7 +185,7 @@ onMounted(getDetail)
         <view
           v-for="(item, index) in memberList"
           :key="index"
-          class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <template v-if="item.ownerStatus">
             <view class="flex items-center justify-between">

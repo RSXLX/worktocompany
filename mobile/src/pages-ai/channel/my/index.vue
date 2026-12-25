@@ -142,7 +142,7 @@ onUnload(() => {
     <SearchForm @search="handleQuery" @reset="handleReset" />
 
     <!-- 说明 -->
-    <view class="mx-24rpx mt-16rpx shrink-0 rounded-12rpx bg-[#e6f4ff] px-20rpx py-14rpx text-24rpx text-[#1677ff] leading-38rpx">
+    <view class="mx-24rpx mt-16rpx shrink-0 bg-[#e6f4ff] px-20rpx py-14rpx text-24rpx text-[#1677ff] leading-38rpx rounded-12rpx">
       渠道用于工作流「渠道消息」节点与定时任务结果推送：只推送，不接收入站消息。
     </view>
 
@@ -166,7 +166,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1">

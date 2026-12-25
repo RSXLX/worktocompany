@@ -91,7 +91,7 @@ defineExpose({ open, close })
     <view class="px-24rpx pb-28rpx pt-24rpx">
       <view class="mb-20rpx flex items-center justify-between">
         <text class="text-32rpx text-[#222] font-semibold">修改第 {{ slide?.index }} 页</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <scroll-view v-if="slide" scroll-y class="max-h-[74vh]">
         <!-- 当前图 -->
@@ -106,7 +106,7 @@ defineExpose({ open, close })
         <view class="mb-12rpx mt-28rpx text-28rpx text-[#333] font-semibold">
           生图提示词
         </view>
-        <view class="overflow-hidden rounded-12rpx bg-[#f8f8f8]">
+        <view class="overflow-hidden bg-[#f8f8f8] rounded-12rpx">
           <wd-textarea
             v-model="prompt"
             :maxlength="4000"
@@ -134,7 +134,7 @@ defineExpose({ open, close })
           <view
             v-for="image in slide.images || []"
             :key="image.url"
-            class="relative overflow-hidden border-4rpx rounded-12rpx border-solid bg-[#f5f5f5]"
+            class="relative overflow-hidden border-4rpx border-solid bg-[#f5f5f5] rounded-12rpx"
             :class="image.url === slide.imageUrl ? 'border-[#1677ff]' : 'border-transparent'"
             @click="handleSwitchImage(image)"
           >

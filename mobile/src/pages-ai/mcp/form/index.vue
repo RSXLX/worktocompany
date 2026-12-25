@@ -391,7 +391,7 @@ onMounted(async () => {
     </wd-form>
 
     <!-- MCP 配置预览：按上方配置项自动生成，只读 -->
-    <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx">
+    <view class="mx-24rpx mt-24rpx bg-white p-24rpx rounded-12rpx">
       <view class="mb-12rpx text-28rpx text-[#333] font-semibold">
         MCP 配置（生成）
       </view>
@@ -401,7 +401,7 @@ onMounted(async () => {
     </view>
 
     <!-- 连接测试与工具授权：按当前表单试连，不保存配置 -->
-    <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx">
+    <view class="mx-24rpx mt-24rpx bg-white p-24rpx rounded-12rpx">
       <view class="mb-12rpx text-28rpx text-[#333] font-semibold">
         连接测试与工具授权
       </view>

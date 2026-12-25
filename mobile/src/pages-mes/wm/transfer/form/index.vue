@@ -376,7 +376,7 @@ onMounted(async () => {
         :readonly="!isEditable && !isStock"
         :stock-mode="isStock"
       />
-      <view v-else class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx">
+      <view v-else class="mx-24rpx mt-24rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-12rpx text-28rpx text-[#333] font-semibold">
           调拨物料
         </view>
@@ -385,13 +385,13 @@ onMounted(async () => {
         </view>
       </view>
 
-      <view v-if="isConfirm" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#f6ffed] p-24rpx text-26rpx text-[#389e0d] leading-42rpx">
+      <view v-if="isConfirm" class="mx-24rpx mt-24rpx bg-[#f6ffed] p-24rpx text-26rpx text-[#389e0d] leading-42rpx rounded-12rpx">
         到货确认后将进入待上架状态；H5 验证仅打开确认框并取消，不确认真实状态流转。
       </view>
-      <view v-if="isStock" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#d46b08] leading-42rpx">
+      <view v-if="isStock" class="mx-24rpx mt-24rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#d46b08] leading-42rpx rounded-12rpx">
         执行上架前需维护完整上架明细；H5 验证仅打开确认框并取消，不确认真实上架。
       </view>
-      <view v-if="isFinish" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#f6ffed] p-24rpx text-26rpx text-[#389e0d] leading-42rpx">
+      <view v-if="isFinish" class="mx-24rpx mt-24rpx bg-[#f6ffed] p-24rpx text-26rpx text-[#389e0d] leading-42rpx rounded-12rpx">
         执行转移会更新库存台账；H5 验证仅打开确认框并取消，不确认真实转移。
       </view>
       <view class="h-180rpx" />
@@ -412,6 +412,7 @@ onMounted(async () => {
           v-if="canSubmit"
           class="flex-1"
           type="warning"
+          variant="soft"
           :loading="submitLoading" @click="handleSubmitTransfer"
         >
           提交
@@ -420,6 +421,7 @@ onMounted(async () => {
           v-if="isConfirm"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="actionLoading" @click="handleConfirmTransfer"
         >
           到货确认
@@ -428,6 +430,7 @@ onMounted(async () => {
           v-if="isStock"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="actionLoading" @click="handleStockTransfer"
         >
           执行上架
@@ -436,6 +439,7 @@ onMounted(async () => {
           v-if="isFinish"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="actionLoading" @click="handleFinishTransfer"
         >
           执行转移

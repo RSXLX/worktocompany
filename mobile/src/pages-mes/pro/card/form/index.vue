@@ -248,7 +248,7 @@ onMounted(getDetail)
         <wd-button v-if="isEditable" class="flex-1" type="primary" :loading="formLoading" @click="submitForm">
           保存
         </wd-button>
-        <wd-button v-if="canSubmit" class="flex-1" type="warning" :loading="formLoading" @click="handleSubmit">
+        <wd-button v-if="canSubmit" class="flex-1" type="warning" variant="soft" :loading="formLoading" @click="handleSubmit">
           提交
         </wd-button>
       </view>

@@ -13,7 +13,7 @@ withDefaults(defineProps<{
 
 <template>
   <!-- Token 用量摘要：业务标准快照 -->
-  <view class="flex flex-wrap items-center gap-x-20rpx gap-y-4rpx rounded-12rpx bg-[#f7f8fa] px-20rpx py-14rpx text-22rpx text-[#666]">
+  <view class="flex flex-wrap items-center gap-x-20rpx gap-y-4rpx bg-[#f7f8fa] px-20rpx py-14rpx text-22rpx text-[#666] rounded-12rpx">
     <text v-if="pending && inputTokens == null && outputTokens == null && totalTokens == null" class="text-[#999]">用量待返回</text>
     <template v-else>
       <text>输入 {{ formatTokenCount(inputTokens) }}</text>

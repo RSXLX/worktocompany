@@ -121,7 +121,7 @@ export function formatStatisticsTimeLabel(time?: string) {
 
 /** 图表配色 */
 function getChartColors() {
-  return ['#1677ff', '#52c41a', '#fa8c16', '#eb2f96', '#722ed1', '#13c2c2', '#faad14', '#f5222d']
+  return ['var(--app-chart-1)', 'var(--app-chart-3)', 'var(--app-chart-2)', 'var(--app-chart-6)', 'var(--app-chart-4)', 'var(--app-chart-3)', 'var(--app-chart-5)', 'var(--app-danger-solid)']
 }
 
 /** 获取图表类目文案 */
@@ -149,7 +149,7 @@ export function buildAxisOption(section: StatisticsSection, rows: Record<string,
     legend: {
       top: 0,
       type: 'scroll',
-      textStyle: { color: '#666', fontSize: 11 },
+      textStyle: { color: 'var(--app-text-color-regular)', fontSize: 11 },
     },
     grid: {
       left: options.rank ? 8 : 12,
@@ -161,26 +161,26 @@ export function buildAxisOption(section: StatisticsSection, rows: Record<string,
     xAxis: options.rank
       ? {
           type: 'value',
-          axisLabel: { color: '#999', fontSize: 10 },
-          splitLine: { lineStyle: { color: '#f0f0f0' } },
+          axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 },
+          splitLine: { lineStyle: { color: 'var(--app-border-color-lighter)' } },
         }
       : {
           type: 'category',
           data: categories,
-          axisLabel: { color: '#999', fontSize: 10 },
+          axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 },
           axisTick: { show: false },
         },
     yAxis: options.rank
       ? {
           type: 'category',
           data: categories,
-          axisLabel: { color: '#666', fontSize: 10 },
+          axisLabel: { color: 'var(--app-text-color-regular)', fontSize: 10 },
           axisTick: { show: false },
         }
       : {
           type: 'value',
-          axisLabel: { color: '#999', fontSize: 10 },
-          splitLine: { lineStyle: { color: '#f0f0f0' } },
+          axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 },
+          splitLine: { lineStyle: { color: 'var(--app-border-color-lighter)' } },
         },
     series: series.map(item => ({
       name: item.name,
@@ -206,7 +206,7 @@ export function buildPieOption(section: StatisticsSection, rows: Record<string, 
     legend: {
       bottom: 0,
       type: 'scroll',
-      textStyle: { color: '#666', fontSize: 11 },
+      textStyle: { color: 'var(--app-text-color-regular)', fontSize: 11 },
     },
     series: [
       {
@@ -217,7 +217,7 @@ export function buildPieOption(section: StatisticsSection, rows: Record<string, 
         label: {
           show: true,
           formatter: '{b}\n{d}%',
-          color: '#666',
+          color: 'var(--app-text-color-regular)',
           fontSize: 10,
         },
         data: rows.map(row => ({

@@ -223,7 +223,7 @@ defineExpose({ open, format })
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-20rpx flex items-center gap-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx flex items-center gap-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="[
               isTempSelected(item.id) ? 'ring-2 ring-[#1677ff]' : '',
               isDisabled(item.id) ? 'opacity-50' : '',

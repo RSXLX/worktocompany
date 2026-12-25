@@ -122,7 +122,7 @@ onUnload(() => {
       @query="queryList"
     >
       <view class="p-24rpx">
-        <view v-for="item in list" :key="item.id" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm" @click="handleDetail(item.id)">
+        <view v-for="item in list" :key="item.id" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx" @click="handleDetail(item.id)">
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
               {{ item.customerName }}
@@ -132,16 +132,16 @@ onUnload(() => {
             </view>
           </view>
           <view v-if="item.contractNo" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">合同编号：</text>{{ item.contractNo }}
+            <text class="mr-8rpx shrink-0 text-[#999]">合同编号：</text>{{ item.contractNo }}
           </view>
           <view v-if="item.period !== undefined && item.period !== null" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">期数：</text>{{ item.period }}
+            <text class="mr-8rpx shrink-0 text-[#999]">期数：</text>{{ item.period }}
           </view>
           <view v-if="item.price !== undefined && item.price !== null" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">金额：</text>{{ formatYuan(item.price) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">金额：</text>{{ formatYuan(item.price) }}
           </view>
           <view v-if="item.returnTime" class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">日期：</text>{{ formatDate(item.returnTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">日期：</text>{{ formatDate(item.returnTime) }}
           </view>
         </view>
       </view>

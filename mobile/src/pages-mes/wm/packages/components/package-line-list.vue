@@ -224,7 +224,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id || item.itemId"
-          class="mb-20rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-20rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="p-24rpx">
             <view class="mb-12rpx flex items-start justify-between gap-16rpx">
@@ -241,19 +241,19 @@ onUnmounted(() => {
               </view>
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">规格：</text>{{ item.specification }}
+              <text class="shrink-0 text-[#999]">规格：</text>{{ item.specification }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">生产工单：</text>{{ item.workOrderCode }}
+              <text class="shrink-0 text-[#999]">生产工单：</text>{{ item.workOrderCode }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">批次号：</text>{{ item.batchCode }}
+              <text class="shrink-0 text-[#999]">批次号：</text>{{ item.batchCode }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">有效期：</text>{{ formatDateTime(item.expireDate) }}
+              <text class="shrink-0 text-[#999]">有效期：</text>{{ formatDateTime(item.expireDate) }}
             </view>
             <view class="text-26rpx text-[#666]">
-              <text class="text-[#999]">备注：</text>{{ item.remark }}
+              <text class="shrink-0 text-[#999]">备注：</text>{{ item.remark }}
             </view>
           </view>
           <view v-if="editable" class="flex justify-end gap-16rpx px-24rpx pb-24rpx">

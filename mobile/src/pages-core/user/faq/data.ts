@@ -14,30 +14,30 @@ export interface FaqCategory {
 
 export const faqList: FaqCategory[] = [
   {
-    icon: 'github-filled',
-    title: '芋道问题',
+    icon: 'file',
+    title: '日常办公',
     childList: [
       {
-        title: '芋道开源吗？',
-        content: '开源，基于 MIT 协议，可免费商用。',
+        title: '怎么打卡？',
+        content: '在工作台顶部点「打卡」，或者进入 [办公协同] - [我的考勤]。上班和下班各打一次。',
       },
       {
-        title: '芋道可以商用吗？',
-        content: '可以，芋道采用 MIT 开源协议，允许商业使用。',
+        title: '怎么请假、报销？',
+        content: '进入 [办公协同] 里的 [请假申请] 或 [费用报销]，点右下角加号填写并提交。进度在 [审批] - [我发起] 里查看。',
       },
       {
-        title: '芋道官网地址多少？',
-        content: 'https://www.iocoder.cn',
+        title: '在哪里处理别人提交的审批？',
+        content: '工作台顶部会显示最新的待审批，全部待审批在 [审批] - [待审批]。',
       },
       {
-        title: '芋道文档地址多少？',
-        content: 'https://doc.iocoder.cn',
+        title: '怎么切换深色和浅色？',
+        content: '进入 [我的] - [应用设置]，打开或关闭 [浅色外观]。',
       },
     ],
   },
   {
     icon: 'exclamation-circle',
-    title: '其他问题',
+    title: '账号问题',
     childList: [
       {
         title: '如何退出登录？',

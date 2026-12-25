@@ -102,7 +102,7 @@ function goToLogin() {
     <view class="form-container">
       <TenantPicker ref="tenantPickerRef" />
       <view class="input-item">
-        <wd-icon name="phone" size="20px" color="#1890ff" />
+        <wd-icon name="phone" size="20px" color="var(--app-text-color-secondary)" />
         <wd-input
           v-model="formData.mobile"
           placeholder="请输入手机号"
@@ -119,7 +119,7 @@ function goToLogin() {
         :before-send="validateBeforeSend"
       />
       <view class="input-item">
-        <wd-icon name="lock" size="20px" color="#1890ff" />
+        <wd-icon name="lock" size="20px" color="var(--app-text-color-secondary)" />
         <wd-input
           v-model="formData.password"
           placeholder="请输入新密码"
@@ -129,7 +129,7 @@ function goToLogin() {
         />
       </view>
       <view class="input-item">
-        <wd-icon name="lock" size="20px" color="#1890ff" />
+        <wd-icon name="lock" size="20px" color="var(--app-text-color-secondary)" />
         <wd-input
           v-model="formData.confirmPassword"
           placeholder="请确认新密码"

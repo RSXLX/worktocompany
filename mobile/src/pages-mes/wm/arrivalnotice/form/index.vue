@@ -294,6 +294,7 @@ onMounted(getDetail)
           v-if="canSubmit"
           class="flex-1"
           type="warning"
+          variant="soft"
           :loading="submitLoading" @click="handleSubmitNotice"
         >
           提交

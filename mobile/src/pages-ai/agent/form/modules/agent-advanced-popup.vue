@@ -182,7 +182,7 @@ defineExpose({ open })
     <view class="flex flex-col" style="max-height: 85vh;">
       <view class="flex shrink-0 items-center justify-between px-24rpx pb-16rpx pt-24rpx">
         <text class="text-32rpx text-[#222] font-semibold">高级设置</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <scroll-view scroll-y class="min-h-0 flex-1">
         <wd-form ref="formRef" :model="formData" :schema="formSchema">
@@ -285,7 +285,7 @@ defineExpose({ open })
               选择 Hook
             </wd-button>
           </view>
-          <view class="mx-24rpx rounded-12rpx bg-white p-20rpx">
+          <view class="mx-24rpx bg-white p-20rpx rounded-12rpx">
             <view class="mb-12rpx text-22rpx text-[#999] leading-32rpx">
               在每条回复的模型执行前后、每次工具执行前后依次调用，列表顺序就是执行顺序
             </view>
@@ -300,9 +300,9 @@ defineExpose({ open })
               <text class="shrink-0 text-24rpx text-[#999]">{{ index + 1 }}.</text>
               <text class="min-w-0 flex-1 truncate text-26rpx text-[#333]">{{ getHookName(id) }}</text>
               <dict-tag :type="DICT_TYPE.AI_SCRIPT_TYPE" :value="getHookType(id)" />
-              <wd-icon name="arrow-up" size="32rpx" :color="index === 0 ? '#ccc' : '#666'" @click="moveHook(index, -1)" />
-              <wd-icon name="arrow-down" size="32rpx" :color="index === formData.hookIds!.length - 1 ? '#ccc' : '#666'" @click="moveHook(index, 1)" />
-              <wd-icon name="delete" size="32rpx" color="#f56c6c" @click="removeHook(index)" />
+              <wd-icon name="arrow-up" size="32rpx" :color="index === 0 ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-regular)'" @click="moveHook(index, -1)" />
+              <wd-icon name="arrow-down" size="32rpx" :color="index === formData.hookIds!.length - 1 ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-regular)'" @click="moveHook(index, 1)" />
+              <wd-icon name="delete" size="32rpx" color="var(--app-color-danger)" @click="removeHook(index)" />
             </view>
           </view>
 

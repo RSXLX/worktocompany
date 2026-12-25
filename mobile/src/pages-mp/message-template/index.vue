@@ -119,7 +119,7 @@ async function handleDelete(item: MpMessageTemplateRespVO) {
 
     <!-- 同步模板 -->
     <view v-if="hasAccessByCodes(['mp:message-template:sync'])" class="flex justify-end bg-white px-24rpx py-16rpx">
-      <wd-button type="success" size="small" :loading="syncing" @click="handleSync">
+      <wd-button type="success" variant="soft" size="small" :loading="syncing" @click="handleSync">
         同步模板
       </wd-button>
     </view>
@@ -136,7 +136,7 @@ async function handleDelete(item: MpMessageTemplateRespVO) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx text-32rpx text-[#333] font-semibold">
             {{ item.title }}
@@ -165,7 +165,7 @@ async function handleDelete(item: MpMessageTemplateRespVO) {
             </wd-button>
             <wd-button
               v-if="hasAccessByCodes(['mp:message-template:delete'])"
-              class="flex-1" size="small" type="danger" @click="handleDelete(item)"
+              class="flex-1" size="small" type="danger" variant="soft" @click="handleDelete(item)"
             >
               删除
             </wd-button>

@@ -89,7 +89,7 @@ watch(() => messages.value.length, (length) => {
     <!-- 折叠状态：展示最新一条置顶消息 -->
     <view
       v-if="!expanded"
-      class="flex items-center gap-14rpx rounded-12rpx bg-white px-20rpx py-18rpx shadow-[0_2rpx_6rpx_rgba(0,0,0,0.04)]"
+      class="flex items-center gap-14rpx bg-white px-20rpx py-18rpx shadow-[0_2rpx_6rpx_rgba(0,0,0,0.04)] rounded-12rpx"
       @click="handleTopClick"
     >
       <view class="i-carbon-pin-filled h-32rpx w-32rpx shrink-0 text-[#f5b800]" />
@@ -106,7 +106,7 @@ watch(() => messages.value.length, (length) => {
       </text>
       <template v-else-if="messages.length > 1">
         <text class="shrink-0 text-24rpx text-[#888]">共 {{ messages.length }} 条</text>
-        <wd-icon name="arrow-down" size="24rpx" color="#999" />
+        <wd-icon name="arrow-down" size="24rpx" color="var(--app-text-color-secondary)" />
       </template>
     </view>
 
@@ -119,7 +119,7 @@ watch(() => messages.value.length, (length) => {
         <view
           v-for="message in displayMessages"
           :key="message.id"
-          class="mb-12rpx flex items-center gap-14rpx rounded-12rpx bg-white px-20rpx py-18rpx"
+          class="mb-12rpx flex items-center gap-14rpx bg-white px-20rpx py-18rpx rounded-12rpx"
           @click="handleLocate(message)"
         >
           <view class="i-carbon-pin-filled h-32rpx w-32rpx shrink-0 text-[#f5b800]" />
@@ -138,7 +138,7 @@ watch(() => messages.value.length, (length) => {
       </scroll-view>
       <view class="flex justify-center pt-4rpx" @click="expanded = false">
         <view class="h-40rpx min-w-88rpx flex items-center justify-center rounded-full bg-[#d8d8d8]">
-          <wd-icon name="arrow-up" size="28rpx" color="#666" />
+          <wd-icon name="arrow-up" size="28rpx" color="var(--app-text-color-regular)" />
         </view>
       </view>
     </view>

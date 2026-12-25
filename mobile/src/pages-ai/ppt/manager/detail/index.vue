@@ -160,6 +160,7 @@ onMounted(getDetail)
     <view v-if="hasAccessByCodes(['ai:ppt:delete'])" class="yd-detail-footer">
       <wd-button
         type="danger"
+        variant="soft"
         block
         :loading="deleting"
         :disabled="detailData?.status === AiPptStatusEnum.IN_PROGRESS"

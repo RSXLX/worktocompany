@@ -87,7 +87,7 @@ function handleReset() {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx flex items-center justify-between">
             <view class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">
@@ -98,14 +98,14 @@ function handleReset() {
             </wd-tag>
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">用户：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">用户：</text>
             <text>{{ item.nickname || item.userId }}</text>
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
             {{ item.description }}
           </view>
           <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">业务类型：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">业务类型：</text>
             <dict-tag :type="DICT_TYPE.MEMBER_POINT_BIZ_TYPE" :value="item.bizType" />
           </view>
           <view class="flex items-center justify-between text-24rpx text-[#999]">

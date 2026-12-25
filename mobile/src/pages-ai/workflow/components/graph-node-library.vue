@@ -63,7 +63,7 @@ function handleSelect(type: string) {
     <view class="px-24rpx pb-24rpx pt-24rpx">
       <view class="mb-16rpx flex items-center justify-between gap-16rpx">
         <text class="min-w-0 flex-1 truncate text-32rpx text-[#222] font-semibold">{{ title }}</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <scroll-view scroll-y class="max-h-[66vh]">
         <view v-for="group in groups" :key="group.key" class="mb-16rpx">
@@ -73,10 +73,10 @@ function handleSelect(type: string) {
           <view
             v-for="type in group.types"
             :key="type"
-            class="mb-12rpx flex items-center gap-16rpx rounded-12rpx bg-[#f7f8fa] p-20rpx"
+            class="mb-12rpx flex items-center gap-16rpx bg-[#f7f8fa] p-20rpx rounded-12rpx"
             @click="handleSelect(type)"
           >
-            <wd-icon :name="getNodeIcon(type)" size="40rpx" color="#1677ff" />
+            <wd-icon :name="getNodeIcon(type)" size="40rpx" color="var(--app-link-color)" />
             <view class="min-w-0 flex-1">
               <view class="text-28rpx text-[#333] font-semibold">
                 {{ getNodeTypeTitle(type) }}

@@ -125,8 +125,8 @@ onShow(() => {
     <wd-navbar title="" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
-          <wd-icon v-if="relation === 'friend'" name="more" size="42rpx" color="#333" @click="goSetting" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
+          <wd-icon v-if="relation === 'friend'" name="more" size="42rpx" color="var(--app-text-color-primary)" @click="goSetting" />
         </view>
       </template>
     </wd-navbar>

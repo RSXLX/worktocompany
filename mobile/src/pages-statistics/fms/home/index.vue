@@ -109,7 +109,7 @@ onMounted(async () => {
             <!-- 加载状态 -->
             <view
               v-if="loading && !home"
-              class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm"
+              class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
             >
               <wd-loading size="32rpx" />
               <view class="mt-12rpx">

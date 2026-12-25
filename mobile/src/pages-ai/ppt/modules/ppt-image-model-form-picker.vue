@@ -53,7 +53,7 @@ onMounted(async () => {
       <template v-if="selectedModel">
         <view class="shrink-0">
           <wd-img v-if="selectedModel.iconUrl" :src="selectedModel.iconUrl" width="40rpx" height="40rpx" radius="8rpx" mode="aspectFill" />
-          <wd-icon v-else name="image" size="36rpx" color="#999" />
+          <wd-icon v-else name="image" size="36rpx" color="var(--app-text-color-secondary)" />
         </view>
         <text class="truncate text-28rpx text-[#333]">{{ selectedModel.name }}</text>
       </template>
@@ -76,7 +76,7 @@ onMounted(async () => {
     <view class="px-24rpx pb-24rpx pt-24rpx">
       <view class="mb-16rpx flex items-center justify-between">
         <text class="text-32rpx text-[#222] font-semibold">{{ placeholder }}</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <scroll-view scroll-y class="max-h-[56vh]">
         <view v-if="list.length === 0" class="py-60rpx text-center text-26rpx text-[#999]">
@@ -85,14 +85,14 @@ onMounted(async () => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-16rpx flex items-center gap-20rpx rounded-12rpx p-20rpx"
+          class="mb-16rpx flex items-center gap-20rpx p-20rpx rounded-12rpx"
           :class="item.id === modelValue ? 'bg-[#eef4ff]' : 'bg-[#f8f8f8]'"
           @click="handleSelect(item)"
         >
           <view class="shrink-0">
             <wd-img v-if="item.iconUrl" :src="item.iconUrl" width="72rpx" height="72rpx" radius="12rpx" mode="aspectFill" />
-            <view v-else class="h-72rpx w-72rpx flex items-center justify-center rounded-12rpx bg-white">
-              <wd-icon name="image" size="40rpx" color="#bbb" />
+            <view v-else class="h-72rpx w-72rpx flex items-center justify-center bg-white rounded-12rpx">
+              <wd-icon name="image" size="40rpx" color="var(--app-text-color-disabled)" />
             </view>
           </view>
           <view class="min-w-0 flex-1">
@@ -103,7 +103,7 @@ onMounted(async () => {
               {{ item.platform }}
             </view>
           </view>
-          <wd-icon v-if="item.id === modelValue" name="check" size="36rpx" color="#1677ff" />
+          <wd-icon v-if="item.id === modelValue" name="check" size="36rpx" color="var(--app-link-color)" />
         </view>
       </scroll-view>
     </view>

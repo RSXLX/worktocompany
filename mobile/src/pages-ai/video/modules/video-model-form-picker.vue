@@ -23,7 +23,7 @@ const platform = computed(() => selectedModel.value?.platform) // 当前服务�
 const modelList = computed(() => props.models.filter(item => item.platform === platform.value)) // 当前服务商的模型
 const platformActions = computed(() => Array.from(new Set(props.models.map(item => item.platform))).map(item => ({
   name: getPlatformLabel(item),
-  color: item === platform.value ? '#1677ff' : undefined,
+  color: item === platform.value ? 'var(--app-link-color)' : undefined,
   value: item,
 }))) // 可用的服务商
 
@@ -75,7 +75,7 @@ function handleSelect(item: AiModelRespVO) {
       <template v-if="selectedModel">
         <view class="shrink-0">
           <wd-img v-if="selectedModel.iconUrl" :src="selectedModel.iconUrl" width="40rpx" height="40rpx" radius="8rpx" mode="aspectFill" />
-          <wd-icon v-else name="video-camera" size="36rpx" color="#999" />
+          <wd-icon v-else name="video-camera" size="36rpx" color="var(--app-text-color-secondary)" />
         </view>
         <text class="truncate text-28rpx text-[#333]">{{ selectedModel.name }}</text>
       </template>
@@ -105,7 +105,7 @@ function handleSelect(item: AiModelRespVO) {
     <view class="px-24rpx pb-24rpx pt-24rpx">
       <view class="mb-16rpx flex items-center justify-between">
         <text class="text-32rpx text-[#222] font-semibold">选择视频模型</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <scroll-view scroll-y class="max-h-[56vh]">
         <view v-if="modelList.length === 0" class="py-60rpx text-center text-26rpx text-[#999]">
@@ -114,14 +114,14 @@ function handleSelect(item: AiModelRespVO) {
         <view
           v-for="item in modelList"
           :key="item.id"
-          class="mb-16rpx flex items-center gap-20rpx rounded-12rpx p-20rpx"
+          class="mb-16rpx flex items-center gap-20rpx p-20rpx rounded-12rpx"
           :class="item.id === modelValue ? 'bg-[#eef4ff]' : 'bg-[#f8f8f8]'"
           @click="handleSelect(item)"
         >
           <view class="shrink-0">
             <wd-img v-if="item.iconUrl" :src="item.iconUrl" width="72rpx" height="72rpx" radius="12rpx" mode="aspectFill" />
-            <view v-else class="h-72rpx w-72rpx flex items-center justify-center rounded-12rpx bg-white">
-              <wd-icon name="video-camera" size="40rpx" color="#bbb" />
+            <view v-else class="h-72rpx w-72rpx flex items-center justify-center bg-white rounded-12rpx">
+              <wd-icon name="video-camera" size="40rpx" color="var(--app-text-color-disabled)" />
             </view>
           </view>
           <view class="min-w-0 flex-1">
@@ -135,7 +135,7 @@ function handleSelect(item: AiModelRespVO) {
               {{ item.description }}
             </view>
           </view>
-          <wd-icon v-if="item.id === modelValue" name="check" size="36rpx" color="#1677ff" />
+          <wd-icon v-if="item.id === modelValue" name="check" size="36rpx" color="var(--app-link-color)" />
         </view>
       </scroll-view>
     </view>

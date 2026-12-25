@@ -94,7 +94,7 @@ onMounted(getDetail)
 
     <!-- 表单区域 -->
     <view class="pb-160rpx">
-      <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-8rpx truncate text-32rpx text-[#333] font-semibold">
           {{ formData.employeeName }}
         </view>
@@ -110,7 +110,7 @@ onMounted(getDetail)
         <view
           v-for="option in editableOptions"
           :key="option.code"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx text-28rpx text-[#333]">
             {{ option.name }}
@@ -124,7 +124,7 @@ onMounted(getDetail)
             @update:model-value="(value) => updateSalaryOptionValue(formData, option.code, value)"
           />
         </view>
-        <view v-if="!editableOptions.length" class="rounded-12rpx bg-white p-48rpx text-center text-28rpx text-[#999]">
+        <view v-if="!editableOptions.length" class="bg-white p-48rpx text-center text-28rpx text-[#999] rounded-12rpx">
           暂无可编辑工资项
         </view>
       </view>

@@ -242,7 +242,7 @@ function getBarStyle(row: GanttRow) {
   return {
     left: `${Math.round(left)}rpx`,
     width: `${Math.round(width)}rpx`,
-    backgroundColor: row.isProject ? '#667085' : row.item.color || '#1677ff',
+    backgroundColor: row.isProject ? 'var(--app-text-color-secondary)' : row.item.color || 'var(--app-link-color)',
   }
 }
 

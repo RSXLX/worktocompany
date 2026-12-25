@@ -253,7 +253,7 @@ onMounted(getDetail)
         <view
           v-for="item in detailData.storyboards"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1 break-all text-28rpx text-[#333] font-semibold">

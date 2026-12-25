@@ -163,7 +163,7 @@ onUnload(() => {
       <wd-cell-group border>
         <wd-cell :title="detailData?.title">
           <template v-if="detailData?.favorite">
-            <wd-icon name="star-fill" size="28rpx" color="#fa8c16" />
+            <wd-icon name="star-fill" size="28rpx" color="var(--app-color-warning)" />
           </template>
         </wd-cell>
         <wd-cell title="笔记类型">
@@ -178,7 +178,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 笔记内容：富文本消毒后渲染；纯文本（移动端自产）用 pre-wrap 保留换行 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <rich-text
           v-if="detailData?.content && isHtmlContent(detailData.content)"
           :nodes="sanitizeRichText(detailData.content)"
@@ -195,7 +195,7 @@ onUnload(() => {
       </view>
 
       <!-- 附件 -->
-      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           附件（{{ detailData.fileUrls.length }}）
         </view>
@@ -211,7 +211,7 @@ onUnload(() => {
       </view>
 
       <!-- 共享接收人 -->
-      <view v-if="detailData?.receiverUserNames?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.receiverUserNames?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-28rpx text-[#333] font-semibold">
           共享给（{{ detailData.receiverUserNames.length }}）
         </view>
@@ -244,20 +244,20 @@ onUnload(() => {
         </UserPicker>
         <wd-button
           v-if="hasAccessByCodes(['oa:note:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['oa:note:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>
       </view>
       <view v-else class="yd-detail-footer-actions">
         <wd-button
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

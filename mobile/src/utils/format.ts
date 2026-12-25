@@ -106,7 +106,7 @@ export function sanitizeRichText(content: string) {
 
 /** 生成彩色标签的 custom-style 字符串（wd-tag 的 customStyle 只接受字符串，传对象会拼成 [object Object]） */
 export function getColorTagStyle(color?: string) {
-  return `background-color: ${color || '#909399'}; color: #fff;`
+  return `background-color: ${color || 'var(--app-text-color-secondary)'}; color: #fff;`
 }
 
 /** 构建带启停状态的选项：停用项置底并禁用，组内保持原顺序 */

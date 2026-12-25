@@ -106,9 +106,9 @@ const loadingTabs = reactive<Record<IotHomeTab, boolean>>({ ...initialTabState }
 const loadErrors = reactive<Record<IotHomeTab, boolean>>({ ...initialTabState })
 
 const stateColorMap: Record<number, string> = {
-  [DeviceStateEnum.INACTIVE]: '#faad14',
-  [DeviceStateEnum.ONLINE]: '#52c41a',
-  [DeviceStateEnum.OFFLINE]: '#8c8c8c',
+  [DeviceStateEnum.INACTIVE]: 'var(--app-chart-5)',
+  [DeviceStateEnum.ONLINE]: 'var(--app-chart-3)',
+  [DeviceStateEnum.OFFLINE]: 'var(--app-text-color-placeholder)',
 }
 const summaryCards = computed(() => [
   { key: 'productCategory', label: '产品分类', value: summary.value.productCategoryCount, todayCount: summary.value.productCategoryTodayCount },
@@ -135,16 +135,16 @@ const categoryOption = computed(() => {
     return undefined
   }
   return {
-    color: ['#1677ff', '#52c41a', '#fa8c16', '#eb2f96', '#722ed1', '#13c2c2', '#faad14', '#f5222d'],
+    color: ['var(--app-chart-1)', 'var(--app-chart-2)', 'var(--app-chart-3)', 'var(--app-chart-4)', 'var(--app-chart-5)', 'var(--app-chart-6)'],
     tooltip: { trigger: 'item', confine: true, formatter: '{b}: {c} ({d}%)' },
-    legend: { bottom: 0, type: 'scroll', textStyle: { color: '#666', fontSize: 11 } },
+    legend: { bottom: 0, type: 'scroll', textStyle: { color: 'var(--app-text-color-regular)', fontSize: 11 } },
     series: [
       {
         name: '产品分类设备数',
         type: 'pie',
         radius: ['35%', '62%'],
         center: ['50%', '45%'],
-        label: { show: true, formatter: '{b}\n{d}%', color: '#666', fontSize: 10 },
+        label: { show: true, formatter: '{b}\n{d}%', color: 'var(--app-text-color-regular)', fontSize: 10 },
         data: categoryRows.value.map(item => ({ name: item.name, value: item.count })),
       },
     ],
@@ -167,20 +167,20 @@ const messageTrendOption = computed(() => {
     return undefined
   }
   return {
-    color: ['#1677ff', '#52c41a'],
+    color: ['var(--app-chart-1)', 'var(--app-chart-2)', 'var(--app-chart-3)', 'var(--app-chart-4)', 'var(--app-chart-5)', 'var(--app-chart-6)'],
     tooltip: { trigger: 'axis', confine: true },
-    legend: { top: 0, textStyle: { color: '#666', fontSize: 11 } },
+    legend: { top: 0, textStyle: { color: 'var(--app-text-color-regular)', fontSize: 11 } },
     grid: { left: 12, right: 12, top: 52, bottom: 34, containLabel: true },
     xAxis: {
       type: 'category',
       data: messageRows.value.map(item => formatTrendTime(item.time)),
-      axisLabel: { color: '#999', fontSize: 10 },
+      axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 },
       axisTick: { show: false },
     },
     yAxis: {
       type: 'value',
-      axisLabel: { color: '#999', fontSize: 10 },
-      splitLine: { lineStyle: { color: '#f0f0f0' } },
+      axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 },
+      splitLine: { lineStyle: { color: 'var(--app-border-color-lighter)' } },
     },
     series: [
       { name: '上行消息', type: 'line', smooth: true, data: messageRows.value.map(item => Number(item.upstreamCount || 0)) },
@@ -202,7 +202,7 @@ const nativeMarkers = computed<any[]>(() => deviceLocationList.value.map((device
     title: getDeviceTitle(device),
     callout: {
       content: `${getDeviceTitle(device)}\n产品：${device.productName ?? ''}\n状态：${config.name}\n点击查看详情 ›`,
-      color: '#333333',
+      color: 'var(--app-text-color-primary)',
       fontSize: 12,
       borderRadius: 6,
       padding: 8,
@@ -240,7 +240,7 @@ function getDeviceTitle(item: Pick<DeviceLocationItem, 'deviceName' | 'nickname'
 
 /** 获取设备状态颜色 */
 function getStateColor(state?: number) {
-  return state != null ? stateColorMap[state] || '#999999' : '#999999'
+  return state != null ? stateColorMap[state] || 'var(--app-text-color-secondary)' : 'var(--app-text-color-secondary)'
 }
 
 /** 获取设备状态配置 */
@@ -531,7 +531,7 @@ onUnmounted(destroyDeviceMap)
     <scroll-view scroll-y scroll-with-animation class="min-h-0 flex-1">
       <view class="p-24rpx space-y-24rpx">
         <!-- 操作栏 -->
-        <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="flex items-center justify-between border-b border-b-[#f0f0f0] px-24rpx py-20rpx">
             <view>
               <view class="text-30rpx text-[#333] font-semibold">
@@ -711,7 +711,7 @@ onUnmounted(destroyDeviceMap)
             <wd-empty icon="content" tip="暂无设备位置数据" />
           </view>
           <view v-else>
-            <view class="relative h-360rpx overflow-hidden rounded-12rpx bg-[#f7f8fa]">
+            <view class="relative h-360rpx overflow-hidden bg-[#f7f8fa] rounded-12rpx">
               <!-- #ifdef H5 -->
               <view ref="mapContainerRef" class="h-full w-full" />
               <view v-if="mapLoading" class="absolute inset-0 flex items-center justify-center bg-[#f7f8fa]">

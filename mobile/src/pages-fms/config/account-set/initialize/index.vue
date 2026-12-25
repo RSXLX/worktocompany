@@ -155,7 +155,7 @@ onMounted(async () => {
       </wd-form>
 
       <!-- 初始化提示 -->
-      <view class="m-24rpx rounded-12rpx bg-[#e6f4ff] p-24rpx text-26rpx text-[#1677ff] leading-40rpx">
+      <view class="m-24rpx bg-[#e6f4ff] p-24rpx text-26rpx text-[#1677ff] leading-40rpx rounded-12rpx">
         初始化后将建立本位币、财务参数和默认凭证字，启用期间不可随意变更
       </view>
     </view>

@@ -202,7 +202,7 @@ onShow(() => {
 
       <!-- 升级概览 -->
       <view class="p-24rpx">
-        <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="flex items-start justify-between gap-16rpx">
             <view>
               <view class="text-26rpx text-[#999]">

@@ -202,7 +202,7 @@ onMounted(async () => {
             <!-- 加载状态 -->
             <view
               v-if="!subjectsLoadFailed && (loading || !searchReady)"
-              class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm"
+              class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
             >
               <wd-loading size="32rpx" />
               <view class="mt-12rpx">
@@ -213,7 +213,7 @@ onMounted(async () => {
             <!-- 候选科目加载失败 -->
             <view
               v-else-if="subjectsLoadFailed"
-              class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm"
+              class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
             >
               <view>候选科目加载失败</view>
               <wd-button class="mt-16rpx" size="small" type="primary" plain @click="handleRetrySubjects">
@@ -221,7 +221,7 @@ onMounted(async () => {
               </wd-button>
             </view>
 
-            <view v-else-if="list.length" class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+            <view v-else-if="list.length" class="overflow-hidden bg-white shadow-sm rounded-12rpx">
               <!-- 科目标题 -->
               <view class="border-0 border-b border-[#eee] border-b-solid px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
                 {{ list[0].subjectCode }} {{ list[0].subjectName }}
@@ -263,7 +263,7 @@ onMounted(async () => {
             </view>
 
             <!-- 空状态 -->
-            <view v-else class="rounded-12rpx bg-white py-96rpx shadow-sm">
+            <view v-else class="bg-white py-96rpx shadow-sm rounded-12rpx">
               <wd-empty icon="content" :tip="subjects.length ? '暂无明细账数据' : '当前期间暂无有发生额的科目'" />
             </view>
           </view>

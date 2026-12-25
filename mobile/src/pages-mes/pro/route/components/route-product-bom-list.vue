@@ -183,7 +183,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <view class="mt-20rpx rounded-12rpx bg-[#fff7ed] p-20rpx">
+  <view class="mt-20rpx bg-[#fff7ed] p-20rpx rounded-12rpx">
     <view class="mb-16rpx flex items-center justify-between gap-16rpx">
       <view class="text-28rpx text-[#333] font-semibold">
         产品 BOM 配置
@@ -215,7 +215,7 @@ onMounted(async () => {
       当前工序暂无 BOM 物料
     </view>
     <view v-else class="space-y-12rpx">
-      <view v-for="bom in bomList" :key="bom.id" class="rounded-12rpx bg-white p-16rpx">
+      <view v-for="bom in bomList" :key="bom.id" class="bg-white p-16rpx rounded-12rpx">
         <view class="mb-8rpx flex items-start justify-between gap-16rpx">
           <view class="min-w-0 flex-1">
             <view class="truncate text-28rpx text-[#333] font-semibold">

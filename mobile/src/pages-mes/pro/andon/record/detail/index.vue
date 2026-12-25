@@ -138,6 +138,7 @@ onShow(getDetail)
           v-if="hasAccessByCodes(['mes:pro-andon-record:update'])"
           class="flex-1"
           type="success"
+          variant="soft"
           @click="handleDispose"
         >
           处置
@@ -146,6 +147,7 @@ onShow(getDetail)
           v-if="hasAccessByCodes(['mes:pro-andon-record:delete'])"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >

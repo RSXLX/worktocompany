@@ -228,7 +228,7 @@ onMounted(loadDetail)
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
         <view class="p-24rpx">
           <!-- 基础设置 -->
-          <view v-show="activeTab === 0" class="mb-160rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view v-show="activeTab === 0" class="mb-160rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <wd-cell-group border>
               <wd-form-item title="商品名称" title-width="200rpx" prop="name">
                 <wd-input v-model="formData.name" clearable placeholder="请输入商品名称" />
@@ -251,7 +251,7 @@ onMounted(loadDetail)
           </view>
 
           <!-- 价格库存 -->
-          <view v-show="activeTab === 1" class="mb-160rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view v-show="activeTab === 1" class="mb-160rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <wd-cell-group border>
               <wd-form-item title="多规格" title-width="200rpx" prop="specType" center>
                 <wd-radio-group v-model="formData.specType" type="button">
@@ -287,7 +287,7 @@ onMounted(loadDetail)
           </view>
 
           <!-- 物流设置 -->
-          <view v-show="activeTab === 2" class="mb-160rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view v-show="activeTab === 2" class="mb-160rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <wd-cell-group border>
               <wd-form-item title="配送方式" title-width="200rpx" prop="deliveryTypes" center>
                 <wd-checkbox-group v-model="formData.deliveryTypes" type="button">
@@ -311,7 +311,7 @@ onMounted(loadDetail)
           </view>
 
           <!-- 商品详情 -->
-          <view v-show="activeTab === 3" class="mb-160rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view v-show="activeTab === 3" class="mb-160rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <wd-cell-group border>
               <wd-form-item title="详情内容" title-width="200rpx" prop="description">
                 <wd-textarea v-model="formData.description" clearable :maxlength="10000" placeholder="请输入商品详情 HTML 或文本" />
@@ -320,7 +320,7 @@ onMounted(loadDetail)
           </view>
 
           <!-- 其它设置 -->
-          <view v-show="activeTab === 4" class="mb-160rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view v-show="activeTab === 4" class="mb-160rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <wd-cell-group border>
               <wd-form-item title="排序" title-width="200rpx" prop="sort">
                 <wd-input-number v-model="formData.sort" :min="0" />

@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import type { BpmCommentRespVO } from '@/api/bpm/comment'
-import type { UserSimpleRespVO } from '@/api/bpm/process-instance'
 
 import { getCommentListByProcessInstanceId } from '@/api/bpm/comment'
 import { getDictObj } from '@/hooks/useDict'
@@ -14,13 +13,13 @@ const props = defineProps<{
 const commentLoading = ref(false)
 const comments = ref<BpmCommentRespVO[]>([])
 const commentColorMap: Record<string, string> = {
-  primary: '#409eff',
-  success: '#67c23a',
-  warning: '#e6a23c',
-  danger: '#f56c6c',
-  error: '#f56c6c',
-  info: '#909399',
-  default: '#909399',
+  primary: 'var(--app-chart-1)',
+  success: 'var(--app-chart-3)',
+  warning: 'var(--app-chart-5)',
+  danger: 'var(--app-danger-solid)',
+  error: 'var(--app-danger-solid)',
+  info: 'var(--app-text-color-placeholder)',
+  default: 'var(--app-text-color-placeholder)',
 }
 
 /** 加载评论列表 */
@@ -48,18 +47,13 @@ function getCommentColor(type: string) {
   return dict?.cssClass || commentColorMap[dict?.colorType || 'primary'] || commentColorMap.primary
 }
 
-/** 获得评论人首字 */
-function getUserInitial(user?: UserSimpleRespVO) {
-  return (user?.nickname || '系').slice(0, 1)
-}
-
 watch(() => props.id, getList)
 
 defineExpose({ getList })
 </script>
 
 <template>
-  <view class="mx-24rpx mt-24rpx rounded-16rpx bg-white">
+  <view class="mx-24rpx mt-24rpx bg-white rounded-16rpx">
     <view class="p-24rpx">
       <view class="mb-24rpx flex items-center">
         <text class="text-28rpx text-[#333] font-bold">流程评论</text>
@@ -82,17 +76,14 @@ defineExpose({ getList })
             class="absolute bottom-0 left-16rpx top-36rpx w-1rpx bg-[#e5e6eb]"
           />
           <view
-            class="z-1 h-64rpx w-64rpx flex shrink-0 items-center justify-center border-4rpx border-white rounded-full text-26rpx text-white font-bold shadow-sm"
+            class="z-1 h-64rpx w-64rpx flex shrink-0 items-center justify-center rounded-full text-26rpx text-white font-bold"
             :style="{ backgroundColor: getCommentColor(comment.type) }"
           >
             {{ getCommentText(comment.type) }}
           </view>
           <view class="min-w-0 flex-1">
             <view class="flex items-center gap-12rpx">
-              <view class="h-56rpx w-56rpx flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#f2f3f5] text-24rpx text-[#666]">
-                <wd-img v-if="comment.user?.avatar" :src="comment.user.avatar" width="100%" height="100%" mode="aspectFill" />
-                <text v-else>{{ getUserInitial(comment.user) }}</text>
-              </view>
+              <yd-avatar :name="comment.user?.nickname" :src="comment.user?.avatar" :size="56" />
               <text class="shrink-0 text-26rpx text-[#333] font-semibold">{{ comment.user?.nickname || '系统' }}</text>
               <dict-tag :type="DICT_TYPE.BPM_COMMENT_TYPE" :value="comment.type" />
             </view>

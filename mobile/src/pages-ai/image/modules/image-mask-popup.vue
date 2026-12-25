@@ -268,7 +268,7 @@ defineExpose({ open })
     <view class="p-24rpx">
       <view class="mb-16rpx flex items-center justify-between">
         <text class="text-32rpx text-[#222] font-semibold">局部重绘</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
 
       <!-- 工具栏 -->
@@ -297,7 +297,7 @@ defineExpose({ open })
       </view>
 
       <!-- 画布：图片 + 涂抹层 -->
-      <view class="mt-16rpx flex justify-center rounded-12rpx bg-[#f5f5f5]">
+      <view class="mt-16rpx flex justify-center bg-[#f5f5f5] rounded-12rpx">
         <view v-if="loadingImage" class="h-400rpx flex items-center justify-center">
           <wd-loading />
         </view>
@@ -324,7 +324,7 @@ defineExpose({ open })
       <canvas id="ai-image-mask-export" type="2d" class="fixed left-[-9999px] top-0 h-100px w-100px" />
       <!-- #endif -->
 
-      <view class="mt-16rpx overflow-hidden border border-[#eee] rounded-12rpx border-solid">
+      <view class="mt-16rpx overflow-hidden border border-[#eee] border-solid rounded-12rpx">
         <wd-textarea
           v-model="prompt"
           :maxlength="PROMPT_MAX"

@@ -17,7 +17,7 @@ const props = withDefaults(defineProps<{
   prefix?: string // 金额前缀
 }>(), {
   value: () => [],
-  color: '#1677ff',
+  color: 'var(--app-chart-1)',
   prefix: '￥',
 })
 
@@ -47,7 +47,7 @@ const chartOption = computed(() => ({
   },
   legend: {
     top: 14,
-    textStyle: { color: '#666', fontSize: 11 },
+    textStyle: { color: 'var(--app-text-color-regular)', fontSize: 11 },
   },
   series: [{
     name: '金额',
@@ -65,19 +65,19 @@ const chartOption = computed(() => ({
   xAxis: {
     type: 'category',
     boundaryGap: false,
-    axisLabel: { color: '#999', fontSize: 10 },
+    axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 },
     axisTick: { show: false },
   },
   yAxis: {
     type: 'value',
-    axisLabel: { color: '#999', fontSize: 10 },
-    splitLine: { lineStyle: { color: '#f0f0f0' } },
+    axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 },
+    splitLine: { lineStyle: { color: 'var(--app-border-color-lighter)' } },
   },
 })) // 折线图配置
 </script>
 
 <template>
-  <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+  <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
     <!-- 标题 -->
     <view class="flex items-center justify-between border-b border-b-[#f0f0f0] px-24rpx py-20rpx">
       <text class="text-30rpx text-[#333] font-semibold">{{ title }}</text>

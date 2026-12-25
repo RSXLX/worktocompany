@@ -61,7 +61,7 @@ onMounted(loadData)
 
 <template>
   <!-- 任务完成情况：状态占比 + 完成排行，纯样式条形图 -->
-  <view class="rounded-12rpx bg-white p-24rpx">
+  <view class="bg-white p-24rpx rounded-12rpx">
     <view v-if="loadError" class="py-24rpx text-center text-26rpx" @click.stop="loadData">
       任务完成情况加载失败，点击重试
     </view>

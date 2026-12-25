@@ -104,7 +104,7 @@ onMounted(initializePeriod)
 
 <template>
   <!-- 报表期间筛选：报表周期 + 会计期间，变化后立即触发查询 -->
-  <view class="rounded-12rpx bg-white px-24rpx py-20rpx shadow-sm">
+  <view class="bg-white px-24rpx py-20rpx shadow-sm rounded-12rpx">
     <view class="flex items-center justify-between">
       <text class="text-28rpx text-[#666]">报表周期</text>
       <wd-radio-group v-model="periodType" type="button" @change="emitQuery">
@@ -120,7 +120,7 @@ onMounted(initializePeriod)
       <text class="text-28rpx text-[#666]">会计期间</text>
       <view class="flex items-center gap-8rpx">
         <text class="text-28rpx text-[#333]">{{ periodLabel || '请选择' }}</text>
-        <wd-icon name="arrow-right" size="28rpx" color="#999" />
+        <wd-icon name="arrow-right" size="28rpx" color="var(--app-text-color-secondary)" />
       </view>
     </view>
     <wd-datetime-picker

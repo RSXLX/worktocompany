@@ -332,10 +332,10 @@ onMounted(async () => {
             <wd-icon
               :name="option.kind === 'folder' ? 'folder' : option.kind === 'root' ? 'book' : 'textarea'"
               size="32rpx"
-              :color="option.kind === 'document' ? '#1677ff' : '#fa8c16'"
+              :color="option.kind === 'document' ? 'var(--app-link-color)' : 'var(--app-color-warning)'"
             />
             <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ option.label }}</text>
-            <wd-icon v-if="formData.targetKey === option.value" name="check" size="32rpx" color="#1677ff" />
+            <wd-icon v-if="formData.targetKey === option.value" name="check" size="32rpx" color="var(--app-link-color)" />
           </view>
           <wd-empty v-if="!targetOptions.length" description="暂无可移动位置" />
         </scroll-view>

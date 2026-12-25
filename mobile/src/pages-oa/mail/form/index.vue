@@ -256,7 +256,7 @@ onMounted(async () => {
       </wd-cell-group>
 
       <!-- 回复或转发的原文引用 -->
-      <view v-if="quoteContent" class="mt-24rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="quoteContent" class="mt-24rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-12rpx text-26rpx text-[#999]">
           原文引用
         </view>
@@ -264,7 +264,7 @@ onMounted(async () => {
       </view>
 
       <!-- 附件 -->
-      <view v-if="draftNeedsRefresh" class="mt-24rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="draftNeedsRefresh" class="mt-24rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-26rpx text-[#666]">
           草稿已保存，附件信息尚未加载完成。请刷新后继续保存或发送。
         </view>
@@ -272,7 +272,7 @@ onMounted(async () => {
           刷新附件
         </wd-button>
       </view>
-      <view v-if="formData.attachments?.length || newFiles.length" class="mt-24rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="formData.attachments?.length || newFiles.length" class="mt-24rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-12rpx flex items-center justify-between">
           <text class="text-26rpx text-[#333] font-medium">附件</text>
           <!-- 仅 H5 支持选择本地文件，小程序端受 multipart 限制不新增附件 -->

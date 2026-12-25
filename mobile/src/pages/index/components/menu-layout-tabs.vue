@@ -50,7 +50,7 @@ watch(() => active.value, () => {
 </script>
 
 <template>
-  <view class="h-full min-h-0 flex flex-1 flex-col overflow-hidden bg-white">
+  <view class="h-full min-h-0 flex flex-1 flex-col overflow-hidden">
     <!-- 顶部横向 Tab -->
     <scroll-view
       class="flex-shrink-0 border-b-1rpx border-#f0f0f0"
@@ -96,8 +96,7 @@ watch(() => active.value, () => {
         </view>
         <template v-for="sub in activeGroup.subGroups" :key="sub.key">
           <view v-if="sub.name" class="flex items-center px-24rpx pb-8rpx pt-28rpx">
-            <view class="mr-12rpx h-22rpx w-6rpx rounded-4rpx bg-#3370ff" />
-            <text class="text-24rpx text-#666">{{ sub.name }}</text>
+            <text class="text-24rpx text-#999">{{ sub.name }}</text>
           </view>
           <MenuGrid :menus="sub.menus" />
         </template>

@@ -306,11 +306,11 @@ onMounted(async () => {
     <scroll-view scroll-y class="min-h-0 flex-1">
       <view class="p-24rpx">
         <!-- 当前库配置（只读） -->
-        <view class="rounded-16rpx bg-white p-24rpx shadow-sm">
+        <view class="bg-white p-24rpx shadow-sm rounded-16rpx">
           <view class="text-30rpx text-[#333] font-semibold">
             {{ knowledge?.name }}
           </view>
-          <view class="mt-12rpx rounded-12rpx bg-[#f7f8fa] p-16rpx text-24rpx text-[#666] leading-38rpx">
+          <view class="mt-12rpx bg-[#f7f8fa] p-16rpx text-24rpx text-[#666] leading-38rpx rounded-12rpx">
             <view>
               当前配置：{{ modeLabel }} · Top K {{ libConfig.topK }} · 阈值
               {{ libConfig.similarityThreshold }} · 相邻 {{ libConfig.neighborChunkCount ?? 0 }}
@@ -334,7 +334,7 @@ onMounted(async () => {
         </view>
 
         <!-- 本次测试参数 -->
-        <view class="mt-24rpx overflow-hidden rounded-16rpx bg-white shadow-sm">
+        <view class="mt-24rpx overflow-hidden bg-white shadow-sm rounded-16rpx">
           <wd-cell
             title="本次测试参数"
             :label="hasOverrides ? '已设置覆盖参数' : '留空表示沿用库配置'"
@@ -402,7 +402,7 @@ onMounted(async () => {
         </view>
 
         <!-- 向量 vs 混合对比 -->
-        <view v-if="compareVisible" class="mt-24rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+        <view v-if="compareVisible" class="mt-24rpx bg-white p-24rpx shadow-sm rounded-16rpx">
           <view class="flex items-center">
             <text class="text-28rpx text-[#333] font-semibold">向量 vs 混合对比</text>
             <text class="ml-12rpx min-w-0 flex-1 truncate text-22rpx text-[#999]">「{{ compareQuery }}」</text>
@@ -411,7 +411,7 @@ onMounted(async () => {
           <view
             v-for="column in compareColumns"
             :key="column.mode"
-            class="mt-20rpx border border-[#eee] rounded-12rpx border-solid p-20rpx"
+            class="mt-20rpx border border-[#eee] border-solid p-20rpx rounded-12rpx"
           >
             <view class="mb-12rpx flex items-center gap-12rpx">
               <text class="text-26rpx font-semibold">{{ column.label }}</text>
@@ -468,7 +468,7 @@ onMounted(async () => {
             {{ name }} {{ formatMsDuration(cost) }}
           </wd-tag>
         </view>
-        <view v-if="resp?.degraded" class="mt-16rpx rounded-12rpx bg-[#fffbe6] p-20rpx text-24rpx text-[#d48806]">
+        <view v-if="resp?.degraded" class="mt-16rpx bg-[#fffbe6] p-20rpx text-24rpx text-[#d48806] rounded-12rpx">
           <view class="font-semibold">
             已降级
           </view>
@@ -491,7 +491,7 @@ onMounted(async () => {
         <view
           v-for="item in results"
           :key="item.chunkId"
-          class="mb-24rpx rounded-16rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-16rpx"
         >
           <view class="mb-12rpx flex flex-wrap items-center gap-8rpx text-22rpx">
             <dict-tag v-if="item.source != null" :type="DICT_TYPE.AI_KNOWLEDGE_CHUNK_SOURCE" :value="item.source" />

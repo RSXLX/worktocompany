@@ -214,7 +214,7 @@ onMounted(async () => {
           <!-- 缺少财务参数提示 -->
           <view
             v-if="!financeParameter"
-            class="rounded-12rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff]"
+            class="bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff] rounded-12rpx"
           >
             {{ accountSetInfo?.initialized ? '当前账套缺少财务参数，请检查初始化数据' : '当前账套尚未初始化，请先完成账套初始化' }}
           </view>

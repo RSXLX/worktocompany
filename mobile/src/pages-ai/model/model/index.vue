@@ -203,7 +203,7 @@ onUnload(() => {
         <view
           v-for="item in providerList"
           :key="item.id"
-          class="mr-16rpx inline-flex items-center gap-12rpx border rounded-12rpx border-solid px-20rpx py-14rpx"
+          class="mr-16rpx inline-flex items-center gap-12rpx border border-solid px-20rpx py-14rpx rounded-12rpx"
           :class="item.id === selectedProvider?.id ? 'border-[#1677ff] bg-[#e8f3ff]' : 'border-[#eee] bg-white'"
           @click="handleProviderSelect(item)"
         >
@@ -260,14 +260,14 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
             <view class="shrink-0">
               <wd-img v-if="item.iconUrl" :src="item.iconUrl" width="72rpx" height="72rpx" radius="12rpx" mode="aspectFit" />
-              <view v-else class="h-72rpx w-72rpx flex items-center justify-center rounded-12rpx bg-[#f5f5f5]">
-                <wd-icon name="robot" size="40rpx" color="#bbb" />
+              <view v-else class="h-72rpx w-72rpx flex items-center justify-center bg-[#f5f5f5] rounded-12rpx">
+                <wd-icon name="robot" size="40rpx" color="var(--app-text-color-disabled)" />
               </view>
             </view>
             <view class="min-w-0 flex-1">

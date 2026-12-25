@@ -125,7 +125,7 @@ onUnload(() => {
         <view
           v-for="item in currentList"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="flex items-start gap-20rpx">
@@ -152,7 +152,7 @@ onUnload(() => {
           >
             <view v-if="item.children?.length" class="flex items-center" @click.stop="handleEnterChildren(item)">
               <text class="text-26rpx text-[#1890ff]">子分类 ({{ item.children.length }})</text>
-              <wd-icon name="arrow-right" size="12px" color="#1890ff" />
+              <wd-icon name="arrow-right" size="12px" color="var(--app-link-color)" />
             </view>
             <!-- 商品只能挂在二级分类下 -->
             <view
@@ -161,7 +161,7 @@ onUnload(() => {
               @click.stop="handleViewSpu(item)"
             >
               <text class="text-26rpx text-[#1890ff]">查看商品</text>
-              <wd-icon name="arrow-right" size="12px" color="#1890ff" />
+              <wd-icon name="arrow-right" size="12px" color="var(--app-link-color)" />
             </view>
           </view>
         </view>

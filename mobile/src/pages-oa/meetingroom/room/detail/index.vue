@@ -125,7 +125,7 @@ onUnload(() => {
     <!-- 详情内容 -->
     <view>
       <!-- 会议室图片 -->
-      <view v-if="detailData?.picUrl" class="mb-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.picUrl" class="mb-20rpx bg-white p-24rpx rounded-12rpx">
         <wd-img :src="detailData.picUrl" width="100%" height="320rpx" radius="12rpx" mode="aspectFit" />
       </view>
 
@@ -153,7 +153,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 附件 -->
-      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           附件（{{ detailData.fileUrls.length }}）
         </view>
@@ -180,13 +180,13 @@ onUnload(() => {
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['oa:meeting-room:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['oa:meeting-room:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

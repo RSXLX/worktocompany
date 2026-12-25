@@ -206,7 +206,7 @@ onUnload(() => {
     <Breadcrumb ref="breadcrumbRef" v-model="currentParentId" />
 
     <!-- 人数说明 -->
-    <view class="mx-24rpx mt-16rpx rounded-12rpx bg-[#e6f4ff] px-24rpx py-16rpx text-24rpx text-[#1677ff]">
+    <view class="mx-24rpx mt-16rpx bg-[#e6f4ff] px-24rpx py-16rpx text-24rpx text-[#1677ff] rounded-12rpx">
       人数格式为：直属人数（包含下级部门人数）
     </view>
 
@@ -215,7 +215,7 @@ onUnload(() => {
       <view
         v-for="item in currentList"
         :key="item.id"
-        class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+        class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
       >
         <!-- 主内容区域：点击进入详情 -->
         <view class="p-24rpx" @click="handleDetail(item)">
@@ -232,15 +232,15 @@ onUnload(() => {
           </view>
           <view class="mt-16rpx pl-64rpx text-26rpx text-[#666]">
             <view class="mb-8rpx">
-              <text class="mr-8rpx text-[#999]">在职员工：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">在职员工：</text>
               {{ formatStatistics(item, 'activeCount') }}
             </view>
             <view class="mb-8rpx">
-              <text class="mr-8rpx text-[#999]">全职员工：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">全职员工：</text>
               {{ formatStatistics(item, 'fullTimeCount') }}
             </view>
             <view>
-              <text class="mr-8rpx text-[#999]">非全职人数：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">非全职人数：</text>
               {{ formatStatistics(item, 'nonFullTimeCount') }}
             </view>
           </view>
@@ -254,7 +254,7 @@ onUnload(() => {
               @click.stop="handleEnterChildren(item)"
             >
               <text class="text-24rpx text-[#1890ff]">下级 ({{ item.children.length }})</text>
-              <wd-icon name="arrow-right" size="12px" color="#1890ff" />
+              <wd-icon name="arrow-right" size="12px" color="var(--app-link-color)" />
             </view>
           </view>
         </view>

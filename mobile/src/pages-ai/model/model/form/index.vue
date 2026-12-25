@@ -340,7 +340,7 @@ onMounted(getDetail)
       </wd-form>
 
       <!-- 思考配置：仅聊天模型 -->
-      <view v-if="formData.type === AiModelTypeEnum.CHAT" class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view v-if="formData.type === AiModelTypeEnum.CHAT" class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="flex items-center justify-between">
           <text class="text-28rpx text-[#333] font-semibold">思考配置</text>
           <wd-switch v-model="reasoningEnabled" @change="handleReasoningEnabledChange" />
@@ -363,13 +363,13 @@ onMounted(getDetail)
           <view
             v-for="(row, index) in reasoningRows"
             :key="row.key"
-            class="mt-16rpx rounded-12rpx bg-[#f7f8fa] p-16rpx"
+            class="mt-16rpx bg-[#f7f8fa] p-16rpx rounded-12rpx"
           >
             <view class="flex items-center gap-12rpx">
               <wd-input v-model="row.level" class="flex-1" placeholder="档位值，如 high" />
-              <wd-icon name="arrow-up" size="36rpx" :color="index === 0 ? '#ccc' : '#666'" @click="handleReasoningRowMove(index, -1)" />
-              <wd-icon name="arrow-down" size="36rpx" :color="index === reasoningRows.length - 1 ? '#ccc' : '#666'" @click="handleReasoningRowMove(index, 1)" />
-              <wd-icon name="delete" size="36rpx" color="#f5222d" @click="handleReasoningRowDelete(index)" />
+              <wd-icon name="arrow-up" size="36rpx" :color="index === 0 ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-regular)'" @click="handleReasoningRowMove(index, -1)" />
+              <wd-icon name="arrow-down" size="36rpx" :color="index === reasoningRows.length - 1 ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-regular)'" @click="handleReasoningRowMove(index, 1)" />
+              <wd-icon name="delete" size="36rpx" color="var(--app-color-danger)" @click="handleReasoningRowDelete(index)" />
             </view>
             <wd-textarea v-model="row.options" class="mt-12rpx" placeholder="思考参数 JSON 对象" :maxlength="2000" auto-height />
           </view>

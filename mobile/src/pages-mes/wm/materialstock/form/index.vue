@@ -128,7 +128,7 @@ onMounted(getDetail)
         <wd-cell title="当前状态" :value="formData?.frozen ? '已冻结' : '可用'" />
       </wd-cell-group>
 
-      <view class="mt-24rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-24rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
           冻结设置
         </view>

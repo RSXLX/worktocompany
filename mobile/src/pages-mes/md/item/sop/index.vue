@@ -214,7 +214,7 @@ onMounted(() => {
       @query="queryList"
     >
       <view class="p-24rpx pb-160rpx">
-        <view v-for="sop in list" :key="sop.id" class="mb-20rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view v-for="sop in list" :key="sop.id" class="mb-20rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
           <wd-img v-if="sop.url" :src="sop.url" width="100%" height="320rpx" mode="aspectFill" enable-preview />
           <view class="p-24rpx">
             <view class="mb-12rpx truncate text-30rpx text-[#333] font-semibold">

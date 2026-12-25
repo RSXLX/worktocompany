@@ -67,7 +67,7 @@ const actions = computed(() => {
     { name: '查看图片', value: 'images', disabled: !item.imageCount },
     { name: '重新解析', value: 'reparse', disabled: processing },
     { name: '重新分段', value: 'rechunk', disabled: processing },
-    { name: '删除', value: 'delete', color: '#f5222d', disabled: processing },
+    { name: '删除', value: 'delete', color: 'var(--app-color-danger)', disabled: processing },
   ]
 }) // 更多操作；处理中的文档不能重新解析、重新分段、删除
 
@@ -266,7 +266,7 @@ onUnload(() => {
     <wd-navbar title="知识库文档" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <text class="text-28rpx text-[#333]" @click="toggleSelecting">{{ selecting ? '完成' : '多选' }}</text>
         </view>
       </template>
@@ -295,7 +295,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleClickItem(item)"
         >
           <view class="mb-12rpx flex items-start gap-16rpx">
@@ -303,7 +303,7 @@ onUnload(() => {
               <wd-icon
                 :name="selectedIds.includes(item.id) ? 'check-square-fill' : 'check-square'"
                 size="40rpx"
-                :color="selectedIds.includes(item.id) ? '#1677ff' : '#c8c9cc'"
+                :color="selectedIds.includes(item.id) ? 'var(--app-link-color)' : 'var(--app-text-color-disabled)'"
               />
             </view>
             <view class="min-w-0 flex-1">
@@ -358,7 +358,7 @@ onUnload(() => {
         <wd-button class="flex-1" variant="plain" :disabled="!selectedIds.length" @click="handleBatchReprocess">
           批量重新处理
         </wd-button>
-        <wd-button class="flex-1" type="danger" :disabled="!selectedIds.length" @click="handleDeleteBatch">
+        <wd-button class="flex-1" type="danger" variant="soft" :disabled="!selectedIds.length" @click="handleDeleteBatch">
           批量删除
         </wd-button>
       </view>

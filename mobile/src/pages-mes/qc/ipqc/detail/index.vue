@@ -229,13 +229,13 @@ onShow(getDetail)
       class="yd-detail-footer"
     >
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="hasAccessByCodes(['mes:qc-ipqc:update'])" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="hasAccessByCodes(['mes:qc-ipqc:update'])" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['mes:qc-ipqc:finish'])" class="flex-1" type="success" :loading="finishing" @click="handleFinish">
+        <wd-button v-if="hasAccessByCodes(['mes:qc-ipqc:finish'])" class="flex-1" type="success" variant="soft" :loading="finishing" @click="handleFinish">
           完成
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['mes:qc-ipqc:delete'])" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="hasAccessByCodes(['mes:qc-ipqc:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

@@ -143,7 +143,7 @@ onMounted(async () => {
             <!-- 加载状态 -->
             <view
               v-if="loading"
-              class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm"
+              class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
             >
               <wd-loading size="32rpx" />
               <view class="mt-12rpx">
@@ -155,7 +155,7 @@ onMounted(async () => {
               <view
                 v-for="(item, index) in flatList"
                 :key="index"
-                class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+                class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
                 :style="{ marginLeft: `${item.depth * 32}rpx` }"
               >
                 <!-- 科目标题 -->
@@ -216,7 +216,7 @@ onMounted(async () => {
             </template>
 
             <!-- 空状态 -->
-            <view v-else class="rounded-12rpx bg-white py-96rpx shadow-sm">
+            <view v-else class="bg-white py-96rpx shadow-sm rounded-12rpx">
               <wd-empty icon="content" tip="暂无数量金额总账数据" />
             </view>
           </view>

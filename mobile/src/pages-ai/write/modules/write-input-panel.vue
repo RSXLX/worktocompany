@@ -167,11 +167,11 @@ defineExpose({ validate, getSubmitData, reset })
 
 <template>
   <!-- 写作参数：按场景显示字段 -->
-  <view class="overflow-hidden rounded-16rpx bg-white shadow-sm">
+  <view class="overflow-hidden bg-white shadow-sm rounded-16rpx">
     <view class="flex items-center justify-between px-24rpx pt-24rpx">
       <text class="text-30rpx text-[#222] font-semibold">写作参数</text>
       <view class="flex items-center gap-6rpx text-24rpx text-[#1677ff]" @click="handleExample">
-        <wd-icon name="question-circle" size="28rpx" color="#1677ff" />
+        <wd-icon name="question-circle" size="28rpx" color="var(--app-link-color)" />
         <text>示例</text>
       </view>
     </view>

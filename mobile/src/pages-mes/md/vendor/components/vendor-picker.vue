@@ -173,7 +173,7 @@ defineExpose({ open })
           <view
             v-for="item in vendorList"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="isTempSelected(item.id) ? 'ring-2 ring-[#1677ff]' : ''"
             @click="toggleItem(item)"
           >
@@ -184,13 +184,13 @@ defineExpose({ open })
               <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="item.status" />
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">编码：</text>{{ item.code }}
+              <text class="shrink-0 text-[#999]">编码：</text>{{ item.code }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">简称：</text>{{ item.nickname }}
+              <text class="shrink-0 text-[#999]">简称：</text>{{ item.nickname }}
             </view>
             <view class="text-26rpx text-[#666]">
-              <text class="text-[#999]">电话：</text>{{ item.telephone }}
+              <text class="shrink-0 text-[#999]">电话：</text>{{ item.telephone }}
             </view>
           </view>
         </view>

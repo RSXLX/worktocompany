@@ -241,19 +241,19 @@ defineExpose({ setExtendSource })
 <template>
   <view class="p-24rpx">
     <!-- 续写来源 -->
-    <view v-if="extendSource" class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view v-if="extendSource" class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-16rpx flex items-center justify-between">
         <text class="text-30rpx text-[#333] font-semibold">续写歌曲</text>
         <view class="flex items-center gap-6rpx text-26rpx text-[#1677ff]" @click="cancelExtend">
-          <wd-icon name="close" size="28rpx" color="#1677ff" />
+          <wd-icon name="close" size="28rpx" color="var(--app-link-color)" />
           <text>取消续写</text>
         </view>
       </view>
-      <view class="flex items-center gap-20rpx rounded-12rpx bg-[#f8f8f8] p-16rpx">
+      <view class="flex items-center gap-20rpx bg-[#f8f8f8] p-16rpx rounded-12rpx">
         <view class="shrink-0">
           <wd-img v-if="extendSource.coverUrl" :src="extendSource.coverUrl" width="88rpx" height="88rpx" radius="8rpx" mode="aspectFill" />
           <view v-else class="h-88rpx w-88rpx flex items-center justify-center rounded-8rpx bg-white">
-            <wd-icon name="headset" size="40rpx" color="#bbb" />
+            <wd-icon name="headset" size="40rpx" color="var(--app-text-color-disabled)" />
           </view>
         </view>
         <view class="min-w-0 flex-1">
@@ -268,7 +268,7 @@ defineExpose({ setExtendSource })
     </view>
 
     <!-- 表单区域 -->
-    <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+    <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
         <wd-cell-group border>
           <template v-if="extendSource">

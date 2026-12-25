@@ -231,7 +231,7 @@ onMounted(loadSimpleData)
 
       <view
         v-if="isPendingChange"
-        class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] px-24rpx py-20rpx text-26rpx text-[#d48806]"
+        class="mx-24rpx mt-24rpx bg-[#fff7e6] px-24rpx py-20rpx text-26rpx text-[#d48806] rounded-12rpx"
       >
         批量调整将在生效日期前保持待生效，不会提前修改所选员工的薪资档案。
       </view>
@@ -243,7 +243,7 @@ onMounted(loadSimpleData)
         <view
           v-for="item in formData.salaryOptions"
           :key="item.code"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-8rpx text-28rpx text-[#333] font-medium">
             {{ item.name }}
@@ -262,7 +262,7 @@ onMounted(loadSimpleData)
             :max="formData.type === HrmSalaryBatchAdjustType.PERCENT ? 9999.99 : 9999999.99"
           />
         </view>
-        <view v-if="!formData.salaryOptions.length" class="rounded-12rpx bg-white p-48rpx text-center text-28rpx text-[#999]">
+        <view v-if="!formData.salaryOptions.length" class="bg-white p-48rpx text-center text-28rpx text-[#999] rounded-12rpx">
           暂无可调薪项
         </view>
       </view>

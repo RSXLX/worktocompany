@@ -122,7 +122,7 @@ onMounted(loadModels)
     <wd-navbar title="AI 图片生成" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <text class="text-28rpx text-[#333]" @click="handleMarket">市场</text>
         </view>
       </template>
@@ -141,7 +141,7 @@ onMounted(loadModels)
       <scroll-view scroll-y class="min-h-0 flex-1">
         <view class="p-24rpx">
           <!-- 模型 -->
-          <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
             <wd-cell-group border>
               <ImageModelFormPicker v-model="modelId" :models="models" />
             </wd-cell-group>
@@ -154,10 +154,10 @@ onMounted(loadModels)
           </view>
 
           <!-- 创作表单：按模型能力显示参数 -->
-          <view v-if="selectedModel && isMidjourney" class="mt-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view v-if="selectedModel && isMidjourney" class="mt-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <ImageMidjourneyForm ref="midjourneyFormRef" :model="selectedModel" />
           </view>
-          <view v-else-if="selectedModel && selectedCapability" class="mt-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view v-else-if="selectedModel && selectedCapability" class="mt-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <ImageDrawForm
               ref="drawFormRef"
               :key="selectedModel.id"

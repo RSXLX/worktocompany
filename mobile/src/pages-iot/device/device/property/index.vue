@@ -373,7 +373,7 @@ onMounted(getList)
 
       <!-- 刷新工具栏 -->
       <view class="mx-24rpx mt-16rpx flex justify-end">
-        <view class="flex items-center gap-8rpx rounded-12rpx bg-white px-20rpx py-12rpx">
+        <view class="flex items-center gap-8rpx bg-white px-20rpx py-12rpx rounded-12rpx">
           <text class="text-24rpx text-[#666]">定时刷新</text>
           <wd-switch v-model="autoRefresh" size="20px" />
         </view>
@@ -412,7 +412,7 @@ onMounted(getList)
           暂无物模型属性数据
         </view>
         <view v-else>
-          <view v-for="item in list" :key="item.identifier" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view v-for="item in list" :key="item.identifier" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1 break-all text-32rpx text-[#333] font-semibold leading-40rpx">
                 {{ item.name || item.identifier }}
@@ -422,13 +422,13 @@ onMounted(getList)
               </view>
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">标识符：</text>{{ item.identifier }}
+              <text class="mr-8rpx shrink-0 text-[#999]">标识符：</text>{{ item.identifier }}
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">属性值：</text><text class="break-all">{{ formatValueWithUnit(item) }}</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">属性值：</text><text class="break-all">{{ formatValueWithUnit(item) }}</text>
             </view>
             <view class="mb-16rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">更新时间：</text>{{ formatDateTime(item.updateTime) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">更新时间：</text>{{ formatDateTime(item.updateTime) }}
             </view>
             <view class="flex justify-end">
               <wd-button size="small" type="primary" variant="plain" @click="handleHistory(item)">
@@ -458,7 +458,7 @@ onMounted(getList)
         @query="queryEventList"
       >
         <view class="p-24rpx">
-          <view v-for="(item, index) in eventList" :key="index" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view v-for="(item, index) in eventList" :key="index" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1 break-all text-32rpx text-[#333] font-semibold leading-40rpx">
                 {{ getEventName(item.request?.identifier) }}
@@ -468,10 +468,10 @@ onMounted(getList)
               </view>
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">标识符：</text>{{ item.request?.identifier }}
+              <text class="mr-8rpx shrink-0 text-[#999]">标识符：</text>{{ item.request?.identifier }}
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">输入参数：</text><text class="break-all">{{ parseParams(item.request?.params) }}</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">输入参数：</text><text class="break-all">{{ parseParams(item.request?.params) }}</text>
             </view>
             <view class="text-24rpx text-[#999]">
               <text class="mr-8rpx">上报时间：</text>{{ formatDateTime(item.request?.reportTime) }}
@@ -499,7 +499,7 @@ onMounted(getList)
         @query="queryServiceList"
       >
         <view class="p-24rpx">
-          <view v-for="(item, index) in serviceList" :key="index" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view v-for="(item, index) in serviceList" :key="index" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1 break-all text-32rpx text-[#333] font-semibold leading-40rpx">
                 {{ getServiceName(item.request?.identifier) }}
@@ -509,13 +509,13 @@ onMounted(getList)
               </view>
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">标识符：</text>{{ item.request?.identifier }}
+              <text class="mr-8rpx shrink-0 text-[#999]">标识符：</text>{{ item.request?.identifier }}
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">输入参数：</text><text class="break-all">{{ parseParams(item.request?.params) }}</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">输入参数：</text><text class="break-all">{{ parseParams(item.request?.params) }}</text>
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">输出参数：</text><text class="break-all">{{ formatReply(item.reply) }}</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">输出参数：</text><text class="break-all">{{ formatReply(item.reply) }}</text>
             </view>
             <view class="mb-8rpx text-24rpx text-[#999]">
               <text class="mr-8rpx">调用时间：</text>{{ formatDateTime(item.request?.reportTime) }}

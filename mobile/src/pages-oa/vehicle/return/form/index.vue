@@ -175,7 +175,7 @@ onMounted(() => Promise.all([getDetail(), initFromApply()]))
               <text class="text-28rpx" :class="selectedApplyLabel ? 'text-[#333]' : 'text-[#999]'">
                 {{ selectedApplyLabel || '请选择用车申请' }}
               </text>
-              <wd-icon name="arrow-right" size="26rpx" color="#999" />
+              <wd-icon name="arrow-right" size="26rpx" color="var(--app-text-color-secondary)" />
             </view>
           </wd-form-item>
           <wd-form-item title="实际出车时间" title-width="200rpx" prop="actualStartTime">

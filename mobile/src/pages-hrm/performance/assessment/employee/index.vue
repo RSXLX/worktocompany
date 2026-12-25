@@ -203,16 +203,16 @@ onUnload(() => {
         {{ employee.employeeName }}的绩效档案
       </view>
       <view class="mb-8rpx text-28rpx text-[#666]">
-        <text class="mr-8rpx text-[#999]">部门：</text>{{ employee.deptName }}
+        <text class="mr-8rpx shrink-0 text-[#999]">部门：</text>{{ employee.deptName }}
       </view>
       <view class="mb-8rpx text-28rpx text-[#666]">
-        <text class="mr-8rpx text-[#999]">职位：</text>{{ employee.postName }}
+        <text class="mr-8rpx shrink-0 text-[#999]">职位：</text>{{ employee.postName }}
       </view>
       <view class="mb-8rpx text-28rpx text-[#666]">
-        <text class="mr-8rpx text-[#999]">工号：</text>{{ employee.jobNumber }}
+        <text class="mr-8rpx shrink-0 text-[#999]">工号：</text>{{ employee.jobNumber }}
       </view>
       <view class="flex items-center text-28rpx text-[#666]">
-        <text class="mr-8rpx text-[#999]">聘用形式：</text>
+        <text class="mr-8rpx shrink-0 text-[#999]">聘用形式：</text>
         <dict-tag
           :type="DICT_TYPE.HRM_EMPLOYEE_TYPE"
           :value="employee.employeeType"
@@ -240,7 +240,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="flex items-start gap-16rpx">
             <view
@@ -260,15 +260,15 @@ onUnload(() => {
                 </wd-tag>
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">周期类型：</text>{{ formatHrmPerformanceCycleType(item.cycleType) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">周期类型：</text>{{ formatHrmPerformanceCycleType(item.cycleType) }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">考核周期：</text>{{ item.cycle }}
+                <text class="mr-8rpx shrink-0 text-[#999]">考核周期：</text>{{ item.cycle }}
               </view>
               <view class="text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">评分：</text>{{ item.score }}
+                <text class="mr-8rpx shrink-0 text-[#999]">评分：</text>{{ item.score }}
                 <text class="mx-8rpx text-[#ddd]">|</text>
-                <text class="mr-8rpx text-[#999]">结果：</text>{{ item.resultLevel }}
+                <text class="mr-8rpx shrink-0 text-[#999]">结果：</text>{{ item.resultLevel }}
               </view>
             </view>
           </view>
@@ -290,6 +290,7 @@ onUnload(() => {
         <wd-button
           class="flex-1"
           type="danger"
+          variant="soft"
           :disabled="!selectedIds.length"
           @click="handleDelete(selectedIds)"
         >

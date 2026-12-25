@@ -112,6 +112,7 @@ onShow(getDetail)
           v-if="canCancelTask"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="canceling"
           :disabled="canceling"
           @click="handleCancel"

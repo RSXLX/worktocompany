@@ -80,7 +80,7 @@ defineExpose({ validate })
 
 <template>
   <view class="w-full">
-    <view v-for="(item, index) in items" :key="index" class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view v-for="(item, index) in items" :key="index" class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-16rpx flex items-center justify-between">
         <text class="text-28rpx text-[#333] font-semibold">退货明细 {{ index + 1 }}</text>
         <wd-button v-if="!disabled && items.length > 1" size="small" type="danger" variant="plain" @click="handleRemove(index)">

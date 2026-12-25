@@ -50,7 +50,7 @@ defineExpose({ open })
         <text class="min-w-0 flex-1 truncate text-32rpx text-[#222] font-semibold">
           {{ ppt ? `查看大纲 · ${ppt.title}` : '查看大纲' }}
         </text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view v-if="loading" class="py-80rpx text-center">
         <wd-loading />
@@ -65,7 +65,7 @@ defineExpose({ open })
             {{ formatPptLanguage(ppt.language) }} · {{ ppt.pageCount }} 页
           </text>
         </view>
-        <scroll-view scroll-y class="max-h-480rpx rounded-12rpx bg-[#f8f8f8]">
+        <scroll-view scroll-y class="max-h-480rpx bg-[#f8f8f8] rounded-12rpx">
           <view class="whitespace-pre-wrap break-all p-20rpx text-26rpx text-[#333] leading-40rpx">
             {{ ppt.content || '（材料尚未读取）' }}
           </view>
@@ -84,7 +84,7 @@ defineExpose({ open })
         <view
           v-for="slide in slides"
           :key="slide.index"
-          class="mb-16rpx flex gap-16rpx border-2rpx border-[#f0f0f0] rounded-12rpx border-solid p-20rpx"
+          class="mb-16rpx flex gap-16rpx border-2rpx border-[#f0f0f0] border-solid p-20rpx rounded-12rpx"
         >
           <view class="h-44rpx w-44rpx flex shrink-0 items-center justify-center rounded-full bg-[#eef4ff] text-22rpx text-[#1677ff]">
             {{ slide.index }}

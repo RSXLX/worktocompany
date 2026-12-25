@@ -480,7 +480,7 @@ onUnmounted(() => {
               删除
             </wd-button>
           </view>
-          <view v-if="stockMode" class="mt-16rpx rounded-12rpx bg-[#f8fafc] p-16rpx">
+          <view v-if="stockMode" class="mt-16rpx bg-[#f8fafc] p-16rpx rounded-12rpx">
             <view class="mb-12rpx flex items-center justify-between">
               <view class="text-26rpx text-[#333] font-medium">
                 上架明细
@@ -679,7 +679,7 @@ onUnmounted(() => {
           <view
             v-for="batch in batchList"
             :key="batch.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="selectedBatch?.id === batch.id ? 'ring-2 ring-[#1677ff]' : ''"
             @click="selectedBatch = batch"
           >
@@ -690,16 +690,16 @@ onUnmounted(() => {
               <dict-tag v-if="batch.qualityStatus != null" :type="DICT_TYPE.MES_WM_QUALITY_STATUS" :value="batch.qualityStatus" />
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">物料：</text>{{ batch.itemCode }} {{ batch.itemName || '' }}
+              <text class="shrink-0 text-[#999]">物料：</text>{{ batch.itemCode }} {{ batch.itemName || '' }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">客户：</text>{{ batch.clientName }}
+              <text class="shrink-0 text-[#999]">客户：</text>{{ batch.clientName }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">销售订单：</text>{{ batch.salesOrderCode }}
+              <text class="shrink-0 text-[#999]">销售订单：</text>{{ batch.salesOrderCode }}
             </view>
             <view class="text-26rpx text-[#666]">
-              <text class="text-[#999]">入库日期：</text>{{ formatDate(batch.receiptDate) }}
+              <text class="shrink-0 text-[#999]">入库日期：</text>{{ formatDate(batch.receiptDate) }}
             </view>
           </view>
         </view>

@@ -94,23 +94,23 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx truncate text-32rpx text-[#333] font-semibold">
             {{ item.name }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">计薪标准：</text>{{ item.salaryStandard ?? 0 }} 天/月
+            <text class="mr-8rpx shrink-0 text-[#999]">计薪标准：</text>{{ item.salaryStandard ?? 0 }} 天/月
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">计税规则：</text>{{ item.taxRuleName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">计税规则：</text>{{ item.taxRuleName }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">调薪规则：</text>{{ item.changeRule }}
+            <text class="mr-8rpx shrink-0 text-[#999]">调薪规则：</text>{{ item.changeRule }}
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">适用范围：</text>{{ formatSalaryGroupScope(item) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">适用范围：</text>{{ formatSalaryGroupScope(item) }}
           </view>
         </view>
       </view>

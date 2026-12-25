@@ -116,7 +116,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="p-24rpx">
@@ -127,15 +127,15 @@ onUnload(() => {
               <dict-tag :type="DICT_TYPE.WMS_ORDER_STATUS" :value="item.status" />
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">单据日期：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">单据日期：</text>
               <text>{{ formatDate(item.orderTime) }}</text>
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">来源仓库：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">来源仓库：</text>
               <text>{{ item.sourceWarehouseName }}</text>
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">目标仓库：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">目标仓库：</text>
               <text>{{ item.targetWarehouseName }}</text>
             </view>
             <view class="flex items-center justify-between text-28rpx text-[#666]">

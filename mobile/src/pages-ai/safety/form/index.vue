@@ -231,7 +231,7 @@ onMounted(getDetail)
       </wd-cell-group>
 
       <!-- 敏感词 -->
-      <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mx-24rpx mt-24rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-12rpx flex items-center justify-between gap-16rpx">
           <text class="text-28rpx text-[#333] font-semibold">
             <text class="text-[#f5222d]">*</text>敏感词（{{ formData.words?.length ?? 0 }}）
@@ -292,7 +292,7 @@ onMounted(getDetail)
       <view class="px-24rpx pb-28rpx pt-24rpx">
         <view class="mb-20rpx flex items-center justify-between gap-16rpx">
           <text class="text-32rpx text-[#222] font-semibold">批量添加敏感词</text>
-          <wd-icon name="close" size="36rpx" color="#999" @click="batchVisible = false" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="batchVisible = false" />
         </view>
         <wd-textarea
           v-model="batchText"

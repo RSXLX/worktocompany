@@ -64,7 +64,7 @@ defineExpose({ open })
     <view class="box-border h-full flex flex-col overflow-hidden px-24rpx pb-24rpx pt-24rpx">
       <view class="mb-20rpx flex shrink-0 items-center justify-between gap-16rpx">
         <text class="min-w-0 flex-1 truncate text-32rpx text-[#222] font-semibold">{{ title }}</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
 
       <scroll-view scroll-y class="min-h-0 flex-1">
@@ -85,7 +85,7 @@ defineExpose({ open })
         <view class="mb-12rpx mt-24rpx text-28rpx text-[#333] font-semibold">
           {{ mode === 'optimize' ? '优化方向' : '需求说明' }}
         </view>
-        <view class="rounded-12rpx bg-[#f8f8f8] p-8rpx">
+        <view class="bg-[#f8f8f8] p-8rpx rounded-12rpx">
           <wd-textarea
             v-model="requirements[mode]"
             :maxlength="2000"
@@ -104,7 +104,7 @@ defineExpose({ open })
         <view class="mb-12rpx mt-24rpx text-28rpx text-[#333] font-semibold">
           草稿
         </view>
-        <view class="rounded-12rpx bg-[#f8f8f8] p-8rpx">
+        <view class="bg-[#f8f8f8] p-8rpx rounded-12rpx">
           <wd-textarea
             v-model="drafts[mode]"
             auto-height

@@ -88,12 +88,12 @@ onUnload(() => {
     <!-- 产品列表 -->
     <z-paging ref="pagingRef" v-model="list" :fixed="false" class="min-h-0 flex-1" :default-page-size="10" :refresher-enabled="true" :inside-more="true" :loading-more-default-as-loading="true" empty-view-text="暂无产品数据" @query="queryList">
       <view class="p-24rpx">
-        <view v-for="item in list" :key="item.id" class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm" @click="handleDetail(item.id)">
+        <view v-for="item in list" :key="item.id" class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx" @click="handleDetail(item.id)">
           <view class="p-24rpx">
             <view class="mb-18rpx flex items-start gap-20rpx">
-              <view class="h-88rpx w-88rpx flex shrink-0 items-center justify-center rounded-12rpx bg-[#f3f6fb]">
+              <view class="h-88rpx w-88rpx flex shrink-0 items-center justify-center bg-[#f3f6fb] rounded-12rpx">
                 <wd-img v-if="item.icon" :src="item.icon" width="88rpx" height="88rpx" radius="12rpx" mode="aspectFill" />
-                <wd-icon v-else name="apps" size="44rpx" color="#4b77f3" />
+                <wd-icon v-else name="apps" size="44rpx" color="var(--app-chart-1)" />
               </view>
               <view class="min-w-0 flex-1">
                 <view class="mb-8rpx flex items-center justify-between gap-16rpx">
@@ -108,14 +108,14 @@ onUnload(() => {
               </view>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">产品分类：</text>{{ item.categoryName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">产品分类：</text>{{ item.categoryName }}
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">设备类型：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">设备类型：</text>
               <dict-tag :type="DICT_TYPE.IOT_PRODUCT_DEVICE_TYPE" :value="item.deviceType" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">接入协议：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">接入协议：</text>
               <dict-tag :type="DICT_TYPE.IOT_PROTOCOL_TYPE" :value="item.protocolType" />
             </view>
             <view class="text-right text-24rpx text-[#999]">

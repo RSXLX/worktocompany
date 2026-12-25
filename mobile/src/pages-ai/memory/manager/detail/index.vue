@@ -111,7 +111,7 @@ onUnload(() => {
     <view class="px-24rpx pb-12rpx pt-24rpx text-28rpx text-[#333] font-semibold">
       记忆内容
     </view>
-    <view class="mx-24rpx rounded-12rpx bg-white p-24rpx">
+    <view class="mx-24rpx bg-white p-24rpx rounded-12rpx">
       <YdMarkdown v-if="detailData?.content" :content="detailData.content" />
       <view v-else class="py-40rpx text-center text-26rpx text-[#999]">
         暂无记忆内容
@@ -121,10 +121,10 @@ onUnload(() => {
     <!-- 底部操作按钮 -->
     <view class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="hasAccessByCodes(['ai:memory:update'])" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="hasAccessByCodes(['ai:memory:update'])" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['ai:memory:delete'])" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="hasAccessByCodes(['ai:memory:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

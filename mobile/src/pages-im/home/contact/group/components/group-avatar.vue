@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed, watch } from 'vue'
 
-import { getAvatarBgColor, getAvatarText, getGroupAvatarGridColumns } from '@/pages-im/utils'
+import { getAvatarText, getAvatarToneStyle, getGroupAvatarGridColumns } from '@/pages-im/utils'
 import { CommonStatusEnum } from '@/utils/constants'
 
 import { useGroupStore } from '../../../store/group-store'
@@ -40,16 +40,12 @@ const avatarStyle = computed(() => ({
 const fallbackStyle = computed(() => ({
   width: '100%',
   height: '100%',
-  backgroundColor: getAvatarBgColor(props.name),
-  color: '#fff',
+  ...getAvatarToneStyle(props.name),
 }))
 
 /** 获取成员头像兜底样式 */
 function getMemberStyle(name?: string) {
-  return {
-    backgroundColor: getAvatarBgColor(name || ''),
-    color: '#fff',
-  }
+  return getAvatarToneStyle(name)
 }
 
 /** 从本地缓存加载无自定义头像群的成员 */
@@ -62,7 +58,7 @@ watch(() => [props.groupId, props.src] as const, ([groupId, src]) => {
 
 <template>
   <view
-    class="grid flex-shrink-0 overflow-hidden bg-[#d8d8d8]"
+    class="grid flex-shrink-0 overflow-hidden bg-[#f2f3f5]"
     :class="round ? 'rounded-full' : 'rounded-12rpx'"
     :style="avatarStyle"
   >

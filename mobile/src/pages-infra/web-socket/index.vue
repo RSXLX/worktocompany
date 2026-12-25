@@ -293,15 +293,15 @@ function clearMessages() {
 function getMessageBadgeColor(type?: string) {
   switch (type) {
     case 'group':
-      return '#07c160'
+      return 'var(--app-chart-3)'
     case 'single':
-      return '#1989fa'
+      return 'var(--app-chart-1)'
     case 'notice':
-      return '#fa5151'
+      return 'var(--app-color-danger)'
     case 'system':
-      return '#909399'
+      return 'var(--app-text-color-placeholder)'
     default:
-      return '#c8c9cc'
+      return 'var(--app-text-color-disabled)'
   }
 }
 
@@ -349,7 +349,7 @@ onUnmounted(() => {
     />
 
     <!-- 连接状态卡片 -->
-    <view class="mx-24rpx mt-24rpx overflow-hidden rounded-16rpx bg-white shadow-sm">
+    <view class="mx-24rpx mt-24rpx overflow-hidden bg-white shadow-sm rounded-16rpx">
       <view class="p-32rpx">
         <!-- 状态指示器 -->
         <view class="mb-24rpx flex items-center">
@@ -360,7 +360,7 @@ onUnmounted(() => {
           <text class="text-32rpx text-[#333] font-semibold">连接管理</text>
         </view>
         <!-- 连接状态 -->
-        <view class="mb-24rpx flex items-center rounded-12rpx bg-[#f7f8fa] p-24rpx">
+        <view class="mb-24rpx flex items-center bg-[#f7f8fa] p-24rpx rounded-12rpx">
           <text class="mr-16rpx text-28rpx text-[#666]">连接状态:</text>
           <wd-tag :type="isConnected ? 'success' : 'danger'">
             {{ statusText }}
@@ -369,12 +369,12 @@ onUnmounted(() => {
         <!-- 服务地址 -->
         <view class="mb-24rpx">
           <text class="mb-12rpx block text-26rpx text-[#999]">服务地址</text>
-          <view class="rounded-12rpx bg-[#f7f8fa] p-24rpx">
+          <view class="bg-[#f7f8fa] p-24rpx rounded-12rpx">
             <text class="break-all text-26rpx text-[#666]">{{ serverUrl }}</text>
           </view>
         </view>
         <!-- 连接操作：左侧状态说明，右侧操作按钮 -->
-        <view class="flex items-center justify-between gap-16rpx rounded-12rpx bg-[#f7f8fa] px-24rpx py-16rpx">
+        <view class="flex items-center justify-between gap-16rpx bg-[#f7f8fa] px-24rpx py-16rpx rounded-12rpx">
           <text class="text-24rpx text-[#999]">{{ statusHint }}</text>
           <view class="flex shrink-0 gap-16rpx">
             <wd-button size="small" type="primary" :disabled="isConnected" @click="connect">
@@ -389,23 +389,23 @@ onUnmounted(() => {
     </view>
 
     <!-- 发送消息卡片 -->
-    <view class="mx-24rpx mt-24rpx overflow-hidden rounded-16rpx bg-white shadow-sm">
+    <view class="mx-24rpx mt-24rpx overflow-hidden bg-white shadow-sm rounded-16rpx">
       <view class="p-32rpx">
         <view class="mb-24rpx flex items-center">
-          <wd-icon name="message" size="36rpx" color="#1989fa" class="mr-12rpx" />
+          <wd-icon name="message" size="36rpx" color="var(--app-chart-1)" class="mr-12rpx" />
           <text class="text-32rpx text-[#333] font-semibold">发送消息</text>
         </view>
         <!-- 接收人选择 -->
         <view class="mb-24rpx">
           <text class="mb-12rpx block text-26rpx text-[#999]">接收人</text>
           <view
-            class="flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-24rpx"
+            class="flex items-center justify-between bg-[#f7f8fa] p-24rpx rounded-12rpx"
             @click="isConnected && (pickerVisible.sendUserId = true)"
           >
             <text class="text-28rpx" :class="isConnected ? 'text-[#333]' : 'text-[#c8c9cc]'">
               {{ selectedUserLabel }}
             </text>
-            <wd-icon name="arrow-down" size="32rpx" :color="isConnected ? '#666' : '#c8c9cc'" />
+            <wd-icon name="arrow-down" size="32rpx" :color="isConnected ? 'var(--app-text-color-regular)' : 'var(--app-text-color-disabled)'" />
           </view>
           <wd-picker
             v-model:visible="pickerVisible.sendUserId"
@@ -442,11 +442,11 @@ onUnmounted(() => {
     </view>
 
     <!-- 消息记录卡片 -->
-    <view class="mx-24rpx mb-24rpx mt-24rpx overflow-hidden rounded-16rpx bg-white shadow-sm">
+    <view class="mx-24rpx mb-24rpx mt-24rpx overflow-hidden bg-white shadow-sm rounded-16rpx">
       <view class="p-32rpx">
         <view class="mb-24rpx flex items-center justify-between">
           <view class="flex items-center">
-            <wd-icon name="list" size="36rpx" color="#1989fa" class="mr-12rpx" />
+            <wd-icon name="list" size="36rpx" color="var(--app-chart-1)" class="mr-12rpx" />
             <text class="text-32rpx text-[#333] font-semibold">消息记录</text>
             <wd-tag v-if="messageList.length > 0" type="primary" variant="plain" class="ml-16rpx">
               {{ messageList.length }} 条
@@ -471,11 +471,11 @@ onUnmounted(() => {
         <!-- 消息列表 -->
         <scroll-view
           scroll-y
-          class="message-list rounded-12rpx bg-[#f7f8fa]"
+          class="message-list bg-[#f7f8fa] rounded-12rpx"
           :style="{ height: '600rpx' }"
         >
           <view v-if="messageReverseList.length === 0" class="h-full flex flex-col items-center justify-center">
-            <wd-icon name="message" size="80rpx" color="#c8c9cc" />
+            <wd-icon name="message" size="80rpx" color="var(--app-text-color-disabled)" />
             <text class="mt-16rpx text-26rpx text-[#c8c9cc]">
               {{ messageList.length === 0 ? '暂无消息记录' : `暂无${filter}消息` }}
             </text>
@@ -484,7 +484,7 @@ onUnmounted(() => {
             <view
               v-for="(msg, index) in messageReverseList"
               :key="index"
-              class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+              class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             >
               <view class="mb-12rpx flex items-center justify-between">
                 <view class="flex items-center">

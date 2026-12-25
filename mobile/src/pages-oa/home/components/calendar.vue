@@ -84,7 +84,7 @@ onMounted(loadData)
     </view>
     <view v-show="!loadError">
       <ScheduleCalendar v-model="selectedDate" :schedules="schedules" @month-change="handleMonthChange" />
-      <view class="mt-16rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-16rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-12rpx flex items-center justify-between">
           <text class="text-28rpx text-[#333] font-semibold">{{ formatDate(selectedDate, 'MM 月 DD 日日程') }}</text>
           <text class="text-26rpx text-[#1677ff]" @click="handleGo('/pages-oa/schedule/calendar/index')">日程管理</text>

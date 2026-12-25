@@ -180,7 +180,7 @@ onMounted(loadConfig)
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
         <view class="p-24rpx">
           <!-- 售后配置 -->
-          <view v-show="activeTab === 0" class="mb-160rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view v-show="activeTab === 0" class="mb-160rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <wd-cell-group border>
               <wd-form-item title="退款理由" title-width="200rpx">
                 <view class="w-full py-8rpx">
@@ -208,7 +208,7 @@ onMounted(loadConfig)
           </view>
 
           <!-- 配送配置 -->
-          <view v-show="activeTab === 1" class="mb-160rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view v-show="activeTab === 1" class="mb-160rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <wd-cell-group border>
               <wd-form-item title="启用包邮" title-width="200rpx" prop="deliveryExpressFreeEnabled" center>
                 <wd-switch v-model="formData.deliveryExpressFreeEnabled" />
@@ -223,7 +223,7 @@ onMounted(loadConfig)
           </view>
 
           <!-- 分销配置 -->
-          <view v-show="activeTab === 2" class="mb-160rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view v-show="activeTab === 2" class="mb-160rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <wd-cell-group border>
               <wd-form-item title="分销启用" title-width="200rpx" prop="brokerageEnabled" center>
                 <wd-switch v-model="formData.brokerageEnabled" />

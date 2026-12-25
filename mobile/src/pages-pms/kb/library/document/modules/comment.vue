@@ -112,7 +112,7 @@ watch(() => props.documentId, getList, { immediate: true })
     <view class="mb-24rpx">
       <view
         v-if="!composing"
-        class="rounded-12rpx bg-white p-24rpx text-26rpx text-[#999] shadow-sm"
+        class="bg-white p-24rpx text-26rpx text-[#999] shadow-sm rounded-12rpx"
         @click="composing = true"
       >
         写下你的评论…
@@ -143,7 +143,7 @@ watch(() => props.documentId, getList, { immediate: true })
     <view
       v-for="comment in comments"
       :key="comment.id"
-      class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+      class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
     >
       <view class="mb-8rpx flex items-center gap-12rpx">
         <view class="h-48rpx w-48rpx flex shrink-0 items-center justify-center rounded-full bg-[#1677ff] text-24rpx text-white">

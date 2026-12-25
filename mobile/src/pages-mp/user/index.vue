@@ -171,17 +171,11 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center gap-16rpx">
-            <wd-img v-if="item.headImageUrl" :src="item.headImageUrl" width="80rpx" height="80rpx" mode="aspectFill" round />
-            <view
-              v-else
-              class="h-80rpx w-80rpx flex items-center justify-center rounded-full bg-[#1890ff] text-32rpx text-white"
-            >
-              {{ (item.nickname || '粉')?.charAt(0) }}
-            </view>
+            <yd-avatar :src="item.headImageUrl" :name="(item.nickname || '粉')" :size="80" />
             <view class="min-w-0 flex-1">
               <view class="truncate text-32rpx text-[#333] font-semibold">
                 {{ item.nickname || '微信用户' }}
@@ -211,7 +205,7 @@ onUnload(() => {
       v-if="hasAccessByCodes(['mp:user:sync'])"
       class="fixed bottom-60rpx right-32rpx z-10"
     >
-      <wd-button type="success" size="small" :loading="syncing" @click="handleSync">
+      <wd-button type="success" variant="soft" size="small" :loading="syncing" @click="handleSync">
         同步
       </wd-button>
     </view>

@@ -136,7 +136,7 @@ defineExpose({ load })
       <view
         v-for="item in friendRequests"
         :key="item.id"
-        class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="flex items-start gap-20rpx">
           <view

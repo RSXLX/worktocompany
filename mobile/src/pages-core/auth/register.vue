@@ -125,7 +125,7 @@ function goToPrivacyPolicy() {
     <view class="form-container">
       <TenantPicker ref="tenantPickerRef" />
       <view class="input-item">
-        <wd-icon name="user" size="20px" color="#1890ff" />
+        <wd-icon name="user" size="20px" color="var(--app-text-color-secondary)" />
         <wd-input
           v-model="formData.username"
           placeholder="请输入用户名"
@@ -134,7 +134,7 @@ function goToPrivacyPolicy() {
         />
       </view>
       <view class="input-item">
-        <wd-icon name="user" size="20px" color="#1890ff" />
+        <wd-icon name="user" size="20px" color="var(--app-text-color-secondary)" />
         <wd-input
           v-model="formData.nickname"
           placeholder="请输入昵称"
@@ -143,7 +143,7 @@ function goToPrivacyPolicy() {
         />
       </view>
       <view class="input-item">
-        <wd-icon name="lock" size="20px" color="#1890ff" />
+        <wd-icon name="lock" size="20px" color="var(--app-text-color-secondary)" />
         <wd-input
           v-model="formData.password"
           placeholder="请输入密码"
@@ -153,7 +153,7 @@ function goToPrivacyPolicy() {
         />
       </view>
       <view class="input-item">
-        <wd-icon name="lock" size="20px" color="#1890ff" />
+        <wd-icon name="lock" size="20px" color="var(--app-text-color-secondary)" />
         <wd-input
           v-model="formData.confirmPassword"
           placeholder="请确认密码"

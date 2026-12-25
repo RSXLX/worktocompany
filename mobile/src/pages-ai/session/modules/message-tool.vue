@@ -35,33 +35,33 @@ const statusInfo = computed(() => {
   if (pending.value) {
     return {
       label: '已失效',
-      color: '#999',
+      color: 'var(--app-text-color-secondary)',
     }
   }
   // 发起确认的片段只记录决定：允许后的执行过程在续接的回复里
   if (props.toolCall.ask?.confirm && props.toolCall.confirmStatus === AiToolConfirmStatusEnum.APPROVED) {
     return {
       label: '已允许',
-      color: '#52c41a',
+      color: 'var(--app-color-success)',
     }
   }
   switch (props.toolCall.confirmStatus) {
     case AiToolConfirmStatusEnum.REJECTED:
-      return { label: '已拒绝', color: '#fa8c16' }
+      return { label: '已拒绝', color: 'var(--app-color-warning)' }
     case AiToolConfirmStatusEnum.EXPIRED:
-      return { label: '已失效', color: '#999' }
+      return { label: '已失效', color: 'var(--app-text-color-secondary)' }
     case AiToolConfirmStatusEnum.CANCELED:
-      return { label: '未执行', color: '#999' }
+      return { label: '未执行', color: 'var(--app-text-color-secondary)' }
   }
   switch (props.toolCall.status) {
     case AiToolCallStatusEnum.SUCCESS:
       return undefined
     case AiToolCallStatusEnum.RUNNING:
-      return { label: '执行中', color: '#1677ff' }
+      return { label: '执行中', color: 'var(--app-link-color)' }
     case AiToolCallStatusEnum.FAILED:
-      return { label: '失败', color: '#f5222d' }
+      return { label: '失败', color: 'var(--app-color-danger)' }
     default:
-      return { label: '结果未知', color: '#fa8c16' }
+      return { label: '结果未知', color: 'var(--app-color-warning)' }
   }
 }) // 状态展示：成功时不展示；没有执行的（用户拒绝、没有确认就发了新消息、等待确认时停止）给出原因
 const inputText = computed(() => JSON.stringify(props.toolCall.input ?? {}, null, 2))
@@ -82,9 +82,9 @@ function handleToggle() {
 <template>
   <!-- 工具调用：执行时展开，结束后自动收起一次，之后由用户点击切换；Agent 关闭「展示工具调用」时只展示标题行。
        调用前需要用户确认的工具，等待确认时展示确认卡（工具名、入参、允许 / 拒绝），本轮回复随即结束，确认后另起续接 -->
-  <view v-if="waiting" class="my-8rpx border border-[#ffd591] rounded-16rpx border-solid bg-[#fff7e6] px-24rpx py-20rpx">
+  <view v-if="waiting" class="my-8rpx border border-[#ffd591] border-solid bg-[#fff7e6] px-24rpx py-20rpx rounded-16rpx">
     <view class="flex items-center gap-12rpx">
-      <wd-icon name="exclamation-circle-fill" size="30rpx" color="#fa8c16" />
+      <wd-icon name="exclamation-circle-fill" size="30rpx" color="var(--app-color-warning)" />
       <text class="shrink-0 text-27rpx text-[#333] font-semibold">工具调用待确认</text>
       <text class="ml-auto min-w-0 truncate text-22rpx text-[#999]">
         {{ toolCall.title ? `${toolCall.title} · ${toolCall.name}` : toolCall.name }}
@@ -114,10 +114,10 @@ function handleToggle() {
         v-if="showProcess"
         name="arrow-right"
         size="22rpx"
-        color="#999"
+        color="var(--app-text-color-secondary)"
         :custom-class="expanded ? 'rotate-90 transition-transform' : 'transition-transform'"
       />
-      <wd-icon v-else name="tool" size="22rpx" color="#999" />
+      <wd-icon v-else name="tool" size="22rpx" color="var(--app-text-color-secondary)" />
       <text class="min-w-0 truncate">{{ toolCall.title || toolCall.name }}</text>
       <!-- 成功时只给耗时，其它状态给出文案 -->
       <text v-if="statusInfo" class="shrink-0" :style="{ color: statusInfo.color }">{{ statusInfo.label }}</text>
@@ -164,7 +164,7 @@ function handleToggle() {
   line-height: 1.6;
   word-break: break-all;
   white-space: pre-wrap;
-  background: #f7f8fa;
+  background: var(--app-fill-color-lighter);
   border-radius: 8rpx;
 }
 </style>

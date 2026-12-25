@@ -86,13 +86,13 @@ onUnmounted(() => clearTimeout(longpressResetTimer))
         </text>
       </view>
       <view v-if="canInvite" class="flex flex-col items-center gap-8rpx" @click="emit('invite')">
-        <view class="h-96rpx w-96rpx flex items-center justify-center border border-[#ddd] rounded-12rpx border-dashed">
-          <wd-icon name="plus" size="48rpx" color="#bbb" />
+        <view class="h-96rpx w-96rpx flex items-center justify-center border border-[#ddd] border-dashed rounded-12rpx">
+          <wd-icon name="plus" size="48rpx" color="var(--app-text-color-disabled)" />
         </view>
       </view>
       <view v-if="canManage" class="flex flex-col items-center gap-8rpx" @click="emit('manage')">
-        <view class="h-96rpx w-96rpx flex items-center justify-center border border-[#ddd] rounded-12rpx border-dashed">
-          <wd-icon name="minus" size="48rpx" color="#bbb" />
+        <view class="h-96rpx w-96rpx flex items-center justify-center border border-[#ddd] border-dashed rounded-12rpx">
+          <wd-icon name="minus" size="48rpx" color="var(--app-text-color-disabled)" />
         </view>
       </view>
     </view>

@@ -147,14 +147,14 @@ onUnload(() => {
         </view>
         <view
           v-if="!detailData.shifts?.length"
-          class="mx-24rpx rounded-12rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm"
+          class="mx-24rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
         >
           暂无班次
         </view>
         <view
           v-for="(shift, index) in detailData.shifts || []"
           :key="index"
-          class="mx-24rpx mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mx-24rpx mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-8rpx text-30rpx text-[#333] font-semibold">
             {{ formatHrmAttendanceWeeks(shift.weeks) }}
@@ -181,14 +181,14 @@ onUnload(() => {
         </view>
         <view
           v-if="!detailData.specialDates?.length"
-          class="mx-24rpx rounded-12rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm"
+          class="mx-24rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
         >
           暂无特殊日期
         </view>
         <view
           v-for="(specialDate, index) in detailData.specialDates || []"
           :key="index"
-          class="mx-24rpx mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mx-24rpx mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-8rpx text-30rpx text-[#333] font-semibold">
             {{ formatDate(specialDate.date) }}
@@ -211,7 +211,7 @@ onUnload(() => {
         <view
           v-for="(point, index) in detailData.points || []"
           :key="index"
-          class="mx-24rpx mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mx-24rpx mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-8rpx text-30rpx text-[#333] font-semibold">
             {{ point.name }}
@@ -232,7 +232,7 @@ onUnload(() => {
         <view
           v-for="(wifi, index) in detailData.wifis || []"
           :key="index"
-          class="mx-24rpx mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mx-24rpx mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-8rpx text-30rpx text-[#333] font-semibold">
             {{ wifi.ssid }}
@@ -293,7 +293,8 @@ onUnload(() => {
         <wd-button
           v-if="hasAccessByCodes(['hrm:attendance:group:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -302,6 +303,7 @@ onUnload(() => {
           v-if="canDelete"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >

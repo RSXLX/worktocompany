@@ -80,23 +80,10 @@ watch(
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="flex items-center gap-16rpx">
-            <wd-img
-              v-if="item.avatar"
-              :src="item.avatar"
-              :width="44"
-              :height="44"
-              mode="aspectFill"
-              round
-            />
-            <view
-              v-else
-              class="h-88rpx w-88rpx flex shrink-0 items-center justify-center rounded-full bg-[#1890ff] text-34rpx text-white"
-            >
-              {{ (item.nickname || '推').charAt(0) }}
-            </view>
+            <yd-avatar class="shrink-0" :src="item.avatar" :name="(item.nickname || '推')" :size="88" />
             <view class="min-w-0 flex-1">
               <view class="mb-8rpx flex items-center justify-between gap-16rpx">
                 <view class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">

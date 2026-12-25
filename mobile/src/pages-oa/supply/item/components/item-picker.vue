@@ -44,14 +44,14 @@ function handleSelect(item: OaSupplyItemRespVO) {
     <view class="h-full flex flex-col">
       <view class="flex items-center justify-between px-24rpx py-20rpx">
         <text class="text-32rpx text-[#333] font-semibold">选择办公用品</text>
-        <wd-icon name="close" size="32rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="32rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view class="px-24rpx pb-16rpx">
         <wd-search v-model="keyword" placeholder="搜索物品名称" hide-cancel @search="handleSearch" @clear="handleSearch" />
       </view>
       <z-paging ref="pagingRef" v-model="list" :fixed="false" class="min-h-0 flex-1" :default-page-size="10" empty-view-text="暂无可领用用品" @query="queryList">
         <view class="p-24rpx pt-0">
-          <view v-for="item in list" :key="item.id" class="mb-16rpx flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-24rpx" @click="handleSelect(item)">
+          <view v-for="item in list" :key="item.id" class="mb-16rpx flex items-center justify-between bg-[#f7f8fa] p-24rpx rounded-12rpx" @click="handleSelect(item)">
             <view class="min-w-0 flex-1">
               <view class="line-clamp-1 text-30rpx text-[#333] font-semibold">
                 {{ item.name }}
@@ -60,7 +60,7 @@ function handleSelect(item: OaSupplyItemRespVO) {
                 {{ item.model }} · 库存 {{ item.stockQuantity ?? 0 }}{{ item.unit || '' }}
               </view>
             </view>
-            <wd-icon v-if="selectedIds.includes(item.id)" name="check" size="32rpx" color="#1677ff" />
+            <wd-icon v-if="selectedIds.includes(item.id)" name="check" size="32rpx" color="var(--app-link-color)" />
           </view>
         </view>
       </z-paging>

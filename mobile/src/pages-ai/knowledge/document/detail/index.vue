@@ -49,7 +49,7 @@ const actions = computed(() => {
     { name: '下载文档', value: 'download' },
     { name: '重新解析', value: 'reparse', disabled: processing },
     { name: '重新分段', value: 'rechunk', disabled: processing },
-    { name: '删除', value: 'delete', color: '#f5222d', disabled: processing },
+    { name: '删除', value: 'delete', color: 'var(--app-color-danger)', disabled: processing },
   ]
 }) // 更多操作；处理中的文档不能重新解析、重新分段、删除
 
@@ -219,7 +219,7 @@ onShow(getDetail)
         <wd-button class="flex-1" type="primary" variant="plain" @click="handleChunk">
           分段
         </wd-button>
-        <wd-button class="flex-1" type="warning" @click="handleEdit">
+        <wd-button class="flex-1" type="warning" variant="soft" @click="handleEdit">
           编辑规则
         </wd-button>
         <wd-button class="flex-1" variant="plain" @click="actionVisible = true">

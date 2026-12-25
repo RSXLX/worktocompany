@@ -175,7 +175,7 @@ defineExpose({ reload, stopPlay })
       <view
         v-for="item in list"
         :key="item.id"
-        class="mb-24rpx border-2rpx rounded-12rpx border-solid bg-white p-24rpx shadow-sm"
+        class="mb-24rpx border-2rpx border-solid bg-white p-24rpx shadow-sm rounded-12rpx"
         :class="item.id === currentId ? 'border-[#1677ff]' : 'border-transparent'"
       >
         <view class="flex gap-20rpx" @click="emit('detail', item)">
@@ -190,7 +190,7 @@ defineExpose({ reload, stopPlay })
               v-else
               :name="item.id === currentId && playing ? 'pause-circle' : 'play-circle'"
               size="52rpx"
-              :color="canPlaySpeech(item) ? '#1677ff' : '#bbb'"
+              :color="canPlaySpeech(item) ? 'var(--app-link-color)' : 'var(--app-text-color-disabled)'"
             />
           </view>
           <!-- 基本信息 -->

@@ -114,7 +114,7 @@ onUnload(() => {
     <wd-navbar title="产品物模型" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-24rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <text v-if="showTsl" class="text-28rpx text-[#333]" @click="handleTsl">TSL</text>
         </view>
       </template>
@@ -137,7 +137,7 @@ onUnload(() => {
       @query="queryList"
     >
       <view class="p-24rpx">
-        <view v-for="item in list" :key="item.id" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm" @click="handleDetail(item.id)">
+        <view v-for="item in list" :key="item.id" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx" @click="handleDetail(item.id)">
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
             <view class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
               {{ item.name }}
@@ -147,10 +147,10 @@ onUnload(() => {
             </view>
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">标识符：</text>{{ item.identifier }}
+            <text class="mr-8rpx shrink-0 text-[#999]">标识符：</text>{{ item.identifier }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">数据类型：</text>{{ getThingModelDataTypeLabel(item) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">数据类型：</text>{{ getThingModelDataTypeLabel(item) }}
           </view>
           <view class="text-24rpx text-[#999]">
             {{ item.description || '暂无描述' }}

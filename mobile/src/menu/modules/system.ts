@@ -1,7 +1,7 @@
 import type { MenuModule } from '../types'
 
 const menu: MenuModule = {
-  order: 10,
+  order: 180,
   key: 'system',
   name: '系统管理',
   visible: true,

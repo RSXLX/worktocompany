@@ -139,7 +139,7 @@ defineExpose({ open })
       <view class="mb-24rpx text-center text-32rpx text-[#333] font-semibold">
         {{ title }}
       </view>
-      <view class="mb-24rpx rounded-12rpx bg-[#f7f8fa] p-24rpx text-26rpx text-[#666]">
+      <view class="mb-24rpx bg-[#f7f8fa] p-24rpx text-26rpx text-[#666] rounded-12rpx">
         <view>员工：{{ employee?.name }}</view>
         <view class="mt-8rpx">
           岗位：{{ employee?.postName }}

@@ -74,19 +74,17 @@ onUnmounted(() => {
             </view>
             <view class="bpm-summary">
               <view class="bpm-summary-item">
-                <text class="text-[#999]">当前审批节点：</text>
+                <text class="shrink-0 text-[#999]">当前审批节点：</text>
                 <text>{{ item.name }}</text>
               </view>
               <view v-if="item.reason" class="bpm-summary-item">
-                <text class="text-[#999]">退回原因：</text>
+                <text class="shrink-0 text-[#999]">退回原因：</text>
                 <text>{{ item.reason }}</text>
               </view>
             </view>
             <view class="bpm-card-info">
               <view class="bpm-user">
-                <view class="bpm-avatar">
-                  {{ item.processInstance?.startUser?.nickname?.[0] || '?' }}
-                </view>
+                <yd-avatar class="mr-12rpx" :name="item.processInstance?.startUser?.nickname" :size="48" />
                 <text class="bpm-nickname">{{ item.processInstance?.startUser?.nickname }}</text>
               </view>
               <text class="bpm-time">{{ formatDateTime(item.processInstance?.createTime) }}</text>

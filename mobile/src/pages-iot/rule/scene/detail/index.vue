@@ -147,7 +147,7 @@ onShow(getDetail)
         <view class="mb-12rpx text-28rpx text-[#333] font-semibold">
           触发器（满足任一即触发）
         </view>
-        <view v-for="(trigger, index) in detailData?.triggers" :key="index" class="mb-16rpx rounded-12rpx bg-white p-24rpx">
+        <view v-for="(trigger, index) in detailData?.triggers" :key="index" class="mb-16rpx bg-white p-24rpx rounded-12rpx">
           <view class="mb-8rpx text-28rpx text-[#333]">
             {{ index + 1 }}. {{ getTriggerTypeLabel(trigger.type) }}
           </view>
@@ -173,7 +173,7 @@ onShow(getDetail)
         <view class="mb-12rpx text-28rpx text-[#333] font-semibold">
           执行器
         </view>
-        <view v-for="(action, index) in detailData?.actions" :key="index" class="mb-16rpx rounded-12rpx bg-white p-24rpx">
+        <view v-for="(action, index) in detailData?.actions" :key="index" class="mb-16rpx bg-white p-24rpx rounded-12rpx">
           <view class="mb-8rpx text-28rpx text-[#333]">
             {{ index + 1 }}. {{ getActionTypeLabel(action.type) }}
           </view>
@@ -209,7 +209,8 @@ onShow(getDetail)
         <wd-button
           v-if="hasAccessByCodes(['iot:scene-rule:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           :disabled="deleting || statusLoading"
           @click="handleEdit"
         >
@@ -219,6 +220,7 @@ onShow(getDetail)
           v-if="hasAccessByCodes(['iot:scene-rule:delete'])"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           :disabled="statusLoading"
           @click="handleDelete"

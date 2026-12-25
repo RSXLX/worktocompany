@@ -153,14 +153,14 @@ onUnmounted(() => {
       </wd-button>
     </view>
 
-    <view v-if="loading" class="rounded-12rpx bg-white py-40rpx text-center text-26rpx text-[#999]">
+    <view v-if="loading" class="bg-white py-40rpx text-center text-26rpx text-[#999] rounded-12rpx">
       加载中...
     </view>
-    <view v-else-if="list.length === 0" class="rounded-12rpx bg-white py-40rpx text-center text-26rpx text-[#999]">
+    <view v-else-if="list.length === 0" class="bg-white py-40rpx text-center text-26rpx text-[#999] rounded-12rpx">
       暂无生产任务
     </view>
     <view v-else>
-      <view v-for="item in list" :key="item.id" class="mb-16rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+      <view v-for="item in list" :key="item.id" class="mb-16rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
         <view class="p-20rpx" @click="handleDetail(item)">
           <view class="mb-12rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1">

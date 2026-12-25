@@ -214,8 +214,8 @@ defineExpose({ open })
         <view class="line-clamp-2 mb-12rpx text-24rpx text-[#999] leading-34rpx">
           {{ forwardPreview }}
         </view>
-        <view class="flex items-center gap-12rpx rounded-12rpx bg-[#f5f6f7] px-20rpx py-16rpx">
-          <wd-icon name="edit" size="30rpx" color="#9ca3af" />
+        <view class="flex items-center gap-12rpx bg-[#f5f6f7] px-20rpx py-16rpx rounded-12rpx">
+          <wd-icon name="edit" size="30rpx" color="var(--app-text-color-secondary)" />
           <wd-input
             v-model="leaveMessage"
             custom-class="min-w-0 flex-1"
@@ -224,7 +224,7 @@ defineExpose({ open })
             compact
             clearable
           />
-          <wd-icon name="face-smile-fill" size="34rpx" color="#576b95" @click="emojiVisible = true" />
+          <wd-icon name="face-smile-fill" size="34rpx" color="var(--app-link-color)" @click="emojiVisible = true" />
         </view>
       </view>
     </template>

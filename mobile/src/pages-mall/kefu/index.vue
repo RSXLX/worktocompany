@@ -50,7 +50,7 @@ function handleLongPress(item: KeFuConversationRespVO) {
   actionConversation.value = item
   conversationActions.value = [
     { name: item.adminPinned ? '取消置顶' : '置顶', value: 'pin' },
-    { name: '删除会话', value: 'delete', color: '#fa5151' },
+    { name: '删除会话', value: 'delete', color: 'var(--app-color-danger)' },
   ]
   actionVisible.value = true
 }
@@ -154,11 +154,11 @@ onUnload(cleanup)
               width="88rpx" height="88rpx" radius="44rpx" mode="aspectFill"
             />
             <view v-else class="h-88rpx w-88rpx flex items-center justify-center rounded-full bg-[#e6f4ff]">
-              <wd-icon name="user" size="44rpx" color="#1677ff" />
+              <wd-icon name="user" size="44rpx" color="var(--app-link-color)" />
             </view>
             <view
               v-if="item.adminUnreadMessageCount"
-              class="absolute min-w-32rpx rounded-16rpx bg-[#fa4350] px-8rpx text-center text-20rpx text-white leading-32rpx -right-8rpx -top-8rpx"
+              class="absolute min-w-32rpx bg-[#fa4350] px-8rpx text-center text-20rpx text-white leading-32rpx rounded-16rpx -right-8rpx -top-8rpx"
             >
               {{ item.adminUnreadMessageCount > 99 ? '99+' : item.adminUnreadMessageCount }}
             </view>

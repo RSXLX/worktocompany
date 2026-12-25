@@ -331,7 +331,7 @@ defineExpose({ open })
         <text class="text-32rpx text-[#222] font-semibold">
           {{ characterId ? `角色：${character?.name || ''}` : '新增角色' }}
         </text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
 
       <scroll-view scroll-y class="min-h-0 flex-1">
@@ -415,7 +415,7 @@ defineExpose({ open })
           <view
             v-for="appearance in character.appearances"
             :key="appearance.id"
-            class="mx-24rpx mb-24rpx rounded-12rpx bg-white p-20rpx"
+            class="mx-24rpx mb-24rpx bg-white p-20rpx rounded-12rpx"
           >
             <view class="mb-12rpx flex flex-wrap items-center justify-between gap-8rpx">
               <text class="text-28rpx text-[#333] font-semibold">形象 {{ appearance.appearanceIndex }}</text>
@@ -500,7 +500,7 @@ defineExpose({ open })
           <view
             v-for="audio in character.audios"
             :key="audio.id"
-            class="mx-24rpx mb-12rpx flex items-center gap-12rpx rounded-12rpx bg-white p-20rpx"
+            class="mx-24rpx mb-12rpx flex items-center gap-12rpx bg-white p-20rpx rounded-12rpx"
           >
             <view class="min-w-0 flex-1">
               <AudioPlayer :url="audio.fileUrl" :label="audio.name || audio.text || '样音'" />
@@ -535,7 +535,7 @@ defineExpose({ open })
           </view>
 
           <!-- 合成样音 -->
-          <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white pb-12rpx">
+          <view class="mx-24rpx mt-24rpx bg-white pb-12rpx rounded-12rpx">
             <wd-cell-group border>
               <ModelFormPicker
                 v-model="generateForm.modelId"

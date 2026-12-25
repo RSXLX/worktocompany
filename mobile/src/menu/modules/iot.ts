@@ -1,9 +1,9 @@
 import type { MenuModule } from '../types'
 
 const menu: MenuModule = {
-  order: 180,
+  order: 110,
   key: 'iot',
-  name: 'IoT 物联网',
+  name: '物联网',
   subGroups: [
     {
       key: 'home',

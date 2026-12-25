@@ -2,8 +2,6 @@
 import { useAccess } from '@/hooks/useAccess'
 import { useFmsStore } from '@/store/fms'
 
-import { FMS_HOME_METRIC_COLORS } from '../constants'
-
 const SHORTCUTS = [
   {
     name: '录凭证',
@@ -58,7 +56,7 @@ function goTo(path: string) {
 
 <template>
   <!-- 常用功能：按权限和账套可写状态过滤 -->
-  <view v-if="visibleShortcuts.length > 0" class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+  <view v-if="visibleShortcuts.length > 0" class="overflow-hidden bg-white shadow-sm rounded-12rpx">
     <view class="border-b border-b-[#f0f0f0] px-24rpx py-20rpx">
       <view class="text-30rpx text-[#333] font-semibold">
         常用功能
@@ -76,12 +74,12 @@ function goTo(path: string) {
       >
         <view
           class="h-88rpx w-88rpx flex items-center justify-center rounded-16rpx"
-          :style="{ backgroundColor: `${FMS_HOME_METRIC_COLORS[index % FMS_HOME_METRIC_COLORS.length]}1a` }"
+          :style="{ backgroundColor: `var(--app-tone-${index % 6 + 1}-tint)` }"
         >
           <wd-icon
             :name="shortcut.icon"
             size="44rpx"
-            :color="FMS_HOME_METRIC_COLORS[index % FMS_HOME_METRIC_COLORS.length]"
+            :color="`var(--app-tone-${index % 6 + 1})`"
           />
         </view>
         <text class="text-24rpx text-[#333]">{{ shortcut.name }}</text>

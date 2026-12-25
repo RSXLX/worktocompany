@@ -219,7 +219,7 @@ defineExpose({ validate })
     <view
       v-for="(entry, index) in items"
       :key="index"
-      class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+      class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
     >
       <!-- 分录标题与删除 -->
       <view class="mb-20rpx flex items-center justify-between gap-16rpx">
@@ -268,7 +268,7 @@ defineExpose({ validate })
           <text class="text-26rpx" :class="getEntryAuxiliary(entry, auxiliaryTypeId)?.name ? 'text-[#333]' : 'text-[#999]'">
             {{ getEntryAuxiliary(entry, auxiliaryTypeId)?.name || '请选择' }}
           </text>
-          <wd-icon name="arrow-right" size="12px" color="#999" />
+          <wd-icon name="arrow-right" size="12px" color="var(--app-text-color-secondary)" />
         </view>
       </view>
 

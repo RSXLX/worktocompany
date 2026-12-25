@@ -15,12 +15,12 @@ const emit = defineEmits<{
 
 <template>
   <!-- AI 市场卡片：Agent、Skill、MCP、知识库等市场共用 -->
-  <view class="rounded-12rpx bg-white p-24rpx shadow-sm" @click="emit('click')">
+  <view class="bg-white p-24rpx shadow-sm rounded-12rpx" @click="emit('click')">
     <!-- 图标 + 名称 + 次要信息 -->
     <view class="flex items-center gap-20rpx">
-      <view class="h-80rpx w-80rpx flex shrink-0 items-center justify-center overflow-hidden rounded-12rpx bg-[#e8f3ff]">
+      <view class="h-80rpx w-80rpx flex shrink-0 items-center justify-center overflow-hidden bg-[#e8f3ff] rounded-12rpx">
         <wd-img v-if="avatar" :src="avatar" width="80rpx" height="80rpx" mode="aspectFill" />
-        <wd-icon v-else :name="icon" size="40rpx" color="#1677ff" />
+        <wd-icon v-else :name="icon" size="40rpx" color="var(--app-link-color)" />
       </view>
       <view class="min-w-0 flex-1">
         <view class="truncate text-30rpx text-[#333] font-semibold">

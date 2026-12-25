@@ -6,7 +6,7 @@ defineProps<{ storage?: OaFileStorageRespVO }>()
 </script>
 
 <template>
-  <view v-if="storage" class="m-24rpx rounded-12rpx bg-white p-24rpx">
+  <view v-if="storage" class="m-24rpx bg-white p-24rpx rounded-12rpx">
     <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
       云盘概览
     </view>

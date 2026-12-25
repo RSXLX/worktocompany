@@ -166,7 +166,7 @@ onMounted(async () => {
       <view
         v-for="item in list"
         :key="item.employeeId"
-        class="mx-24rpx mt-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mx-24rpx mt-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         @click="toggleEmployee(item)"
       >
         <view class="flex items-start gap-16rpx">
@@ -201,7 +201,7 @@ onMounted(async () => {
         <wd-button class="flex-1" type="primary" :loading="formLoading" @click="handleSubmit(false)">
           发放已选({{ selectedIds.length }})
         </wd-button>
-        <wd-button class="flex-1" type="warning" :loading="formLoading" @click="handleSubmit(true)">
+        <wd-button class="flex-1" type="warning" variant="soft" :loading="formLoading" @click="handleSubmit(true)">
           全部发放
         </wd-button>
       </view>

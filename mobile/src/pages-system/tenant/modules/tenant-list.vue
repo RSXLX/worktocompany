@@ -106,7 +106,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="p-24rpx">
@@ -121,23 +121,23 @@ onUnmounted(() => {
               <text class="min-w-0 flex-1 truncate">{{ item.contactName }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">租户套餐：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">租户套餐：</text>
               <text>{{ getPackageName(item.packageId) }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">联系手机：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">联系手机：</text>
               <text>{{ item.contactMobile }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">账号额度：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">账号额度：</text>
               <text>{{ item.accountCount }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">过期时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">过期时间：</text>
               <text>{{ formatDateTime(item.expireTime) }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">创建时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">创建时间：</text>
               <text>{{ formatDateTime(item.createTime) }}</text>
             </view>
           </view>

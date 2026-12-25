@@ -43,7 +43,7 @@ function handleConfirm({ value }: { value: any[] }) {
       @click="openFilter(filter)"
     >
       <text class="text-26rpx text-[#333]">{{ getFilterLabel(filter) }}</text>
-      <wd-icon name="caret-down" size="28rpx" color="#999" />
+      <wd-icon name="caret-down" size="28rpx" color="var(--app-text-color-secondary)" />
     </view>
     <wd-picker
       v-model:visible="pickerVisible"

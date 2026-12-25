@@ -75,7 +75,7 @@ defineExpose({ open })
     <view class="p-24rpx">
       <view class="mb-24rpx flex items-center justify-between">
         <text class="text-32rpx text-[#333] font-semibold">归还 - {{ item?.itemName || '' }}</text>
-        <wd-icon name="close" size="32rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="32rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view class="mb-16rpx text-26rpx text-[#999]">
         实发数量：{{ item?.issuedQuantity ?? 0 }}{{ item?.unit || '' }} · 已归还：{{ item?.returnedQuantity ?? 0 }}

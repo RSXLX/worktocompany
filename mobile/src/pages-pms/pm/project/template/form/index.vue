@@ -799,7 +799,7 @@ onUnmounted(() => {
             <view
               v-for="status in group.statuses"
               :key="status.code || status.sort"
-              class="mb-16rpx rounded-12rpx bg-[#f7f8fa] p-20rpx"
+              class="mb-16rpx bg-[#f7f8fa] p-20rpx rounded-12rpx"
               :data-global-index="formData.statuses.indexOf(status)"
             >
               <view class="mb-8rpx flex items-center justify-between gap-16rpx">
@@ -885,7 +885,7 @@ onUnmounted(() => {
           <view
             v-for="(board, index) in formData.boards"
             :key="board.code || index"
-            class="mb-16rpx rounded-12rpx bg-[#f7f8fa] p-20rpx"
+            class="mb-16rpx bg-[#f7f8fa] p-20rpx rounded-12rpx"
           >
             <view class="mb-8rpx text-28rpx text-[#333]">
               {{ board.name || "未命名" }}

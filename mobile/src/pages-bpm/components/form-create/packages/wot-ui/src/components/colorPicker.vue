@@ -122,7 +122,7 @@ function selectColor(color: string) {
   flex-shrink: 0;
   width: 52rpx;
   height: 52rpx;
-  border: 1rpx solid #dcdfe6;
+  border: 1rpx solid var(--app-border-color);
   border-radius: 8rpx;
 }
 
@@ -136,12 +136,12 @@ function selectColor(color: string) {
   box-sizing: border-box;
   width: 44rpx;
   height: 44rpx;
-  border: 2rpx solid #dcdfe6;
+  border: 2rpx solid var(--app-border-color);
   border-radius: 8rpx;
 }
 
 .fc-color-picker__swatch.is-active {
-  border-color: #1677ff;
+  border-color: var(--app-solid-color);
   box-shadow: 0 0 0 4rpx rgba(22, 119, 255, 0.12);
 }
 </style>

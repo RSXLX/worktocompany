@@ -2,9 +2,8 @@
 <script lang="ts" setup>
 import { useToast } from '@wot-ui/ui/components/wd-toast'
 
-import HomeBanner from './components/banner.vue'
 import MenuSection from './components/menu-section.vue'
-import UserHeader from './components/user-header.vue'
+import NowIsland from './components/now-island.vue'
 
 defineOptions({
   name: 'Home',
@@ -52,18 +51,16 @@ function gotoSearch() {
     <wd-navbar title="工作台" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="search-line" size="40rpx" color="#333" @click="gotoSearch" />
+          <wd-icon name="search-line" size="40rpx" color="var(--app-text-color-primary)" @click="gotoSearch" />
           <!-- #ifndef H5 -->
-          <wd-icon name="scan" size="40rpx" color="#333" @click="handleScan" />
+          <wd-icon name="scan" size="40rpx" color="var(--app-text-color-primary)" @click="handleScan" />
           <!-- #endif -->
         </view>
       </template>
     </wd-navbar>
 
-    <!-- 用户信息头部 -->
-    <UserHeader />
-    <!-- Banner 轮播图 -->
-    <HomeBanner />
+    <!-- 浮岛：问候与待处理的审批 -->
+    <NowIsland />
     <!-- 菜单区域（占满剩余高度，内部独立滚动），对应 https://t.zsxq.com/RMwwV -->
     <MenuSection class="min-h-0 flex-1" />
   </view>

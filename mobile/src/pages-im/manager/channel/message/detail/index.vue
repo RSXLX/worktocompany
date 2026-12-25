@@ -102,7 +102,7 @@ onMounted(getDetail)
         <view
           v-for="userId in detailData.receiverUserIds"
           :key="userId"
-          class="mb-16rpx flex items-center gap-20rpx rounded-12rpx bg-[#f7f8fa] p-20rpx last:mb-0"
+          class="mb-16rpx flex items-center gap-20rpx bg-[#f7f8fa] p-20rpx rounded-12rpx last:mb-0"
         >
           <wd-img
             v-if="userMap.get(userId)?.avatar"
@@ -128,7 +128,7 @@ onMounted(getDetail)
         <view class="mb-16rpx text-28rpx text-[#999]">
           消息内容
         </view>
-        <view v-if="detailData" class="inline-block max-w-full rounded-12rpx bg-[#f7f8fa] p-20rpx text-28rpx text-[#333]">
+        <view v-if="detailData" class="inline-block max-w-full bg-[#f7f8fa] p-20rpx text-28rpx text-[#333] rounded-12rpx">
           <MessageContent
             :type="detailData.type"
             :content="detailData.content"

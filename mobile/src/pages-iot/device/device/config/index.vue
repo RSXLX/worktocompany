@@ -187,12 +187,12 @@ onMounted(getDetail)
     <view class="min-h-0 flex-1 overflow-y-auto p-24rpx pb-180rpx">
       <wd-loading v-if="loading" />
       <view v-else>
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
             {{ deviceData?.deviceName }}
           </view>
           <view class="text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">设备编号：</text>{{ deviceData?.id }}
+            <text class="mr-8rpx shrink-0 text-[#999]">设备编号：</text>{{ deviceData?.id }}
           </view>
         </view>
 
@@ -205,7 +205,7 @@ onMounted(getDetail)
           />
         </view>
 
-        <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx flex items-center justify-between">
             <text class="text-28rpx text-[#333] font-semibold">配置 JSON</text>
             <view v-if="isEditing" class="flex gap-12rpx">
@@ -248,7 +248,7 @@ onMounted(getDetail)
         <wd-button v-if="hasAccessByCodes(['iot:device:update']) && !isEditing" class="flex-1" type="primary" @click="enableEdit">
           编辑
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['iot:device:message-send']) && !isEditing" class="flex-1" type="success" :loading="pushing" @click="handlePush">
+        <wd-button v-if="hasAccessByCodes(['iot:device:message-send']) && !isEditing" class="flex-1" type="success" variant="soft" :loading="pushing" @click="handlePush">
           配置推送
         </wd-button>
       </view>

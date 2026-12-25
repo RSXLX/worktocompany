@@ -278,7 +278,7 @@ onUnload(() => {
     />
 
     <!-- 汇总信息 -->
-    <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="grid grid-cols-2 mb-16rpx gap-16rpx">
         <view class="rounded-8rpx bg-[#f6ffed] px-16rpx py-16rpx" @click="handleStatusChange(HrmInsuranceEmployeeStatus.NORMAL)">
           <view class="text-24rpx text-[#999]">
@@ -350,7 +350,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx flex items-start gap-16rpx">
             <view
@@ -372,31 +372,31 @@ onUnload(() => {
                 />
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">工号：</text>{{ item.jobNumber }}
+                <text class="mr-8rpx shrink-0 text-[#999]">工号：</text>{{ item.jobNumber }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">部门：</text>{{ item.deptName }}
+                <text class="mr-8rpx shrink-0 text-[#999]">部门：</text>{{ item.deptName }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">入职：</text>{{ formatHrmDate(item.entryTime) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">入职：</text>{{ formatHrmDate(item.entryTime) }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">城市：</text>{{ item.areaName }}
+                <text class="mr-8rpx shrink-0 text-[#999]">城市：</text>{{ item.areaName }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">方案：</text>{{ item.schemeName }}
+                <text class="mr-8rpx shrink-0 text-[#999]">方案：</text>{{ item.schemeName }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">个人社保：</text>{{ formatYuan(item.personalInsuranceAmount) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">个人社保：</text>{{ formatYuan(item.personalInsuranceAmount) }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">公司社保：</text>{{ formatYuan(item.corporateInsuranceAmount) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">公司社保：</text>{{ formatYuan(item.corporateInsuranceAmount) }}
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">个人公积金：</text>{{ formatYuan(item.personalProvidentFundAmount) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">个人公积金：</text>{{ formatYuan(item.personalProvidentFundAmount) }}
               </view>
               <view class="text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">公司公积金：</text>{{ formatYuan(item.corporateProvidentFundAmount) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">公司公积金：</text>{{ formatYuan(item.corporateProvidentFundAmount) }}
               </view>
             </view>
           </view>
@@ -432,6 +432,7 @@ onUnload(() => {
           v-if="canDelete"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >

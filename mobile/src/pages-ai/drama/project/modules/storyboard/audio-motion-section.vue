@@ -79,7 +79,7 @@ async function handleDeleteMotion(id: number) {
     <view v-if="!placementAudios.length" class="py-40rpx text-center text-26rpx text-[#999]">
       暂无配乐或参考音频
     </view>
-    <view v-for="item in placementAudios" :key="item.id" class="mt-16rpx rounded-12rpx bg-[#f8f8f8] p-20rpx">
+    <view v-for="item in placementAudios" :key="item.id" class="mt-16rpx bg-[#f8f8f8] p-20rpx rounded-12rpx">
       <view class="flex items-center justify-between gap-12rpx">
         <view class="min-w-0 flex-1 truncate text-28rpx text-[#333]">
           <text class="mr-8rpx text-24rpx text-[#1677ff]">{{ item.type === AiDramaAudioTypeEnum.BGM ? '配乐' : '参考音频' }}</text>

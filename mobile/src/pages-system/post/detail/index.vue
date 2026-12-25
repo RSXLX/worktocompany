@@ -133,7 +133,8 @@ onUnload(() => {
         <wd-button
           v-if="hasAccessByCodes(['system:post:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -142,6 +143,7 @@ onUnload(() => {
           v-if="hasAccessByCodes(['system:post:delete'])"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >

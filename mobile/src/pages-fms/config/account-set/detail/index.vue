@@ -133,7 +133,7 @@ onUnload(() => {
     <!-- 底部操作按钮 -->
     <view v-if="canEdit || canAuthorize || canInitialize" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="canInitialize" class="flex-1" type="warning" @click="handleInitialize">
+        <wd-button v-if="canInitialize" class="flex-1" type="warning" variant="soft" @click="handleInitialize">
           开始记账
         </wd-button>
         <wd-button v-if="canAuthorize" class="flex-1" type="info" @click="handleAuthorize">

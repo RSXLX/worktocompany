@@ -246,7 +246,7 @@ defineExpose({ focusReply })
     <view class="px-28rpx py-24rpx">
       <view
         v-if="!composing"
-        class="flex items-center gap-12rpx rounded-12rpx bg-[#f7f8fa] px-20rpx py-20rpx text-26rpx text-[#94a3b8]"
+        class="flex items-center gap-12rpx bg-[#f7f8fa] px-20rpx py-20rpx text-26rpx text-[#94a3b8] rounded-12rpx"
         @click="focusReply"
       >
         <wd-icon name="edit" size="28rpx" />
@@ -354,7 +354,7 @@ defineExpose({ focusReply })
         <!-- 楼层内评论 -->
         <view
           v-if="expandedMap[reply.id!] && getChildReplies(reply).length"
-          class="mt-20rpx rounded-12rpx bg-[#f7f8fa] px-20rpx py-4rpx"
+          class="mt-20rpx bg-[#f7f8fa] px-20rpx py-4rpx rounded-12rpx"
         >
           <view
             v-for="child in getChildReplies(reply)"

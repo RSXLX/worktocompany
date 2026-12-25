@@ -106,10 +106,10 @@ function handleReset() {
             v-if="formData.startMonth"
             name="close-circle-filled"
             size="32rpx"
-            color="#c8c9cc"
+            color="var(--app-text-color-disabled)"
             @click.stop="formData.startMonth = ''"
           />
-          <wd-icon name="arrow-right" size="32rpx" color="#666" />
+          <wd-icon name="arrow-right" size="32rpx" color="var(--app-text-color-regular)" />
         </view>
         <wd-datetime-picker
           v-model="formData.startMonth"
@@ -131,10 +131,10 @@ function handleReset() {
             v-if="formData.endMonth"
             name="close-circle-filled"
             size="32rpx"
-            color="#c8c9cc"
+            color="var(--app-text-color-disabled)"
             @click.stop="formData.endMonth = ''"
           />
-          <wd-icon name="arrow-right" size="32rpx" color="#666" />
+          <wd-icon name="arrow-right" size="32rpx" color="var(--app-text-color-regular)" />
         </view>
         <wd-datetime-picker
           v-model="formData.endMonth"

@@ -229,22 +229,22 @@ onShow(getDetail)
           <view
             v-for="(entry, index) in detailData.entries || []"
             :key="entry.id || index"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
               {{ entry.digest }}
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">科目：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">科目：</text>
               {{ formatFmsSubjectDisplay(entry.subjectCode, entry.subjectName, (entry.auxiliaries || []).map(item => item.name)) }}
             </view>
             <view v-if="entry.quantity || entry.unitPrice" class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">数量：</text>{{ formatFmsQuantity(entry.quantity) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">数量：</text>{{ formatFmsQuantity(entry.quantity) }}
               <text class="mx-16rpx text-[#999]">单价：</text>{{ formatFmsUnitPrice(entry.unitPrice) }}
             </view>
             <view class="flex items-center justify-between text-26rpx text-[#666]">
-              <text><text class="mr-8rpx text-[#999]">借方：</text>{{ formatFmsEntryAmount(entry.debitAmount) }}</text>
-              <text><text class="mr-8rpx text-[#999]">贷方：</text>{{ formatFmsEntryAmount(entry.creditAmount) }}</text>
+              <text><text class="mr-8rpx shrink-0 text-[#999]">借方：</text>{{ formatFmsEntryAmount(entry.debitAmount) }}</text>
+              <text><text class="mr-8rpx shrink-0 text-[#999]">贷方：</text>{{ formatFmsEntryAmount(entry.creditAmount) }}</text>
             </view>
           </view>
         </view>
@@ -254,10 +254,10 @@ onShow(getDetail)
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             凭证附件（{{ (detailData.attachmentUrls || []).length }}）
           </view>
-          <view v-if="!(detailData.attachmentUrls || []).length" class="rounded-12rpx bg-white py-48rpx text-center text-28rpx text-[#999] shadow-sm">
+          <view v-if="!(detailData.attachmentUrls || []).length" class="bg-white py-48rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx">
             暂无附件
           </view>
-          <view v-else class="rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view v-else class="bg-white p-24rpx shadow-sm rounded-12rpx">
             <view v-if="imageAttachments.length" class="flex flex-wrap gap-16rpx">
               <wd-img
                 v-for="(url, index) in imageAttachments"
@@ -295,13 +295,13 @@ onShow(getDetail)
         <wd-button v-if="canEdit" class="flex-1" type="primary" @click="handleEdit">
           编辑
         </wd-button>
-        <wd-button v-if="canReview" class="flex-1" type="success" :loading="reviewing" @click="handleReview(true)">
+        <wd-button v-if="canReview" class="flex-1" type="success" variant="soft" :loading="reviewing" @click="handleReview(true)">
           审核
         </wd-button>
-        <wd-button v-if="canCancelReview" class="flex-1" type="warning" :loading="reviewing" @click="handleReview(false)">
+        <wd-button v-if="canCancelReview" class="flex-1" type="warning" variant="soft" :loading="reviewing" @click="handleReview(false)">
           反审核
         </wd-button>
-        <wd-button v-if="canDelete" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="canDelete" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

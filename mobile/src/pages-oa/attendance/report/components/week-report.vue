@@ -70,16 +70,16 @@ onBeforeUnmount(() => {
     <!-- 统计周期 -->
     <view class="flex items-center justify-between bg-white px-24rpx py-16rpx">
       <view class="flex items-center gap-8rpx text-28rpx text-[#1677ff]" @click="handlePeriodChange(-1)">
-        <wd-icon name="arrow-left" size="28rpx" color="#1677ff" />
+        <wd-icon name="arrow-left" size="28rpx" color="var(--app-link-color)" />
         <text>上一周</text>
       </view>
       <view class="flex items-center gap-8rpx text-28rpx text-[#333] font-semibold" @click="periodPickerVisible = true">
         <text>{{ periodText }}</text>
-        <wd-icon name="arrow-down" size="28rpx" color="#999" />
+        <wd-icon name="arrow-down" size="28rpx" color="var(--app-text-color-secondary)" />
       </view>
       <view class="flex items-center gap-8rpx text-28rpx text-[#1677ff]" @click="handlePeriodChange(1)">
         <text>下一周</text>
-        <wd-icon name="arrow-right" size="28rpx" color="#1677ff" />
+        <wd-icon name="arrow-right" size="28rpx" color="var(--app-link-color)" />
       </view>
     </view>
     <wd-datetime-picker
@@ -100,7 +100,7 @@ onBeforeUnmount(() => {
       <view
         v-for="user in list"
         :key="user.userId"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+        class="mb-24rpx bg-white p-24rpx rounded-12rpx"
       >
         <view class="mb-16rpx text-32rpx text-[#333] font-semibold">
           {{ user.userName }}<text v-if="user.deptName" class="ml-12rpx text-24rpx text-[#999] font-normal">{{ user.deptName }}</text>

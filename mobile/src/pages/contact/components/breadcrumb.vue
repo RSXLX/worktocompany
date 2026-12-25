@@ -58,7 +58,7 @@ defineExpose({ enter, back })
 </script>
 
 <template>
-  <view class="bg-white px-24rpx py-16rpx">
+  <view class="px-32rpx py-16rpx">
     <scroll-view scroll-x class="whitespace-nowrap">
       <view class="inline-flex items-center">
         <view
@@ -69,7 +69,7 @@ defineExpose({ enter, back })
           <text>全部</text>
         </view>
         <template v-for="(item, index) in breadcrumbList" :key="item.id">
-          <wd-icon name="arrow-right" size="12px" color="#999" custom-class="mx-8rpx" />
+          <wd-icon name="arrow-right" size="12px" color="var(--app-text-color-secondary)" custom-class="mx-8rpx" />
           <view
             class="flex items-center text-28rpx"
             :class="index < breadcrumbList.length - 1 ? 'text-[#1890ff]' : 'text-[#333]'"

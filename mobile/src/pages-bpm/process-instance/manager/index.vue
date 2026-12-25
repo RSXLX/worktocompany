@@ -134,7 +134,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="p-24rpx">
@@ -150,9 +150,7 @@ onUnload(() => {
               <dict-tag :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="item.status" />
             </view>
             <view class="mb-12rpx flex items-center">
-              <view class="mr-8rpx h-48rpx w-48rpx flex items-center justify-center rounded-full bg-[#1890ff] text-20rpx text-white">
-                {{ item.startUser?.nickname?.[0] || '?' }}
-              </view>
+              <yd-avatar class="mr-8rpx" :name="item.startUser?.nickname" :size="48" />
               <view class="flex-1">
                 <view class="text-28rpx text-[#333]">
                   {{ item.startUser?.nickname }}

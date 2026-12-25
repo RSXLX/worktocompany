@@ -306,7 +306,7 @@ onMounted(getDetail)
         <view
           v-for="(detail, index) in formData.details"
           :key="detail.skuId || index"
-          class="mx-24rpx mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mx-24rpx mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="flex items-center justify-between border-b border-b-[#f5f5f5] px-24rpx py-20rpx">
             <view>
@@ -317,7 +317,7 @@ onMounted(getDetail)
                 {{ detail.skuName }}
               </view>
             </view>
-            <wd-button size="small" type="danger" @click="handleDetailRemove(index)">
+            <wd-button size="small" type="danger" variant="soft" @click="handleDetailRemove(index)">
               删除
             </wd-button>
           </view>
@@ -334,7 +334,7 @@ onMounted(getDetail)
             <wd-cell title="单位" :value="detail.unit" />
           </wd-cell-group>
         </view>
-        <view v-if="!formData.details?.length" class="mx-24rpx rounded-12rpx bg-white py-48rpx text-center text-26rpx text-[#999]">
+        <view v-if="!formData.details?.length" class="mx-24rpx bg-white py-48rpx text-center text-26rpx text-[#999] rounded-12rpx">
           暂无入库明细
         </view>
       </wd-form>

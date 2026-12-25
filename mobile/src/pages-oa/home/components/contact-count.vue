@@ -35,20 +35,20 @@ onMounted(loadData)
 
 <template>
   <view
-    class="rounded-12rpx bg-[linear-gradient(135deg,#13c2c2,#36cfc9)] p-24rpx text-white"
+    class="bg-white p-24rpx shadow-sm rounded-12rpx"
     @click="handleGo('/pages-oa/contact/index')"
   >
     <view v-if="loadError" class="py-24rpx text-center text-26rpx" @click.stop="loadData">
       我的联系人加载失败，点击重试
     </view>
     <template v-else>
-      <view class="mb-8rpx text-26rpx opacity-90">
+      <view class="mb-8rpx text-26rpx text-[#999]">
         我的联系人
       </view>
-      <view class="truncate text-36rpx font-semibold">
+      <view class="truncate text-44rpx text-[#333] font-semibold">
         {{ contactTotal }}
       </view>
-      <view class="mt-4rpx truncate text-22rpx opacity-85">
+      <view class="mt-4rpx truncate text-24rpx text-[#999]">
         我维护的联系人总数
       </view>
     </template>

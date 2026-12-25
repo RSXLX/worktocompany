@@ -29,6 +29,7 @@ declare module 'vue' {
     UserPicker: typeof import('./../components/system-select/user-picker.vue')['default']
     UserSearchPicker: typeof import('./../components/system-select/user-search-picker.vue')['default']
     WarehouseFormPicker: typeof import('./../components/wms-select/warehouse-form-picker.vue')['default']
+    YdAvatar: typeof import('./../components/yudao-ui/yd-avatar/yd-avatar.vue')['default']
     YdFormPicker: typeof import('./../components/yudao-ui/yd-form-picker/yd-form-picker.vue')['default']
     YdMap: typeof import('./../components/yudao-ui/yd-map/yd-map.vue')['default']
     YdSearchDateRange: typeof import('./../components/yudao-ui/yd-search-date-range/yd-search-date-range.vue')['default']

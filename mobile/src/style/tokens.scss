@@ -1,0 +1,326 @@
+/*
+ * 设计变量：深色（默认）是黑色浮岛，浅色是冷灰白的工作台，和网页端一致。
+ * 页面里不要写死颜色。模板里旧的 text-[#333] 一类写法由 uno.config.ts 统一换成这里的变量。
+ */
+:root,
+page,
+.app-theme-dark {
+  /* 与 web/src/styles/var.css 同名同值；web 的 --el-x 在这里叫 --app-x */
+  --app-canvas-color: #050506;
+  --app-page-color: #0b0b0d;
+  --app-surface-color: #17171b;
+  --app-on-primary: #0b0b0d;
+  --app-color-primary: #ffffff;
+  --app-solid-color: #5a68df;
+  --app-link-color: #babaff;
+  --app-link-tint: #282839;
+  --app-focus-color: #9e9cff;
+  --app-accent-color: #ffb87d;
+  --app-accent-tint: #33261d;
+  --app-blue-color: #70c2ff;
+  --app-blue-tint: #1b2a37;
+  --app-color-success: #66d9c2;
+  --app-success-tint: #172d29;
+  --app-color-warning: #ffbd6b;
+  --app-warning-tint: #33291a;
+  --app-color-danger: #ff8f86;
+  --app-danger-tint: #372022;
+  --app-danger-solid: #c4473c;
+  --app-info-tint: #242428;
+  --app-text-color-primary: #f5f5f7;
+  --app-text-color-regular: #cbcbd2;
+  --app-text-color-secondary: #9b9ba5;
+  --app-text-color-placeholder: #777781;
+  --app-text-color-disabled: #5a5a63;
+  --app-border-color: #323238;
+  --app-border-color-light: #29292e;
+  --app-border-color-lighter: #212125;
+  --app-fill-color: #232328;
+  --app-fill-color-light: #1c1c20;
+  --app-fill-color-lighter: #1b1b1f;
+  --app-ring: 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --app-tone-1: #7ac7ff;
+  --app-tone-2: #ffb87d;
+  --app-tone-3: #80d9bd;
+  --app-tone-4: #bfadff;
+  --app-tone-5: #ffd280;
+  --app-tone-6: #ff9fc4;
+  --app-tone-1-tint: #1d2a36;
+  --app-tone-2-tint: #31271f;
+  --app-tone-3-tint: #202c2b;
+  --app-tone-4-tint: #2a2736;
+  --app-tone-5-tint: #312b20;
+  --app-tone-6-tint: #31232b;
+  --app-chart-1: #6f7df0;
+  --app-chart-2: #cf7440;
+  --app-chart-3: #2f9f8a;
+  --app-chart-4: #a077d8;
+  --app-chart-5: #b0882c;
+  --app-chart-6: #c9628d;
+
+  /* wot-ui 的基础色板：组件的语义变量都从这里取，深色只需换色板 */
+  --wot-base-white: #17171b;
+  --wot-blue-1: #2e2e32;
+  --wot-blue-2: #454549;
+  --wot-blue-3: #5d5d5f;
+  --wot-blue-4: #8b8b8d;
+  --wot-blue-5: #b9b9bb;
+  --wot-blue-6: #ffffff;
+  --wot-blue-7: #dcdce3;
+  --wot-blue-8: #dcdce3;
+  --wot-blue-9: #dcdce3;
+  --wot-blue-10: #dcdce3;
+  --wot-coolgrey-1: #1b1b1f;
+  --wot-coolgrey-2: #232328;
+  --wot-coolgrey-3: #323238;
+  --wot-coolgrey-4: #5a5a63;
+  --wot-coolgrey-5: #777781;
+  --wot-coolgrey-6: #9b9ba5;
+  --wot-coolgrey-7: #b4b4bd;
+  --wot-coolgrey-8: #cbcbd2;
+  --wot-coolgrey-9: #e0e0e5;
+  --wot-coolgrey-10: #f5f5f7;
+  --wot-red-1: #372022;
+  --wot-red-2: #452f30;
+  --wot-red-3: #5d3b3b;
+  --wot-red-4: #8b5350;
+  --wot-red-5: #b96b66;
+  --wot-red-6: #ff8f86;
+  --wot-red-7: #ffaaa3;
+  --wot-red-8: #ffaaa3;
+  --wot-red-9: #ffaaa3;
+  --wot-red-10: #ffaaa3;
+  --wot-green-1: #172d29;
+  --wot-green-2: #273e3c;
+  --wot-green-3: #2f514d;
+  --wot-green-4: #3e786e;
+  --wot-green-5: #4e9f90;
+  --wot-green-6: #66d9c2;
+  --wot-green-7: #8ce5d3;
+  --wot-green-8: #8ce5d3;
+  --wot-green-9: #8ce5d3;
+  --wot-green-10: #8ce5d3;
+  --wot-orange-1: #33291a;
+  --wot-orange-2: #45382b;
+  --wot-orange-3: #5d4933;
+  --wot-orange-4: #8b6a43;
+  --wot-orange-5: #b98b53;
+  --wot-orange-6: #ffbd6b;
+  --wot-orange-7: #ffcf92;
+  --wot-orange-8: #ffcf92;
+  --wot-orange-9: #ffcf92;
+  --wot-orange-10: #ffcf92;
+  --wot-opac-10_85: rgba(0, 0, 0, 0.85);
+  --wot-opac-1_02: rgba(255, 255, 255, 0.02);
+  --wot-opac-2_04: rgba(255, 255, 255, 0.04);
+  --wot-opac-3_08: rgba(255, 255, 255, 0.08);
+  --wot-opac-4_15: rgba(255, 255, 255, 0.15);
+  --wot-opac-5_20: rgba(255, 255, 255, 0.2);
+  --wot-opac-6_30: rgba(0, 0, 0, 0.3);
+  --wot-opac-7_45: rgba(0, 0, 0, 0.45);
+  --wot-opac-7_55: rgba(0, 0, 0, 0.55);
+  --wot-opac-8_65: rgba(0, 0, 0, 0.65);
+  --wot-opac-9_75: rgba(0, 0, 0, 0.75);
+  --wot-opacwhite-10_85: rgba(23, 23, 27, 0.85);
+  --wot-opacwhite-1_02: rgba(23, 23, 27, 0.02);
+  --wot-opacwhite-2_04: rgba(23, 23, 27, 0.04);
+  --wot-opacwhite-3_08: rgba(23, 23, 27, 0.08);
+  --wot-opacwhite-4_15: rgba(23, 23, 27, 0.15);
+  --wot-opacwhite-5_20: rgba(23, 23, 27, 0.2);
+  --wot-opacwhite-6_30: rgba(23, 23, 27, 0.3);
+  --wot-opacwhite-7_45: rgba(23, 23, 27, 0.45);
+  --wot-opacwhite-7_55: rgba(23, 23, 27, 0.55);
+  --wot-opacwhite-8_65: rgba(23, 23, 27, 0.65);
+  --wot-opacwhite-9_75: rgba(23, 23, 27, 0.75);
+
+  /* 圆角、尺寸 */
+  --app-radius-sm: 7px;
+  --app-radius: 9px;
+  --app-card-radius: 14px;
+  --app-radius-xl: 20px;
+  --app-font-family:
+    -apple-system, blinkmacsystemfont, 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei', sans-serif;
+  --wot-button-radius-main: 9px;
+  --wot-tag-radius: 6px;
+  --wot-search-input-radius: 9px;
+  --wot-popup-radius: 20px;
+  --wot-dialog-radius: 20px;
+  --wot-cell-group-insert-radius: 14px;
+  --wot-tabs-nav-item-font-size: 15px;
+  --wot-tabs-nav-line-height: 2px;
+  --wot-navbar-title-font-size: 17px;
+  --wot-navbar-arrow-size: 22px;
+  --wot-fab-trigger-width: 52px;
+  --wot-fab-trigger-height: 52px;
+  --wot-fab-trigger-icon-size: 26px;
+
+  /* 引用上面颜色的组件变量，跟着颜色一起声明，切换主题时才会重新计算 */
+  --wot-button-primary-plain-border: var(--app-border-color);
+  --wot-button-primary-plain-border-active: var(--app-border-color);
+  --wot-button-danger-plain-border: var(--app-border-color);
+  --wot-button-danger-plain-border-active: var(--app-border-color);
+  --wot-button-warning-plain-border: var(--app-border-color);
+  --wot-button-warning-plain-border-active: var(--app-border-color);
+  --wot-button-success-plain-border: var(--app-border-color);
+  --wot-button-success-plain-border-active: var(--app-border-color);
+  --wot-navbar-bg: var(--app-page-color);
+  --wot-color-theme: var(--app-link-color);
+  --wot-tabs-nav-bg: var(--app-page-color);
+  --wot-search-bg: transparent;
+
+  color: var(--app-text-color-primary);
+  background-color: var(--app-page-color);
+}
+
+.app-theme-light {
+  /* 与 web/src/styles/var.css 同名同值；web 的 --el-x 在这里叫 --app-x */
+  --app-canvas-color: #eff1f6;
+  --app-page-color: #f3f5f9;
+  --app-surface-color: #ffffff;
+  --app-on-primary: #ffffff;
+  --app-color-primary: #4456d9;
+  --app-solid-color: #4456d9;
+  --app-link-color: #4456d9;
+  --app-link-tint: #eff1ff;
+  --app-focus-color: #4456d9;
+  --app-accent-color: #a8531b;
+  --app-accent-tint: #fff0e4;
+  --app-blue-color: #2f68b8;
+  --app-blue-tint: #e9f1fd;
+  --app-color-success: #127565;
+  --app-success-tint: #e4f6f0;
+  --app-color-warning: #96600a;
+  --app-warning-tint: #fff5e0;
+  --app-color-danger: #b74337;
+  --app-danger-tint: #fff0ee;
+  --app-danger-solid: #c4473c;
+  --app-info-tint: #f0f2f6;
+  --app-text-color-primary: #1b2230;
+  --app-text-color-regular: #46536a;
+  --app-text-color-secondary: #636f84;
+  --app-text-color-placeholder: #7d889c;
+  --app-text-color-disabled: #aeb6c4;
+  --app-border-color: #dce1ea;
+  --app-border-color-light: #e3e7ee;
+  --app-border-color-lighter: #eaedf3;
+  --app-fill-color: #edf0f5;
+  --app-fill-color-light: #f3f5f9;
+  --app-fill-color-lighter: #f7f8fb;
+  --app-ring: 0 0 0 1px rgba(38, 54, 93, 0.08);
+  --app-tone-1: #4456d9;
+  --app-tone-2: #b8552a;
+  --app-tone-3: #127565;
+  --app-tone-4: #7d4bb8;
+  --app-tone-5: #916209;
+  --app-tone-6: #ad4272;
+  --app-tone-1-tint: #eceefb;
+  --app-tone-2-tint: #f8eee9;
+  --app-tone-3-tint: #e7f1f0;
+  --app-tone-4-tint: #f2edf8;
+  --app-tone-5-tint: #f4efe6;
+  --app-tone-6-tint: #f7ecf1;
+  --app-chart-1: #4456d9;
+  --app-chart-2: #c2622d;
+  --app-chart-3: #0a8f72;
+  --app-chart-4: #8452bf;
+  --app-chart-5: #a8790f;
+  --app-chart-6: #b0476f;
+
+  /* wot-ui 的基础色板：组件的语义变量都从这里取，深色只需换色板 */
+  --wot-base-white: #ffffff;
+  --wot-blue-1: #eceefb;
+  --wot-blue-2: #daddf7;
+  --wot-blue-3: #c7ccf4;
+  --wot-blue-4: #a2aaec;
+  --wot-blue-5: #7c89e4;
+  --wot-blue-6: #4456d9;
+  --wot-blue-7: #3548cf;
+  --wot-blue-8: #2c3cb0;
+  --wot-blue-9: #232f8c;
+  --wot-blue-10: #1a2368;
+  --wot-coolgrey-1: #f7f8fb;
+  --wot-coolgrey-2: #edf0f5;
+  --wot-coolgrey-3: #e3e7ee;
+  --wot-coolgrey-4: #c5ccda;
+  --wot-coolgrey-5: #8b95a7;
+  --wot-coolgrey-6: #636f84;
+  --wot-coolgrey-7: #56627a;
+  --wot-coolgrey-8: #46536a;
+  --wot-coolgrey-9: #333d50;
+  --wot-coolgrey-10: #1b2230;
+  --wot-red-1: #fff0ee;
+  --wot-red-2: #f8eceb;
+  --wot-red-3: #e9c7c3;
+  --wot-red-4: #dba19b;
+  --wot-red-5: #cd7b73;
+  --wot-red-6: #c4473c;
+  --wot-red-7: #94342a;
+  --wot-red-8: #7a2b23;
+  --wot-red-9: #5f211b;
+  --wot-red-10: #441713;
+  --wot-green-1: #e4f6f0;
+  --wot-green-2: #d0e3e0;
+  --wot-green-3: #b8d6d1;
+  --wot-green-4: #88bab2;
+  --wot-green-5: #599e93;
+  --wot-green-6: #127565;
+  --wot-green-7: #0d5c50;
+  --wot-green-8: #0a4a40;
+  --wot-green-9: #083830;
+  --wot-green-10: #052722;
+  --wot-orange-1: #fff5e0;
+  --wot-orange-2: #eadfce;
+  --wot-orange-3: #e0cfb6;
+  --wot-orange-4: #cab084;
+  --wot-orange-5: #b69054;
+  --wot-orange-6: #96600a;
+  --wot-orange-7: #784d08;
+  --wot-orange-8: #604006;
+  --wot-orange-9: #483005;
+  --wot-orange-10: #302003;
+  --wot-opac-10_85: rgba(0, 0, 0, 0.85);
+  --wot-opac-1_02: rgba(0, 0, 0, 0.02);
+  --wot-opac-2_04: rgba(0, 0, 0, 0.04);
+  --wot-opac-3_08: rgba(0, 0, 0, 0.08);
+  --wot-opac-4_15: rgba(0, 0, 0, 0.15);
+  --wot-opac-5_20: rgba(0, 0, 0, 0.2);
+  --wot-opac-6_30: rgba(0, 0, 0, 0.3);
+  --wot-opac-7_45: rgba(0, 0, 0, 0.45);
+  --wot-opac-7_55: rgba(0, 0, 0, 0.55);
+  --wot-opac-8_65: rgba(0, 0, 0, 0.65);
+  --wot-opac-9_75: rgba(0, 0, 0, 0.75);
+  --wot-opacwhite-10_85: rgba(255, 255, 255, 0.85);
+  --wot-opacwhite-1_02: rgba(255, 255, 255, 0.02);
+  --wot-opacwhite-2_04: rgba(255, 255, 255, 0.04);
+  --wot-opacwhite-3_08: rgba(255, 255, 255, 0.08);
+  --wot-opacwhite-4_15: rgba(255, 255, 255, 0.15);
+  --wot-opacwhite-5_20: rgba(255, 255, 255, 0.2);
+  --wot-opacwhite-6_30: rgba(255, 255, 255, 0.3);
+  --wot-opacwhite-7_45: rgba(255, 255, 255, 0.45);
+  --wot-opacwhite-7_55: rgba(255, 255, 255, 0.55);
+  --wot-opacwhite-8_65: rgba(255, 255, 255, 0.65);
+  --wot-opacwhite-9_75: rgba(255, 255, 255, 0.75);
+
+  /* 引用上面颜色的组件变量，跟着颜色一起声明，切换主题时才会重新计算 */
+  --wot-button-primary-plain-border: var(--app-border-color);
+  --wot-button-primary-plain-border-active: var(--app-border-color);
+  --wot-button-danger-plain-border: var(--app-border-color);
+  --wot-button-danger-plain-border-active: var(--app-border-color);
+  --wot-button-warning-plain-border: var(--app-border-color);
+  --wot-button-warning-plain-border-active: var(--app-border-color);
+  --wot-button-success-plain-border: var(--app-border-color);
+  --wot-button-success-plain-border-active: var(--app-border-color);
+  --wot-navbar-bg: var(--app-page-color);
+  --wot-color-theme: var(--app-link-color);
+  --wot-tabs-nav-bg: var(--app-page-color);
+  --wot-search-bg: transparent;
+
+  color: var(--app-text-color-primary);
+  background-color: var(--app-page-color);
+}
+
+/* 小程序里 page 选择器是整页背景；H5 的 html 由 store/theme.ts 加类名 */
+:root,
+page {
+  font-family: var(--app-font-family);
+}

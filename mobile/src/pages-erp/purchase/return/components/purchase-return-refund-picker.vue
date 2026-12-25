@@ -145,7 +145,7 @@ defineExpose({ open })
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="isSelected(item) ? 'ring-2 ring-[#1677ff]' : ''"
             @click="toggleSelect(item)"
           >
@@ -156,21 +156,21 @@ defineExpose({ open })
               <text v-if="isSelected(item)" class="shrink-0 text-24rpx text-[#1677ff]">已选择</text>
             </view>
             <view class="mb-8rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">供应商：</text>{{ item.supplierName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">供应商：</text>{{ item.supplierName }}
             </view>
             <view v-if="item.productNames" class="mb-8rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">产品：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">产品：</text>
               <text class="line-clamp-1">{{ item.productNames }}</text>
             </view>
             <view class="mb-8rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">退货时间：</text>{{ formatDateTime(item.returnTime) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">退货时间：</text>{{ formatDateTime(item.returnTime) }}
             </view>
             <view class="flex text-26rpx text-[#666]">
               <view class="flex-1">
-                <text class="mr-8rpx text-[#999]">应退金额：</text>{{ formatYuan(item.totalPrice) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">应退金额：</text>{{ formatYuan(item.totalPrice) }}
               </view>
               <view class="flex-1">
-                <text class="mr-8rpx text-[#999]">已退金额：</text>{{ formatYuan(item.refundPrice) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">已退金额：</text>{{ formatYuan(item.refundPrice) }}
               </view>
             </view>
           </view>

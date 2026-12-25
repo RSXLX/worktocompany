@@ -152,7 +152,7 @@ onUnload(() => {
     <!-- 底部操作 -->
     <view v-if="hasAccessByCodes(['erp:account:update']) || hasAccessByCodes(['erp:account:delete'])" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="hasAccessByCodes(['erp:account:update'])" class="flex-1" type="warning" :disabled="defaultLoading || deleting" @click="handleEdit">
+        <wd-button v-if="hasAccessByCodes(['erp:account:update'])" class="flex-1" type="info" variant="soft" :disabled="defaultLoading || deleting" @click="handleEdit">
           编辑
         </wd-button>
         <wd-button
@@ -169,6 +169,7 @@ onUnload(() => {
           v-if="hasAccessByCodes(['erp:account:delete'])"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           :disabled="defaultLoading"
           @click="handleDelete"

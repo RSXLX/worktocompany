@@ -376,18 +376,18 @@ onUnload(() => {
     <wd-navbar :title="title" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <text v-if="!props.id && !a2a" class="text-28rpx text-[#333]" @click="openDraft">智能创建</text>
         </view>
       </template>
     </wd-navbar>
 
     <!-- 概要 -->
-    <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx">
+    <view class="mx-24rpx mt-24rpx bg-white p-24rpx rounded-12rpx">
       <view class="flex items-center gap-20rpx">
         <view class="h-80rpx w-80rpx flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#e8f3ff]">
           <wd-img v-if="formData.avatar" :src="formData.avatar" width="80rpx" height="80rpx" mode="aspectFill" />
-          <wd-icon v-else name="robot" size="40rpx" color="#1677ff" />
+          <wd-icon v-else name="robot" size="40rpx" color="var(--app-link-color)" />
         </view>
         <view class="min-w-0 flex-1">
           <view class="truncate text-32rpx text-[#333] font-semibold">
@@ -522,7 +522,7 @@ onUnload(() => {
               <view class="min-w-0 flex-1 rounded-8rpx bg-[#f7f8fa] px-16rpx">
                 <wd-input v-model="formData.presetQuestions![index]" :maxlength="100" no-border placeholder="请输入预设问题" />
               </view>
-              <wd-icon name="delete" size="36rpx" color="#f56c6c" @click="formData.presetQuestions!.splice(index, 1)" />
+              <wd-icon name="delete" size="36rpx" color="var(--app-color-danger)" @click="formData.presetQuestions!.splice(index, 1)" />
             </view>
             <wd-button
               size="small"

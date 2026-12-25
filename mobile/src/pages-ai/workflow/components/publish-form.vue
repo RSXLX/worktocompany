@@ -107,7 +107,7 @@ watch(visible, (value) => {
         <text class="min-w-0 flex-1 truncate text-32rpx text-[#222] font-semibold">
           发布{{ workflowName ? `：${workflowName}` : '' }}
         </text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
 
       <view v-if="validating" class="py-48rpx text-center text-26rpx text-[#999]">
@@ -115,7 +115,7 @@ watch(visible, (value) => {
       </view>
       <template v-else>
         <!-- 校验结果 -->
-        <view v-if="errors.length > 0" class="rounded-12rpx bg-[#fff1f0] p-20rpx text-24rpx text-[#f5222d] leading-36rpx">
+        <view v-if="errors.length > 0" class="bg-[#fff1f0] p-20rpx text-24rpx text-[#f5222d] leading-36rpx rounded-12rpx">
           <view class="font-semibold">
             草稿有 {{ errors.length }} 处问题，修改并保存后才能发布：
           </view>
@@ -126,10 +126,10 @@ watch(visible, (value) => {
             其余 {{ errors.length - ERROR_DISPLAY_LIMIT }} 处请在设计页点「校验」查看
           </view>
         </view>
-        <view v-else-if="unchanged" class="rounded-12rpx bg-[#fffbe6] p-20rpx text-24rpx text-[#ad6800] leading-36rpx">
+        <view v-else-if="unchanged" class="bg-[#fffbe6] p-20rpx text-24rpx text-[#ad6800] leading-36rpx rounded-12rpx">
           草稿与线上版本 v{{ nextVersion - 1 }} 一致，修改并保存后再发布
         </view>
-        <view v-else class="rounded-12rpx bg-[#f6ffed] p-20rpx text-24rpx text-[#389e0d] leading-36rpx">
+        <view v-else class="bg-[#f6ffed] p-20rpx text-24rpx text-[#389e0d] leading-36rpx rounded-12rpx">
           草稿校验通过，将发布为 v{{ nextVersion }}
         </view>
 

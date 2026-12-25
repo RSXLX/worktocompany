@@ -62,7 +62,7 @@ onShow(getDetail)
     <!-- 详情内容 -->
     <scroll-view scroll-y class="min-h-0 flex-1">
       <view class="p-24rpx">
-        <view class="overflow-hidden rounded-16rpx bg-white shadow-sm">
+        <view class="overflow-hidden bg-white shadow-sm rounded-16rpx">
           <wd-cell-group border>
             <wd-cell title="所属文档" :value="detailData.documentName || (detailData.documentId ? `文档#${detailData.documentId}` : '')" />
             <wd-cell title="来源">
@@ -77,7 +77,7 @@ onShow(getDetail)
         </view>
 
         <!-- 分段内容 -->
-        <view class="mt-24rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+        <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-16rpx">
           <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
             分段内容
           </view>

@@ -214,19 +214,19 @@ onShow(getDetail)
     <!-- 底部操作 -->
     <view v-if="hasFooter" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="canUpdatePrepare" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="canUpdatePrepare" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
-        <wd-button v-if="canSubmitPrepare" class="flex-1" type="warning" :loading="submitting" @click="handleSubmitIssue">
+        <wd-button v-if="canSubmitPrepare" class="flex-1" type="warning" variant="soft" :loading="submitting" @click="handleSubmitIssue">
           提交
         </wd-button>
-        <wd-button v-if="canFinishApproved" class="flex-1" type="success" @click="handleFinish">
+        <wd-button v-if="canFinishApproved" class="flex-1" type="success" variant="soft" @click="handleFinish">
           执行出库
         </wd-button>
-        <wd-button v-if="canDeletePrepare" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="canDeletePrepare" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
-        <wd-button v-if="canCancelApproved" class="flex-1" type="danger" :loading="canceling" @click="handleCancelIssue">
+        <wd-button v-if="canCancelApproved" class="flex-1" type="danger" variant="soft" :loading="canceling" @click="handleCancelIssue">
           取消
         </wd-button>
       </view>

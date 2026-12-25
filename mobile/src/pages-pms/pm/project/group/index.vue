@@ -182,7 +182,7 @@ onUnmounted(() => {
           <view
             v-for="(item, index) in list"
             :key="item.id"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-16rpx flex items-center justify-between gap-16rpx">
               <view class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
@@ -193,7 +193,7 @@ onUnmounted(() => {
               </wd-tag>
             </view>
             <view class="mb-16rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">项目数量：</text>{{ item.projectCount ?? 0 }}
+              <text class="mr-8rpx shrink-0 text-[#999]">项目数量：</text>{{ item.projectCount ?? 0 }}
             </view>
             <view class="flex items-center justify-end gap-16rpx">
               <template v-if="hasAccessByCodes(['pms:pm:project-group:update'])">

@@ -50,25 +50,25 @@ const socialPlatforms: SocialPlatform[] = [
     type: SystemUserSocialTypeEnum.DINGTALK.type,
     title: '钉钉',
     icon: 'desktop',
-    color: '#1677ff',
+    color: 'var(--app-link-color)',
   },
   {
     type: SystemUserSocialTypeEnum.WECHAT_ENTERPRISE.type,
     title: '企业微信',
     icon: 'message',
-    color: '#07c160',
+    color: 'var(--app-color-success)',
   },
   {
     type: SystemUserSocialTypeEnum.WECHAT_MP.type,
     title: '微信公众号',
     icon: 'message',
-    color: '#07c160',
+    color: 'var(--app-color-success)',
   },
   {
     type: SystemUserSocialTypeEnum.WECHAT_MINI_PROGRAM.type,
     title: '微信小程序',
     icon: 'message',
-    color: '#07c160',
+    color: 'var(--app-color-success)',
   },
 ]
 
@@ -220,16 +220,16 @@ onShow(() => {
     />
 
     <!-- 安全设置区域 -->
-    <wd-cell-group custom-class="cell-group" border>
+    <wd-cell-group custom-class="yd-cell-group m-24rpx!" border>
       <wd-cell title="修改密码" is-link @click="handleChangePassword">
-        <template #icon>
-          <wd-icon name="lock" size="20px" color="#1890ff" class="mr-16rpx" />
+        <template #prefix>
+          <wd-icon name="lock" size="20px" color="var(--app-link-color)" class="mr-16rpx" />
         </template>
       </wd-cell>
     </wd-cell-group>
 
     <!-- 第三方绑定区域 -->
-    <wd-cell-group custom-class="cell-group mt-24rpx" border>
+    <wd-cell-group custom-class="yd-cell-group m-24rpx! mt-24rpx" border>
       <wd-cell
         v-for="item in socialPlatforms"
         :key="item.type"
@@ -237,7 +237,7 @@ onShow(() => {
         is-link
         @click="handleSocialUser(item)"
       >
-        <template #icon>
+        <template #prefix>
           <wd-icon :name="item.icon" size="20px" :color="item.color" class="mr-16rpx" />
         </template>
         <view :class="getBindSocialUser(item.type) ? 'text-[#07c160]' : 'text-[#999]'">
@@ -250,12 +250,3 @@ onShow(() => {
     <PasswordForm v-model="showPasswordPopup" />
   </view>
 </template>
-
-<style lang="scss" scoped>
-:deep(.cell-group) {
-  margin: 24rpx;
-  border-radius: 12rpx;
-  overflow: hidden;
-  box-shadow: 0 3rpx 8rpx rgba(24, 144, 255, 0.06);
-}
-</style>

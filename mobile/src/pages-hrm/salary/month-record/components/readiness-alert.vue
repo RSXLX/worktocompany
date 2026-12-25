@@ -81,7 +81,7 @@ defineExpose({ refresh })
         <view
           v-for="item in currentEmployees"
           :key="item.employeeId"
-          class="mb-16rpx rounded-12rpx bg-[#f7f8fa] p-20rpx"
+          class="mb-16rpx bg-[#f7f8fa] p-20rpx rounded-12rpx"
         >
           <view class="mb-8rpx text-30rpx text-[#333] font-semibold">
             {{ item.employeeName }}

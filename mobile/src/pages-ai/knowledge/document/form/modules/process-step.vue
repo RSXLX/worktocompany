@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
     <view
       v-for="item in skippedItems"
       :key="item.name"
-      class="mb-16rpx rounded-12rpx bg-white p-20rpx text-24rpx text-[#666] leading-38rpx shadow-sm"
+      class="mb-16rpx bg-white p-20rpx text-24rpx text-[#666] leading-38rpx shadow-sm rounded-12rpx"
     >
       <wd-tag :type="KnowledgeImportResultOptions[item.result]?.type" variant="light" custom-class="mr-12rpx">
         {{ KnowledgeImportResultOptions[item.result]?.label }}
@@ -100,10 +100,10 @@ onBeforeUnmount(() => {
     <view
       v-for="doc in documents"
       :key="doc.id"
-      class="mb-16rpx border-l-8rpx border-l-[#409eff] rounded-12rpx border-l-solid bg-white p-24rpx shadow-sm"
+      class="mb-16rpx border-l-8rpx border-l-[#409eff] border-l-solid bg-white p-24rpx shadow-sm rounded-12rpx"
     >
       <view class="mb-12rpx flex items-start gap-12rpx">
-        <wd-icon name="file" size="34rpx" color="#409eff" />
+        <wd-icon name="file" size="34rpx" color="var(--app-link-color)" />
         <text class="min-w-0 flex-1 break-all text-28rpx text-[#333]">{{ doc.name }}</text>
         <dict-tag :type="DICT_TYPE.AI_KNOWLEDGE_PROCESS_STATUS" :value="doc.processStatus" />
       </view>

@@ -98,7 +98,7 @@ onUnmounted(() => {
 
     <!-- 同步任务 -->
     <view v-if="hasAccessByCodes(['infra:job:create'])" class="flex justify-end bg-white px-24rpx py-16rpx">
-      <wd-button type="success" size="small" :loading="syncing" @click="handleSync">
+      <wd-button type="success" variant="soft" size="small" :loading="syncing" @click="handleSync">
         同步任务
       </wd-button>
     </view>
@@ -120,7 +120,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="p-24rpx">
@@ -139,11 +139,11 @@ onUnmounted(() => {
               <text class="min-w-0 flex-1 truncate">{{ item.handlerParam }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">CRON 表达式：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">CRON 表达式：</text>
               <text class="min-w-0 flex-1 truncate">{{ item.cronExpression }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">创建时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">创建时间：</text>
               <text>{{ formatDateTime(item.createTime) }}</text>
             </view>
             <!-- 查看日志按钮 -->

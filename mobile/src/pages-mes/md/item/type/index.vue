@@ -120,7 +120,7 @@ onUnload(() => {
       <view
         v-for="item in currentList"
         :key="item.id"
-        class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+        class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
       >
         <view class="p-24rpx" @click="handleDetail(item.id)">
           <view class="flex items-start justify-between gap-16rpx">
@@ -158,7 +158,7 @@ onUnload(() => {
               @click.stop="handleEnterChildren(item)"
             >
               <text class="text-24rpx text-[#fa8c16]">子分类({{ item.children.length }})</text>
-              <wd-icon name="arrow-right" size="12px" color="#fa8c16" />
+              <wd-icon name="arrow-right" size="12px" color="var(--app-color-warning)" />
             </view>
           </view>
         </view>

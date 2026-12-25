@@ -117,7 +117,7 @@ onUnload(() => {
     <!-- 列表 -->
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <view class="p-24rpx">
-        <view v-for="item in currentList" :key="item.id" class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view v-for="item in currentList" :key="item.id" class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="p-24rpx" @click="handleDetail(item.id)">
             <view class="flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1">
@@ -140,7 +140,7 @@ onUnload(() => {
               </view>
               <view v-if="item.children && item.children.length > 0" class="mt-4rpx flex shrink-0 items-center" @click.stop="handleEnterChildren(item)">
                 <text class="text-24rpx text-[#722ed1]">子类型({{ item.children.length }})</text>
-                <wd-icon name="arrow-right" size="12px" color="#722ed1" />
+                <wd-icon name="arrow-right" size="12px" color="var(--app-chart-4)" />
               </view>
             </view>
           </view>

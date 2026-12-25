@@ -4,6 +4,7 @@ import type { SearchableMenuItem } from '../index'
 import { navigateBackPlus } from '@/utils'
 
 import { getSearchableMenus, useMenuNavigate } from '../index'
+import { getIconStyle } from '../tone'
 
 defineOptions({
   name: 'MenuSearch',
@@ -112,12 +113,12 @@ onLoad(() => {
     <scroll-view class="min-h-0 flex-1" scroll-y>
       <!-- 未输入关键词 -->
       <view v-if="!trimmedKeyword" class="flex flex-col items-center justify-center py-160rpx">
-        <wd-icon name="search-line" size="80rpx" color="#dcdcdc" />
+        <wd-icon name="search-line" size="80rpx" color="var(--app-text-color-disabled)" />
         <text class="mt-20rpx text-26rpx text-#999">输入菜单名称，快速跳转</text>
       </view>
       <!-- 有关键词但无结果 -->
       <view v-else-if="results.length === 0" class="flex flex-col items-center justify-center py-160rpx">
-        <wd-icon name="info-circle" size="80rpx" color="#dcdcdc" />
+        <wd-icon name="info-circle" size="80rpx" color="var(--app-text-color-disabled)" />
         <text class="mt-20rpx text-26rpx text-#999">没有找到「{{ trimmedKeyword }}」相关菜单</text>
       </view>
       <!-- 结果列表 -->
@@ -130,15 +131,15 @@ onLoad(() => {
         >
           <view
             class="mr-20rpx h-72rpx w-72rpx flex flex-shrink-0 items-center justify-center rounded-14rpx"
-            :style="{ backgroundColor: menu.iconColor ? `${menu.iconColor}20` : '#f5f5f5' }"
+            :style="getIconStyle(menu.iconColor)"
           >
-            <wd-icon :name="menu.icon" size="40rpx" :color="menu.iconColor" />
+            <wd-icon :name="menu.icon" size="40rpx" />
           </view>
           <view class="min-w-0 flex-1">
             <text class="block text-28rpx text-#333">{{ menu.name }}</text>
             <text class="mt-4rpx block text-22rpx text-#999">{{ groupLabel(menu) }}</text>
           </view>
-          <wd-icon name="right" size="28rpx" color="#ccc" />
+          <wd-icon name="right" size="28rpx" color="var(--app-text-color-disabled)" />
         </view>
       </view>
       <view class="h-40rpx" />

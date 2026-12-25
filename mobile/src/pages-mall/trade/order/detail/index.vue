@@ -236,7 +236,7 @@ onMounted(async () => {
     <!-- 详情内容 -->
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <view v-if="detailData" class="p-24rpx">
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0">
               <view class="truncate text-32rpx text-[#333] font-semibold">
@@ -249,60 +249,60 @@ onMounted(async () => {
             <dict-tag :type="DICT_TYPE.TRADE_ORDER_STATUS" :value="detailData.status" />
           </view>
           <view class="grid grid-cols-2 gap-x-20rpx gap-y-12rpx text-26rpx">
-            <view><text class="text-[#999]">买家：</text>{{ detailData.user?.nickname }}</view>
-            <view><text class="text-[#999]">来源：</text>{{ getDictLabel(DICT_TYPE.TERMINAL, detailData.terminal) }}</view>
-            <view><text class="text-[#999]">类型：</text>{{ getDictLabel(DICT_TYPE.TRADE_ORDER_TYPE, detailData.type) }}</view>
-            <view><text class="text-[#999]">支付：</text>{{ detailData.payStatus ? '已支付' : '未支付' }}</view>
+            <view><text class="shrink-0 text-[#999]">买家：</text>{{ detailData.user?.nickname }}</view>
+            <view><text class="shrink-0 text-[#999]">来源：</text>{{ getDictLabel(DICT_TYPE.TERMINAL, detailData.terminal) }}</view>
+            <view><text class="shrink-0 text-[#999]">类型：</text>{{ getDictLabel(DICT_TYPE.TRADE_ORDER_TYPE, detailData.type) }}</view>
+            <view><text class="shrink-0 text-[#999]">支付：</text>{{ detailData.payStatus ? '已支付' : '未支付' }}</view>
             <view v-if="detailData.brokerageUser">
-              <text class="text-[#999]">推广用户：</text>{{ detailData.brokerageUser.nickname }}
+              <text class="shrink-0 text-[#999]">推广用户：</text>{{ detailData.brokerageUser.nickname }}
             </view>
             <view v-if="detailData.payOrderId">
-              <text class="text-[#999]">支付单号：</text>{{ detailData.payOrderId }}
+              <text class="shrink-0 text-[#999]">支付单号：</text>{{ detailData.payOrderId }}
             </view>
           </view>
         </view>
 
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             金额信息
           </view>
           <view class="grid grid-cols-2 gap-x-20rpx gap-y-12rpx text-26rpx">
-            <view><text class="text-[#999]">商品原价：</text>{{ formatDisplayMoney(detailData.totalPrice) }}</view>
-            <view><text class="text-[#999]">运费：</text>{{ formatDisplayMoney(detailData.deliveryPrice) }}</view>
-            <view><text class="text-[#999]">优惠金额：</text>{{ formatDisplayMoney(detailData.discountPrice) }}</view>
-            <view><text class="text-[#999]">优惠券：</text>{{ formatDisplayMoney(detailData.couponPrice) }}</view>
-            <view><text class="text-[#999]">积分抵扣：</text>{{ formatDisplayMoney(detailData.pointPrice) }}</view>
-            <view><text class="text-[#999]">VIP 优惠：</text>{{ formatDisplayMoney(detailData.vipPrice) }}</view>
-            <view><text class="text-[#999]">订单调价：</text>{{ formatDisplayMoney(detailData.adjustPrice) }}</view>
+            <view><text class="shrink-0 text-[#999]">商品原价：</text>{{ formatDisplayMoney(detailData.totalPrice) }}</view>
+            <view><text class="shrink-0 text-[#999]">运费：</text>{{ formatDisplayMoney(detailData.deliveryPrice) }}</view>
+            <view><text class="shrink-0 text-[#999]">优惠金额：</text>{{ formatDisplayMoney(detailData.discountPrice) }}</view>
+            <view><text class="shrink-0 text-[#999]">优惠券：</text>{{ formatDisplayMoney(detailData.couponPrice) }}</view>
+            <view><text class="shrink-0 text-[#999]">积分抵扣：</text>{{ formatDisplayMoney(detailData.pointPrice) }}</view>
+            <view><text class="shrink-0 text-[#999]">VIP 优惠：</text>{{ formatDisplayMoney(detailData.vipPrice) }}</view>
+            <view><text class="shrink-0 text-[#999]">订单调价：</text>{{ formatDisplayMoney(detailData.adjustPrice) }}</view>
             <view class="text-[#fa4350] font-semibold">
               <text>实付：</text>{{ formatDisplayMoney(detailData.payPrice) }}
             </view>
           </view>
         </view>
 
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             收货与配送
           </view>
           <view class="text-26rpx text-[#333] space-y-10rpx">
-            <view><text class="text-[#999]">配送方式：</text>{{ getDictLabel(DICT_TYPE.TRADE_DELIVERY_TYPE, detailData.deliveryType) }}</view>
+            <view><text class="shrink-0 text-[#999]">配送方式：</text>{{ getDictLabel(DICT_TYPE.TRADE_DELIVERY_TYPE, detailData.deliveryType) }}</view>
             <view v-if="detailData.deliveryType === DeliveryTypeEnum.PICK_UP">
-              <text class="text-[#999]">自提门店：</text>{{ pickUpStoreName }}
+              <text class="shrink-0 text-[#999]">自提门店：</text>{{ pickUpStoreName }}
             </view>
             <view v-if="detailData.deliveryTime">
-              <text class="text-[#999]">发货时间：</text>{{ formatDateTime(detailData.deliveryTime) }}
+              <text class="shrink-0 text-[#999]">发货时间：</text>{{ formatDateTime(detailData.deliveryTime) }}
             </view>
-            <view><text class="text-[#999]">收件人：</text>{{ detailData.receiverName }}</view>
-            <view><text class="text-[#999]">联系电话：</text>{{ detailData.receiverMobile }}</view>
-            <view><text class="text-[#999]">收货地址：</text>{{ detailData.receiverAreaName || '' }} {{ detailData.receiverDetailAddress || '' }}</view>
+            <view><text class="shrink-0 text-[#999]">收件人：</text>{{ detailData.receiverName }}</view>
+            <view><text class="shrink-0 text-[#999]">联系电话：</text>{{ detailData.receiverMobile }}</view>
+            <view><text class="shrink-0 text-[#999]">收货地址：</text>{{ detailData.receiverAreaName || '' }} {{ detailData.receiverDetailAddress || '' }}</view>
             <view v-if="detailData.pickUpVerifyCode">
-              <text class="text-[#999]">核销码：</text>{{ detailData.pickUpVerifyCode }}
+              <text class="shrink-0 text-[#999]">核销码：</text>{{ detailData.pickUpVerifyCode }}
             </view>
             <view v-if="detailData.logisticsNo">
-              <text class="text-[#999]">物流单号：</text>{{ detailData.logisticsNo }}
+              <text class="shrink-0 text-[#999]">物流单号：</text>{{ detailData.logisticsNo }}
             </view>
             <view v-if="expressTracks.length">
-              <text class="text-[#999]">物流轨迹：</text>
+              <text class="shrink-0 text-[#999]">物流轨迹：</text>
               <view class="mt-8rpx rounded-8rpx bg-[#f8f8f8] p-16rpx">
                 <view v-for="(item, index) in expressTracks" :key="index" class="mb-8rpx last:mb-0">
                   {{ item.time || item.createTime || '' }} {{ item.content || item.context || '' }}
@@ -312,7 +312,7 @@ onMounted(async () => {
           </view>
         </view>
 
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             商品明细
           </view>
@@ -341,14 +341,14 @@ onMounted(async () => {
           </view>
         </view>
 
-        <view class="mb-160rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-160rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             备注与日志
           </view>
           <view class="mb-16rpx rounded-8rpx bg-[#f8f8f8] p-16rpx text-26rpx">
-            <view><text class="text-[#999]">买家留言：</text>{{ detailData.userRemark }}</view>
+            <view><text class="shrink-0 text-[#999]">买家留言：</text>{{ detailData.userRemark }}</view>
             <view class="mt-8rpx">
-              <text class="text-[#999]">商家备注：</text>{{ detailData.remark }}
+              <text class="shrink-0 text-[#999]">商家备注：</text>{{ detailData.remark }}
             </view>
           </view>
           <view v-for="(log, index) in detailData.logs || []" :key="index" class="mb-12rpx text-24rpx text-[#666] last:mb-0">
@@ -364,7 +364,7 @@ onMounted(async () => {
     <!-- 底部操作按钮：按状态/权限显式展示，每个动作各自的按钮 + 处理函数 -->
     <view v-if="detailData && (canRemark || canPrice || canDelivery || canAddress || canPickUp)" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="canRemark" class="flex-1" type="warning" @click="openRemark">
+        <wd-button v-if="canRemark" class="flex-1" type="warning" variant="soft" @click="openRemark">
           备注
         </wd-button>
         <wd-button v-if="canPrice" class="flex-1" type="primary" @click="openPrice">
@@ -376,7 +376,7 @@ onMounted(async () => {
         <wd-button v-if="canAddress" class="flex-1" @click="openAddress">
           改地址
         </wd-button>
-        <wd-button v-if="canPickUp" class="flex-1" type="success" :loading="submitting" @click="handlePickUp">
+        <wd-button v-if="canPickUp" class="flex-1" type="success" variant="soft" :loading="submitting" @click="handlePickUp">
           核销
         </wd-button>
       </view>

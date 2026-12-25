@@ -90,8 +90,8 @@ onMounted(() => {
   })
 })
 // #endif
-const activeColor = 'var(--wot-color-theme, #1890ff)'
-const inactiveColor = '#666'
+const activeColor = 'var(--app-text-color-primary)'
+const inactiveColor = 'var(--app-text-color-secondary)'
 /** 获取 tabbar 项的文字颜色 */
 function getColorByIndex(index: number) {
   return tabbarStore.curIdx === index ? activeColor : inactiveColor
@@ -109,7 +109,7 @@ function getImageByIndex(index: number, item: CustomTabBarItem) {
 
 <template>
   <view v-if="customTabbarEnable" class="h-50px pb-safe">
-    <view class="border-and-fixed bg-white" @touchmove.stop.prevent>
+    <view class="border-and-fixed" @touchmove.stop.prevent>
       <view class="h-50px flex items-center">
         <template v-for="(item, index) in tabbarList" :key="index">
           <view
@@ -135,12 +135,12 @@ function getImageByIndex(index: number, item: CustomTabBarItem) {
                 <wd-icon :name="item.icon" size="20" />
               </template>
               <template v-if="item.iconType === 'unocss' || item.iconType === 'iconfont'">
-                <view :class="item.icon" class="text-20px" />
+                <view :class="item.icon" class="text-22px" />
               </template>
               <template v-if="item.iconType === 'image'">
                 <image :src="getImageByIndex(index, item)" mode="scaleToFill" class="h-20px w-20px" />
               </template>
-              <view class="mt-2px text-12px">
+              <view class="mt-2px text-11px">
                 {{ item.text }}
               </view>
               <!-- 角标显示 -->
@@ -172,7 +172,8 @@ function getImageByIndex(index: number, item: CustomTabBarItem) {
   right: 0;
   z-index: 1000;
 
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--app-border-color-lighter);
+  background-color: var(--app-page-color);
   box-sizing: border-box;
 }
 // 中间鼓包的样式
@@ -188,8 +189,8 @@ function getImageByIndex(index: number, item: CustomTabBarItem) {
   width: 250rpx;
   height: 250rpx;
   border-radius: 50%;
-  background-color: #fff;
-  box-shadow: inset 0 0 0 1px #fefefe;
+  background-color: var(--app-surface-color);
+  box-shadow: inset 0 0 0 1px transparent;
 
   &:active {
     // opacity: 0.8;

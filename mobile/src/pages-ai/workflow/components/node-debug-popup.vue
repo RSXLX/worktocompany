@@ -138,15 +138,15 @@ watch(visible, (value) => {
             {{ getNodeTypeTitle(node.type) }} · {{ node.id }}
           </view>
         </view>
-        <wd-icon name="close" size="36rpx" :color="running ? '#ddd' : '#999'" @click="handleClose" />
+        <wd-icon name="close" size="36rpx" :color="running ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-secondary)'" @click="handleClose" />
       </view>
 
-      <view class="rounded-12rpx bg-[#f0f5ff] p-20rpx text-22rpx text-[#1677ff] leading-34rpx">
+      <view class="bg-[#f0f5ff] p-20rpx text-22rpx text-[#1677ff] leading-34rpx rounded-12rpx">
         只执行这个节点，上游节点的输出需要手填；key 为节点编号，value 为该节点的输出
       </view>
 
       <!-- 上游输出 -->
-      <view class="mt-24rpx overflow-hidden rounded-12rpx bg-white">
+      <view class="mt-24rpx overflow-hidden bg-white rounded-12rpx">
         <view class="flex items-center justify-between px-24rpx pt-20rpx">
           <text class="text-28rpx text-[#333] font-semibold">上游输出</text>
           <wd-button size="small" variant="text" :disabled="running" @click="resetState">

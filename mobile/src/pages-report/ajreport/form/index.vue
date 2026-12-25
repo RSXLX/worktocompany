@@ -151,7 +151,7 @@ onMounted(() => {
 
     <!-- 参数错误、无权限 -->
     <view v-if="!domain || !hasAccessByCodes([permission || ''])" class="flex flex-col items-center px-48rpx pt-200rpx text-center">
-      <wd-icon name="lock" size="96rpx" color="#faad14" />
+      <wd-icon name="lock" size="96rpx" color="var(--app-color-warning)" />
       <view class="mt-24rpx text-30rpx text-[#333]">
         {{ domain ? `暂无${config!.name}${props.id ? '修改' : '新增'}权限` : '页面参数不正确' }}
       </view>

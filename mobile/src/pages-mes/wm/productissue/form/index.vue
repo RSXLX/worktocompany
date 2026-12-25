@@ -372,10 +372,10 @@ onMounted(async () => {
         :stock-mode="isStock"
       />
 
-      <view v-if="isStock" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#f6ffed] p-24rpx text-26rpx text-[#389e0d] leading-42rpx">
+      <view v-if="isStock" class="mx-24rpx mt-24rpx bg-[#f6ffed] p-24rpx text-26rpx text-[#389e0d] leading-42rpx rounded-12rpx">
         请核对领料物料和拣货明细数量后再执行拣货；当前只验证确认框，不确认真实拣货。
       </view>
-      <view v-if="isFinish" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#f6ffed] p-24rpx text-26rpx text-[#389e0d] leading-42rpx">
+      <view v-if="isFinish" class="mx-24rpx mt-24rpx bg-[#f6ffed] p-24rpx text-26rpx text-[#389e0d] leading-42rpx rounded-12rpx">
         完成领料将执行出库并更新库存台账，H5 验证时只打开确认框并取消。
       </view>
       <view class="h-180rpx" />
@@ -396,6 +396,7 @@ onMounted(async () => {
           v-if="canSubmit"
           class="flex-1"
           type="warning"
+          variant="soft"
           :loading="submitLoading" @click="handleSubmitIssue"
         >
           提交
@@ -404,6 +405,7 @@ onMounted(async () => {
           v-if="isStock"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="stockLoading" @click="handleStockIssue"
         >
           执行拣货
@@ -412,6 +414,7 @@ onMounted(async () => {
           v-if="isFinish"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="finishLoading" @click="handleFinishIssue"
         >
           完成

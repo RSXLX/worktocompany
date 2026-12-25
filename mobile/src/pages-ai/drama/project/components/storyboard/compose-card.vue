@@ -189,7 +189,7 @@ defineExpose({ open })
     <view class="pb-24rpx pt-24rpx">
       <view class="mb-20rpx flex items-center justify-between px-24rpx">
         <text class="text-32rpx text-[#222] font-semibold">{{ project.composeStatus ? '重新合成' : '合成成片' }}</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <scroll-view scroll-y class="max-h-[64vh]">
         <!-- 镜头：按镜头顺序拼接，与勾选先后无关 -->

@@ -116,11 +116,11 @@ defineExpose({ open })
             <view v-if="originType === 'image'" class="flex justify-center">
               <wd-img :src="doc?.url" width="100%" height="600rpx" mode="aspectFit" enable-preview />
             </view>
-            <view v-else-if="originType === 'pdf'" class="rounded-12rpx bg-[#f7f8fa] p-24rpx text-26rpx text-[#666]">
+            <view v-else-if="originType === 'pdf'" class="bg-[#f7f8fa] p-24rpx text-26rpx text-[#666] rounded-12rpx">
               PDF 原文需在浏览器或系统阅读器中打开，点击下方「打开原文」查看
             </view>
             <template v-else-if="original?.content">
-              <view class="mb-16rpx rounded-12rpx bg-[#e8f3ff] p-20rpx text-24rpx text-[#1677ff]">
+              <view class="mb-16rpx bg-[#e8f3ff] p-20rpx text-24rpx text-[#1677ff] rounded-12rpx">
                 该类型在线展示解析后的纯文本，需要查看原文件请下载
               </view>
               <text class="whitespace-pre-wrap break-all text-26rpx text-[#333] leading-42rpx">{{ original.content }}</text>
@@ -135,7 +135,7 @@ defineExpose({ open })
           <!-- Markdown -->
           <template v-else-if="activeTab === AiKnowledgeDocumentPreviewTypeEnum.MARKDOWN">
             <template v-if="markdown?.mdContent">
-              <view v-if="markdown.mdSource === 'ORIGINAL'" class="mb-16rpx rounded-12rpx bg-[#e8f3ff] p-20rpx text-24rpx text-[#1677ff]">
+              <view v-if="markdown.mdSource === 'ORIGINAL'" class="mb-16rpx bg-[#e8f3ff] p-20rpx text-24rpx text-[#1677ff] rounded-12rpx">
                 Markdown 源文件原文（Tika 读取），不是 Docling 转换结果
               </view>
               <YdMarkdown :content="markdown.mdContent" />

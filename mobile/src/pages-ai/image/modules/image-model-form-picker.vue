@@ -63,7 +63,7 @@ function handleSelect(item: AiModelRespVO) {
     <view class="px-24rpx pb-24rpx pt-24rpx">
       <view class="mb-16rpx flex items-center justify-between">
         <text class="text-32rpx text-[#222] font-semibold">选择绘图模型</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <scroll-view scroll-y class="max-h-[62vh]">
         <view v-if="groups.length === 0" class="py-60rpx text-center text-26rpx text-[#999]">
@@ -76,13 +76,13 @@ function handleSelect(item: AiModelRespVO) {
           <view
             v-for="item in group.models"
             :key="item.id"
-            class="mb-16rpx rounded-12rpx p-20rpx"
+            class="mb-16rpx p-20rpx rounded-12rpx"
             :class="getItemClass(item)"
             @click="handleSelect(item)"
           >
             <view class="flex items-center gap-12rpx">
               <text class="min-w-0 flex-1 truncate text-28rpx text-[#333] font-semibold">{{ item.name }}</text>
-              <wd-icon v-if="item.id === modelValue" name="check" size="36rpx" color="#1677ff" />
+              <wd-icon v-if="item.id === modelValue" name="check" size="36rpx" color="var(--app-link-color)" />
             </view>
             <view class="mt-6rpx truncate text-22rpx text-[#999]">
               {{ item.model }}

@@ -22,7 +22,7 @@ function handleBack() {
     />
 
     <view class="flex flex-1 flex-col items-center bg-white px-48rpx pt-1/3">
-      <wd-icon name="desktop" size="96rpx" color="#1677ff" />
+      <wd-icon name="desktop" size="96rpx" color="var(--app-link-color)" />
       <view class="mt-24rpx text-34rpx text-[#333] font-semibold">
         该功能仅支持 PC
       </view>

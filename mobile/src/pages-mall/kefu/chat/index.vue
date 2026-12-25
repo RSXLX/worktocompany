@@ -238,8 +238,8 @@ onUnload(cleanup)
     <wd-navbar :title="nickname || '会话'" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
-          <wd-icon name="user" size="40rpx" color="#333" @click="handleMember" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
+          <wd-icon name="user" size="40rpx" color="var(--app-text-color-primary)" @click="handleMember" />
         </view>
       </template>
     </wd-navbar>
@@ -253,8 +253,8 @@ onUnload(cleanup)
       class="min-h-0 flex-1"
       :default-page-size="PAGE_SIZE"
       safe-area-inset-bottom
-      bg-color="#f7f8fa"
-      bottom-bg-color="#f7f8fa"
+      bg-color="var(--app-fill-color-lighter)"
+      bottom-bg-color="var(--app-fill-color-lighter)"
       empty-view-text="暂无消息"
       @query="queryList"
       @cell-style-change="cellStyle = $event"
@@ -295,7 +295,7 @@ onUnload(cleanup)
             <!-- 商品消息 -->
             <view
               v-else-if="item.kind === 'product'"
-              class="max-w-460rpx flex items-center rounded-12rpx bg-white p-16rpx shadow-sm"
+              class="max-w-460rpx flex items-center bg-white p-16rpx shadow-sm rounded-12rpx"
             >
               <view v-if="item.picUrl" class="mr-16rpx shrink-0">
                 <wd-img :src="item.picUrl" width="96rpx" height="96rpx" radius="8rpx" mode="aspectFill" />
@@ -312,7 +312,7 @@ onUnload(cleanup)
             <!-- 订单消息 -->
             <view
               v-else-if="item.kind === 'order'"
-              class="max-w-460rpx rounded-12rpx bg-white p-20rpx shadow-sm"
+              class="max-w-460rpx bg-white p-20rpx shadow-sm rounded-12rpx"
             >
               <view class="text-26rpx text-[#333]">
                 订单号：{{ item.orderNo }}
@@ -324,7 +324,7 @@ onUnload(cleanup)
             <!-- 文本消息：客服蓝底白字，用户白底深字 -->
             <view
               v-else
-              class="max-w-[70%] whitespace-pre-wrap break-all rounded-12rpx p-20rpx text-28rpx"
+              class="max-w-[70%] whitespace-pre-wrap break-all p-20rpx text-28rpx rounded-12rpx"
               :class="item.fromAdmin ? 'bg-[#1677ff] text-white' : 'bg-white text-[#333] shadow-sm'"
             >
               {{ item.text }}
@@ -342,11 +342,11 @@ onUnload(cleanup)
               <wd-icon
                 :name="emojiVisible ? 'keyboard' : 'face-smile-fill'"
                 size="48rpx"
-                :color="emojiVisible ? '#1677ff' : '#7d7d7d'"
+                :color="emojiVisible ? 'var(--app-link-color)' : 'var(--app-text-color-secondary)'"
               />
             </view>
             <!-- 输入框（白底，与灰色底栏形成对比） -->
-            <view class="min-w-0 flex-1 rounded-12rpx bg-white px-20rpx py-12rpx">
+            <view class="min-w-0 flex-1 bg-white px-20rpx py-12rpx rounded-12rpx">
               <wd-textarea
                 v-model="messageContent"
                 placeholder="输入回复内容"
@@ -357,7 +357,7 @@ onUnload(cleanup)
             </view>
             <!-- 发送图片 -->
             <view class="shrink-0 pb-12rpx" @click="handleSendImage">
-              <wd-icon name="image" size="48rpx" color="#7d7d7d" />
+              <wd-icon name="image" size="48rpx" color="var(--app-text-color-secondary)" />
             </view>
             <wd-button class="shrink-0" type="primary" size="small" :loading="sending" :disabled="!messageContent.trim()" @click="handleSend">
               发送

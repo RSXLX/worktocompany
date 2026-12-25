@@ -1,6 +1,9 @@
 <script lang="ts" setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
+import { useThemeStore } from '@/store'
+
+import { applyChartTheme } from '../../utils/chart-theme'
 import LEchart from '../lime-echart/l-echart.vue'
 
 // #ifdef MP-WEIXIN
@@ -63,6 +66,7 @@ echarts.use([
 ])
 // #endif
 
+const themeStore = useThemeStore()
 const chartRef = ref<InstanceType<typeof LEchart>>() // lime-echart 组件引用
 let chartInstance: any // ECharts 实例
 let renderTimer: ReturnType<typeof setTimeout> | undefined // 延迟渲染定时器
@@ -130,7 +134,7 @@ async function initChart() {
   if (unmounted || props.loading || props.empty || !props.option || !canUseChart()) {
     return
   }
-  chartInstance?.setOption(props.option, props.notMerge)
+  chartInstance?.setOption(applyChartTheme(props.option, themeStore.theme), props.notMerge)
   // 容器可能在隐藏（loading / tab 切换）时完成初始化导致画布 0×0，渲染后再量一次尺寸兜底
   resize()
   if (renderPending && !unmounted) {
@@ -163,12 +167,12 @@ function resize() {
 /** 设置图表配置 */
 function setOption(option: Record<string, any>) {
   if (canUseChart()) {
-    chartInstance.setOption(option, props.notMerge)
+    chartInstance.setOption(applyChartTheme(option, themeStore.theme), props.notMerge)
   }
 }
 
 watch(
-  () => [props.option, props.loading, props.empty],
+  () => [props.option, props.loading, props.empty, themeStore.theme],
   () => scheduleRender(),
   { deep: true },
 )

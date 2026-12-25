@@ -11,12 +11,8 @@ const themeStore = useThemeStore()
 
 const isCurrentPageTabbar = ref(true)
 
-const helloKuRoot = ref('Hello AppKuVue')
-
-const exposeRef = ref('this is form app.Ku.vue')
-
 onShow(() => {
-  console.log('App.ku.vue onShow', currRoute())
+  themeStore.applyTheme()
   tabbarStore.syncCurIdxByCurrentPageAsync()
   const { path } = currRoute()
   // “蜡笔小开心”提到本地是 '/pages/index/index'，线上是 '/' 导致线上 tabbar 不见了
@@ -27,19 +23,15 @@ onShow(() => {
     isCurrentPageTabbar.value = isPageTabbar(path)
   }
 })
-
-defineExpose({
-  exposeRef,
-})
 </script>
 
 <template>
-  <wd-config-provider :theme-vars="themeStore.themeVars" :theme="themeStore.theme">
-    <!-- 全局配置示例，默认隐藏 -->
-    <view class="hidden text-center">
-      {{ helloKuRoot }}，这里可以配置全局的东西
-    </view>
-
+  <!-- 深浅色由 app-theme-* 切换变量，组件库固定用它的 light 语义 -->
+  <wd-config-provider
+    :custom-class="`app-theme-${themeStore.theme}`"
+    :tag="{ variant: 'light' }"
+    theme="light"
+  >
     <KuRootView />
 
     <FgTabbar v-if="isCurrentPageTabbar" />

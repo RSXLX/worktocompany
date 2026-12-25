@@ -55,7 +55,7 @@ function open(item: GroupMember) {
   } else {
     menu.push({ name: '设置禁言', value: 'mute' })
   }
-  menu.push({ name: '移出群聊', value: 'remove', color: '#fa5151' })
+  menu.push({ name: '移出群聊', value: 'remove', color: 'var(--app-color-danger)' })
   member.value = item
   actions.value = menu
   visible.value = true

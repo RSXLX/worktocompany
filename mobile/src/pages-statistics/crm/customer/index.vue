@@ -280,7 +280,7 @@ onMounted(async () => {
     <scroll-view scroll-y class="min-h-0 flex-1">
       <view class="p-24rpx">
         <!-- 筛选条件 -->
-        <view class="mb-24rpx rounded-12rpx bg-white p-8rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-8rpx shadow-sm rounded-12rpx">
           <wd-form-item
             title="开始日期"
             title-width="160rpx"

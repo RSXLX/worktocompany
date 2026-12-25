@@ -156,7 +156,7 @@ defineExpose({
 </script>
 
 <template>
-  <view class="mx-24rpx mt-24rpx overflow-hidden rounded-16rpx bg-white">
+  <view class="mx-24rpx mt-24rpx overflow-hidden bg-white rounded-16rpx">
     <!-- 标题 -->
     <view class="px-24rpx pt-24rpx text-28rpx text-[#333] font-bold">
       审批详情
@@ -177,25 +177,25 @@ defineExpose({
       <!-- 其它业务表单（如 CRM 合同 / 回款）：跨分包无法内嵌组件，改为跳转到对应详情页 -->
       <view
         v-else-if="businessDetailPath"
-        class="m-24rpx flex items-center rounded-12rpx bg-[#f7f8fa] p-24rpx active:opacity-60"
+        class="m-24rpx flex items-center bg-[#f7f8fa] p-24rpx rounded-12rpx active:opacity-60"
         @click="openBusinessDetail"
       >
         <view class="h-72rpx w-72rpx flex shrink-0 items-center justify-center rounded-full bg-[#e6f4ff]">
-          <wd-icon name="eye" size="40rpx" color="#1890ff" />
+          <wd-icon name="eye" size="40rpx" color="var(--app-link-color)" />
         </view>
         <view class="ml-20rpx flex-1">
           <view class="text-28rpx text-[#333] font-medium">
-            查看业务表单详情
+            查看申请内容
           </view>
           <view class="mt-6rpx text-24rpx text-[#999]">
-            点击跳转查看完整业务数据
+            审批前先看完整信息
           </view>
         </view>
-        <wd-icon name="arrow-right" size="32rpx" color="#c0c4cc" />
+        <wd-icon name="right" size="32rpx" color="var(--app-text-color-disabled)" />
       </view>
       <!-- 未配置的业务表单 -->
       <view v-else class="px-24rpx py-32rpx text-26rpx text-[#999]">
-        暂不支持该业务表单，请参考 LeaveDetail 配置
+        这类申请暂时只能在电脑端查看内容
       </view>
     </template>
     <!-- 表单内容：流程表单 -->

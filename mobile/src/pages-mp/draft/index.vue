@@ -166,7 +166,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.mediaId"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <NewsCard :articles="getArticles(item)" @article-click="article => openUrl(article.url)" />
           <view class="p-24rpx">
@@ -179,7 +179,7 @@ onUnload(() => {
             <view class="flex gap-16rpx">
               <wd-button
                 v-if="hasAccessByCodes(['mp:draft:update'])"
-                class="flex-1" size="small" type="warning" @click="handleEdit(item)"
+                class="flex-1" size="small" type="info" variant="soft" @click="handleEdit(item)"
               >
                 编辑
               </wd-button>
@@ -191,7 +191,7 @@ onUnload(() => {
               </wd-button>
               <wd-button
                 v-if="hasAccessByCodes(['mp:draft:delete'])"
-                class="flex-1" size="small" type="danger" @click="handleDelete(item)"
+                class="flex-1" size="small" type="danger" variant="soft" @click="handleDelete(item)"
               >
                 删除
               </wd-button>

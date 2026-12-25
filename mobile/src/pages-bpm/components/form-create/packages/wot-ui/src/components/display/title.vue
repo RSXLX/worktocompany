@@ -17,7 +17,7 @@ const text = computed(() => props.rule.props?.text || props.rule.props?.title ||
 
 <style lang="scss" scoped>
 .fc-display-title {
-  color: #1f2329;
+  color: var(--app-text-color-primary);
   font-size: 32rpx;
   font-weight: 600;
   line-height: 46rpx;

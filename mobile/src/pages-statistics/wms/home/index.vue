@@ -50,15 +50,15 @@ const activeTab = ref<WmsHomeTab>(WMS_HOME_TAB.OVERVIEW) // 当前分组
 const loadedTabs = reactive<Record<WmsHomeTab, boolean>>({ ...initialTabState })
 
 const statusList = [
-  { status: WmsOrderStatusEnum.PREPARE, label: getOrderStatusName(WmsOrderStatusEnum.PREPARE, '草稿'), color: '#409eff' },
-  { status: WmsOrderStatusEnum.FINISHED, label: getOrderStatusName(WmsOrderStatusEnum.FINISHED, '已完成'), color: '#67c23a' },
-  { status: WmsOrderStatusEnum.CANCELED, label: getOrderStatusName(WmsOrderStatusEnum.CANCELED, '已作废'), color: '#909399' },
+  { status: WmsOrderStatusEnum.PREPARE, label: getOrderStatusName(WmsOrderStatusEnum.PREPARE, '草稿'), color: 'var(--app-chart-1)' },
+  { status: WmsOrderStatusEnum.FINISHED, label: getOrderStatusName(WmsOrderStatusEnum.FINISHED, '已完成'), color: 'var(--app-chart-3)' },
+  { status: WmsOrderStatusEnum.CANCELED, label: getOrderStatusName(WmsOrderStatusEnum.CANCELED, '已作废'), color: 'var(--app-text-color-placeholder)' },
 ] // 单据状态分段配置
 const orderDefinitions = [
-  { type: WmsOrderTypeEnum.RECEIPT, title: getOrderTypeName(WmsOrderTypeEnum.RECEIPT), color: '#2f7df6', route: '/pages-wms/order/receipt/index', trendField: 'receiptCount' as const },
-  { type: WmsOrderTypeEnum.SHIPMENT, title: getOrderTypeName(WmsOrderTypeEnum.SHIPMENT), color: '#18a058', route: '/pages-wms/order/shipment/index', trendField: 'shipmentCount' as const },
-  { type: WmsOrderTypeEnum.MOVEMENT, title: getOrderTypeName(WmsOrderTypeEnum.MOVEMENT), color: '#f59e0b', route: '/pages-wms/order/movement/index', trendField: 'movementCount' as const },
-  { type: WmsOrderTypeEnum.CHECK, title: getOrderTypeName(WmsOrderTypeEnum.CHECK), color: '#7c3aed', route: '/pages-wms/order/check/index', trendField: 'checkCount' as const },
+  { type: WmsOrderTypeEnum.RECEIPT, title: getOrderTypeName(WmsOrderTypeEnum.RECEIPT), color: 'var(--app-chart-1)', route: '/pages-wms/order/receipt/index', trendField: 'receiptCount' as const },
+  { type: WmsOrderTypeEnum.SHIPMENT, title: getOrderTypeName(WmsOrderTypeEnum.SHIPMENT), color: 'var(--app-chart-3)', route: '/pages-wms/order/shipment/index', trendField: 'shipmentCount' as const },
+  { type: WmsOrderTypeEnum.MOVEMENT, title: getOrderTypeName(WmsOrderTypeEnum.MOVEMENT), color: 'var(--app-chart-2)', route: '/pages-wms/order/movement/index', trendField: 'movementCount' as const },
+  { type: WmsOrderTypeEnum.CHECK, title: getOrderTypeName(WmsOrderTypeEnum.CHECK), color: 'var(--app-chart-4)', route: '/pages-wms/order/check/index', trendField: 'checkCount' as const },
 ]
 const trendDayOptions = [
   { label: '近7天', value: 7 },
@@ -294,7 +294,7 @@ onMounted(() => {
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <view class="p-24rpx">
         <!-- 统计筛选 -->
-        <view class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="flex items-center justify-between border-b border-b-[#f0f0f0] px-24rpx py-20rpx">
             <view>
               <view class="text-30rpx text-[#333] font-semibold">
@@ -335,7 +335,7 @@ onMounted(() => {
         <!-- 概览 -->
         <view v-if="activeTab === WMS_HOME_TAB.OVERVIEW" class="mt-24rpx space-y-24rpx">
           <!-- 库存汇总 -->
-          <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-16rpx flex items-center justify-between">
               <text class="text-30rpx text-[#333] font-semibold">库存汇总</text>
               <wd-loading v-if="loading" size="32rpx" />
@@ -357,7 +357,7 @@ onMounted(() => {
               <view
                 v-for="item in orderSummaryCards"
                 :key="item.type"
-                class="rounded-12rpx bg-white p-24rpx shadow-sm"
+                class="bg-white p-24rpx shadow-sm rounded-12rpx"
                 @click="handleOrderSummaryClick(item.type)"
               >
                 <view class="mb-12rpx flex items-center justify-between gap-12rpx">
@@ -396,7 +396,7 @@ onMounted(() => {
         </view>
 
         <!-- 单据趋势 -->
-        <view v-if="activeTab === WMS_HOME_TAB.ORDER" class="mt-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view v-if="activeTab === WMS_HOME_TAB.ORDER" class="mt-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="border-b border-b-[#f0f0f0] px-24rpx py-20rpx">
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1">
@@ -460,7 +460,7 @@ onMounted(() => {
         <!-- 库存 -->
         <view v-if="activeTab === WMS_HOME_TAB.INVENTORY" class="mt-24rpx space-y-24rpx">
           <!-- 货物占比 -->
-          <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-8rpx text-30rpx text-[#333] font-semibold">
               货物占比
             </view>
@@ -484,7 +484,7 @@ onMounted(() => {
           </view>
 
           <!-- 库存分布 -->
-          <view class="mb-32rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view class="mb-32rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-8rpx flex items-center justify-between gap-16rpx">
               <text class="text-30rpx text-[#333] font-semibold">库存分布</text>
               <text class="text-24rpx text-[#999]">总库存 {{ formatQuantity(inventorySummary?.totalQuantity) || '0.00' }}</text>

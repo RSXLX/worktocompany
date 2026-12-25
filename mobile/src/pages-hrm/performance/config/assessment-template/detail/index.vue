@@ -166,14 +166,14 @@ onUnload(() => {
         </view>
         <view
           v-if="!detailData.dimensions?.length"
-          class="rounded-12rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm"
+          class="bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
         >
           暂无考核维度
         </view>
         <view
           v-for="(dimension, dimensionIndex) in detailData.dimensions"
           :key="dimensionIndex"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="border-b border-[#f0f0f0] px-24rpx py-20rpx">
             <view class="mb-8rpx text-30rpx text-[#333] font-semibold">
@@ -227,7 +227,8 @@ onUnload(() => {
         <wd-button
           v-if="hasAccessByCodes(['hrm:performance:assessment-template:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -236,6 +237,7 @@ onUnload(() => {
           v-if="hasAccessByCodes(['hrm:performance:assessment-template:delete'])"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >

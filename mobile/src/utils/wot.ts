@@ -131,7 +131,7 @@ function getFormRules(rules: WotFormRulesGetter) {
 /** 判断规则是否必填，支持按表单数据动态判断 */
 function isRuleRequired(rule: WotFormRule, model?: Record<string, any>) {
   if (typeof rule.required === 'function') {
-    return rule.required(model)
+    return rule.required(model ?? {})
   }
   return !!rule.required
 }

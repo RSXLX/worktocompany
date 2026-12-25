@@ -236,13 +236,13 @@ onShow(() => {
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="canEdit"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           修改
         </wd-button>
         <wd-button
           v-if="canDelete"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

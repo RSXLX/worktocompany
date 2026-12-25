@@ -111,7 +111,7 @@ defineExpose({ open, openByBusiness })
           <wd-loading />
         </view>
         <view v-else class="p-24rpx">
-          <view v-if="loadError" class="mb-24rpx rounded-12rpx bg-[#fff7e6] p-20rpx text-26rpx text-[#d46b08] leading-38rpx">
+          <view v-if="loadError" class="mb-24rpx bg-[#fff7e6] p-20rpx text-26rpx text-[#d46b08] leading-38rpx rounded-12rpx">
             条码查询失败，请稍后重试。
           </view>
           <BarcodePreview :content="barcodeData.content" :format="barcodeData.format" />

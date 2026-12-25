@@ -97,7 +97,7 @@ function getQuantityClass(quantity?: number) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="p-24rpx">
             <view class="mb-16rpx flex items-center justify-between">
@@ -109,15 +109,15 @@ function getQuantityClass(quantity?: number) {
               </text>
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">规格：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">规格：</text>
               <text>{{ item.skuName }}</text>
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">仓库：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">仓库：</text>
               <text>{{ item.warehouseName }}</text>
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">变更：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">变更：</text>
               <text>{{ formatQuantity(item.beforeQuantity) || '0.00' }} -> {{ formatQuantity(item.afterQuantity) || '0.00' }}</text>
             </view>
             <view class="grid grid-cols-3 mb-12rpx gap-12rpx text-24rpx text-[#999]">

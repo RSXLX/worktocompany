@@ -110,14 +110,14 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="flex gap-20rpx">
             <view class="h-124rpx w-220rpx shrink-0 overflow-hidden rounded-8rpx bg-[#f5f5f5]">
               <wd-img v-if="item.coverUrl" :src="item.coverUrl" width="220rpx" height="124rpx" mode="aspectFill" />
               <view v-else class="h-full w-full flex items-center justify-center">
-                <wd-icon name="desktop" size="48rpx" color="#bbb" />
+                <wd-icon name="desktop" size="48rpx" color="var(--app-text-color-disabled)" />
               </view>
             </view>
             <view class="min-w-0 flex-1">

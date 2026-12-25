@@ -130,11 +130,11 @@ const hasVisiblePart = computed(() => props.item.parts?.some(part => part.type =
     <!-- 次要信息：操作、时间、模型与用量 -->
     <view class="mt-8rpx flex flex-wrap items-center gap-x-20rpx gap-y-4rpx text-22rpx text-[#bbb]" :class="isUser ? 'flex-row-reverse' : ''">
       <view class="flex items-center gap-24rpx">
-        <wd-icon v-if="getSessionMessageText(item)" name="copy" size="30rpx" color="#999" @click="emit('copy', item)" />
+        <wd-icon v-if="getSessionMessageText(item)" name="copy" size="30rpx" color="var(--app-text-color-secondary)" @click="emit('copy', item)" />
         <!-- 重新生成：仅最新一条已结束的助手回复；追加新一轮 -->
-        <wd-icon v-if="canRegenerate" name="refresh" size="30rpx" color="#999" @click="emit('regenerate', item)" />
+        <wd-icon v-if="canRegenerate" name="refresh" size="30rpx" color="var(--app-text-color-secondary)" @click="emit('regenerate', item)" />
         <!-- 编辑后重发：仅最新一条用户消息；内容回填输入框，发送后追加新一轮 -->
-        <wd-icon v-if="canEdit" name="edit" size="30rpx" color="#999" @click="emit('editResend', item)" />
+        <wd-icon v-if="canEdit" name="edit" size="30rpx" color="var(--app-text-color-secondary)" @click="emit('editResend', item)" />
       </view>
       <text>{{ formatDateTime(item.createTime) }}</text>
       <template v-if="!isUser">

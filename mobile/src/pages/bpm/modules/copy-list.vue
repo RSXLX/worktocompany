@@ -97,9 +97,7 @@ onUnmounted(() => {
             </view>
             <view class="bpm-card-info">
               <view class="bpm-user">
-                <view class="bpm-avatar">
-                  {{ item.startUser.nickname?.[0] || '?' }}
-                </view>
+                <yd-avatar class="mr-12rpx" :name="item.startUser.nickname" :size="48" />
                 <text class="bpm-nickname">{{ item.startUser.nickname }}</text>
               </view>
               <text class="bpm-time">{{ formatDateTime(item.createTime) }}</text>

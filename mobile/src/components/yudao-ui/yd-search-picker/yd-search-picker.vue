@@ -281,9 +281,9 @@ defineExpose<YdSearchPickerExpose>({ format })
     <view class="yd-search-form-label">
       {{ label }}
     </view>
-    <view class="flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-24rpx" @click="handleOpen">
+    <view class="flex items-center justify-between bg-[#f7f8fa] p-24rpx rounded-12rpx" @click="handleOpen">
       <text class="text-28rpx" :class="isPlaceholder ? 'text-[#999]' : 'text-[#333]'">{{ displayText }}</text>
-      <wd-icon name="arrow-right" size="32rpx" color="#666" />
+      <wd-icon name="arrow-right" size="32rpx" color="var(--app-text-color-regular)" />
     </view>
     <wd-picker
       v-if="!useSelectPicker"

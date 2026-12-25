@@ -183,7 +183,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="min-w-0" @click="handleDetail(item)">
             <view class="mb-12rpx flex items-start justify-between gap-16rpx">
@@ -197,22 +197,22 @@ onUnload(() => {
               />
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">考核模板：</text>{{ item.assessmentTemplateName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">考核模板：</text>{{ item.assessmentTemplateName }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">结果模板：</text>{{ item.resultTemplateName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">结果模板：</text>{{ item.resultTemplateName }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">考核周期：</text>{{ item.cycle }}
+              <text class="mr-8rpx shrink-0 text-[#999]">考核周期：</text>{{ item.cycle }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">起止：</text>{{ formatHrmDateRange(item.startTime, item.endTime) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">起止：</text>{{ formatHrmDateRange(item.startTime, item.endTime) }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">参评/完成：</text>{{ item.employeeCount || 0 }} / {{ item.finishedCount || 0 }}
+              <text class="mr-8rpx shrink-0 text-[#999]">参评/完成：</text>{{ item.employeeCount || 0 }} / {{ item.finishedCount || 0 }}
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">阶段：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">阶段：</text>
               <dict-tag
                 :type="DICT_TYPE.HRM_PERFORMANCE_STAGE_STATUS"
                 :value="item.stageType"

@@ -121,7 +121,7 @@ onMounted(async () => {
     <scroll-view scroll-y class="min-h-0 flex-1">
       <view class="p-24rpx">
         <!-- 筛选条件 -->
-        <view class="mb-24rpx rounded-12rpx bg-white p-8rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-8rpx shadow-sm rounded-12rpx">
           <wd-form-item title="选择年份" title-width="160rpx" is-link :value="formatDate(filters.year, 'YYYY')" placeholder="请选择年份" @click="yearVisible = true" />
           <wd-datetime-picker v-model="filters.year" v-model:visible="yearVisible" title="请选择年份" type="year" @confirm="loadData" />
           <yd-form-picker v-model="filters.bizType" label="目标类型" label-width="160rpx" :columns="bizTypeColumns" placeholder="请选择目标类型" @confirm="handleBizTypeConfirm" />

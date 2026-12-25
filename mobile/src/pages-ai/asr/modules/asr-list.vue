@@ -58,13 +58,13 @@ defineExpose({ reload })
       <view
         v-for="item in list"
         :key="item.id"
-        class="mb-24rpx border-2rpx rounded-12rpx border-solid bg-white p-24rpx shadow-sm"
+        class="mb-24rpx border-2rpx border-solid bg-white p-24rpx shadow-sm rounded-12rpx"
         :class="item.id === currentId ? 'border-[#1677ff]' : 'border-transparent'"
       >
         <view class="flex gap-20rpx" @click="emit('open', item)">
           <!-- 音频图标 -->
           <view class="h-96rpx w-96rpx flex shrink-0 items-center justify-center rounded-8rpx bg-[#e8f3ff]">
-            <wd-icon name="sound" size="48rpx" color="#1677ff" />
+            <wd-icon name="sound" size="48rpx" color="var(--app-link-color)" />
           </view>
           <!-- 基本信息 -->
           <view class="min-w-0 flex-1">

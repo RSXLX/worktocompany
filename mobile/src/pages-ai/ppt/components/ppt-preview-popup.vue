@@ -179,7 +179,7 @@ defineExpose({ open })
         <text class="min-w-0 flex-1 truncate text-32rpx text-[#222] font-semibold">
           {{ ppt ? `${ppt.title} · 预览` : '预览' }}
         </text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view v-if="loading" class="py-80rpx text-center">
         <wd-loading />
@@ -205,7 +205,7 @@ defineExpose({ open })
         <!-- 分镜阶段 -->
         <view
           v-if="slides.length === 0"
-          class="mt-20rpx h-395rpx flex flex-col items-center justify-center gap-12rpx rounded-12rpx bg-[#f5f5f5] text-24rpx text-[#999]"
+          class="mt-20rpx h-395rpx flex flex-col items-center justify-center gap-12rpx bg-[#f5f5f5] text-24rpx text-[#999] rounded-12rpx"
         >
           <template v-if="isRunning">
             <wd-loading size="40rpx" />
@@ -261,7 +261,7 @@ defineExpose({ open })
               导出
             </wd-button>
           </view>
-          <view v-if="showPrompt" class="mt-16rpx whitespace-pre-wrap break-all rounded-12rpx bg-[#f8f8f8] p-20rpx text-24rpx text-[#333] leading-38rpx">
+          <view v-if="showPrompt" class="mt-16rpx whitespace-pre-wrap break-all bg-[#f8f8f8] p-20rpx text-24rpx text-[#333] leading-38rpx rounded-12rpx">
             {{ currentPrompt }}
           </view>
 

@@ -126,7 +126,8 @@ onUnload(() => {
         <wd-button
           v-if="hasAccessByCodes(['hrm:attendance:holiday:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -135,6 +136,7 @@ onUnload(() => {
           v-if="hasAccessByCodes(['hrm:attendance:holiday:delete'])"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >

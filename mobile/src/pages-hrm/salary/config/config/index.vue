@@ -153,7 +153,7 @@ onMounted(loadConfig)
       <template v-else>
         <view
           v-if="initialized"
-          class="mx-24rpx mt-24rpx rounded-12rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff]"
+          class="mx-24rpx mt-24rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff] rounded-12rpx"
         >
           计薪初始化已完成，仅可调整对应社保自然月。
         </view>

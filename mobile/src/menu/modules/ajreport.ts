@@ -1,7 +1,7 @@
 import type { MenuModule } from '../types'
 
 const menu: MenuModule = {
-  order: 30,
+  order: 170,
   key: 'report',
   name: '报表管理',
   subGroups: [

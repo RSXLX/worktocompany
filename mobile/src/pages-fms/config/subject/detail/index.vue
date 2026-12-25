@@ -234,6 +234,7 @@ onUnload(() => {
           v-if="canEdit"
           class="flex-1"
           type="warning"
+          variant="soft"
           :loading="statusUpdating"
           @click="handleStatusChange"
         >
@@ -248,7 +249,7 @@ onUnload(() => {
         >
           新增下级
         </wd-button>
-        <wd-button v-if="canDelete" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="canDelete" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

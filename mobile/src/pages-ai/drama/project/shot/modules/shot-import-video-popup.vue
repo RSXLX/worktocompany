@@ -53,7 +53,7 @@ defineExpose({ open })
     <view class="pb-24rpx pt-24rpx">
       <view class="mb-12rpx flex items-center justify-between px-24rpx">
         <text class="text-32rpx text-[#222] font-semibold">导入视频 · #{{ storyboard?.sceneNo ?? '' }}</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view class="px-24rpx py-16rpx">
         <yd-upload-file

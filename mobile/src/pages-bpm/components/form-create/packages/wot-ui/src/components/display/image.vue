@@ -56,6 +56,6 @@ function preview(index: number) {
   width: 160rpx;
   height: 160rpx;
   border-radius: 8rpx;
-  background: #f2f3f5;
+  background: var(--app-fill-color);
 }
 </style>

@@ -299,7 +299,7 @@ const statusText = computed(() => {
       <wd-icon
         :name="selected ? 'check-circle-fill' : 'check-circle'"
         size="44rpx"
-        :color="selected ? '#07c160' : '#ccc'"
+        :color="selected ? 'var(--app-color-success)' : 'var(--app-text-color-disabled)'"
       />
     </view>
     <view :class="selectMode && canMultiSelect ? 'min-w-0 flex-1' : ''">

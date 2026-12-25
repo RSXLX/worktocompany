@@ -41,7 +41,7 @@ const maxSeconds = computed(() => getAsrMaxSeconds(selectedModel.value?.platform
 const modelActions = computed(() => models.value.map(item => ({
   name: item.name,
   description: getDictLabel(DICT_TYPE.AI_PLATFORM, item.platform) || item.platform,
-  color: item.id === modelId.value ? '#1677ff' : undefined,
+  color: item.id === modelId.value ? 'var(--app-link-color)' : undefined,
   value: item.id,
 })))
 
@@ -399,7 +399,7 @@ defineExpose({ currentId, openRecord, handleDeleted })
     </view>
 
     <!-- 识别模型 -->
-    <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+    <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
       <wd-cell
         title="识别模型"
         :value="selectedModel?.name || (modelLoaded ? '暂无可用的语音识别模型' : '加载中...')"
@@ -413,23 +413,23 @@ defineExpose({ currentId, openRecord, handleDeleted })
     </view>
 
     <!-- 音频 -->
-    <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-16rpx flex items-center justify-between gap-16rpx">
         <text class="text-28rpx text-[#333] font-semibold">音频</text>
         <text class="text-22rpx text-[#999]">当前模型最长 {{ maxSeconds }} 秒</text>
       </view>
       <!-- #ifdef H5 -->
       <view
-        class="flex flex-col items-center justify-center gap-12rpx border-2rpx border-[#d9d9d9] rounded-12rpx border-dashed bg-[#fafafa] py-40rpx text-[#999]"
+        class="flex flex-col items-center justify-center gap-12rpx border-2rpx border-[#d9d9d9] border-dashed bg-[#fafafa] py-40rpx text-[#999] rounded-12rpx"
         @click="chooseAudio"
       >
-        <wd-icon name="upload" size="56rpx" color="#1677ff" />
+        <wd-icon name="upload" size="56rpx" color="var(--app-link-color)" />
         <text class="text-26rpx">点击选择音频文件</text>
         <text class="text-22rpx">支持 mp3、wav、m4a 等常见格式，识别时转为 16k WAV 后上传</text>
       </view>
       <!-- #endif -->
       <!-- #ifndef H5 -->
-      <view class="rounded-12rpx bg-[#fafafa] px-20rpx py-16rpx text-22rpx text-[#999] leading-34rpx">
+      <view class="bg-[#fafafa] px-20rpx py-16rpx text-22rpx text-[#999] leading-34rpx rounded-12rpx">
         小程序端通过录音输入，直接录制 16k 单声道 WAV
       </view>
       <!-- #endif -->
@@ -461,7 +461,7 @@ defineExpose({ currentId, openRecord, handleDeleted })
     </view>
 
     <!-- 识别结果 -->
-    <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-16rpx flex flex-wrap items-center gap-12rpx">
         <text class="text-28rpx text-[#333] font-semibold">识别结果</text>
         <text v-if="phase === 'success'" class="text-22rpx text-[#999]">{{ resultMeta }}</text>

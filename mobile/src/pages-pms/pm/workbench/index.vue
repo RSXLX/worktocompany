@@ -182,7 +182,7 @@ onUnload(() => {
           <view
             v-for="item in (list as PmsWorkbenchWorkItemRespVO[])"
             :key="item.id"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             @click="handleWorkItemDetail(item)"
           >
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -195,7 +195,7 @@ onUnload(() => {
                 </wd-tag>
                 <wd-icon
                   v-if="item.writeStatus && hasAccessByCodes(['pms:pm:work-item:update'])"
-                  name="edit" size="32rpx" color="#1677ff"
+                  name="edit" size="32rpx" color="var(--app-link-color)"
                   @click.stop="quickEditRef?.open(item)"
                 />
               </view>
@@ -207,7 +207,7 @@ onUnload(() => {
               </text>
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">处理人：</text>{{ item.assigneeUserName || '未分配' }}
+              <text class="mr-8rpx shrink-0 text-[#999]">处理人：</text>{{ item.assigneeUserName || '未分配' }}
             </view>
             <view class="flex items-center justify-between text-28rpx text-[#666]">
               <text class="truncate">{{ item.projectName }}</text>
@@ -221,7 +221,7 @@ onUnload(() => {
           <view
             v-for="item in (list as PmsWorkbenchIterationRespVO[])"
             :key="item.id"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             @click="handleIterationDetail(item)"
           >
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -233,10 +233,10 @@ onUnload(() => {
               </wd-tag>
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">所属项目：</text>{{ item.projectName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">所属项目：</text>{{ item.projectName }}
             </view>
             <view class="text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">周期：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">周期：</text>
               {{ formatDate(item.startTime) || '?' }} 至 {{ formatDate(item.endTime) || '?' }}
             </view>
           </view>

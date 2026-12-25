@@ -230,7 +230,7 @@ defineExpose({ open })
           <view
             v-for="item in itemList"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="isTempSelected(item.id) ? 'ring-2 ring-[#1677ff]' : isDisabled(item) ? 'opacity-40' : ''"
             @click="toggleItem(item)"
           >
@@ -244,16 +244,16 @@ defineExpose({ open })
               </text>
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">名称：</text>{{ item.name }}
+              <text class="shrink-0 text-[#999]">名称：</text>{{ item.name }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">规格：</text>{{ item.specification }}
+              <text class="shrink-0 text-[#999]">规格：</text>{{ item.specification }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">单位：</text>{{ item.unitMeasureName }}
+              <text class="shrink-0 text-[#999]">单位：</text>{{ item.unitMeasureName }}
             </view>
             <view class="text-26rpx text-[#666]">
-              <text class="text-[#999]">分类：</text>{{ item.itemTypeName }}
+              <text class="shrink-0 text-[#999]">分类：</text>{{ item.itemTypeName }}
             </view>
           </view>
           <view v-if="canLoadNextPage" class="py-32rpx text-center">

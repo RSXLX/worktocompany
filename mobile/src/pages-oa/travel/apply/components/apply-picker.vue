@@ -33,7 +33,7 @@ function handleSelect(item: OaTravelApplyRespVO) {
   <wd-popup v-model="visible" position="bottom" root-portal custom-style="height: 70vh; border-radius: 24rpx 24rpx 0 0;">
     <view class="h-full flex flex-col">
       <view class="flex items-center justify-between px-24rpx py-20rpx">
-        <text class="text-32rpx text-[#333] font-semibold">选择出差申请</text><wd-icon name="close" size="32rpx" color="#999" @click="visible = false" />
+        <text class="text-32rpx text-[#333] font-semibold">选择出差申请</text><wd-icon name="close" size="32rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view class="px-24rpx pb-12rpx">
         <wd-search v-model="keyword" placeholder="请输入单号 / 事由搜索" hide-cancel />
@@ -43,7 +43,7 @@ function handleSelect(item: OaTravelApplyRespVO) {
           <view v-if="filteredList.length === 0" class="py-64rpx text-center text-26rpx text-[#999]">
             暂无可关联的出差申请
           </view>
-          <view v-for="item in filteredList" :key="item.id" class="mb-16rpx flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-24rpx" @click="handleSelect(item)">
+          <view v-for="item in filteredList" :key="item.id" class="mb-16rpx flex items-center justify-between bg-[#f7f8fa] p-24rpx rounded-12rpx" @click="handleSelect(item)">
             <view class="min-w-0 flex-1">
               <view class="line-clamp-1 text-30rpx text-[#333] font-semibold">
                 {{ item.no }}
@@ -51,7 +51,7 @@ function handleSelect(item: OaTravelApplyRespVO) {
                 {{ item.reason }} · {{ formatDate(item.startTime) }} 至 {{ formatDate(item.endTime) }}
               </view>
             </view>
-            <wd-icon v-if="item.id === selectedId" name="check" size="32rpx" color="#1677ff" />
+            <wd-icon v-if="item.id === selectedId" name="check" size="32rpx" color="var(--app-link-color)" />
           </view>
         </view>
       </scroll-view>

@@ -449,7 +449,7 @@ onShow(refreshAll)
           <view
             v-for="item in employeeList"
             :key="item.id"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             @click="handleAssessmentDetail(item)"
           >
             <view
@@ -470,20 +470,20 @@ onShow(refreshAll)
               />
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">工号：</text>{{ item.jobNumber }}
+              <text class="mr-8rpx shrink-0 text-[#999]">工号：</text>{{ item.jobNumber }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">部门：</text>{{ item.deptName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">部门：</text>{{ item.deptName }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">处理人：</text>{{ item.currentHandlerName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">处理人：</text>{{ item.currentHandlerName }}
             </view>
             <view class="text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">分数：</text>{{ item.score }}
+              <text class="mr-8rpx shrink-0 text-[#999]">分数：</text>{{ item.score }}
               <text class="mx-8rpx text-[#ddd]">|</text>
-              <text class="mr-8rpx text-[#999]">等级：</text>{{ item.resultLevel }}
+              <text class="mr-8rpx shrink-0 text-[#999]">等级：</text>{{ item.resultLevel }}
               <text class="mx-8rpx text-[#ddd]">|</text>
-              <text class="mr-8rpx text-[#999]">系数：</text>{{ item.coefficient }}
+              <text class="mr-8rpx shrink-0 text-[#999]">系数：</text>{{ item.coefficient }}
             </view>
           </view>
         </view>
@@ -523,6 +523,7 @@ onShow(refreshAll)
             v-if="hasAccessByCodes(['hrm:performance:plan:update'])"
             class="flex-1"
             type="danger"
+            variant="soft"
             :disabled="!selectedEmployeeIds.length"
             @click="handleRemoveEmployees"
           >

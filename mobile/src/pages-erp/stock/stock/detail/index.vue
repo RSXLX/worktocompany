@@ -52,7 +52,7 @@ onMounted(getDetail)
     <!-- 详情内容 -->
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <view class="p-24rpx">
-        <view class="mb-24rpx rounded-12rpx bg-white p-32rpx text-center shadow-sm">
+        <view class="mb-24rpx bg-white p-32rpx text-center shadow-sm rounded-12rpx">
           <view class="text-28rpx text-[#999]">
             当前库存
           </view>

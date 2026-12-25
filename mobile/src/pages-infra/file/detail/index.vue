@@ -145,7 +145,7 @@ onMounted(getDetail)
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['infra:file:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

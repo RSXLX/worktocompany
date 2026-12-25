@@ -242,16 +242,16 @@ onShow(getDetail)
     <!-- 底部操作 -->
     <view v-if="tabType === 'basic' && showFooter" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="canEdit" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="canEdit" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
         <wd-button v-if="canSubmit" class="flex-1" type="primary" :loading="submitting" @click="handleSubmitFeedback">
           提交
         </wd-button>
-        <wd-button v-if="canApprove" class="flex-1" type="success" @click="handleApprove">
+        <wd-button v-if="canApprove" class="flex-1" type="success" variant="soft" @click="handleApprove">
           审批
         </wd-button>
-        <wd-button v-if="canDelete" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="canDelete" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

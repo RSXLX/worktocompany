@@ -95,14 +95,14 @@ onMounted(getReasonList)
       </view>
       <view
         v-else-if="reasonList.length === 0"
-        class="rounded-12rpx bg-white py-80rpx text-center text-28rpx text-[#999] shadow-sm"
+        class="bg-white py-80rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
       >
         暂无淘汰原因
       </view>
       <view
         v-for="(_reason, index) in reasonList"
         :key="index"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-28rpx text-[#999]">序号 {{ index + 1 }}</text>

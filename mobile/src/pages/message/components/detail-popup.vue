@@ -39,7 +39,7 @@ defineExpose({ open, close })
           消息详情
         </view>
         <view class="p-8rpx" @click="visible = false">
-          <wd-icon name="close" size="20px" color="#999" />
+          <wd-icon name="close" size="20px" color="var(--app-text-color-secondary)" />
         </view>
       </view>
 
@@ -74,7 +74,7 @@ defineExpose({ open, close })
         </view>
         <view class="flex flex-1 flex-col overflow-hidden">
           <text class="mb-12rpx w-160rpx shrink-0 text-28rpx text-[#999]">消息内容</text>
-          <view class="flex-1 rounded-12rpx bg-[#f5f5f5] p-24rpx">
+          <view class="flex-1 bg-[#f5f5f5] p-24rpx rounded-12rpx">
             <text class="text-28rpx text-[#333]">{{ detailData.templateContent }}</text>
           </view>
         </view>

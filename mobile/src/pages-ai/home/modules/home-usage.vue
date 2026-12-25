@@ -171,7 +171,7 @@ defineExpose({ getUsage })
       @click="handleOpenUsage"
     >
       <text>用量分析</text>
-      <wd-icon name="arrow-right" size="24rpx" color="#1677ff" />
+      <wd-icon name="arrow-right" size="24rpx" color="var(--app-link-color)" />
     </view>
   </view>
 
@@ -197,13 +197,13 @@ defineExpose({ getUsage })
       </text>
       <view class="h-48rpx w-48rpx flex items-center justify-center rounded-full bg-white" @click="getUsage">
         <wd-loading v-if="usageLoading" size="26rpx" />
-        <wd-icon v-else name="refresh" size="28rpx" color="#666" />
+        <wd-icon v-else name="refresh" size="28rpx" color="var(--app-text-color-regular)" />
       </view>
     </view>
   </view>
 
   <!-- 指标与消息趋势 -->
-  <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+  <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
     <view v-if="usageLoading && !usage" class="py-60rpx text-center">
       <wd-loading />
     </view>
@@ -271,7 +271,7 @@ defineExpose({ getUsage })
                 class="w-full rounded-t-4rpx transition-all"
                 :style="{
                   height: getTrendBarHeight(item.messageCount),
-                  backgroundColor: index === activeTrendIndex ? '#1677ff' : item.messageCount > 0 ? '#79bbff' : '#ebeef5',
+                  backgroundColor: index === activeTrendIndex ? 'var(--app-chart-1)' : item.messageCount > 0 ? 'color-mix(in srgb, var(--app-chart-1) 45%, transparent)' : 'var(--app-border-color-lighter)',
                 }"
               />
             </view>
@@ -288,7 +288,7 @@ defineExpose({ getUsage })
   </view>
 
   <!-- Agent 消息占比 -->
-  <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+  <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
     <view class="mb-16rpx flex items-center justify-between">
       <text class="text-28rpx text-[#333] font-semibold">Agent 消息占比</text>
       <text class="text-22rpx text-[#999]">近 {{ usageDays }} 天</text>

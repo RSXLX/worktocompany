@@ -113,7 +113,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-24rpx bg-white p-24rpx rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-12rpx">
@@ -122,16 +122,16 @@ onUnload(() => {
             <dict-tag v-else :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">报销金额：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">报销金额：</text>
             <text class="text-[#ee0a24] font-semibold">{{ item.totalPrice != null ? `${item.totalPrice} 元` : '' }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">报销方式：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">报销方式：</text>
             <dict-tag :type="DICT_TYPE.OA_REIMBURSEMENT_PAYMENT_METHOD" :value="item.paymentMethod" />
             <dict-tag class="ml-8rpx" :type="DICT_TYPE.OA_APPLY_URGENCY" :value="item.urgency" />
           </view>
           <view class="flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">申请时间：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">申请时间：</text>
             <text>{{ formatDateTime(item.createTime) }}</text>
           </view>
         </view>

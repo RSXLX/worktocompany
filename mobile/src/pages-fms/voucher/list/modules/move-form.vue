@@ -94,7 +94,7 @@ defineExpose({ open })
         <text class="text-28rpx text-[#666]">期间</text>
         <view class="flex items-center gap-8rpx">
           <text class="text-28rpx text-[#333]">{{ formData.month || '请选择期间' }}</text>
-          <wd-icon name="arrow-right" size="28rpx" color="#999" />
+          <wd-icon name="arrow-right" size="28rpx" color="var(--app-text-color-secondary)" />
         </view>
       </view>
       <wd-datetime-picker

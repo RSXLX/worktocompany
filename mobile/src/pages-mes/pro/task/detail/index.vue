@@ -174,7 +174,7 @@ onShow(getDetail)
         <wd-cell title="备注" :value="detailData?.remark" />
       </wd-cell-group>
 
-      <view v-if="routeProcessList.length === 0 && !loading" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#8a5a00]">
+      <view v-if="routeProcessList.length === 0 && !loading" class="mx-24rpx mt-24rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#8a5a00] rounded-12rpx">
         当前产品未配置工艺路线，需先在工艺路线中维护产品工序后才能排产。
       </view>
 
@@ -197,7 +197,7 @@ onShow(getDetail)
         <wd-button v-if="canSchedule" class="flex-1" type="primary" @click="handleSchedule">
           排产
         </wd-button>
-        <wd-button v-if="canFinish" class="flex-1" type="success" :loading="finishing" @click="handleFinish">
+        <wd-button v-if="canFinish" class="flex-1" type="success" variant="soft" :loading="finishing" @click="handleFinish">
           完成工单
         </wd-button>
       </view>

@@ -120,7 +120,7 @@ onUnload(() => {
     <wd-navbar title="AI 视频生成" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <text class="text-28rpx text-[#333]" @click="handleMarket">市场</text>
         </view>
       </template>

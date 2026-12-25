@@ -58,7 +58,7 @@ defineExpose({ setMarkdown })
 
 <template>
   <!-- 思维导图创作中心：AI 生成、已有 Markdown -->
-  <view class="overflow-hidden rounded-16rpx bg-white shadow-sm">
+  <view class="overflow-hidden bg-white shadow-sm rounded-16rpx">
     <view class="px-24rpx pt-24rpx">
       <view class="text-30rpx text-[#222] font-semibold">
         思维导图创作中心

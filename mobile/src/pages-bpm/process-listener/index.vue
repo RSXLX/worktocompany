@@ -109,7 +109,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="p-24rpx">
@@ -126,15 +126,15 @@ onUnload(() => {
               <dict-tag :type="DICT_TYPE.BPM_PROCESS_LISTENER_TYPE" :value="item.type" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">监听事件：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">监听事件：</text>
               <text>{{ item.event }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">值类型：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">值类型：</text>
               <dict-tag :type="DICT_TYPE.BPM_PROCESS_LISTENER_VALUE_TYPE" :value="item.valueType" />
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">值：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">值：</text>
               <text class="break-all">{{ item.value }}</text>
             </view>
           </view>

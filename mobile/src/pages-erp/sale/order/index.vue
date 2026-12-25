@@ -106,7 +106,7 @@ onUnload(() => {
       <view class="p-24rpx">
         <view
           v-for="item in list" :key="item.id"
-          class="erp-list-card relative mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="erp-list-card relative mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view>
@@ -118,29 +118,29 @@ onUnload(() => {
                 <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="item.status" />
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">客户：</text>{{ item.customerName }}
+                <text class="mr-8rpx shrink-0 text-[#999]">客户：</text>{{ item.customerName }}
               </view>
               <view v-if="item.productNames" class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">产品：</text>
+                <text class="mr-8rpx shrink-0 text-[#999]">产品：</text>
                 <text class="line-clamp-1">{{ item.productNames }}</text>
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">订单时间：</text>{{ formatDateTime(item.orderTime) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">订单时间：</text>{{ formatDateTime(item.orderTime) }}
               </view>
               <view class="mb-12rpx flex text-28rpx text-[#666]">
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">总数量：</text>{{ formatCount(item.totalCount) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">总数量：</text>{{ formatCount(item.totalCount) }}
                 </view>
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">出库：</text>{{ formatCount(item.outCount) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">出库：</text>{{ formatCount(item.outCount) }}
                 </view>
               </view>
               <view class="flex text-28rpx text-[#666]">
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">含税金额：</text>{{ formatYuan(item.totalPrice) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">含税金额：</text>{{ formatYuan(item.totalPrice) }}
                 </view>
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">订金：</text>{{ formatYuan(item.depositPrice) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">订金：</text>{{ formatYuan(item.depositPrice) }}
                 </view>
               </view>
             </view>

@@ -54,7 +54,7 @@ const moreActions = computed(() => {
   // 控制台只保留查询与下架
   if (isManager.value) {
     if (data.publicStatus) {
-      actions.push({ name: '下架', key: 'private', color: '#f5222d' })
+      actions.push({ name: '下架', key: 'private', color: 'var(--app-color-danger)' })
     }
     return actions
   }
@@ -67,7 +67,7 @@ const moreActions = computed(() => {
       : { name: '公开到广场', key: 'public', disabled: !data.version })
   }
   if (hasAccessByCodes(['ai:workflow:delete'])) {
-    actions.push({ name: '删除', key: 'delete', color: '#f5222d' })
+    actions.push({ name: '删除', key: 'delete', color: 'var(--app-color-danger)' })
   }
   return actions
 }) // 「更多」操作
@@ -260,6 +260,7 @@ onUnload(() => {
           v-if="!isManager && hasAccessByCodes(['ai:workflow:update'])"
           class="flex-1"
           type="warning"
+          variant="soft"
           @click="handleEdit"
         >
           设计

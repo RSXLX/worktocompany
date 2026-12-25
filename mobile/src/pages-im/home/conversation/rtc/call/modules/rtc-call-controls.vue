@@ -59,19 +59,19 @@ function handleInviteConfirm(userIds: number[]) {
     <view class="mb-56rpx flex flex-wrap justify-center gap-x-40rpx gap-y-28rpx px-32rpx">
       <view class="flex flex-col items-center gap-14rpx" @click="emit('toggle-mic')">
         <view class="rtc-call-tool" :class="micEnabled ? 'bg-white/20' : 'bg-white text-[#222]'">
-          <wd-icon name="mic" size="44rpx" :color="micEnabled ? '#fff' : '#222'" />
+          <wd-icon name="mic" size="44rpx" :color="micEnabled ? '#fff' : 'var(--app-text-color-primary)'" />
         </view>
         <text class="text-24rpx text-white">{{ micEnabled ? '静音' : '取消静音' }}</text>
       </view>
       <view v-if="isVideo || isGroup" class="flex flex-col items-center gap-14rpx" @click="emit('toggle-camera')">
         <view class="rtc-call-tool" :class="cameraEnabled ? 'bg-white/20' : 'bg-white text-[#222]'">
-          <wd-icon name="camera" size="44rpx" :color="cameraEnabled ? '#fff' : '#222'" />
+          <wd-icon name="camera" size="44rpx" :color="cameraEnabled ? '#fff' : 'var(--app-text-color-primary)'" />
         </view>
         <text class="text-24rpx text-white">{{ cameraEnabled ? '关闭摄像头' : '打开摄像头' }}</text>
       </view>
       <view class="flex flex-col items-center gap-14rpx" @click="emit('toggle-speaker')">
         <view class="rtc-call-tool" :class="speakerEnabled ? 'bg-white/20' : 'bg-white text-[#222]'">
-          <wd-icon name="sound-fill" size="44rpx" :color="speakerEnabled ? '#fff' : '#222'" />
+          <wd-icon name="sound-fill" size="44rpx" :color="speakerEnabled ? '#fff' : 'var(--app-text-color-primary)'" />
         </view>
         <text class="text-24rpx text-white">扬声器</text>
       </view>
@@ -92,7 +92,7 @@ function handleInviteConfirm(userIds: number[]) {
         @click="emit('toggle-screen-share')"
       >
         <view class="rtc-call-tool" :class="screenShareEnabled ? 'bg-white text-[#222]' : 'bg-white/20'">
-          <wd-icon name="desktop" size="44rpx" :color="screenShareEnabled ? '#222' : '#fff'" />
+          <wd-icon name="desktop" size="44rpx" :color="screenShareEnabled ? 'var(--app-text-color-primary)' : '#fff'" />
         </view>
         <text class="text-24rpx text-white">{{ screenShareEnabled ? '停止共享' : '共享屏幕' }}</text>
       </view>

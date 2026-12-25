@@ -258,19 +258,19 @@ onMounted(async () => {
 
         <view
           v-if="detail.targetConfirmationResult === HrmPerformanceConfirmationResult.REJECT"
-          class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] px-24rpx py-20rpx text-26rpx text-[#fa8c16]"
+          class="mx-24rpx mt-24rpx bg-[#fff7e6] px-24rpx py-20rpx text-26rpx text-[#fa8c16] rounded-12rpx"
         >
           目标已退回：{{ detail.targetConfirmationComment || '请调整后重新提交' }}
         </view>
 
-        <view class="mx-24rpx mt-24rpx rounded-12rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff] leading-36rpx">
+        <view class="mx-24rpx mt-24rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff] leading-36rpx rounded-12rpx">
           可编辑维度的预置指标仅可填写目标值，不可编辑维度沿用考核模板的目标值；完成率指标需填写大于 0 的数字目标值，由首个评分环节录入实际值后，系统按 min(实际值 ÷ 目标值, 1) × 评分上限计算得分。
         </view>
 
         <view
           v-for="group in dimensionGroups"
           :key="group.key"
-          class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1">

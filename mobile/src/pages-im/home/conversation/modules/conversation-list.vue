@@ -67,7 +67,7 @@ function handleLongPress(item: ConversationDO) {
   actionConversation.value = item
   const actions: typeof conversationActions.value = [
     { name: item.top ? '取消置顶' : '置顶', value: 'top' },
-    { name: '删除会话', value: 'delete', color: '#fa5151' },
+    { name: '删除会话', value: 'delete', color: 'var(--app-color-danger)' },
   ]
   if (item.type !== ImConversationType.CHANNEL) {
     actions.splice(1, 0, { name: item.silent ? '取消免打扰' : '免打扰', value: 'silent' })
@@ -135,7 +135,7 @@ async function onRefresh() {
         hide-cancel
       />
       <view class="search-add-button" @click="handleAdd">
-        <wd-icon name="plus" size="40rpx" color="#333" />
+        <wd-icon name="plus" size="40rpx" color="var(--app-text-color-primary)" />
       </view>
     </view>
 
@@ -156,11 +156,11 @@ async function onRefresh() {
         class="top-conversation-bar"
         @click="toggleTopCollapsed"
       >
-        <wd-icon name="list" size="34rpx" color="#888" />
+        <wd-icon name="list" size="34rpx" color="var(--app-text-color-secondary)" />
         <text class="flex-1">
           {{ topCollapsed ? `${hiddenTopConversationCount} 个置顶聊天` : '折叠置顶聊天' }}
         </text>
-        <wd-icon :name="topCollapsed ? 'arrow-down' : 'arrow-up'" size="28rpx" color="#aaa" />
+        <wd-icon :name="topCollapsed ? 'arrow-down' : 'arrow-up'" size="28rpx" color="var(--app-text-color-secondary)" />
       </view>
 
       <ConversationItem
@@ -182,7 +182,7 @@ async function onRefresh() {
   align-items: center;
   gap: 16rpx;
   padding: 16rpx 24rpx;
-  background: #ededed;
+  background: var(--app-fill-color);
 }
 
 :deep(.conversation-search) {
@@ -190,7 +190,7 @@ async function onRefresh() {
   flex: 1;
   --wot-search-padding: 0;
   --wot-search-bg: transparent;
-  --wot-search-input-bg: #fff;
+  --wot-search-input-bg: var(--app-surface-color);
   --wot-search-cover-bg: transparent;
   --wot-search-input-height: 64rpx;
   --wot-search-input-radius: 10rpx;
@@ -206,10 +206,10 @@ async function onRefresh() {
   align-items: center;
   justify-content: center;
   border-radius: 10rpx;
-  background: #fff;
+  background: var(--app-surface-color);
 
   &:active {
-    background: #e2e2e2;
+    background: var(--app-fill-color);
   }
 }
 
@@ -218,9 +218,9 @@ async function onRefresh() {
   align-items: center;
   gap: 20rpx;
   padding: 22rpx 28rpx;
-  border-bottom: 1rpx solid #e5e5e5;
-  background: #f7f7f7;
-  color: #737373;
+  border-bottom: 1rpx solid var(--app-border-color);
+  background: var(--app-fill-color-lighter);
+  color: var(--app-text-color-secondary);
   font-size: 28rpx;
 }
 </style>

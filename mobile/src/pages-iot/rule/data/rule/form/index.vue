@@ -276,11 +276,11 @@ onMounted(async () => {
             </wd-button>
           </view>
 
-          <view v-if="sourceConfigs.length === 0" class="rounded-12rpx bg-white py-56rpx text-center text-28rpx text-[#999]">
+          <view v-if="sourceConfigs.length === 0" class="bg-white py-56rpx text-center text-28rpx text-[#999] rounded-12rpx">
             暂无数据源配置
           </view>
 
-          <view v-for="(item, index) in sourceConfigs" :key="index" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view v-for="(item, index) in sourceConfigs" :key="index" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-16rpx flex items-center justify-between">
               <view class="text-28rpx text-[#333] font-semibold">
                 数据源 {{ index + 1 }}

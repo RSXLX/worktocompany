@@ -184,7 +184,7 @@ onMounted(async () => {
       </view>
       <template v-if="fmsStore.accountSet">
         <!-- 当前会计期间 -->
-        <view class="mx-24rpx mb-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mx-24rpx mb-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="flex items-center justify-between">
             <view class="text-34rpx text-[#333] font-semibold">
               {{ monthLabel }}
@@ -201,7 +201,7 @@ onMounted(async () => {
         <!-- 结账概况加载失败 -->
         <view
           v-if="overviewLoadFailed"
-          class="mx-24rpx mb-24rpx rounded-12rpx bg-white py-48rpx text-center text-26rpx text-[#999] shadow-sm"
+          class="mx-24rpx mb-24rpx bg-white py-48rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
         >
           <view>结账概况加载失败</view>
           <wd-button class="mt-16rpx" size="small" type="primary" plain @click="reload">
@@ -210,7 +210,7 @@ onMounted(async () => {
         </view>
 
         <!-- 结账检查 -->
-        <view v-else-if="overview" class="mx-24rpx mb-24rpx rounded-12rpx bg-white shadow-sm">
+        <view v-else-if="overview" class="mx-24rpx mb-24rpx bg-white shadow-sm rounded-12rpx">
           <view class="border-0 border-b border-[#f0f0f0] border-solid px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
             结账检查
           </view>
@@ -318,7 +318,7 @@ onMounted(async () => {
 
         <!-- 结账方案入口 -->
         <view
-          class="mx-24rpx mb-24rpx flex items-center justify-between rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mx-24rpx mb-24rpx flex items-center justify-between bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleSchemeList"
         >
           <view>
@@ -329,7 +329,7 @@ onMounted(async () => {
               查看期末结转方案与分录规则
             </view>
           </view>
-          <wd-icon name="arrow-right" size="32rpx" color="#999" />
+          <wd-icon name="arrow-right" size="32rpx" color="var(--app-text-color-secondary)" />
         </view>
       </template>
 
@@ -350,6 +350,7 @@ onMounted(async () => {
             v-if="canCancelClose"
             class="flex-1"
             type="danger"
+            variant="soft"
             :loading="submitting"
             @click="handleCancelClose"
           >

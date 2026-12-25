@@ -119,7 +119,7 @@ defineExpose({ open })
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-20rpx flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-20rpx"
+          class="mb-20rpx flex items-center justify-between bg-[#f7f8fa] p-20rpx rounded-12rpx"
         >
           <wd-tag :custom-style="getColorTagStyle(item.color)">
             {{ item.name }}

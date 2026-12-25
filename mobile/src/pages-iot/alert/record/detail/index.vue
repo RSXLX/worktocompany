@@ -97,7 +97,7 @@ onShow(getDetail)
         <wd-cell title="处理结果" :value="detailData?.processRemark" />
         <wd-cell title="创建时间" :value="formatDateTime(detailData?.createTime)" />
       </wd-cell-group>
-      <view class="m-24rpx rounded-12rpx bg-white p-24rpx">
+      <view class="m-24rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           设备消息
         </view>

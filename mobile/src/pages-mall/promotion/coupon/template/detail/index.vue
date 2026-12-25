@@ -151,7 +151,7 @@ onMounted(getDetail)
     <!-- 底部操作 -->
     <view v-if="hasAccessByCodes(['promotion:coupon-template:update', 'promotion:coupon-template:delete'])" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="hasAccessByCodes(['promotion:coupon-template:update'])" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="hasAccessByCodes(['promotion:coupon-template:update'])" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
         <wd-button v-if="hasAccessByCodes(['promotion:coupon-template:update']) && detailData.status === CommonStatusEnum.DISABLE" class="flex-1" type="primary" :loading="submitting" @click="handleStatus(CommonStatusEnum.ENABLE)">
@@ -160,7 +160,7 @@ onMounted(getDetail)
         <wd-button v-if="hasAccessByCodes(['promotion:coupon-template:update']) && detailData.status === CommonStatusEnum.ENABLE" class="flex-1" type="info" :loading="submitting" @click="handleStatus(CommonStatusEnum.DISABLE)">
           禁用
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['promotion:coupon-template:delete'])" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="hasAccessByCodes(['promotion:coupon-template:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

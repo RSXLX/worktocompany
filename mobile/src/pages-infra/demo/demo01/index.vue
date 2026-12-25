@@ -110,7 +110,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx flex items-center rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx flex items-center bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <wd-img

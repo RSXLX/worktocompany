@@ -170,7 +170,7 @@ onMounted(async () => {
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
         <view class="p-24rpx">
-          <view class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <view class="border-b border-[#f0f0f0] px-24rpx py-18rpx text-30rpx text-[#333] font-semibold">
               活动信息
             </view>
@@ -198,7 +198,7 @@ onMounted(async () => {
           </view>
 
           <!-- 秒杀时段 -->
-          <view class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <view class="border-b border-[#f0f0f0] px-24rpx py-18rpx text-30rpx text-[#333] font-semibold">
               秒杀时段
             </view>
@@ -212,7 +212,7 @@ onMounted(async () => {
           </view>
 
           <!-- 秒杀商品 -->
-          <view class="mb-160rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view class="mb-160rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
             <view class="border-b border-[#f0f0f0] px-24rpx py-18rpx text-30rpx text-[#333] font-semibold">
               秒杀商品
             </view>

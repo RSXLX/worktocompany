@@ -88,7 +88,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="p-24rpx">
@@ -107,15 +107,15 @@ onUnmounted(() => {
               <dict-tag :type="DICT_TYPE.SYSTEM_OAUTH2_GRANT_TYPE" :value="item.authorizedGrantTypes" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">访问令牌有效期：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">访问令牌有效期：</text>
               <text>{{ item.accessTokenValiditySeconds }} 秒</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">刷新令牌有效期：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">刷新令牌有效期：</text>
               <text>{{ item.refreshTokenValiditySeconds }} 秒</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">创建时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">创建时间：</text>
               <text>{{ formatDateTime(item.createTime) }}</text>
             </view>
           </view>

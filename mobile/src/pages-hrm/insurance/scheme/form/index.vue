@@ -300,7 +300,7 @@ onMounted(async () => {
           </wd-form-item>
         </wd-cell-group>
 
-        <view class="mx-24rpx mt-16rpx rounded-12rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff]">
+        <view class="mx-24rpx mt-16rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff] rounded-12rpx">
           比例模式：公司或个人缴纳金额 = 参保基数 × 对应比例；金额模式直接填写公司和个人缴纳金额。
         </view>
 

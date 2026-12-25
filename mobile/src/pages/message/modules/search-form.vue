@@ -60,7 +60,7 @@ function handleReset() {
 
 <template>
   <!-- 搜索框入口 -->
-  <view class="flex items-center bg-white pr-30rpx">
+  <view class="flex items-center pr-30rpx">
     <view class="flex-1" @click="visible = true">
       <wd-search :placeholder="placeholder" hide-cancel disabled />
     </view>

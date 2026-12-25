@@ -92,7 +92,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -106,19 +106,19 @@ onUnload(() => {
             />
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">是否计税：</text>{{ item.taxEnabled == null ? '' : (item.taxEnabled ? '是' : '否') }}
+            <text class="mr-8rpx shrink-0 text-[#999]">是否计税：</text>{{ item.taxEnabled == null ? '' : (item.taxEnabled ? '是' : '否') }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">起征点：</text>{{ item.threshold == null ? '' : `${item.threshold}元/月` }}
+            <text class="mr-8rpx shrink-0 text-[#999]">起征点：</text>{{ item.threshold == null ? '' : `${item.threshold}元/月` }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">小数位：</text>{{ item.decimalScale == null ? '' : `保留${item.decimalScale}位小数` }}
+            <text class="mr-8rpx shrink-0 text-[#999]">小数位：</text>{{ item.decimalScale == null ? '' : `保留${item.decimalScale}位小数` }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">计税周期：</text>{{ formatHrmSalaryTaxCycleType(item.cycleType) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">计税周期：</text>{{ formatHrmSalaryTaxCycleType(item.cycleType) }}
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">适用薪资组：</text>{{ item.usedGroupCount ?? 0 }}个薪资组正在使用
+            <text class="mr-8rpx shrink-0 text-[#999]">适用薪资组：</text>{{ item.usedGroupCount ?? 0 }}个薪资组正在使用
           </view>
         </view>
       </view>

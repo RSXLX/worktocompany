@@ -215,7 +215,7 @@ onMounted(getDetail)
             <wd-button class="flex-1" size="small" variant="plain" :disabled="index === articles.length - 1" @click.stop="handleMoveArticle(index, 1)">
               下移
             </wd-button>
-            <wd-button v-if="isCreating" class="flex-1" size="small" type="danger" :disabled="articles.length <= 1" @click.stop="handleRemoveArticle(index)">
+            <wd-button v-if="isCreating" class="flex-1" size="small" type="danger" variant="soft" :disabled="articles.length <= 1" @click.stop="handleRemoveArticle(index)">
               删除
             </wd-button>
           </view>

@@ -175,7 +175,7 @@ onShow(getDetail)
         <view
           v-for="col in detailData?.columns"
           :key="col.id"
-          class="mb-20rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-20rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="p-24rpx">
             <view class="mb-12rpx flex items-center justify-between">
@@ -236,13 +236,13 @@ onShow(getDetail)
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['infra:codegen:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['infra:codegen:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

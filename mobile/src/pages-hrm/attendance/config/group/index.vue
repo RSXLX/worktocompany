@@ -125,7 +125,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -137,14 +137,14 @@ onUnload(() => {
             </wd-tag>
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">考勤规则：</text>早晚打卡
+            <text class="mr-8rpx shrink-0 text-[#999]">考勤规则：</text>早晚打卡
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">班次：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">班次：</text>
             <text class="line-clamp-2">{{ formatShifts(item) }}</text>
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">适用范围：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">适用范围：</text>
             <text class="line-clamp-2">{{ formatAttendanceGroupScope(item) }}</text>
           </view>
         </view>

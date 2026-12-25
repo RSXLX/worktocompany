@@ -104,7 +104,7 @@ onUnload(() => {
       <view class="p-24rpx">
         <view
           v-for="item in list" :key="item.id"
-          class="erp-list-card relative mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="erp-list-card relative mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view>
@@ -116,19 +116,19 @@ onUnload(() => {
                 <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="item.status" />
               </view>
               <view v-if="item.contact" class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">联系人：</text>{{ item.contact }}
+                <text class="mr-8rpx shrink-0 text-[#999]">联系人：</text>{{ item.contact }}
               </view>
               <view v-if="item.mobile" class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">手机：</text>{{ item.mobile }}
+                <text class="mr-8rpx shrink-0 text-[#999]">手机：</text>{{ item.mobile }}
               </view>
               <view v-if="item.telephone" class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">电话：</text>{{ item.telephone }}
+                <text class="mr-8rpx shrink-0 text-[#999]">电话：</text>{{ item.telephone }}
               </view>
               <view v-if="item.email" class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">邮箱：</text>{{ item.email }}
+                <text class="mr-8rpx shrink-0 text-[#999]">邮箱：</text>{{ item.email }}
               </view>
               <view v-if="item.remark" class="text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">备注：</text>
+                <text class="mr-8rpx shrink-0 text-[#999]">备注：</text>
                 <text class="line-clamp-1">{{ item.remark }}</text>
               </view>
             </view>

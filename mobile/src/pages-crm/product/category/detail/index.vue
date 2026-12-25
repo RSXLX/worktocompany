@@ -139,10 +139,10 @@ onUnload(() => {
     <view v-if="hasFooter" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
         <template v-if="activeTab === 'basic'">
-          <wd-button v-if="hasAccessByCodes(['crm:product-category:update'])" class="flex-1" type="warning" @click="handleEdit">
+          <wd-button v-if="hasAccessByCodes(['crm:product-category:update'])" class="flex-1" type="info" variant="soft" @click="handleEdit">
             编辑
           </wd-button>
-          <wd-button v-if="hasAccessByCodes(['crm:product-category:delete'])" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+          <wd-button v-if="hasAccessByCodes(['crm:product-category:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
             删除
           </wd-button>
         </template>

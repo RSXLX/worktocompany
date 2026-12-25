@@ -299,7 +299,7 @@ onUnmounted(() => {
           </view>
         </view>
 
-        <view v-if="detail.reviewStages?.length" class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-if="detail.reviewStages?.length" class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
             评分流程
           </view>
@@ -331,14 +331,14 @@ onUnmounted(() => {
 
         <view
           v-if="currentStage?.rejectReason"
-          class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] px-24rpx py-20rpx text-26rpx text-[#fa8c16]"
+          class="mx-24rpx mt-24rpx bg-[#fff7e6] px-24rpx py-20rpx text-26rpx text-[#fa8c16] rounded-12rpx"
         >
           评分被驳回：{{ currentStage.rejectReason }}
         </view>
 
         <view
           v-if="scorePreview"
-          class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx flex items-center justify-between gap-16rpx">
             <text class="text-26rpx text-[#999]">
@@ -364,13 +364,13 @@ onUnmounted(() => {
           </view>
         </view>
 
-        <view class="mx-24rpx mt-24rpx rounded-12rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff]">
+        <view class="mx-24rpx mt-24rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff] rounded-12rpx">
           <text v-if="detail.upperLimitScore != null">单项评分范围为 0～{{ detail.upperLimitScore }} 分，</text>最多保留两位小数；总分按评分、维度权重和指标权重计算。
         </view>
 
         <view
           v-if="hasCompletionRateQuota"
-          class="mx-24rpx mt-24rpx rounded-12rpx px-24rpx py-20rpx text-24rpx leading-36rpx"
+          class="mx-24rpx mt-24rpx px-24rpx py-20rpx text-24rpx leading-36rpx rounded-12rpx"
           :class="actualValueEditable ? 'bg-[#fff7e6] text-[#fa8c16]' : 'bg-[#e6f4ff] text-[#1677ff]'"
         >
           {{
@@ -387,7 +387,7 @@ onUnmounted(() => {
           <view
             v-for="quota in detail.quotas || []"
             :key="quota.id || `${quota.dimensionId}-${quota.name}`"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-12rpx text-28rpx text-[#333] font-semibold">
               {{ quota.dimensionName }} / {{ quota.name }}
@@ -458,7 +458,7 @@ onUnmounted(() => {
           </view>
         </view>
 
-        <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
             {{ currentStage?.raterType === HrmPerformanceRaterType.SELF ? '自评说明' : '评分说明' }}
           </view>

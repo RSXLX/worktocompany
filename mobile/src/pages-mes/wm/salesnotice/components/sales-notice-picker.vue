@@ -160,7 +160,7 @@ defineExpose({ open })
           <view
             v-for="item in noticeList"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="selectedNotice?.id === item.id ? 'ring-2 ring-[#1677ff]' : ''"
             @click="selectedNotice = item"
           >
@@ -171,16 +171,16 @@ defineExpose({ open })
               <dict-tag v-if="item.status != null" :type="DICT_TYPE.MES_WM_SALES_NOTICE_STATUS" :value="item.status" />
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">名称：</text>{{ item.name }}
+              <text class="shrink-0 text-[#999]">名称：</text>{{ item.name }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">销售订单：</text>{{ item.salesOrderCode }}
+              <text class="shrink-0 text-[#999]">销售订单：</text>{{ item.salesOrderCode }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">客户：</text>{{ item.clientName || item.clientCode }}
+              <text class="shrink-0 text-[#999]">客户：</text>{{ item.clientName || item.clientCode }}
             </view>
             <view class="text-26rpx text-[#666]">
-              <text class="text-[#999]">发货日期：</text>{{ formatDate(item.salesDate) }}
+              <text class="shrink-0 text-[#999]">发货日期：</text>{{ formatDate(item.salesDate) }}
             </view>
           </view>
         </view>

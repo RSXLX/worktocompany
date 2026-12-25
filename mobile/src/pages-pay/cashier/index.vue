@@ -329,7 +329,7 @@ onUnmounted(clearQueryInterval)
 
     <!-- 支付信息 -->
     <view class="p-24rpx">
-      <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-20rpx text-32rpx text-[#333] font-semibold">
           支付信息
         </view>
@@ -360,7 +360,7 @@ onUnmounted(clearQueryInterval)
       </view>
 
       <!-- 支付渠道 -->
-      <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-20rpx text-32rpx text-[#333] font-semibold">
           选择支付方式
         </view>

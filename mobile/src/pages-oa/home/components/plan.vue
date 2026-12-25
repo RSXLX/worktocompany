@@ -37,7 +37,7 @@ onMounted(loadData)
 </script>
 
 <template>
-  <view class="rounded-12rpx bg-white p-24rpx">
+  <view class="bg-white p-24rpx rounded-12rpx">
     <view v-if="loadError" class="py-24rpx text-center text-26rpx" @click.stop="loadData">
       工作计划加载失败，点击重试
     </view>

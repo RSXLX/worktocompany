@@ -149,7 +149,7 @@ onMounted(getDetail)
               <text class="text-28rpx" :class="selectedVehicleNo ? 'text-[#333]' : 'text-[#999]'">
                 {{ selectedVehicleNo || '请选择车辆' }}
               </text>
-              <wd-icon name="arrow-right" size="26rpx" color="#999" />
+              <wd-icon name="arrow-right" size="26rpx" color="var(--app-text-color-secondary)" />
             </view>
           </wd-form-item>
           <wd-form-item title="预计出车时间" title-width="200rpx" prop="startTime">

@@ -132,7 +132,7 @@ onMounted(async () => {
           <view
             v-for="quota in detail.quotas || []"
             :key="quota.id || `${quota.dimensionId}-${quota.name}`"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-8rpx text-28rpx text-[#333] font-semibold">
               {{ quota.dimensionName }} / {{ quota.name }}
@@ -152,7 +152,7 @@ onMounted(async () => {
           </view>
         </view>
 
-        <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
             确认意见
           </view>

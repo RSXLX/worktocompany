@@ -86,7 +86,7 @@ async function handleDelete(item: OAuth2AccessTokenRespVO) {
         <view
           v-for="item in list"
           :key="item.accessToken"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="p-24rpx">
             <view class="mb-16rpx flex items-center justify-between">
@@ -100,19 +100,19 @@ async function handleDelete(item: OAuth2AccessTokenRespVO) {
               <text class="min-w-0 flex-1 truncate">{{ item.accessToken }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">刷新令牌：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">刷新令牌：</text>
               <text class="min-w-0 flex-1 truncate">{{ item.refreshToken }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">客户端编号：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">客户端编号：</text>
               <text>{{ item.clientId }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">过期时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">过期时间：</text>
               <text>{{ formatDateTime(item.expiresTime) }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">创建时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">创建时间：</text>
               <text>{{ formatDateTime(item.createTime) }}</text>
             </view>
             <!-- 删除按钮 -->
@@ -120,7 +120,7 @@ async function handleDelete(item: OAuth2AccessTokenRespVO) {
               v-if="hasAccessByCodes(['system:oauth2-token:delete'])"
               class="flex justify-end -mt-8"
             >
-              <wd-button size="small" type="danger" @click="handleDelete(item)">
+              <wd-button size="small" type="danger" variant="soft" @click="handleDelete(item)">
                 强退
               </wd-button>
             </view>

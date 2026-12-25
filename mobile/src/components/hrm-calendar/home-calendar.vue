@@ -165,7 +165,7 @@ defineExpose({ refresh: refreshCalendar })
 </script>
 
 <template>
-  <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+  <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
     <view class="flex items-center justify-between border-b border-b-[#f0f0f0] px-24rpx py-20rpx">
       <text class="text-30rpx text-[#333] font-semibold">
         日历
@@ -245,7 +245,7 @@ defineExpose({ refresh: refreshCalendar })
       </view>
 
       <!-- 选中日期摘要 -->
-      <view class="mt-24rpx flex items-center rounded-12rpx bg-[#e8f3ff] px-24rpx py-20rpx">
+      <view class="mt-24rpx flex items-center bg-[#e8f3ff] px-24rpx py-20rpx rounded-12rpx">
         <view class="mr-20rpx text-48rpx text-[#333] font-semibold leading-none">
           {{ formatDate(selectedDate, 'DD') }}
         </view>

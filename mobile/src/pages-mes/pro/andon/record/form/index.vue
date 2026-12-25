@@ -359,7 +359,7 @@ onMounted(getDetail)
         <wd-button v-if="isUpdateMode" class="flex-1" type="primary" :loading="formLoading" @click="handleSave">
           保存
         </wd-button>
-        <wd-button v-if="isUpdateMode" class="flex-1" type="success" :loading="formLoading" @click="handleFinish">
+        <wd-button v-if="isUpdateMode" class="flex-1" type="success" variant="soft" :loading="formLoading" @click="handleFinish">
           已处置
         </wd-button>
       </view>

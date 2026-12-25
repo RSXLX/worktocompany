@@ -85,7 +85,7 @@ async function queryList(pageNo: number, pageSize: number) {
     >
       <view class="p-24rpx">
         <!-- 会话基本信息 -->
-        <view class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
           <wd-cell-group border>
             <wd-cell title="编号" :value="session?.id ?? sessionId" />
             <wd-cell title="标题" :value="session?.title || decodeUrlText(props.title)" />
@@ -108,7 +108,7 @@ async function queryList(pageNo: number, pageSize: number) {
         <!-- 无查看会话消息权限：保留上方会话摘要，不主动请求消息列表 -->
         <view
           v-if="!hasAccessByCodes(['ai:session:query-message'])"
-          class="rounded-12rpx bg-white px-48rpx py-120rpx text-center text-26rpx text-[#999] shadow-sm"
+          class="bg-white px-48rpx py-120rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
         >
           暂无查看会话消息的权限
         </view>
@@ -118,7 +118,7 @@ async function queryList(pageNo: number, pageSize: number) {
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="flex items-center gap-12rpx">
               <dict-tag :type="DICT_TYPE.AI_SESSION_MESSAGE_ROLE" :value="item.role" />

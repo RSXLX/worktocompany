@@ -163,13 +163,13 @@ onUnload(() => {
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="hasAccessByCodes(['oa:attendance:update'])"
-          class="flex-1" type="warning" @click="handleOpenEdit"
+          class="flex-1" type="warning" variant="soft" @click="handleOpenEdit"
         >
           修改状态
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['oa:attendance:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

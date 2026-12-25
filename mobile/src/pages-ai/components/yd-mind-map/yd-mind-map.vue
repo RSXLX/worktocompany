@@ -141,11 +141,11 @@ function normalizeTitle(title: string) {
 
 .mind-map-node {
   box-sizing: border-box;
-  border: 2rpx solid #d9e8d2;
+  border: 2rpx solid var(--app-border-color);
   border-radius: 14rpx;
-  background: #fff;
+  background: var(--app-surface-color);
   padding: 14rpx 18rpx;
-  color: #333;
+  color: var(--app-text-color-primary);
   font-size: 24rpx;
   line-height: 36rpx;
   word-break: break-word;
@@ -155,8 +155,8 @@ function normalizeTitle(title: string) {
   display: inline-block;
   max-width: 520rpx;
   margin: 0 0 38rpx 16rpx;
-  border-color: #52c41a;
-  background: #52c41a;
+  border-color: var(--app-solid-color);
+  background: var(--app-solid-color);
   padding: 18rpx 30rpx;
   color: #fff;
   font-size: 30rpx;
@@ -168,7 +168,7 @@ function normalizeTitle(title: string) {
   align-items: flex-start;
   justify-content: flex-start;
   gap: 28rpx;
-  border-top: 2rpx solid #b7dbaa;
+  border-top: 2rpx solid var(--app-border-color);
   padding-top: 30rpx;
 }
 
@@ -178,9 +178,8 @@ function normalizeTitle(title: string) {
 }
 
 .mind-map-node-level-two {
-  border-color: #95de64;
-  background: #f0f9eb;
-  color: #317214;
+  background: var(--app-link-tint);
+  color: var(--app-link-color);
   font-size: 26rpx;
   font-weight: 600;
 }
@@ -188,7 +187,7 @@ function normalizeTitle(title: string) {
 .mind-map-children,
 .mind-map-leaves {
   margin-left: 22rpx;
-  border-left: 2rpx solid #cfe8c5;
+  border-left: 2rpx solid var(--app-border-color);
   padding-left: 18rpx;
 }
 
@@ -202,8 +201,7 @@ function normalizeTitle(title: string) {
 }
 
 .mind-map-node-level-three {
-  border-color: #b7dfaa;
-  background: #f8fcf6;
+  background: var(--app-fill-color-light);
 }
 
 .mind-map-leaves {
@@ -211,8 +209,8 @@ function normalizeTitle(title: string) {
 }
 
 .mind-map-node-level-four {
-  border-color: #e4efdf;
-  color: #666;
+  border-color: var(--app-border-color-light);
+  color: var(--app-text-color-regular);
   font-size: 22rpx;
 }
 </style>

@@ -163,7 +163,7 @@ onMounted(() => {
 
     <!-- 底部操作按钮：详情需查询权限才能加载，加载成功后才给删除 -->
     <view v-if="detailData && hasAccessByCodes([AJ_DATA_SOURCE_PERMISSION.DELETE])" class="yd-detail-footer">
-      <wd-button type="danger" block :loading="deleting" :disabled="!detailData" @click="handleDelete">
+      <wd-button type="danger" variant="soft" block :loading="deleting" :disabled="!detailData" @click="handleDelete">
         删除
       </wd-button>
     </view>

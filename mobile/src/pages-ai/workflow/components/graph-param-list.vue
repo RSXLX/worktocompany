@@ -45,10 +45,10 @@ function setItem(index: number, field: string, value: unknown) {
         添加
       </wd-button>
     </view>
-    <view v-if="rows.length === 0" class="rounded-12rpx bg-[#f7f8fa] py-24rpx text-center text-24rpx text-[#999]">
+    <view v-if="rows.length === 0" class="bg-[#f7f8fa] py-24rpx text-center text-24rpx text-[#999] rounded-12rpx">
       {{ emptyText }}
     </view>
-    <view v-for="(row, index) in rows" :key="index" class="mb-16rpx overflow-hidden rounded-12rpx bg-[#f7f8fa]">
+    <view v-for="(row, index) in rows" :key="index" class="mb-16rpx overflow-hidden bg-[#f7f8fa] rounded-12rpx">
       <wd-cell-group>
         <wd-form-item :title="NAME_TITLES[mode]" title-width="170rpx">
           <wd-input

@@ -183,7 +183,7 @@ onMounted(getDetail)
         <wd-button v-if="hasAccessByCodes(['trade:brokerage-user:update-bind-user'])" class="flex-1" type="primary" @click="handleOpenBind">
           修改推广员
         </wd-button>
-        <wd-button v-if="detailData.bindUserId && hasAccessByCodes(['trade:brokerage-user:clear-bind-user'])" class="flex-1" type="warning" :loading="submitting" @click="handleClearBind">
+        <wd-button v-if="detailData.bindUserId && hasAccessByCodes(['trade:brokerage-user:clear-bind-user'])" class="flex-1" type="warning" variant="soft" :loading="submitting" @click="handleClearBind">
           清除推广员
         </wd-button>
         <wd-button v-if="hasAccessByCodes(['trade:brokerage-user:update-brokerage-enable'])" class="flex-1" type="info" :loading="submitting" @click="handleToggleEnabled">

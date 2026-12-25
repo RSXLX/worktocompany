@@ -126,10 +126,10 @@ defineExpose({ format })
         v-if="clearable && modelValue"
         name="close-circle"
         size="30rpx"
-        custom-style="color: #c0c4cc;"
+        custom-style="color: var(--app-text-color-disabled);"
         @click.stop="handleClear"
       />
-      <wd-icon v-else name="arrow-right" size="28rpx" color="#c0c4cc" />
+      <wd-icon v-else name="arrow-right" size="28rpx" color="var(--app-text-color-disabled)" />
     </view>
 
     <!-- 群聊选择弹窗 -->
@@ -159,7 +159,7 @@ defineExpose({ format })
             <view
               v-for="item in list"
               :key="item.id"
-              class="mb-16rpx flex items-center gap-20rpx rounded-12rpx bg-white p-22rpx"
+              class="mb-16rpx flex items-center gap-20rpx bg-white p-22rpx rounded-12rpx"
               @click="selected = item"
             >
               <wd-img v-if="item.avatar" :src="item.avatar" width="72rpx" height="72rpx" radius="10rpx" />
@@ -174,7 +174,7 @@ defineExpose({ format })
                   {{ item.memberCount ?? 0 }} 人 · 群号 {{ item.id }}
                 </view>
               </view>
-              <wd-icon :name="selected?.id === item.id ? 'check-circle-fill' : 'check-circle'" size="36rpx" :color="selected?.id === item.id ? '#07c160' : '#c8c9cc'" />
+              <wd-icon :name="selected?.id === item.id ? 'check-circle-fill' : 'check-circle'" size="36rpx" :color="selected?.id === item.id ? 'var(--app-color-success)' : 'var(--app-text-color-disabled)'" />
             </view>
           </view>
         </z-paging>

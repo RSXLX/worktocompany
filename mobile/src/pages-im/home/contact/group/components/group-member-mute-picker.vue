@@ -75,9 +75,9 @@ defineExpose({ open })
     <view class="bg-white px-28rpx pb-[calc(28rpx+env(safe-area-inset-bottom))] pt-28rpx">
       <view class="flex items-center justify-between">
         <text class="text-32rpx text-[#333] font-semibold">设置禁言</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
-      <view class="mt-28rpx flex items-center gap-20rpx rounded-12rpx bg-[#f7f7f7] px-20rpx py-18rpx">
+      <view class="mt-28rpx flex items-center gap-20rpx bg-[#f7f7f7] px-20rpx py-18rpx rounded-12rpx">
         <ImAvatar :src="member?.avatar" :name="member?.nickname" size="72rpx" />
         <view class="min-w-0 flex-1">
           <view class="text-24rpx text-[#999]">

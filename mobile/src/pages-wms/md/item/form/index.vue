@@ -242,11 +242,11 @@ onMounted(getDetail)
         <view
           v-for="(sku, index) in formData.skus"
           :key="index"
-          class="mx-24rpx mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mx-24rpx mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="flex items-center justify-between border-b border-b-[#f5f5f5] px-24rpx py-20rpx">
             <text class="text-28rpx text-[#333] font-semibold">规格 {{ index + 1 }}</text>
-            <wd-button size="small" type="danger" @click="handleSkuRemove(index)">
+            <wd-button size="small" type="danger" variant="soft" @click="handleSkuRemove(index)">
               删除
             </wd-button>
           </view>

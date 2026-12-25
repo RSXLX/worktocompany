@@ -138,7 +138,7 @@ defineExpose({ reload })
       <view
         v-for="item in list"
         :key="item.id"
-        class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+        class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
       >
         <!-- 封面 / 状态：点击查看详情 -->
         <view class="relative h-360rpx bg-[#1f1f1f]" @click="emit('detail', item)">
@@ -159,7 +159,7 @@ defineExpose({ reload })
             </view>
           </view>
           <view v-else class="absolute inset-0 flex flex-col items-center justify-center gap-12rpx bg-[#f5f5f5] px-40rpx">
-            <wd-icon name="exclamation-circle-fill" size="48rpx" color="#f5222d" />
+            <wd-icon name="exclamation-circle-fill" size="48rpx" color="var(--app-color-danger)" />
             <text class="line-clamp-3 break-all text-center text-24rpx text-[#f5222d]">{{ item.errorMessage || '生成失败' }}</text>
           </view>
           <view class="absolute left-16rpx top-16rpx flex gap-8rpx">

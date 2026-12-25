@@ -156,7 +156,7 @@ onMounted(async () => {
             <!-- 加载状态 -->
             <view
               v-if="loading"
-              class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm"
+              class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
             >
               <wd-loading size="32rpx" />
               <view class="mt-12rpx">
@@ -168,7 +168,7 @@ onMounted(async () => {
               <view
                 v-for="item in flatNodes"
                 :key="item.node.nodeKey"
-                class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+                class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
                 :style="{ marginLeft: `${item.depth * 32}rpx` }"
               >
                 <!-- 节点标题：科目节点可下钻明细账，含下级节点可展开 -->
@@ -186,7 +186,7 @@ onMounted(async () => {
                     @click="toggleNode(item.node.nodeKey)"
                   >
                     <text class="text-24rpx text-[#1677ff]">{{ item.expanded ? '收起' : '展开' }}</text>
-                    <wd-icon :name="item.expanded ? 'arrow-up' : 'arrow-down'" size="24rpx" color="#1677ff" />
+                    <wd-icon :name="item.expanded ? 'arrow-up' : 'arrow-down'" size="24rpx" color="var(--app-link-color)" />
                   </view>
                 </view>
                 <!-- 余额金额 -->
@@ -228,7 +228,7 @@ onMounted(async () => {
             </template>
 
             <!-- 空状态 -->
-            <view v-else class="rounded-12rpx bg-white py-96rpx shadow-sm">
+            <view v-else class="bg-white py-96rpx shadow-sm rounded-12rpx">
               <wd-empty icon="content" tip="暂无科目余额数据" />
             </view>
           </view>

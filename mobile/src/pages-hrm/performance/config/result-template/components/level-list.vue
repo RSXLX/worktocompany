@@ -82,13 +82,13 @@ defineExpose({ validate })
       </wd-button>
     </view>
 
-    <view class="mx-24rpx mb-16rpx rounded-12rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff]">
+    <view class="mx-24rpx mb-16rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff] rounded-12rpx">
       分数区间须从 0 到 100 连续且不重叠；绩效系数不小于 0，分数和系数最多保留两位小数。
     </view>
 
     <view
       v-if="!levels.length"
-      class="mx-24rpx rounded-12rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm"
+      class="mx-24rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
     >
       暂无结果等级
     </view>
@@ -96,7 +96,7 @@ defineExpose({ validate })
     <view
       v-for="(level, index) in levels"
       :key="index"
-      class="mx-24rpx mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+      class="mx-24rpx mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
     >
       <view class="flex items-start justify-between gap-16rpx px-24rpx py-20rpx">
         <view class="min-w-0 flex-1">

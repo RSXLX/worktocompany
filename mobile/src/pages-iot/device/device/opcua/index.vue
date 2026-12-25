@@ -133,7 +133,7 @@ onMounted(getDetail)
       <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
         连接配置
       </view>
-      <view v-if="isUnsupportedConfig" class="mb-16rpx rounded-12rpx bg-[#fdf6ec] p-20rpx text-24rpx text-[#e6a23c]">
+      <view v-if="isUnsupportedConfig" class="mb-16rpx bg-[#fdf6ec] p-20rpx text-24rpx text-[#e6a23c] rounded-12rpx">
         当前配置不受支持：OPC UA Client 只支持用户名认证（非 None 安全策略 + SignAndEncrypt），网关会拒绝该设备，请在电脑端修改
       </view>
       <wd-cell-group border>
@@ -188,7 +188,7 @@ onMounted(getDetail)
     <!-- 点位列表 -->
     <z-paging v-if="isOpcUaDevice" ref="pagingRef" v-model="pointList" :fixed="false" class="min-h-0 flex-1" :default-page-size="10" :refresher-enabled="true" :inside-more="true" :loading-more-default-as-loading="true" empty-view-text="暂无 OPC UA 点位" @query="queryList">
       <view class="p-24rpx">
-        <view v-for="item in pointList" :key="item.id" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-for="item in pointList" :key="item.id" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
             <view v-if="item.thingModelValid" class="min-w-0 flex-1 text-32rpx text-[#333] font-semibold">
               {{ item.name }}
@@ -199,25 +199,25 @@ onMounted(getDetail)
             <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="item.status" />
           </view>
           <view v-if="item.thingModelValid" class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">标识符：</text>{{ item.identifier }}
+            <text class="mr-8rpx shrink-0 text-[#999]">标识符：</text>{{ item.identifier }}
           </view>
           <view v-else class="mb-12rpx text-24rpx text-[#999]">
             物模型属性已删除或不再是属性，网关会跳过该点位
           </view>
           <view class="mb-12rpx break-all text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">NodeId：</text>{{ item.nodeId }}
+            <text class="mr-8rpx shrink-0 text-[#999]">NodeId：</text>{{ item.nodeId }}
           </view>
           <view v-if="item.nodeId?.startsWith('ns=')" class="mb-12rpx text-24rpx text-[#e6a23c]">
             ns= 索引可能随服务端重启变化，建议改为 nsu= 写法
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">采集方式：</text>{{ getIotOptionLabel(OpcUaCollectModeOptions, item.collectMode) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">采集方式：</text>{{ getIotOptionLabel(OpcUaCollectModeOptions, item.collectMode) }}
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">采集间隔：</text>{{ item.collectInterval ? `${item.collectInterval} ms` : '' }}
+            <text class="mr-8rpx shrink-0 text-[#999]">采集间隔：</text>{{ item.collectInterval ? `${item.collectInterval} ms` : '' }}
           </view>
           <view class="text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">读写：</text>{{ item.writable ? '可写' : '只读' }}
+            <text class="mr-8rpx shrink-0 text-[#999]">读写：</text>{{ item.writable ? '可写' : '只读' }}
           </view>
         </view>
       </view>

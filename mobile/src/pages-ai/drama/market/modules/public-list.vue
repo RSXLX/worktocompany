@@ -118,7 +118,7 @@ defineExpose({ reload })
       <view
         v-for="item in list"
         :key="item.id"
-        class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+        class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         @click="emit('detail', item)"
       >
         <view class="relative h-240rpx flex items-center justify-center bg-[#1f1f1f]">

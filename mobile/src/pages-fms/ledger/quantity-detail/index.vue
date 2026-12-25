@@ -171,7 +171,7 @@ onMounted(async () => {
             <!-- 加载状态 -->
             <view
               v-if="loading || !searchReady"
-              class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm"
+              class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
             >
               <wd-loading size="32rpx" />
               <view class="mt-12rpx">
@@ -179,7 +179,7 @@ onMounted(async () => {
               </view>
             </view>
 
-            <view v-else-if="list.length" class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+            <view v-else-if="list.length" class="overflow-hidden bg-white shadow-sm rounded-12rpx">
               <!-- 科目标题 -->
               <view class="border-0 border-b border-[#eee] border-b-solid px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
                 {{ list[0].subjectCode }} {{ list[0].subjectName }}
@@ -249,7 +249,7 @@ onMounted(async () => {
             </view>
 
             <!-- 空状态 -->
-            <view v-else class="rounded-12rpx bg-white py-96rpx shadow-sm">
+            <view v-else class="bg-white py-96rpx shadow-sm rounded-12rpx">
               <wd-empty icon="content" :tip="subjectOptions.length ? '暂无数量金额明细账数据' : '暂无启用数量核算的科目'" />
             </view>
           </view>

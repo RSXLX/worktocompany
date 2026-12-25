@@ -191,7 +191,7 @@ onUnload(() => {
 
     <!-- 日历视图 -->
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
-      <view class="m-24rpx overflow-hidden rounded-16rpx bg-white shadow-sm">
+      <view class="m-24rpx overflow-hidden bg-white shadow-sm rounded-16rpx">
         <view class="grid grid-cols-7 border-b border-[#f2f3f5]">
           <view
             v-for="week in weekLabels"

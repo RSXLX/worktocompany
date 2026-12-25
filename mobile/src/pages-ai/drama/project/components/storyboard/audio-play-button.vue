@@ -53,7 +53,7 @@ onUnmounted(() => {
 <template>
   <!-- 音频播放按钮：点击播放 / 暂停 -->
   <view class="inline-flex items-center gap-8rpx" @click.stop="handleToggle">
-    <wd-icon :name="playing ? 'pause-circle-fill' : 'play-circle-fill'" size="52rpx" color="#1677ff" />
+    <wd-icon :name="playing ? 'pause-circle-fill' : 'play-circle-fill'" size="52rpx" color="var(--app-link-color)" />
     <text class="text-24rpx text-[#1677ff]">{{ playing ? '暂停' : '播放' }}</text>
   </view>
 </template>

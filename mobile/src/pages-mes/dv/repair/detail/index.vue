@@ -207,7 +207,8 @@ onShow(getDetail)
         <wd-button
           v-if="canUpdatePrepare"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -216,6 +217,7 @@ onShow(getDetail)
           v-if="canDeletePrepare"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >
@@ -225,6 +227,7 @@ onShow(getDetail)
           v-if="canSubmitPrepare"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="submitting"
           @click="handleSubmitRepair"
         >
@@ -234,6 +237,7 @@ onShow(getDetail)
           v-if="canConfirmRepair"
           class="flex-1"
           type="success"
+          variant="soft"
           @click="handleConfirm"
         >
           完成维修
@@ -242,6 +246,7 @@ onShow(getDetail)
           v-if="canFinishRepair"
           class="flex-1"
           type="success"
+          variant="soft"
           @click="handleFinish"
         >
           验收

@@ -120,7 +120,7 @@ onMounted(getList)
         <view
           v-for="item in filteredList"
           :key="item.model"
-          class="mb-16rpx rounded-12rpx bg-white px-24rpx py-20rpx shadow-sm"
+          class="mb-16rpx bg-white px-24rpx py-20rpx shadow-sm rounded-12rpx"
         >
           <view class="flex items-center justify-between gap-16rpx">
             <wd-checkbox :name="item.model" :disabled="item.imported">

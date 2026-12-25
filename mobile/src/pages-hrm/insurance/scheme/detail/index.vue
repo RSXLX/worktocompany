@@ -189,7 +189,7 @@ onUnload(() => {
         <view
           v-for="(item, index) in section.projects"
           :key="item.id || `${section.key}-${index}`"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
             {{ formatHrmInsuranceProjectName(item) }}
@@ -214,11 +214,11 @@ onUnload(() => {
         </view>
         <view
           v-if="!section.projects.length"
-          class="rounded-12rpx bg-white p-48rpx text-center text-28rpx text-[#999]"
+          class="bg-white p-48rpx text-center text-28rpx text-[#999] rounded-12rpx"
         >
           暂无{{ section.label }}项目
         </view>
-        <view v-else class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-else class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="text-28rpx text-[#333] font-semibold">
             {{ section.label }}合计
           </view>
@@ -237,7 +237,8 @@ onUnload(() => {
         <wd-button
           v-if="hasAccessByCodes(['hrm:insurance:scheme:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -246,6 +247,7 @@ onUnload(() => {
           v-if="hasAccessByCodes(['hrm:insurance:scheme:delete'])"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >

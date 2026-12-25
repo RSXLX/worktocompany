@@ -120,7 +120,7 @@ onMounted(getDetail)
     />
 
     <!-- 工资表概览 -->
-    <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-12rpx flex items-start justify-between gap-16rpx">
         <view class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
           {{ formatHrmYearMonth(detailData.year, detailData.month) }}
@@ -187,7 +187,7 @@ onMounted(getDetail)
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleEmployeeDetail(item)"
         >
           <view class="mb-12rpx flex items-start justify-between gap-16rpx">
@@ -199,18 +199,18 @@ onMounted(getDetail)
             </view>
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">工号：</text>{{ item.jobNumber }}
+            <text class="mr-8rpx shrink-0 text-[#999]">工号：</text>{{ item.jobNumber }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">部门：</text>{{ item.deptName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">部门：</text>{{ item.deptName }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">岗位：</text>{{ item.postName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">岗位：</text>{{ item.postName }}
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">应发：</text>{{ formatYuan(item.expectedPaySalary) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">应发：</text>{{ formatYuan(item.expectedPaySalary) }}
             <text class="mx-8rpx text-[#ddd]">|</text>
-            <text class="mr-8rpx text-[#999]">个税：</text>{{ formatYuan(item.personalTax) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">个税：</text>{{ formatYuan(item.personalTax) }}
           </view>
         </view>
       </view>

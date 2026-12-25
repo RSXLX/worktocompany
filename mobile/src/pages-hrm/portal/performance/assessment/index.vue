@@ -307,7 +307,7 @@ onShow(async () => {
           <view
             v-for="item in list"
             :key="`${item.id}-${item.currentStage?.id || item.currentReviewStage?.id || 0}`"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             @click="handleDetail(item)"
           >
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -322,35 +322,35 @@ onShow(async () => {
             </view>
 
             <view v-if="!isSelfTaskTab" class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">被考核人：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">被考核人：</text>
               {{ item.employeeName }}
               <text v-if="item.jobNumber" class="ml-8rpx text-24rpx text-[#999]">{{ item.jobNumber }}</text>
             </view>
 
             <view v-if="isSelfTaskTab" class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">考核周期：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">考核周期：</text>
               {{ formatHrmDateRange(item.startTime, item.endTime) }}
             </view>
 
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">当前阶段：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">当前阶段：</text>
               {{ currentStageName(item) }}
             </view>
 
             <view v-if="activeTab === HrmPerformanceStageType.TARGET_CONFIRM" class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">指标数：</text>{{ item.quotas?.length || 0 }}
+              <text class="mr-8rpx shrink-0 text-[#999]">指标数：</text>{{ item.quotas?.length || 0 }}
             </view>
             <view
               v-else-if="activeTab === HrmPerformanceStageType.OTHER_SCORE"
               class="mb-12rpx text-28rpx text-[#666]"
             >
-              <text class="mr-8rpx text-[#999]">评分权重：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">评分权重：</text>
               {{ item.currentReviewStage?.weight || 0 }}%
             </view>
             <view v-else class="text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">绩效得分：</text>{{ formatDecimal(item.score) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">绩效得分：</text>{{ formatDecimal(item.score) }}
               <text class="mx-8rpx text-[#ddd]">|</text>
-              <text class="mr-8rpx text-[#999]">等级：</text>{{ item.resultLevel }}
+              <text class="mr-8rpx shrink-0 text-[#999]">等级：</text>{{ item.resultLevel }}
               <text v-if="isSelfTaskTab" class="mx-8rpx text-[#ddd]">|</text>
               <text v-if="isSelfTaskTab" class="mr-8rpx text-[#999]">系数：</text>
               <text v-if="isSelfTaskTab">{{ item.coefficient }}</text>

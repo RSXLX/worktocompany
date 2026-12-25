@@ -96,7 +96,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-16rpx flex items-center gap-20rpx rounded-12rpx bg-white p-20rpx shadow-sm"
+          class="mb-16rpx flex items-center gap-20rpx bg-white p-20rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <wd-img

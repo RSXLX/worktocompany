@@ -465,13 +465,13 @@ onUnload(() => {
 
       <!-- 提示信息 -->
       <view class="p-24rpx pb-0">
-        <view v-if="isJanuary" class="rounded-12rpx bg-[#e6f4ff] p-20rpx text-26rpx text-[#1677ff]">
+        <view v-if="isJanuary" class="bg-[#e6f4ff] p-20rpx text-26rpx text-[#1677ff] rounded-12rpx">
           账套从一月启用，只需录入期初余额
         </view>
-        <view v-else-if="accountStartMonth && !editable" class="rounded-12rpx bg-[#fff7e6] p-20rpx text-26rpx text-[#d46b08]">
+        <view v-else-if="accountStartMonth && !editable" class="bg-[#fff7e6] p-20rpx text-26rpx text-[#d46b08] rounded-12rpx">
           账套已结账，初始余额不可修改
         </view>
-        <view v-if="edited" class="mt-16rpx rounded-12rpx bg-[#fff7e6] p-20rpx text-26rpx text-[#d46b08]">
+        <view v-if="edited" class="mt-16rpx bg-[#fff7e6] p-20rpx text-26rpx text-[#d46b08] rounded-12rpx">
           当前修改尚未保存，切换科目类别或离开页面前请先保存
         </view>
       </view>
@@ -481,7 +481,7 @@ onUnload(() => {
         <view
           v-for="row in tableData"
           :key="row.rowKey"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <!-- 行头：编码名称、余额方向 -->
           <view class="flex items-center justify-between gap-16rpx">

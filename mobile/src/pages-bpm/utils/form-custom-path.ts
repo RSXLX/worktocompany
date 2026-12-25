@@ -17,6 +17,21 @@ const PC_TO_MOBILE_PATH_MAP: Record<string, string> = {
   '/crm/contract/detail': '/pages-crm/contract/detail/index',
   // CRM 回款审批（跨分包，仅详情，跳转）
   '/crm/receivable/detail': '/pages-crm/receivable/detail/index',
+  // OA 办公申请（跨分包，仅详情，跳转）
+  '/oa/leave/detail': '/pages-oa/leave/detail/index',
+  '/oa/overtime/detail': '/pages-oa/overtime/detail/index',
+  '/oa/travel/apply/detail': '/pages-oa/travel/apply/detail/index',
+  '/oa/travel/reimbursement/detail': '/pages-oa/travel/reimbursement/detail/index',
+  '/oa/regular/detail': '/pages-oa/regular/detail/index',
+  '/oa/resign/detail': '/pages-oa/resign/detail/index',
+  '/oa/reimbursement/detail': '/pages-oa/reimbursement/detail/index',
+  '/oa/supply/apply/detail': '/pages-oa/supply/apply/detail/index',
+  '/oa/seal/apply/detail': '/pages-oa/seal/apply/detail/index',
+  '/oa/vehicle/apply/detail': '/pages-oa/vehicle/apply/detail/index',
+  '/oa/vehicle/return/detail': '/pages-oa/vehicle/return/detail/index',
+  '/oa/meetingroom/booking/detail': '/pages-oa/meetingroom/booking/detail/index',
+  // HRM 考勤请假审批（跨分包，仅详情，跳转）
+  '/hrm/attendance/leave/attendance-leave-process-detail': '/pages-hrm/attendance/leave/detail/index',
   // OA 公文发文审批（跨分包，仅详情，跳转）
   '/oa/officialdoc/send/detail': '/pages-oa/officialdoc/send/detail/index',
   // OA 公文收文审批（跨分包，仅详情，跳转）

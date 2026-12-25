@@ -144,7 +144,7 @@ defineExpose({ open })
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="currentOrder?.id === item.id ? 'ring-2 ring-[#1677ff]' : ''"
             @click="handleSelect(item)"
           >
@@ -152,24 +152,24 @@ defineExpose({ open })
               <view class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">
                 {{ item.no }}
               </view>
-              <wd-icon v-if="currentOrder?.id === item.id" name="check" size="18px" color="#1677ff" />
+              <wd-icon v-if="currentOrder?.id === item.id" name="check" size="18px" color="var(--app-link-color)" />
             </view>
             <view class="mb-8rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">供应商：</text>{{ item.supplierName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">供应商：</text>{{ item.supplierName }}
             </view>
             <view v-if="item.productNames" class="mb-8rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">产品：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">产品：</text>
               <text class="line-clamp-1">{{ item.productNames }}</text>
             </view>
             <view class="mb-8rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">订单时间：</text>{{ formatDateTime(item.orderTime) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">订单时间：</text>{{ formatDateTime(item.orderTime) }}
             </view>
             <view class="flex text-26rpx text-[#666]">
               <view class="flex-1">
-                <text class="mr-8rpx text-[#999]">已入库：</text>{{ formatCount(item.inCount) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">已入库：</text>{{ formatCount(item.inCount) }}
               </view>
               <view class="flex-1">
-                <text class="mr-8rpx text-[#999]">已退货：</text>{{ formatCount(item.returnCount) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">已退货：</text>{{ formatCount(item.returnCount) }}
               </view>
             </view>
           </view>

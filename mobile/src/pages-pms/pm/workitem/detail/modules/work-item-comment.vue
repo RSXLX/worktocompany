@@ -151,7 +151,7 @@ watch(() => props.workItemId, getList, { immediate: true })
     <view v-if="editable" class="mb-24rpx">
       <view
         v-if="!composing"
-        class="flex items-center gap-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="flex items-center gap-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         @click="composing = true"
       >
         <view class="h-48rpx w-48rpx flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1677ff] text-24rpx text-white">
@@ -193,7 +193,7 @@ watch(() => props.workItemId, getList, { immediate: true })
     <view
       v-for="comment in commentList"
       :key="comment.id"
-      class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+      class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
     >
       <view class="mb-8rpx flex items-center gap-12rpx">
         <view class="h-48rpx w-48rpx flex shrink-0 items-center justify-center rounded-full bg-[#1677ff] text-24rpx text-white">

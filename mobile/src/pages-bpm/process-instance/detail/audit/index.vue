@@ -458,7 +458,7 @@ onBeforeUnmount(clearNextAssigneeTimer)
     <!-- 审批表单 -->
     <view class="p-24rpx">
       <!-- 节点表单 -->
-      <view v-if="isApprove && approveForm.rule.length > 0" class="mb-24rpx overflow-hidden rounded-16rpx bg-white">
+      <view v-if="isApprove && approveForm.rule.length > 0" class="mb-24rpx overflow-hidden bg-white rounded-16rpx">
         <FormCreate
           v-model="approveForm.value"
           v-model:api="approveFormApi"
@@ -555,7 +555,7 @@ onBeforeUnmount(clearNextAssigneeTimer)
           <wd-signature
             :height="300"
             :export-scale="2"
-            background-color="#ffffff"
+            background-color="var(--app-surface-color)"
             @confirm="handleSignatureConfirm"
             @clear="handleSignatureClear"
           />

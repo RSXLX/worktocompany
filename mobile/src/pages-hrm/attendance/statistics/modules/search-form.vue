@@ -89,7 +89,7 @@ function handleReset() {
           @click="monthVisible = true"
         >
           <text class="min-w-0 flex-1 truncate text-[#333]">{{ monthText }}</text>
-          <wd-icon name="arrow-right" size="32rpx" color="#666" />
+          <wd-icon name="arrow-right" size="32rpx" color="var(--app-text-color-regular)" />
         </view>
         <wd-datetime-picker
           v-model="formData.month"

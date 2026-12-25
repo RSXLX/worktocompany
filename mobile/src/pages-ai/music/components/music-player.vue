@@ -156,7 +156,7 @@ defineExpose({ play, close })
       <view class="shrink-0">
         <wd-img v-if="current.coverUrl" :src="current.coverUrl" width="80rpx" height="80rpx" radius="8rpx" mode="aspectFill" />
         <view v-else class="h-80rpx w-80rpx flex items-center justify-center rounded-8rpx bg-[#f5f5f5]">
-          <wd-icon name="headset" size="40rpx" color="#bbb" />
+          <wd-icon name="headset" size="40rpx" color="var(--app-text-color-disabled)" />
         </view>
       </view>
       <view class="min-w-0 flex-1">
@@ -170,10 +170,10 @@ defineExpose({ play, close })
 
       <!-- 控制 -->
       <view class="flex shrink-0 items-center gap-20rpx">
-        <wd-icon name="skip-previous-fill" size="44rpx" :color="hasPrev ? '#333' : '#ccc'" @click="playPrev" />
-        <wd-icon :name="playing ? 'pause-circle-fill' : 'play-circle-fill'" size="64rpx" color="#1677ff" @click="togglePlay" />
-        <wd-icon name="skip-next-fill" size="44rpx" :color="hasNext ? '#333' : '#ccc'" @click="playNext" />
-        <wd-icon name="close" size="36rpx" color="#999" @click="close" />
+        <wd-icon name="skip-previous-fill" size="44rpx" :color="hasPrev ? 'var(--app-text-color-primary)' : 'var(--app-text-color-disabled)'" @click="playPrev" />
+        <wd-icon :name="playing ? 'pause-circle-fill' : 'play-circle-fill'" size="64rpx" color="var(--app-link-color)" @click="togglePlay" />
+        <wd-icon name="skip-next-fill" size="44rpx" :color="hasNext ? 'var(--app-text-color-primary)' : 'var(--app-text-color-disabled)'" @click="playNext" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="close" />
       </view>
     </view>
 

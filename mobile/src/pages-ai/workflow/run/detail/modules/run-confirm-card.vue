@@ -149,10 +149,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <view class="rounded-12rpx bg-[#fffbe6] p-24rpx" style="border: 2rpx solid #ffe58f;">
+  <view class="bg-[#fffbe6] p-24rpx rounded-12rpx" style="border: 2rpx solid #ffe58f;">
     <view class="mb-16rpx flex items-center justify-between gap-16rpx">
       <view class="min-w-0 flex flex-1 items-center gap-8rpx">
-        <wd-icon name="notification" size="32rpx" color="#faad14" />
+        <wd-icon name="notification" size="32rpx" color="var(--app-color-warning)" />
         <text class="truncate text-28rpx text-[#222] font-semibold">等待确认：{{ label }}</text>
         <text v-if="iterationIndex !== undefined && iterationIndex >= 0" class="shrink-0 text-24rpx text-[#666]">
           （第 {{ iterationIndex + 1 }} 轮）

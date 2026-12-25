@@ -25,12 +25,12 @@ function isLastAgent(agent: AiAgentRespVO, index: number) {
 
 <template>
   <!-- 从 Agent 新建：常用 Agent，选择后进入该 Agent 的新会话 -->
-  <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+  <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
     <view class="mb-20rpx flex items-center gap-12rpx">
       <text class="shrink-0 text-30rpx text-[#333] font-semibold">从 Agent 新建</text>
       <text class="min-w-0 flex-1 truncate text-22rpx text-[#999]">选择后开始新会话</text>
       <view class="ml-auto flex shrink-0 items-center gap-4rpx text-24rpx text-[#1677ff]" @click="emit('new')">
-        <wd-icon name="add" size="24rpx" color="#1677ff" />
+        <wd-icon name="add" size="24rpx" color="var(--app-link-color)" />
         <text>新建会话</text>
       </view>
     </view>
@@ -42,7 +42,7 @@ function isLastAgent(agent: AiAgentRespVO, index: number) {
       <view
         v-for="(agent, index) in agents"
         :key="agent.id"
-        class="flex items-center gap-16rpx border rounded-12rpx border-solid px-20rpx py-22rpx"
+        class="flex items-center gap-16rpx border border-solid px-20rpx py-22rpx rounded-12rpx"
         :class="isLastAgent(agent, index) ? 'border-[#b3d8ff] bg-[#ecf5ff]' : 'border-[#ebeef5] bg-white'"
         @click="emit('openAgent', agent.id!)"
       >

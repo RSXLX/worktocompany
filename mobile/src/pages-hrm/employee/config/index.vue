@@ -190,14 +190,14 @@ onMounted(async () => {
       <template v-else-if="activeTab === 'create'">
         <view
           v-if="createGroups.length === 0"
-          class="rounded-12rpx bg-white py-80rpx text-center text-28rpx text-[#999] shadow-sm"
+          class="bg-white py-80rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
         >
           暂无字段配置
         </view>
         <view
           v-for="group in createGroups"
           :key="group.name"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="border-b border-[#f0f0f0] px-24rpx py-20rpx text-26rpx text-[#999]">
             {{ group.name }}
@@ -236,14 +236,14 @@ onMounted(async () => {
       <template v-else>
         <view
           v-if="archiveGroups.length === 0"
-          class="rounded-12rpx bg-white py-80rpx text-center text-28rpx text-[#999] shadow-sm"
+          class="bg-white py-80rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
         >
           暂无字段配置
         </view>
         <view
           v-for="group in archiveGroups"
           :key="group.name"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="border-b border-[#f0f0f0] px-24rpx py-20rpx text-26rpx text-[#999]">
             {{ group.name }}

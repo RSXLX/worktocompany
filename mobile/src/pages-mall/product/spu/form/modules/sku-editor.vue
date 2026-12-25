@@ -356,7 +356,7 @@ onMounted(syncStructure)
             <text class="text-28rpx" :class="editingSpec.selectedValueIds.includes(val.id) ? 'text-[#1677ff]' : 'text-[#333]'">
               {{ val.name }}
             </text>
-            <wd-icon v-if="editingSpec.selectedValueIds.includes(val.id)" name="check" size="36rpx" color="#1677ff" />
+            <wd-icon v-if="editingSpec.selectedValueIds.includes(val.id)" name="check" size="36rpx" color="var(--app-link-color)" />
           </view>
           <view v-if="!editingSpec.allValues.length" class="py-48rpx text-center text-26rpx text-[#999]">
             暂无属性值，请在上方新增

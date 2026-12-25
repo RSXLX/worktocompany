@@ -58,7 +58,7 @@ watch(() => props.modelValue, (value) => {
       <template v-else-if="result">
         <!-- 连通结论 -->
         <view
-          class="mb-20rpx rounded-12rpx px-24rpx py-20rpx text-28rpx"
+          class="mb-20rpx px-24rpx py-20rpx text-28rpx rounded-12rpx"
           :class="result.connectable ? 'bg-[#f6ffed] text-[#52c41a]' : 'bg-[#fff2f0] text-[#f5222d]'"
         >
           {{ result.connectable ? '连接成功' : '连接失败' }}
@@ -75,7 +75,7 @@ watch(() => props.modelValue, (value) => {
         <view class="mt-20rpx text-24rpx text-[#999]">
           测试过程
         </view>
-        <view class="mt-8rpx max-h-400rpx overflow-auto whitespace-pre-wrap break-all rounded-12rpx bg-[#f7f8fa] p-20rpx text-24rpx text-[#333]">
+        <view class="mt-8rpx max-h-400rpx overflow-auto whitespace-pre-wrap break-all bg-[#f7f8fa] p-20rpx text-24rpx text-[#333] rounded-12rpx">
           {{ result.message }}
         </view>
       </template>

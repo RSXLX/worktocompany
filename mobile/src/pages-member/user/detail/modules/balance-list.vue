@@ -78,7 +78,7 @@ onUnmounted(() => {
       <view
         v-for="item in list"
         :key="item.id"
-        class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="mb-16rpx flex items-center justify-between gap-16rpx">
           <view class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">
@@ -89,7 +89,7 @@ onUnmounted(() => {
           </wd-tag>
         </view>
         <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-          <text class="mr-8rpx text-[#999]">钱包余额：</text>
+          <text class="mr-8rpx shrink-0 text-[#999]">钱包余额：</text>
           <text>{{ formatDisplayMoney(item.balance) }}</text>
         </view>
         <view class="text-24rpx text-[#999]">

@@ -114,7 +114,7 @@ onUnload(() => {
       <view
         v-for="(status, index) in detailData.statuses || []"
         :key="index"
-        class="mx-24rpx mb-20rpx flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-24rpx"
+        class="mx-24rpx mb-20rpx flex items-center justify-between bg-[#f7f8fa] p-24rpx rounded-12rpx"
       >
         <text class="text-28rpx text-[#333]">{{ status.name }}</text>
         <text class="text-28rpx text-[#999]">{{ status.percent ?? 0 }}%</text>
@@ -125,10 +125,10 @@ onUnload(() => {
     <!-- 底部操作 -->
     <view v-if="hasAccessByCodes(['crm:business-status:update']) || hasAccessByCodes(['crm:business-status:delete'])" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="hasAccessByCodes(['crm:business-status:update'])" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="hasAccessByCodes(['crm:business-status:update'])" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['crm:business-status:delete'])" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="hasAccessByCodes(['crm:business-status:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

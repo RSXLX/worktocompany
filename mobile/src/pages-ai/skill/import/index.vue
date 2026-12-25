@@ -194,10 +194,10 @@ function handleSubmit() {
     <!-- 上传 ZIP -->
     <view v-show="tabIndex === 0" class="pb-180rpx">
       <view
-        class="mx-24rpx mt-24rpx flex flex-col items-center border-2rpx border-[#d9d9d9] rounded-12rpx border-dashed bg-white py-48rpx"
+        class="mx-24rpx mt-24rpx flex flex-col items-center border-2rpx border-[#d9d9d9] border-dashed bg-white py-48rpx rounded-12rpx"
         @click="handleChooseZip"
       >
-        <wd-icon name="upload" size="64rpx" color="#bbb" />
+        <wd-icon name="upload" size="64rpx" color="var(--app-text-color-disabled)" />
         <view class="mt-16rpx text-28rpx text-[#333]">
           点击选择 ZIP 文件
         </view>
@@ -207,8 +207,8 @@ function handleSubmit() {
       </view>
 
       <!-- 已选的文件与解析状态 -->
-      <view v-if="zipFile" class="mx-24rpx mt-20rpx flex items-center gap-12rpx rounded-12rpx bg-white px-24rpx py-20rpx">
-        <wd-icon name="file" size="36rpx" color="#666" />
+      <view v-if="zipFile" class="mx-24rpx mt-20rpx flex items-center gap-12rpx bg-white px-24rpx py-20rpx rounded-12rpx">
+        <wd-icon name="file" size="36rpx" color="var(--app-text-color-regular)" />
         <text class="min-w-0 flex-1 truncate text-26rpx text-[#333]">{{ zipFile.name }}</text>
         <text class="shrink-0 text-22rpx text-[#999]">{{ formatFileSize(zipFile.size) }}</text>
         <wd-tag v-if="parsing" variant="light">
@@ -232,7 +232,7 @@ function handleSubmit() {
             <wd-cell title="简介" :value="preview.description" />
           </wd-cell-group>
         </view>
-        <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx">
+        <view class="mx-24rpx mt-24rpx bg-white p-24rpx rounded-12rpx">
           <view class="mb-12rpx flex items-center">
             <text class="text-28rpx text-[#333] font-semibold">SKILL.md 预览</text>
             <text class="ml-auto text-22rpx text-[#999]">导入后按目录层级写入技能文件树</text>
@@ -257,7 +257,7 @@ function handleSubmit() {
         <wd-form ref="gitFormRef" :model="gitForm" :schema="gitSchema">
           <wd-cell-group border>
             <wd-form-item title="仓库地址" title-width="180rpx" prop="url">
-              <wd-input v-model="gitForm.url" :maxlength="500" clearable placeholder="https://github.com/yudaocode/ai-skills.git" />
+              <wd-input v-model="gitForm.url" :maxlength="500" clearable placeholder="https://github.com/your-team/skills.git" />
             </wd-form-item>
             <wd-form-item title="分支" title-width="180rpx" prop="branch">
               <wd-input v-model="gitForm.branch" :maxlength="200" clearable placeholder="留空取仓库的默认分支" />

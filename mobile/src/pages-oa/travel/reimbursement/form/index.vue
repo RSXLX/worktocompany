@@ -217,7 +217,7 @@ onMounted(getDetail)
               <text class="text-28rpx" :class="selectedApplyNo ? 'text-[#333]' : 'text-[#999]'">
                 {{ selectedApplyNo || '请选择关联出差申请' }}
               </text>
-              <wd-icon name="arrow-right" size="26rpx" color="#999" />
+              <wd-icon name="arrow-right" size="26rpx" color="var(--app-text-color-secondary)" />
             </view>
           </wd-form-item>
           <wd-form-item title="出差事由" title-width="220rpx" prop="reason">
@@ -278,7 +278,7 @@ onMounted(getDetail)
       />
 
       <!-- 费用明细 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-28rpx text-[#333] font-semibold">费用明细</text>
           <wd-button size="small" variant="plain" @click="handleAddItem">
@@ -291,11 +291,11 @@ onMounted(getDetail)
         <view
           v-for="(row, index) in items"
           :key="index"
-          class="mb-16rpx rounded-12rpx bg-[#f7f8fa] p-24rpx"
+          class="mb-16rpx bg-[#f7f8fa] p-24rpx rounded-12rpx"
         >
           <view class="mb-8rpx flex items-center justify-between">
             <text class="text-28rpx text-[#333] font-semibold">费用 {{ index + 1 }}</text>
-            <wd-icon name="delete" size="32rpx" color="#ee0a24" @click="handleRemoveItem(index)" />
+            <wd-icon name="delete" size="32rpx" color="var(--app-color-danger)" @click="handleRemoveItem(index)" />
           </view>
           <yd-form-picker
             v-model="row.expenseType"

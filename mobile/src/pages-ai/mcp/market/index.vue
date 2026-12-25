@@ -130,7 +130,7 @@ function handleDetail(item: AiMcpRespVO) {
           <text class="min-w-0 flex-1 truncate text-32rpx text-[#222] font-semibold">
             {{ detail?.name || 'MCP Tool' }}
           </text>
-          <wd-icon name="close" size="36rpx" color="#999" @click="detailVisible = false" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="detailVisible = false" />
         </view>
         <scroll-view scroll-y class="max-h-[64vh]">
           <McpToolList :tools="detail?.toolSchemas" />

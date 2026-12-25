@@ -184,7 +184,7 @@ onMounted(getDetail)
       </wd-form>
 
       <!-- 请求 Header -->
-      <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="text-28rpx text-[#333] font-semibold">
           请求 Header
         </view>
@@ -194,13 +194,13 @@ onMounted(getDetail)
         <view
           v-for="(header, index) in headerList"
           :key="index"
-          class="mt-16rpx flex items-center gap-12rpx rounded-12rpx bg-[#f7f8fa] p-12rpx"
+          class="mt-16rpx flex items-center gap-12rpx bg-[#f7f8fa] p-12rpx rounded-12rpx"
         >
           <view class="min-w-0 flex-1">
             <wd-input v-model="header.key" placeholder="Header 名称" />
             <wd-input v-model="header.value" class="mt-8rpx" placeholder="Header 值" />
           </view>
-          <wd-icon name="delete" size="40rpx" color="#f5222d" @click="headerList.splice(index, 1)" />
+          <wd-icon name="delete" size="40rpx" color="var(--app-color-danger)" @click="headerList.splice(index, 1)" />
         </view>
         <view class="mt-16rpx">
           <wd-button size="small" variant="plain" @click="headerList.push({ key: '', value: '' })">

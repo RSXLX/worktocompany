@@ -145,7 +145,7 @@ onMounted(getDetail)
       </wd-form>
 
       <TeamMemberList v-if="props.id" :team-id="parseId(props.id) as number" editable />
-      <view v-else class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] p-20rpx text-26rpx text-[#8a5a00]">
+      <view v-else class="mx-24rpx mt-24rpx bg-[#fff7e6] p-20rpx text-26rpx text-[#8a5a00] rounded-12rpx">
         新增班组保存后，可在编辑页维护班组成员。
       </view>
       <view class="h-160rpx" />

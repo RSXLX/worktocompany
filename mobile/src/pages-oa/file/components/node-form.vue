@@ -203,10 +203,10 @@ defineExpose({ open })
             @click="handleSelectDirectory(item)"
           >
             <view class="flex items-center gap-8rpx" :style="{ paddingLeft: `${item.depth * 40}rpx` }">
-              <wd-icon name="folder" size="32rpx" color="#e6a23c" />
+              <wd-icon name="folder" size="32rpx" color="var(--app-color-warning)" />
               <text class="text-28rpx text-[#333]">{{ item.name }}</text>
             </view>
-            <wd-icon v-if="formData.parentId === item.id" name="check" size="32rpx" color="#1677ff" />
+            <wd-icon v-if="formData.parentId === item.id" name="check" size="32rpx" color="var(--app-link-color)" />
           </view>
         </scroll-view>
       </view>

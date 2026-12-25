@@ -186,7 +186,7 @@ onMounted(() => {
         </view>
 
         <!-- 联动提示 -->
-        <view class="mx-24rpx mb-24rpx rounded-12rpx bg-[#fff7e6] px-24rpx py-16rpx text-24rpx text-[#ad6800]">
+        <view class="mx-24rpx mb-24rpx bg-[#fff7e6] px-24rpx py-16rpx text-24rpx text-[#ad6800] rounded-12rpx">
           启用批次管理的物料，至少配置一个批次属性后才能启用。
         </view>
 

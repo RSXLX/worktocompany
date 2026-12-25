@@ -103,9 +103,9 @@ const groups = computed<SessionGroup[]>(() => {
                   {{ item.agentName }}
                 </view>
               </view>
-              <wd-icon v-if="item.pinned" name="star-fill" size="28rpx" color="#fa8c16" />
+              <wd-icon v-if="item.pinned" name="star-fill" size="28rpx" color="var(--app-color-warning)" />
               <view class="h-56rpx w-56rpx flex shrink-0 items-center justify-center" @click.stop="emit('more', item)">
-                <wd-icon name="more" size="30rpx" color="#999" />
+                <wd-icon name="more" size="30rpx" color="var(--app-text-color-secondary)" />
               </view>
             </view>
           </view>

@@ -75,7 +75,7 @@ defineExpose({ open })
       <!-- 弹窗标题 -->
       <view class="flex items-center justify-between px-24rpx py-20rpx">
         <text class="text-32rpx text-[#333] font-semibold">{{ user?.userName || '' }}的汇报明细</text>
-        <wd-icon name="close" size="32rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="32rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
 
       <!-- 统计条件 -->

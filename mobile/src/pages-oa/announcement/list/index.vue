@@ -114,7 +114,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white"
+          class="mb-24rpx bg-white rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="p-24rpx">
@@ -128,15 +128,15 @@ onUnload(() => {
               <dict-tag :type="DICT_TYPE.OA_PRIORITY" :value="item.priority" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">公告类型：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">公告类型：</text>
               <dict-tag :type="DICT_TYPE.OA_ANNOUNCEMENT_TYPE" :value="item.type" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">所属部门：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">所属部门：</text>
               <text class="line-clamp-1">{{ item.publisherDeptName }}</text>
             </view>
             <view class="flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">发布时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">发布时间：</text>
               <text>{{ formatDateTime(item.createTime) }}</text>
             </view>
           </view>

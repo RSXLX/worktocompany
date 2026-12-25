@@ -548,7 +548,7 @@ onMounted(async () => {
               <view
                 v-for="template in templateList"
                 :key="template.id"
-                class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+                class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
                 @click="handleApplyTemplate(template)"
               >
                 <view class="text-28rpx text-[#333]">

@@ -92,7 +92,7 @@ onShow(getDetail)
           <wd-cell title="工具" :value="detailData?.toolCode" />
         </wd-cell-group>
 
-        <view class="mt-24rpx overflow-hidden rounded-12rpx bg-white">
+        <view class="mt-24rpx overflow-hidden bg-white rounded-12rpx">
           <wd-tabs v-model="activeTab">
             <wd-tab title="向前追溯" name="forward">
               <view class="p-24rpx">

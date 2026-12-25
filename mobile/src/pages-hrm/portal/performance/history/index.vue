@@ -101,27 +101,27 @@ onMounted(async () => {
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             @click="handleDetail(item)"
           >
             <view class="mb-16rpx truncate text-32rpx text-[#333] font-semibold">
               {{ item.name }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">考核周期：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">考核周期：</text>
               {{ formatHrmDateRange(item.startTime, item.endTime) }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">绩效得分：</text>{{ formatDecimal(item.score) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">绩效得分：</text>{{ formatDecimal(item.score) }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">绩效等级：</text>{{ item.resultLevel }}
+              <text class="mr-8rpx shrink-0 text-[#999]">绩效等级：</text>{{ item.resultLevel }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">绩效系数：</text>{{ item.coefficient }}
+              <text class="mr-8rpx shrink-0 text-[#999]">绩效系数：</text>{{ item.coefficient }}
             </view>
             <view class="text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">归档时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">归档时间：</text>
               {{ formatDateTime(item.archiveTime) }}
             </view>
           </view>

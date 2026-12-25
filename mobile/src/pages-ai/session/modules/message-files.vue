@@ -21,7 +21,7 @@ function handleFileClick(url?: string) {
     <view
       v-for="(item, index) in attachments"
       :key="index"
-      class="max-w-480rpx flex items-center gap-8rpx rounded-12rpx bg-[#f5f5f5] px-16rpx py-10rpx text-22rpx"
+      class="max-w-480rpx flex items-center gap-8rpx bg-[#f5f5f5] px-16rpx py-10rpx text-22rpx rounded-12rpx"
       :class="item.url ? 'text-[#1677ff]' : 'text-[#666]'"
       @click="handleFileClick(item.url)"
     >

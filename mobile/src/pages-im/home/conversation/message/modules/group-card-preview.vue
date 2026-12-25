@@ -64,7 +64,7 @@ defineExpose({ open })
       <!-- 顶部标题 -->
       <view class="flex items-center justify-between bg-white px-28rpx py-22rpx">
         <text class="text-32rpx text-[#333] font-semibold">群聊资料</text>
-        <wd-icon name="close" size="34rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="34rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
 
       <!-- 群资料摘要 -->

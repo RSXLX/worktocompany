@@ -26,7 +26,7 @@ function handleStatusConfig(type: number) {
       <view
         v-for="item in configurationList"
         :key="item.type"
-        class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="mb-8rpx flex items-center justify-between">
           <text class="text-30rpx text-[#333] font-semibold">{{ item.name }}</text>

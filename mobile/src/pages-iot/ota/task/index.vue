@@ -120,7 +120,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
@@ -132,15 +132,15 @@ onUnload(() => {
             </view>
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">固件编号：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">固件编号：</text>
             {{ item.firmwareId }}
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">升级范围：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">升级范围：</text>
             <dict-tag :type="DICT_TYPE.IOT_OTA_TASK_DEVICE_SCOPE" :value="item.deviceScope" />
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">升级进度：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">升级进度：</text>
             {{ item.deviceSuccessCount || 0 }}/{{ item.deviceTotalCount || 0 }}
           </view>
           <view class="text-24rpx text-[#999]">

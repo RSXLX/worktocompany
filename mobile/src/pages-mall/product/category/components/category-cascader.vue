@@ -87,11 +87,11 @@ defineExpose({ format })
     <view class="yd-search-form-label">
       {{ label }}
     </view>
-    <view class="flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-24rpx" @click="visible = true">
+    <view class="flex items-center justify-between bg-[#f7f8fa] p-24rpx rounded-12rpx" @click="visible = true">
       <text class="text-28rpx" :class="displayText ? 'text-[#333]' : 'text-[#999]'">
         {{ displayText || placeholder }}
       </text>
-      <wd-icon name="arrow-right" size="32rpx" color="#666" />
+      <wd-icon name="arrow-right" size="32rpx" color="var(--app-text-color-regular)" />
     </view>
     <wd-cascader
       v-model="innerValue"

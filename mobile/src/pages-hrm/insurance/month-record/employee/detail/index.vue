@@ -99,7 +99,7 @@ onShow(getDetail)
 
     <!-- 详情内容 -->
     <view class="pb-160rpx">
-      <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-12rpx flex items-center justify-between gap-16rpx">
           <view class="min-w-0 flex-1 truncate text-34rpx text-[#333] font-semibold">
             {{ detailData.employeeName }}
@@ -149,7 +149,7 @@ onShow(getDetail)
         <view
           v-for="(item, index) in projects"
           :key="item.schemeProjectId || index"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
             {{ formatHrmInsuranceProjectName(item) }}
@@ -175,10 +175,10 @@ onShow(getDetail)
             合计缴费：{{ formatYuan(item.totalAmount) }}
           </view>
         </view>
-        <view v-if="!projects.length" class="rounded-12rpx bg-white p-48rpx text-center text-28rpx text-[#999]">
+        <view v-if="!projects.length" class="bg-white p-48rpx text-center text-28rpx text-[#999] rounded-12rpx">
           暂无缴费项目
         </view>
-        <view v-else class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-else class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="text-28rpx text-[#333] font-semibold">
             缴费总价
           </view>

@@ -186,7 +186,7 @@ onUnload(() => {
           <view
             v-for="(item, index) in items"
             :key="index"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-12rpx text-28rpx text-[#333] font-semibold">
               明细 {{ index + 1 }}
@@ -244,7 +244,7 @@ onUnload(() => {
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="canUpdate"
-          class="flex-1" type="warning" :disabled="statusLoading || deleting" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" :disabled="statusLoading || deleting" @click="handleEdit"
         >
           编辑
         </wd-button>
@@ -256,7 +256,7 @@ onUnload(() => {
         </wd-button>
         <wd-button
           v-if="canDelete"
-          class="flex-1" type="danger" :loading="deleting" :disabled="statusLoading" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" :disabled="statusLoading" @click="handleDelete"
         >
           删除
         </wd-button>

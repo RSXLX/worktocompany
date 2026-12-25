@@ -143,7 +143,7 @@ function handleDetail(item: PmsKnowledgeDocumentRespVO) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-8rpx flex items-start justify-between gap-16rpx">

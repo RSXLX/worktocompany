@@ -90,7 +90,7 @@ onUnload(() => {
       <view class="p-24rpx">
         <view
           v-for="item in list" :key="item.id"
-          class="erp-list-card relative mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="erp-list-card relative mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view>
@@ -107,21 +107,21 @@ onUnload(() => {
                 </view>
               </view>
               <view v-if="item.address" class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">地址：</text>{{ item.address }}
+                <text class="mr-8rpx shrink-0 text-[#999]">地址：</text>{{ item.address }}
               </view>
               <view v-if="item.principal" class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">负责人：</text>{{ item.principal }}
+                <text class="mr-8rpx shrink-0 text-[#999]">负责人：</text>{{ item.principal }}
               </view>
               <view class="mb-12rpx flex text-28rpx text-[#666]">
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">仓储费：</text>{{ formatYuan(item.warehousePrice) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">仓储费：</text>{{ formatYuan(item.warehousePrice) }}
                 </view>
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">搬运费：</text>{{ formatYuan(item.truckagePrice) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">搬运费：</text>{{ formatYuan(item.truckagePrice) }}
                 </view>
               </view>
               <view v-if="item.remark" class="text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">备注：</text>
+                <text class="mr-8rpx shrink-0 text-[#999]">备注：</text>
                 <text class="line-clamp-1">{{ item.remark }}</text>
               </view>
             </view>

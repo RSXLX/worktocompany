@@ -156,15 +156,15 @@ defineExpose({ reload })
       <view
         v-for="item in list"
         :key="item.id"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         :class="{ 'ring-2 ring-[#1677ff]': item.id === currentId }"
       >
         <view class="flex gap-20rpx">
           <!-- 封面：点击播放 -->
-          <view class="relative h-140rpx w-140rpx shrink-0 overflow-hidden rounded-12rpx bg-[#f5f5f5]" @click="handlePlay(item)">
+          <view class="relative h-140rpx w-140rpx shrink-0 overflow-hidden bg-[#f5f5f5] rounded-12rpx" @click="handlePlay(item)">
             <wd-img v-if="item.coverUrl" :src="item.coverUrl" width="140rpx" height="140rpx" mode="aspectFill" />
             <view v-else class="h-full w-full flex items-center justify-center">
-              <wd-icon name="headset" size="56rpx" color="#bbb" />
+              <wd-icon name="headset" size="56rpx" color="var(--app-text-color-disabled)" />
             </view>
             <view v-if="isAiMusicRunning(item.status)" class="absolute inset-0 flex items-center justify-center bg-white/70">
               <wd-loading size="40rpx" />
@@ -215,7 +215,7 @@ defineExpose({ reload })
           <view v-else class="flex items-center gap-20rpx text-[#999]">
             <text>{{ formatSeconds(item.duration) }}</text>
             <view class="flex items-center gap-4rpx">
-              <wd-icon name="headset" size="24rpx" color="#999" />
+              <wd-icon name="headset" size="24rpx" color="var(--app-text-color-secondary)" />
               <text>{{ item.playCount || 0 }}</text>
             </view>
             <text>{{ formatDateTime(item.createTime) }}</text>

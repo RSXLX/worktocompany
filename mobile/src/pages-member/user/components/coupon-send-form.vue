@@ -154,7 +154,7 @@ watch(
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-[#f7f8fa] p-24rpx"
+            class="mb-20rpx bg-[#f7f8fa] p-24rpx rounded-12rpx"
           >
             <view class="mb-12rpx flex items-center justify-between gap-16rpx">
               <view class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">

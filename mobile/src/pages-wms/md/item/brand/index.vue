@@ -113,7 +113,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="p-24rpx">
@@ -121,7 +121,7 @@ onUnload(() => {
               {{ item.name }}
             </view>
             <view class="flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">品牌编号：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">品牌编号：</text>
               <text>{{ item.code }}</text>
             </view>
             <view class="mt-12rpx flex items-center text-24rpx text-[#999]">

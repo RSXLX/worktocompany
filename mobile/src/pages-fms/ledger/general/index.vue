@@ -133,7 +133,7 @@ onMounted(async () => {
             <!-- 加载状态 -->
             <view
               v-if="loading"
-              class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm"
+              class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
             >
               <wd-loading size="32rpx" />
               <view class="mt-12rpx">
@@ -145,7 +145,7 @@ onMounted(async () => {
               <view
                 v-for="group in groups"
                 :key="group.subjectId"
-                class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+                class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
               >
                 <!-- 科目标题，点击下钻明细账 -->
                 <view class="flex items-center justify-between gap-16rpx border-0 border-b border-[#eee] border-b-solid px-24rpx py-20rpx">
@@ -158,7 +158,7 @@ onMounted(async () => {
                     @click="openDetail(group)"
                   >
                     <text class="text-24rpx text-[#1677ff]">明细账</text>
-                    <wd-icon name="arrow-right" size="24rpx" color="#1677ff" />
+                    <wd-icon name="arrow-right" size="24rpx" color="var(--app-link-color)" />
                   </view>
                 </view>
                 <!-- 期间汇总行 -->
@@ -180,7 +180,7 @@ onMounted(async () => {
             </template>
 
             <!-- 空状态 -->
-            <view v-else class="rounded-12rpx bg-white py-96rpx shadow-sm">
+            <view v-else class="bg-white py-96rpx shadow-sm rounded-12rpx">
               <wd-empty icon="content" tip="暂无总账数据" />
             </view>
           </view>

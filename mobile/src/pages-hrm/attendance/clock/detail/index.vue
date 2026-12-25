@@ -149,7 +149,8 @@ onUnload(() => {
         <wd-button
           v-if="canUpdate"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -158,6 +159,7 @@ onUnload(() => {
           v-if="canDelete"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >

@@ -71,7 +71,7 @@ defineExpose({ getList })
 
 <template>
   <view>
-    <view class="mx-24rpx mt-24rpx rounded-12rpx bg-[#e6f4ff] px-24rpx py-20rpx text-26rpx text-[#1677ff] leading-40rpx">
+    <view class="mx-24rpx mt-24rpx bg-[#e6f4ff] px-24rpx py-20rpx text-26rpx text-[#1677ff] leading-40rpx rounded-12rpx">
       {{ employeeReminder }}
     </view>
 
@@ -126,7 +126,7 @@ defineExpose({ getList })
       <view
         v-for="item in educationExperienceList"
         :key="item.id"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="mb-12rpx flex items-center justify-between gap-16rpx">
           <text class="text-30rpx text-[#333] font-semibold">{{ item.graduateSchool }}</text>
@@ -155,7 +155,7 @@ defineExpose({ getList })
       <view
         v-for="item in workExperienceList"
         :key="item.id"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
           {{ item.workUnit }}
@@ -182,7 +182,7 @@ defineExpose({ getList })
       <view
         v-for="item in certificateList"
         :key="item.id"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
           {{ item.name }}
@@ -212,7 +212,7 @@ defineExpose({ getList })
       <view
         v-for="item in trainingExperienceList"
         :key="item.id"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
           {{ item.course }}
@@ -242,7 +242,7 @@ defineExpose({ getList })
       <view
         v-for="item in contactList"
         :key="item.id"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
           {{ item.name }}

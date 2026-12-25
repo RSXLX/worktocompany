@@ -231,19 +231,19 @@ onShow(getDetail)
         </wd-button>
         <wd-button
           v-if="detailData && !detailData.banned && hasAccessByCodes(['im:manager:group:ban'])"
-          class="flex-1" type="warning" @click="handleBan"
+          class="flex-1" type="warning" variant="soft" @click="handleBan"
         >
           封禁
         </wd-button>
         <wd-button
           v-if="detailData?.banned && hasAccessByCodes(['im:manager:group:ban'])"
-          class="flex-1" type="success" :loading="processing" @click="handleUnban"
+          class="flex-1" type="success" variant="soft" :loading="processing" @click="handleUnban"
         >
           解封
         </wd-button>
         <wd-button
           v-if="detailData && !detailData.dissolvedTime && hasAccessByCodes(['im:manager:group:dissolve'])"
-          class="flex-1" type="danger" :loading="processing" @click="handleDissolve"
+          class="flex-1" type="danger" variant="soft" :loading="processing" @click="handleDissolve"
         >
           解散
         </wd-button>

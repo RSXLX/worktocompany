@@ -33,7 +33,7 @@ const TABS = [
 ] as const
 
 const DAY_OPTIONS = [7, 15, 30] // 趋势可选天数
-const CHART_COLORS = ['#1677ff', '#52c41a', '#fa8c16', '#eb2f96', '#722ed1', '#13c2c2', '#faad14', '#f5222d', '#2f54eb']
+const CHART_COLORS = ['var(--app-chart-1)', 'var(--app-chart-2)', 'var(--app-chart-3)', 'var(--app-chart-4)', 'var(--app-chart-5)', 'var(--app-chart-6)']
 
 definePage({
   style: {
@@ -86,7 +86,7 @@ const overviewCards = computed(() => {
       label: '总用户',
       value: o?.totalUser,
       icon: 'user',
-      gradient: 'linear-gradient(135deg, #5b9cff, #409eff)',
+      tone: 1,
       metaLabel: '今日新增',
       metaValue: `+${o?.newUserToday ?? 0}`,
       metaClass: 'text-[#52c41a]',
@@ -95,7 +95,7 @@ const overviewCards = computed(() => {
       label: '总群组',
       value: o?.totalGroup,
       icon: 'user-group',
-      gradient: 'linear-gradient(135deg, #5bd6a0, #52c41a)',
+      tone: 2,
       metaLabel: '今日新增',
       metaValue: `+${o?.newGroupToday ?? 0}`,
       metaClass: 'text-[#52c41a]',
@@ -104,7 +104,7 @@ const overviewCards = computed(() => {
       label: '日活用户',
       value: o?.activeUserDaily,
       icon: 'clock-circle',
-      gradient: 'linear-gradient(135deg, #ffc46b, #fa8c16)',
+      tone: 3,
       metaLabel: '周 / 月活',
       metaValue: `${o?.activeUserWeekly ?? 0} / ${o?.activeUserMonthly ?? 0}`,
       metaClass: 'text-[#999]',
@@ -113,7 +113,7 @@ const overviewCards = computed(() => {
       label: '今日消息',
       value: msgToday,
       icon: 'message',
-      gradient: 'linear-gradient(135deg, #b794f6, #722ed1)',
+      tone: 4,
       metaLabel: '环比昨日',
       metaValue: ratio.label,
       metaClass: ratio.cls,
@@ -127,19 +127,19 @@ function buildTrendOption(trend: ImStatisticsManagerTrendRespVO, series: { name:
   return {
     color: series.map(item => item.color),
     tooltip: { trigger: 'axis', confine: true },
-    legend: { top: 0, data: series.map(item => item.name), textStyle: { color: '#666', fontSize: 11 } },
+    legend: { top: 0, data: series.map(item => item.name), textStyle: { color: 'var(--app-text-color-regular)', fontSize: 11 } },
     grid: { left: 12, right: 16, top: 48, bottom: 16, containLabel: true },
     xAxis: {
       type: 'category',
       boundaryGap: false,
       data: dates,
-      axisLabel: { color: '#999', fontSize: 10 },
+      axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 },
       axisTick: { show: false },
     },
     yAxis: {
       type: 'value',
-      axisLabel: { color: '#999', fontSize: 10 },
-      splitLine: { lineStyle: { color: '#f0f0f0' } },
+      axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 },
+      splitLine: { lineStyle: { color: 'var(--app-border-color-lighter)' } },
     },
     series: series.map(item => ({
       name: item.name,
@@ -153,22 +153,22 @@ function buildTrendOption(trend: ImStatisticsManagerTrendRespVO, series: { name:
 }
 
 const messageTrendOption = computed(() => buildTrendOption(messageTrend.value, [
-  { name: '私聊消息', key: 'private', color: '#1677ff' },
-  { name: '群聊消息', key: 'group', color: '#52c41a' },
+  { name: '私聊消息', key: 'private', color: 'var(--app-chart-1)' },
+  { name: '群聊消息', key: 'group', color: 'var(--app-chart-3)' },
 ]))
 
 const userTrendOption = computed(() => {
   const trend = userTrend.value
   const dates = (trend.dates || []).map(date => formatDate(date, 'MM-DD'))
   return {
-    color: ['#fa8c16', '#f5222d'],
+    color: ['var(--app-chart-1)', 'var(--app-chart-2)', 'var(--app-chart-3)', 'var(--app-chart-4)', 'var(--app-chart-5)', 'var(--app-chart-6)'],
     tooltip: { trigger: 'axis', confine: true },
-    legend: { top: 0, data: ['新增注册', '日活'], textStyle: { color: '#666', fontSize: 11 } },
+    legend: { top: 0, data: ['新增注册', '日活'], textStyle: { color: 'var(--app-text-color-regular)', fontSize: 11 } },
     grid: { left: 12, right: 16, top: 48, bottom: 16, containLabel: true },
-    xAxis: { type: 'category', data: dates, axisLabel: { color: '#999', fontSize: 10 }, axisTick: { show: false } },
+    xAxis: { type: 'category', data: dates, axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 }, axisTick: { show: false } },
     yAxis: [
-      { type: 'value', axisLabel: { color: '#999', fontSize: 10 }, splitLine: { lineStyle: { color: '#f0f0f0' } } },
-      { type: 'value', axisLabel: { color: '#999', fontSize: 10 }, splitLine: { show: false } },
+      { type: 'value', axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 }, splitLine: { lineStyle: { color: 'var(--app-border-color-lighter)' } } },
+      { type: 'value', axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 }, splitLine: { show: false } },
     ],
     series: [
       {
@@ -194,14 +194,14 @@ const userTrendOption = computed(() => {
 const messageTypeOption = computed(() => ({
   color: CHART_COLORS,
   tooltip: { trigger: 'item', confine: true, formatter: '{b}: {c} ({d}%)' },
-  legend: { bottom: 0, type: 'scroll', textStyle: { color: '#666', fontSize: 11 } },
+  legend: { bottom: 0, type: 'scroll', textStyle: { color: 'var(--app-text-color-regular)', fontSize: 11 } },
   series: [
     {
       name: '内容类型',
       type: 'pie',
       radius: ['38%', '64%'],
       center: ['50%', '42%'],
-      label: { show: true, formatter: '{b}\n{d}%', color: '#666', fontSize: 10 },
+      label: { show: true, formatter: '{b}\n{d}%', color: 'var(--app-text-color-regular)', fontSize: 10 },
       data: messageTypes.value.map(item => ({
         name: getDictLabel(DICT_TYPE.IM_CONTENT_TYPE, item.type) || `类型 ${item.type}`,
         value: Number(item.value || 0),
@@ -211,11 +211,11 @@ const messageTypeOption = computed(() => ({
 })) // 内容类型分布（type 按字典翻译为名称）
 
 const groupSizeOption = computed(() => ({
-  color: ['#52c41a'],
+  color: ['var(--app-chart-1)', 'var(--app-chart-2)', 'var(--app-chart-3)', 'var(--app-chart-4)', 'var(--app-chart-5)', 'var(--app-chart-6)'],
   tooltip: { trigger: 'axis', confine: true },
   grid: { left: 12, right: 16, top: 24, bottom: 12, containLabel: true },
-  xAxis: { type: 'category', data: groupSizes.value.map(item => item.range), axisLabel: { color: '#999', fontSize: 10 }, axisTick: { show: false } },
-  yAxis: { type: 'value', axisLabel: { color: '#999', fontSize: 10 }, splitLine: { lineStyle: { color: '#f0f0f0' } } },
+  xAxis: { type: 'category', data: groupSizes.value.map(item => item.range), axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 }, axisTick: { show: false } },
+  yAxis: { type: 'value', axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 }, splitLine: { lineStyle: { color: 'var(--app-border-color-lighter)' } } },
   series: [
     {
       name: '群组数',
@@ -230,14 +230,14 @@ const groupSizeOption = computed(() => ({
 const topSenderOption = computed(() => {
   const sorted = [...topSenders.value].sort((a, b) => a.messageCount - b.messageCount)
   return {
-    color: ['#1677ff'],
+    color: ['var(--app-chart-1)', 'var(--app-chart-2)', 'var(--app-chart-3)', 'var(--app-chart-4)', 'var(--app-chart-5)', 'var(--app-chart-6)'],
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, confine: true },
     grid: { left: 12, right: 24, top: 12, bottom: 8, containLabel: true },
-    xAxis: { type: 'value', axisLabel: { color: '#999', fontSize: 10 }, splitLine: { lineStyle: { color: '#f0f0f0' } } },
+    xAxis: { type: 'value', axisLabel: { color: 'var(--app-text-color-secondary)', fontSize: 10 }, splitLine: { lineStyle: { color: 'var(--app-border-color-lighter)' } } },
     yAxis: {
       type: 'category',
       data: sorted.map(item => item.nickname || `用户 ${item.userId}`),
-      axisLabel: { color: '#666', fontSize: 10 },
+      axisLabel: { color: 'var(--app-text-color-regular)', fontSize: 10 },
       axisTick: { show: false },
     },
     series: [
@@ -360,14 +360,14 @@ onShow(loadData)
           <view
             v-for="card in overviewCards"
             :key="card.label"
-            class="rounded-16rpx bg-white p-24rpx shadow-sm"
+            class="bg-white p-24rpx shadow-sm rounded-16rpx"
           >
             <view class="flex items-center gap-16rpx">
               <view
                 class="h-76rpx w-76rpx flex flex-shrink-0 items-center justify-center rounded-16rpx"
-                :style="{ background: card.gradient }"
+                :style="{ color: `var(--app-tone-${card.tone})`, background: `var(--app-tone-${card.tone}-tint)` }"
               >
-                <wd-icon :name="card.icon" size="38rpx" color="#fff" />
+                <wd-icon :name="card.icon" size="38rpx" />
               </view>
               <view class="min-w-0 flex-1">
                 <view class="truncate text-24rpx text-[#888]">
@@ -397,7 +397,7 @@ onShow(loadData)
         <!-- 消息维度 -->
         <template v-if="activeTab === 'message'">
           <!-- 消息趋势（私聊 + 群聊，支持 7 / 15 / 30 天切换） -->
-          <view class="mb-24rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+          <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-16rpx">
             <view class="mb-20rpx flex items-center justify-between">
               <view class="flex items-baseline">
                 <text class="text-30rpx text-[#333] font-semibold">消息趋势</text>
@@ -419,7 +419,7 @@ onShow(loadData)
           </view>
 
           <!-- 内容类型分布 -->
-          <view class="mb-24rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+          <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-16rpx">
             <view class="mb-20rpx flex items-baseline">
               <text class="text-30rpx text-[#333] font-semibold">内容类型分布</text>
               <text class="ml-12rpx text-22rpx text-[#999]">近 30 天</text>
@@ -428,7 +428,7 @@ onShow(loadData)
           </view>
 
           <!-- 消息发送 TOP 10 -->
-          <view class="mb-24rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+          <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-16rpx">
             <view class="mb-20rpx flex items-baseline">
               <text class="text-30rpx text-[#333] font-semibold">消息发送 TOP 10</text>
               <text class="ml-12rpx text-22rpx text-[#999]">近 30 天</text>
@@ -440,7 +440,7 @@ onShow(loadData)
         <!-- 用户维度 -->
         <template v-else-if="activeTab === 'user'">
           <!-- 用户趋势（新增注册 + 日活，支持 7 / 15 / 30 天切换） -->
-          <view class="mb-24rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+          <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-16rpx">
             <view class="mb-20rpx flex items-center justify-between">
               <view class="flex items-baseline">
                 <text class="text-30rpx text-[#333] font-semibold">用户趋势</text>
@@ -465,7 +465,7 @@ onShow(loadData)
         <!-- 群组维度 -->
         <template v-else>
           <!-- 群规模分布 -->
-          <view class="mb-24rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+          <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-16rpx">
             <view class="mb-20rpx flex items-baseline">
               <text class="text-30rpx text-[#333] font-semibold">群规模分布</text>
               <text class="ml-12rpx text-22rpx text-[#999]">按成员数区间</text>

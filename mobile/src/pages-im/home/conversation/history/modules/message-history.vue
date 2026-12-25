@@ -406,7 +406,7 @@ onMounted(async () => {
         <view class="shrink-0 bg-white px-24rpx pb-16rpx pt-20rpx">
           <view class="flex items-center justify-between pb-12rpx">
             <text class="text-30rpx text-[#333] font-semibold">选择群成员</text>
-            <wd-icon name="close" size="36rpx" color="#999" @click="memberVisible = false" />
+            <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="memberVisible = false" />
           </view>
           <wd-search v-model="memberKeyword" placeholder="搜索群成员" hide-cancel />
         </view>

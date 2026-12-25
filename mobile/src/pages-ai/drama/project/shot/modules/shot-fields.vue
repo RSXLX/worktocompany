@@ -111,7 +111,7 @@ watch(() => [videoModel.value, formData.value.videoResolution] as const, ([model
   <!-- 台词 -->
   <view class="mt-16rpx bg-white p-24rpx">
     <text class="text-30rpx text-[#333] font-semibold">台词</text>
-    <view v-for="(dialogue, index) in formData.dialogues" :key="index" class="mt-16rpx rounded-12rpx bg-[#f8f8f8] p-16rpx">
+    <view v-for="(dialogue, index) in formData.dialogues" :key="index" class="mt-16rpx bg-[#f8f8f8] p-16rpx rounded-12rpx">
       <wd-form :model="dialogue">
         <wd-cell-group border>
           <yd-form-picker
@@ -143,7 +143,7 @@ watch(() => [videoModel.value, formData.value.videoResolution] as const, ([model
   <!-- 表演指导 -->
   <view class="mt-16rpx bg-white p-24rpx">
     <text class="text-30rpx text-[#333] font-semibold">表演指导</text>
-    <view v-for="(note, index) in formData.actingNotes" :key="index" class="mt-16rpx rounded-12rpx bg-[#f8f8f8] p-16rpx">
+    <view v-for="(note, index) in formData.actingNotes" :key="index" class="mt-16rpx bg-[#f8f8f8] p-16rpx rounded-12rpx">
       <wd-form :model="note">
         <wd-cell-group border>
           <wd-form-item title="角色" title-width="160rpx">
@@ -201,7 +201,7 @@ watch(() => [videoModel.value, formData.value.videoResolution] as const, ([model
     <!-- 出场角色：形象与站位 -->
     <view class="px-24rpx pb-8rpx pt-24rpx">
       <text class="text-28rpx text-[#333]">出场角色</text>
-      <view v-for="(item, index) in formData.characters" :key="index" class="mt-16rpx rounded-12rpx bg-[#f8f8f8] p-16rpx">
+      <view v-for="(item, index) in formData.characters" :key="index" class="mt-16rpx bg-[#f8f8f8] p-16rpx rounded-12rpx">
         <wd-form :model="item">
           <wd-cell-group border>
             <yd-form-picker

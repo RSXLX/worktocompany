@@ -387,7 +387,7 @@ function handleMoveKey(from: number, to: number, copy: boolean) {
 <style lang="scss" scoped>
 .director-section {
   padding: 16rpx 24rpx;
-  background: #fff;
+  background: var(--app-surface-color);
 }
 
 .director-section__title {
@@ -395,7 +395,7 @@ function handleMoveKey(from: number, to: number, copy: boolean) {
   margin-bottom: 12rpx;
   font-size: 28rpx;
   font-weight: 600;
-  color: #333;
+  color: var(--app-text-color-primary);
   align-items: center;
   justify-content: space-between;
 }
@@ -407,6 +407,6 @@ function handleMoveKey(from: number, to: number, copy: boolean) {
 .director-field__label {
   margin-bottom: 8rpx;
   font-size: 26rpx;
-  color: #666;
+  color: var(--app-text-color-regular);
 }
 </style>

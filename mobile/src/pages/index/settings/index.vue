@@ -7,6 +7,7 @@ import { useUserStore } from '@/store/user'
 import { navigateBackPlus } from '@/utils'
 
 import { getMenuGroups, getMenuItemByKey, menuLayout, setMenuLayout } from '../index'
+import { getIconStyle } from '../tone'
 
 defineOptions({
   name: 'FavoriteSettings',
@@ -130,7 +131,7 @@ onLoad(() => {
     </view>
 
     <!-- 工作台布局 -->
-    <view class="mx-20rpx mt-20rpx overflow-hidden rounded-16rpx bg-white">
+    <view class="mx-20rpx mt-20rpx overflow-hidden bg-white rounded-16rpx">
       <view class="section-header">
         <text class="text-28rpx text-#333 font-500">工作台布局</text>
       </view>
@@ -138,7 +139,7 @@ onLoad(() => {
         <view
           v-for="opt in layoutOptions"
           :key="opt.value"
-          class="flex-1 rounded-12rpx py-16rpx text-center text-26rpx"
+          class="flex-1 py-16rpx text-center text-26rpx rounded-12rpx"
           :class="menuLayout === opt.value ? 'bg-#3370ff text-white' : 'bg-#f5f5f5 text-#666'"
           @click="setMenuLayout(opt.value)"
         >
@@ -148,7 +149,7 @@ onLoad(() => {
     </view>
 
     <!-- 我的常用区域 -->
-    <view class="mx-20rpx mt-20rpx overflow-hidden rounded-16rpx bg-white">
+    <view class="mx-20rpx mt-20rpx overflow-hidden bg-white rounded-16rpx">
       <view class="section-header">
         <text class="text-28rpx text-#333 font-500">我的常用</text>
       </view>
@@ -156,17 +157,17 @@ onLoad(() => {
       <view v-if="favoriteMenus.length > 0" class="menu-list">
         <view v-for="(menu, idx) in favoriteMenus" :key="menu.key" class="menu-item">
           <view class="menu-item__left">
-            <view class="menu-item__icon" :style="{ backgroundColor: menu.iconColor ? `${menu.iconColor}20` : '#f5f5f5' }">
-              <wd-icon :name="menu.icon" size="40rpx" :color="menu.iconColor" />
+            <view class="menu-item__icon" :style="getIconStyle(menu.iconColor)">
+              <wd-icon :name="menu.icon" size="40rpx" />
             </view>
             <text class="menu-item__name">{{ menu.name }}</text>
           </view>
           <view class="menu-item__right">
             <view class="p-6rpx" @click="moveFavorite(menu, -1)">
-              <wd-icon name="arrow-up" size="36rpx" :color="idx === 0 ? '#dcdcdc' : '#999'" />
+              <wd-icon name="arrow-up" size="36rpx" :color="idx === 0 ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-secondary)'" />
             </view>
             <view class="p-6rpx" @click="moveFavorite(menu, 1)">
-              <wd-icon name="arrow-down" size="36rpx" :color="idx === favoriteMenus.length - 1 ? '#dcdcdc' : '#999'" />
+              <wd-icon name="arrow-down" size="36rpx" :color="idx === favoriteMenus.length - 1 ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-secondary)'" />
             </view>
             <view class="toggle-btn toggle-remove" @click="handleRemoveFavorite(menu)">
               <view class="toggle-bar-h" />
@@ -184,15 +185,15 @@ onLoad(() => {
 
     <!-- 菜单分组 -->
     <view id="menuGroups">
-      <view v-for="group in filteredMenuGroups" :key="group.key" class="mx-20rpx mt-20rpx overflow-hidden rounded-16rpx bg-white">
+      <view v-for="group in filteredMenuGroups" :key="group.key" class="mx-20rpx mt-20rpx overflow-hidden bg-white rounded-16rpx">
         <view class="section-header">
           <text class="text-28rpx text-#333 font-500">{{ group.name }}</text>
         </view>
         <view class="menu-list">
           <view v-for="menu in group.menus" :key="menu.key" class="menu-item">
             <view class="menu-item__left">
-              <view class="menu-item__icon" :style="{ backgroundColor: menu.iconColor ? `${menu.iconColor}20` : '#f5f5f5' }">
-                <wd-icon :name="menu.icon" size="40rpx" :color="menu.iconColor" />
+              <view class="menu-item__icon" :style="getIconStyle(menu.iconColor)">
+                <wd-icon :name="menu.icon" size="40rpx" />
               </view>
               <text class="menu-item__name">{{ menu.name }}</text>
             </view>
@@ -229,7 +230,7 @@ onLoad(() => {
   align-items: center;
   justify-content: space-between;
   padding: 20rpx 0;
-  border-bottom: 1rpx solid #f5f5f5;
+  border-bottom: 1rpx solid var(--app-border-color-lighter);
 
   &:last-child {
     border-bottom: none;
@@ -252,7 +253,7 @@ onLoad(() => {
 
   &__name {
     font-size: 30rpx;
-    color: #333;
+    color: var(--app-text-color-primary);
   }
 
   &__right {
@@ -271,11 +272,11 @@ onLoad(() => {
 }
 
 .toggle-add {
-  background: #3370ff;
+  background: var(--app-solid-color);
 }
 
 .toggle-remove {
-  background: #f2f3f5;
+  background: var(--app-fill-color);
 }
 
 .toggle-bar-h,
@@ -300,10 +301,10 @@ onLoad(() => {
 
 .toggle-add .toggle-bar-h,
 .toggle-add .toggle-bar-v {
-  background: #fff;
+  background: var(--app-surface-color);
 }
 
 .toggle-remove .toggle-bar-h {
-  background: #bbb;
+  background: var(--app-text-color-placeholder);
 }
 </style>

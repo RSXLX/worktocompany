@@ -167,7 +167,8 @@ onShow(getDetail)
         <wd-button
           v-if="canUpdateDraft"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -176,6 +177,7 @@ onShow(getDetail)
           v-if="canDeleteDraft"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >
@@ -185,6 +187,7 @@ onShow(getDetail)
           v-if="canSubmitDraft"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="submitting"
           @click="handleSubmitRecord"
         >

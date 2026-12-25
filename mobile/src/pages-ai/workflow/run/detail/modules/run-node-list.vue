@@ -20,13 +20,13 @@ const emit = defineEmits<{
 
 <template>
   <view>
-    <view v-if="rows.length === 0" class="rounded-12rpx bg-white py-48rpx text-center text-26rpx text-[#999]">
+    <view v-if="rows.length === 0" class="bg-white py-48rpx text-center text-26rpx text-[#999] rounded-12rpx">
       暂无节点
     </view>
     <view
       v-for="row in rows"
       :key="row.rowKey"
-      class="mb-16rpx rounded-12rpx bg-white p-24rpx"
+      class="mb-16rpx bg-white p-24rpx rounded-12rpx"
       :class="row.rowKey === selectedKey ? 'shadow-md' : 'shadow-sm'"
       :style="{ marginLeft: `${row.depth * 32}rpx`, borderLeft: `8rpx solid ${getRunNodeStatusColor(row.status)}` }"
       @click="emit('select', row)"

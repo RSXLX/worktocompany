@@ -52,7 +52,7 @@ function handleDetail(item: Record<string, any>) {
       @query="queryList"
     >
       <view class="p-24rpx">
-        <view v-for="item in list" :key="item.id" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm" @click="handleDetail(item)">
+        <view v-for="item in list" :key="item.id" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx" @click="handleDetail(item)">
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
               {{ item.name }}
@@ -60,13 +60,13 @@ function handleDetail(item: Record<string, any>) {
             <dict-tag v-if="item.auditStatus != null" :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="item.auditStatus" />
           </view>
           <view v-if="item.no" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">编号：</text>{{ item.no }}
+            <text class="mr-8rpx shrink-0 text-[#999]">编号：</text>{{ item.no }}
           </view>
           <view v-if="item.customerName" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">客户：</text>{{ item.customerName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">客户：</text>{{ item.customerName }}
           </view>
           <view v-if="item.totalPrice != null" class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">金额：</text>{{ formatYuan(item.totalPrice) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">金额：</text>{{ formatYuan(item.totalPrice) }}
           </view>
         </view>
       </view>

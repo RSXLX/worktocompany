@@ -13,7 +13,7 @@ const props = defineProps<{
   active: ImHomeTab
 }>()
 
-const activeColor = '#1677ff'
+const activeColor = 'var(--app-text-color-primary)'
 const tabs: Array<{ key: ImHomeTab, title: string, icon: string }> = [
   { key: 'conversation', title: '消息', icon: 'message' },
   { key: 'contact', title: '通讯录', icon: 'user' },
@@ -70,7 +70,7 @@ onUnmounted(() => {
   <wd-tabbar
     v-model="currentTab"
     :active-color="activeColor"
-    inactive-color="#8a8a8a"
+    inactive-color="var(--app-text-color-secondary)"
     safe-area-inset-bottom
     bordered
   >

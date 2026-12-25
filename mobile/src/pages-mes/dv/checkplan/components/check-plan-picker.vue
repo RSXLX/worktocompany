@@ -162,7 +162,7 @@ defineExpose({ open })
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="selected?.id === item.id ? 'ring-2 ring-[#1677ff]' : ''"
             @click="handleSelect(item)"
           >
@@ -179,7 +179,7 @@ defineExpose({ open })
             </view>
             <view class="text-26rpx text-[#666] space-y-8rpx">
               <view class="flex items-center">
-                <text class="mr-8rpx text-[#999]">方案类型：</text>
+                <text class="mr-8rpx shrink-0 text-[#999]">方案类型：</text>
                 <dict-tag :type="DICT_TYPE.MES_DV_SUBJECT_TYPE" :value="item.type" />
               </view>
               <view>周期：{{ item.cycleCount }} / {{ getDictLabel(DICT_TYPE.MES_DV_CYCLE_TYPE, item.cycleType) }}</view>

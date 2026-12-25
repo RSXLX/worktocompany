@@ -504,7 +504,7 @@ onUnmounted(() => {
               删除
             </wd-button>
           </view>
-          <view v-if="stockMode" class="mt-16rpx rounded-12rpx bg-[#f8fafc] p-16rpx">
+          <view v-if="stockMode" class="mt-16rpx bg-[#f8fafc] p-16rpx rounded-12rpx">
             <view class="mb-12rpx flex items-center justify-between">
               <view class="text-26rpx text-[#333] font-medium">
                 上架明细

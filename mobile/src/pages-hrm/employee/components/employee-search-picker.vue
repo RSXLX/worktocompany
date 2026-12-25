@@ -71,10 +71,10 @@ defineExpose({ format })
           v-if="displayValue"
           name="close-circle-filled"
           size="32rpx"
-          color="#c8c9cc"
+          color="var(--app-text-color-disabled)"
           @click.stop="handleClear"
         />
-        <wd-icon name="arrow-right" size="32rpx" color="#c8c9cc" />
+        <wd-icon name="arrow-right" size="32rpx" color="var(--app-text-color-disabled)" />
       </view>
     </view>
   </view>

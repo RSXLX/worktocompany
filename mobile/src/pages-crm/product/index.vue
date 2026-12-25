@@ -103,7 +103,7 @@ onUnload(() => {
       @query="queryList"
     >
       <view class="p-24rpx">
-        <view v-for="item in list" :key="item.id" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm" @click="handleDetail(item.id)">
+        <view v-for="item in list" :key="item.id" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx" @click="handleDetail(item.id)">
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
               {{ item.name }}
@@ -114,13 +114,13 @@ onUnload(() => {
             </view>
           </view>
           <view v-if="item.no" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">编码：</text>{{ item.no }}
+            <text class="mr-8rpx shrink-0 text-[#999]">编码：</text>{{ item.no }}
           </view>
           <view v-if="item.categoryName" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">分类：</text>{{ item.categoryName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">分类：</text>{{ item.categoryName }}
           </view>
           <view v-if="item.price !== undefined && item.price !== null" class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">价格：</text>{{ formatYuan(item.price) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">价格：</text>{{ formatYuan(item.price) }}
           </view>
         </view>
       </view>

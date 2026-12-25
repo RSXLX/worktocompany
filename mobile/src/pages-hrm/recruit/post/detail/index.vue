@@ -243,7 +243,8 @@ onUnload(() => {
         <wd-button
           v-if="hasAccessByCodes(['hrm:recruit:post:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -252,6 +253,7 @@ onUnload(() => {
           v-if="hasAccessByCodes(['hrm:recruit:post:update']) && isRecruiting"
           class="flex-1"
           type="warning"
+          variant="soft"
           plain
           @click="handleStop"
         >
@@ -261,6 +263,7 @@ onUnload(() => {
           v-if="hasAccessByCodes(['hrm:recruit:post:update']) && !isRecruiting"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="statusLoading"
           @click="handleRestart"
         >

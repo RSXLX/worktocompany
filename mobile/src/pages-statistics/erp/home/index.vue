@@ -141,7 +141,7 @@ onMounted(loadActiveTab)
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <view class="p-24rpx space-y-24rpx">
         <!-- 操作栏 -->
-        <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="flex items-center justify-between border-b border-b-[#f0f0f0] px-24rpx py-20rpx">
             <text class="text-30rpx text-[#333] font-semibold">ERP 统计</text>
             <wd-button size="small" type="primary" :loading="isActiveTabLoading" @click="reloadStatistics">
@@ -158,7 +158,7 @@ onMounted(loadActiveTab)
           <wd-tab v-for="tab in tabs" :key="tab.key" :title="tab.title" />
         </wd-tabs>
 
-        <view v-if="isActiveTabLoading && !isActiveTabLoaded" class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm">
+        <view v-if="isActiveTabLoading && !isActiveTabLoaded" class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx">
           <wd-loading size="32rpx" />
           <view class="mt-12rpx">
             正在加载统计数据
@@ -167,7 +167,7 @@ onMounted(loadActiveTab)
 
         <!-- 销售统计 -->
         <view v-else-if="activeTab === ERP_HOME_TAB.SALE" class="space-y-24rpx">
-          <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
             <view class="border-b border-b-[#f0f0f0] px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
               销售概况
             </view>
@@ -181,12 +181,12 @@ onMounted(loadActiveTab)
             </view>
           </view>
 
-          <TimeSummaryChart title="销售统计" :value="saleTimeSummaryList" color="#1677ff" />
+          <TimeSummaryChart title="销售统计" :value="saleTimeSummaryList" color="var(--app-link-color)" />
         </view>
 
         <!-- 采购统计 -->
         <view v-else-if="activeTab === ERP_HOME_TAB.PURCHASE" class="space-y-24rpx">
-          <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+          <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
             <view class="border-b border-b-[#f0f0f0] px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
               采购概况
             </view>
@@ -200,7 +200,7 @@ onMounted(loadActiveTab)
             </view>
           </view>
 
-          <TimeSummaryChart title="采购统计" :value="purchaseTimeSummaryList" color="#fa8c16" />
+          <TimeSummaryChart title="采购统计" :value="purchaseTimeSummaryList" color="var(--app-color-warning)" />
         </view>
       </view>
 

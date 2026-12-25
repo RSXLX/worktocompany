@@ -184,7 +184,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="p-24rpx">
@@ -233,7 +233,7 @@ onUnload(() => {
             @click.stop="handleEnterChildren(item)"
           >
             <text class="text-26rpx text-[#1890ff]">子箱</text>
-            <wd-icon name="arrow-right" size="12px" color="#1890ff" />
+            <wd-icon name="arrow-right" size="12px" color="var(--app-link-color)" />
           </view>
         </view>
       </view>

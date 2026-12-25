@@ -104,7 +104,7 @@ onMounted(getDetail)
 
     <!-- 底部操作 -->
     <view v-if="hasAccessByCodes(['promotion:coupon:delete'])" class="yd-detail-footer">
-      <wd-button type="danger" block :loading="deleting" @click="handleDelete">
+      <wd-button type="danger" variant="soft" block :loading="deleting" @click="handleDelete">
         删除（回收）
       </wd-button>
     </view>

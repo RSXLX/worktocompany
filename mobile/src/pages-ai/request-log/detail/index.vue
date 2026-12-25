@@ -73,7 +73,7 @@ onMounted(getDetail)
     <!-- 详情内容 -->
     <scroll-view scroll-y class="min-h-0 flex-1">
       <view class="p-24rpx">
-        <view class="overflow-hidden rounded-16rpx bg-white shadow-sm">
+        <view class="overflow-hidden bg-white shadow-sm rounded-16rpx">
           <wd-cell-group border>
             <wd-cell title="日志编号" :value="detailData?.id ?? ''" />
             <wd-cell title="状态">
@@ -111,7 +111,7 @@ onMounted(getDetail)
         </view>
 
         <!-- 响应元数据原始 JSON：纯文本展示，水平滚动 -->
-        <view class="mt-24rpx overflow-hidden rounded-16rpx bg-white shadow-sm">
+        <view class="mt-24rpx overflow-hidden bg-white shadow-sm rounded-16rpx">
           <wd-collapse v-model="activeNames">
             <wd-collapse-item name="metadata" :title="metadataText ? '响应元数据' : '响应元数据（未取得）'">
               <scroll-view v-if="metadataText" scroll-x class="rounded-8rpx bg-[#f7f8fa]">

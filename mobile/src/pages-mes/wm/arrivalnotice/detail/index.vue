@@ -194,7 +194,8 @@ onShow(getDetail)
         <wd-button
           v-if="canUpdatePrepare"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -203,6 +204,7 @@ onShow(getDetail)
           v-if="canSubmitPrepare"
           class="flex-1"
           type="warning"
+          variant="soft"
           :loading="submitting" @click="handleSubmitNotice"
         >
           提交
@@ -211,6 +213,7 @@ onShow(getDetail)
           v-if="canPendingQc"
           class="flex-1"
           type="warning"
+          variant="soft"
           @click="handlePendingQc"
         >
           执行质检
@@ -219,6 +222,7 @@ onShow(getDetail)
           v-if="canPendingReceipt"
           class="flex-1"
           type="success"
+          variant="soft"
           @click="handlePendingReceipt"
         >
           执行入库
@@ -227,6 +231,7 @@ onShow(getDetail)
           v-if="canDeletePrepare"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting" @click="handleDelete"
         >
           删除

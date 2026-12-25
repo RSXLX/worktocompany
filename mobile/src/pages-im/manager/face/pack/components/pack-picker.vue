@@ -145,7 +145,7 @@ defineExpose({ open })
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-20rpx flex items-center gap-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx flex items-center gap-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="tempSelected?.id === item.id ? 'ring-2 ring-[#1677ff]' : ''"
             @click="handleSelect(item)"
           >
@@ -158,7 +158,7 @@ defineExpose({ open })
                 radius="12rpx"
                 mode="aspectFill"
               />
-              <view v-else class="h-80rpx w-80rpx flex items-center justify-center rounded-12rpx bg-[#f0f0f0] text-24rpx text-[#bbb]">
+              <view v-else class="h-80rpx w-80rpx flex items-center justify-center bg-[#f0f0f0] text-24rpx text-[#bbb] rounded-12rpx">
                 无
               </view>
             </view>

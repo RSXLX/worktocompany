@@ -378,6 +378,7 @@ onMounted(async () => {
           v-if="canSubmit"
           class="flex-1"
           type="warning"
+          variant="soft"
           :loading="submitLoading" @click="handleSubmitReturnVendor"
         >
           提交
@@ -386,6 +387,7 @@ onMounted(async () => {
           v-if="isStock"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="stockLoading" @click="handleStockReturnVendor"
         >
           执行拣货
@@ -394,6 +396,7 @@ onMounted(async () => {
           v-if="isFinish"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="finishLoading" @click="handleFinishReturnVendor"
         >
           完成退货

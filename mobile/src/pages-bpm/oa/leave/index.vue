@@ -156,27 +156,25 @@ onUnload(() => {
             </view>
             <view class="bpm-summary">
               <view class="bpm-summary-item">
-                <text class="text-[#999]">申请编号：</text>
+                <text class="shrink-0 text-[#999]">申请编号：</text>
                 <text>{{ item.id }}</text>
               </view>
               <view class="bpm-summary-item">
-                <text class="text-[#999]">开始时间：</text>
+                <text class="shrink-0 text-[#999]">开始时间：</text>
                 <text>{{ formatDateTime(item.startTime) }}</text>
               </view>
               <view class="bpm-summary-item">
-                <text class="text-[#999]">结束时间：</text>
+                <text class="shrink-0 text-[#999]">结束时间：</text>
                 <text>{{ formatDateTime(item.endTime) }}</text>
               </view>
               <view class="bpm-summary-item">
-                <text class="text-[#999]">请假原因：</text>
+                <text class="shrink-0 text-[#999]">请假原因：</text>
                 <text>{{ item.reason }}</text>
               </view>
             </view>
             <view class="bpm-card-info">
               <view class="bpm-user">
-                <view class="bpm-avatar">
-                  {{ userNickname?.[0] }}
-                </view>
+                <yd-avatar class="mr-12rpx" :name="userNickname" :size="48" />
                 <text class="bpm-nickname">{{ userNickname }}</text>
               </view>
               <text class="bpm-time">{{ formatDateTime(item.createTime) }}</text>
@@ -196,7 +194,7 @@ onUnload(() => {
               class="bpm-action-btn text-[#ff4d4f]!"
               @click.stop="handleCancel(item)"
             >
-              <wd-icon name="close" size="32rpx" color="#ff4d4f" />
+              <wd-icon name="close" size="32rpx" color="var(--app-color-danger)" />
               <text class="ml-8rpx">取消</text>
             </view>
             <view

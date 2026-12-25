@@ -210,17 +210,17 @@ onUnmounted(() => {
         新增分段
       </wd-button>
     </view>
-    <view v-if="loading" class="mx-24rpx rounded-12rpx bg-white py-40rpx text-center text-26rpx text-[#999] shadow-sm">
+    <view v-if="loading" class="mx-24rpx bg-white py-40rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx">
       加载中...
     </view>
-    <view v-else-if="list.length === 0" class="mx-24rpx rounded-12rpx bg-white py-40rpx text-center text-26rpx text-[#999] shadow-sm">
+    <view v-else-if="list.length === 0" class="mx-24rpx bg-white py-40rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx">
       暂无规则组成
     </view>
     <view v-else class="px-24rpx">
       <view
         v-for="item in list"
         :key="item.id"
-        class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="flex items-start gap-16rpx">
           <view class="min-w-0 flex-1">
@@ -235,27 +235,27 @@ onUnmounted(() => {
             </view>
             <view class="mt-12rpx flex flex-wrap gap-x-24rpx gap-y-8rpx text-26rpx text-[#666]">
               <view v-if="item.type === MesAutoCodePartTypeEnum.DATE" class="min-w-240rpx">
-                <text class="text-[#999]">日期格式：</text>{{ item.dateFormat }}
+                <text class="shrink-0 text-[#999]">日期格式：</text>{{ item.dateFormat }}
               </view>
               <view v-if="item.type === MesAutoCodePartTypeEnum.FIXED_CHAR" class="min-w-240rpx">
-                <text class="text-[#999]">固定字符：</text>{{ item.fixCharacter }}
+                <text class="shrink-0 text-[#999]">固定字符：</text>{{ item.fixCharacter }}
               </view>
               <template v-if="item.type === MesAutoCodePartTypeEnum.SERIAL_NUMBER">
                 <view class="min-w-240rpx">
-                  <text class="text-[#999]">流水号起始：</text>{{ item.serialStartNo }}
+                  <text class="shrink-0 text-[#999]">流水号起始：</text>{{ item.serialStartNo }}
                 </view>
                 <view class="min-w-240rpx">
-                  <text class="text-[#999]">流水号步长：</text>{{ item.serialStep }}
+                  <text class="shrink-0 text-[#999]">流水号步长：</text>{{ item.serialStep }}
                 </view>
                 <view class="min-w-240rpx flex items-center">
-                  <text class="text-[#999]">是否循环：</text>
+                  <text class="shrink-0 text-[#999]">是否循环：</text>
                   <dict-tag
                     :type="DICT_TYPE.INFRA_BOOLEAN_STRING"
                     :value="item.cycleFlag"
                   />
                 </view>
                 <view v-if="item.cycleFlag" class="min-w-240rpx flex items-center">
-                  <text class="text-[#999]">循环方式：</text>
+                  <text class="shrink-0 text-[#999]">循环方式：</text>
                   <dict-tag
                     :type="DICT_TYPE.MES_MD_AUTO_CODE_CYCLE_METHOD"
                     :value="item.cycleMethod"
@@ -263,7 +263,7 @@ onUnmounted(() => {
                 </view>
               </template>
               <view class="min-w-240rpx">
-                <text class="text-[#999]">备注：</text>{{ item.remark }}
+                <text class="shrink-0 text-[#999]">备注：</text>{{ item.remark }}
               </view>
             </view>
           </view>

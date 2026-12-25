@@ -76,7 +76,7 @@ const actionItems = computed(() => {
     items.push({ name: '创建下月工资表', value: 'createNext' })
   }
   if (isWritable.value && hasAccessByCodes(['hrm:salary:month-record:delete'])) {
-    items.push({ name: '删除工资表', value: 'delete', color: '#f5222d' })
+    items.push({ name: '删除工资表', value: 'delete', color: 'var(--app-color-danger)' })
   }
   return items
 }) // 更多菜单：底部已展示的在线编辑/核算不再重复
@@ -356,7 +356,7 @@ onUnload(() => {
 
     <template v-else-if="record.id">
       <!-- 汇总信息 -->
-      <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mx-24rpx mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-12rpx flex items-start justify-between gap-16rpx">
           <view class="min-w-0 flex-1">
             <view class="truncate text-32rpx text-[#333] font-semibold">
@@ -444,7 +444,7 @@ onUnload(() => {
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             @click="handleEmployeeDetail(item)"
           >
             <view class="mb-12rpx flex items-start justify-between gap-16rpx">
@@ -456,23 +456,23 @@ onUnload(() => {
               </view>
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">工号：</text>{{ item.jobNumber }}
+              <text class="mr-8rpx shrink-0 text-[#999]">工号：</text>{{ item.jobNumber }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">部门：</text>{{ item.deptName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">部门：</text>{{ item.deptName }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">岗位：</text>{{ item.postName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">岗位：</text>{{ item.postName }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">计薪天数：</text>{{ formatHrmDays(item.needWorkDay) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">计薪天数：</text>{{ formatHrmDays(item.needWorkDay) }}
               <text class="mx-8rpx text-[#ddd]">|</text>
-              <text class="mr-8rpx text-[#999]">实际：</text>{{ formatHrmDays(item.actualWorkDay) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">实际：</text>{{ formatHrmDays(item.actualWorkDay) }}
             </view>
             <view class="text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">应发：</text>{{ formatYuan(item.expectedPaySalary) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">应发：</text>{{ formatYuan(item.expectedPaySalary) }}
               <text class="mx-8rpx text-[#ddd]">|</text>
-              <text class="mr-8rpx text-[#999]">个税：</text>{{ formatYuan(item.personalTax) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">个税：</text>{{ formatYuan(item.personalTax) }}
             </view>
           </view>
         </view>

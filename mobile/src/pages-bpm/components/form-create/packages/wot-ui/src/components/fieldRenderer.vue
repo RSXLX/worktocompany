@@ -308,7 +308,7 @@ function getLayoutGapHeight(rule: NormalizedFormCreateRule) {
 }
 
 .fc-field-renderer__layout-title {
-  color: #1f2329;
+  color: var(--app-text-color-primary);
   font-size: 28rpx;
   font-weight: 600;
   line-height: 40rpx;
@@ -320,14 +320,14 @@ function getLayoutGapHeight(rule: NormalizedFormCreateRule) {
 }
 
 .fc-field-renderer__text {
-  color: #333;
+  color: var(--app-text-color-primary);
   font-size: 28rpx;
   line-height: 1.6;
   word-break: break-all;
 }
 
 .fc-field-renderer__unsupported {
-  color: #999;
+  color: var(--app-text-color-secondary);
   font-size: 26rpx;
   padding: 24rpx;
   text-align: center;

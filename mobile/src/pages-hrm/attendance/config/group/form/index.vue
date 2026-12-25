@@ -430,14 +430,14 @@ onMounted(async () => {
           </view>
           <view
             v-if="!formData.shifts?.length"
-            class="mx-24rpx rounded-12rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm"
+            class="mx-24rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
           >
             请至少新增一个班次
           </view>
           <view
             v-for="(shift, index) in formData.shifts || []"
             :key="index"
-            class="mx-24rpx mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mx-24rpx mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-8rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1 text-30rpx text-[#333] font-semibold">
@@ -472,14 +472,14 @@ onMounted(async () => {
           </view>
           <view
             v-if="!formData.specialDates?.length"
-            class="mx-24rpx rounded-12rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm"
+            class="mx-24rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
           >
             暂无特殊日期
           </view>
           <view
             v-for="(specialDate, index) in formData.specialDates || []"
             :key="index"
-            class="mx-24rpx mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mx-24rpx mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-8rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1 text-30rpx text-[#333] font-semibold">
@@ -519,14 +519,14 @@ onMounted(async () => {
           </view>
           <view
             v-if="!formData.points?.length"
-            class="mx-24rpx rounded-12rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm"
+            class="mx-24rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
           >
             请新增打卡地点
           </view>
           <view
             v-for="(point, index) in formData.points || []"
             :key="index"
-            class="mx-24rpx mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mx-24rpx mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-8rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1 text-30rpx text-[#333] font-semibold">
@@ -559,14 +559,14 @@ onMounted(async () => {
           </view>
           <view
             v-if="!formData.wifis?.length"
-            class="mx-24rpx rounded-12rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm"
+            class="mx-24rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
           >
             请新增打卡 WiFi
           </view>
           <view
             v-for="(wifi, index) in formData.wifis || []"
             :key="index"
-            class="mx-24rpx mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mx-24rpx mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-8rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1 text-30rpx text-[#333] font-semibold">
@@ -589,7 +589,7 @@ onMounted(async () => {
 
         <!-- 扣款规则 -->
         <wd-cell-group border title="扣款规则" class="mt-24rpx">
-          <view class="mx-24rpx mb-16rpx rounded-12rpx bg-[#e6f4ff] px-24rpx py-16rpx text-24rpx text-[#1677ff]">
+          <view class="mx-24rpx mb-16rpx bg-[#e6f4ff] px-24rpx py-16rpx text-24rpx text-[#1677ff] rounded-12rpx">
             扣款金额单位：按分钟为元/分钟，按次数为元/次，每月固定为元/月，旷工按元/天。
           </view>
           <yd-form-picker

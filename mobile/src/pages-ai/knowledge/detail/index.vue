@@ -262,10 +262,10 @@ onUnload(() => {
           <wd-button class="flex-1" type="primary" variant="plain" @click="handleRetrieval">
             召回测试
           </wd-button>
-          <wd-button class="flex-1" type="warning" @click="handleEdit">
+          <wd-button class="flex-1" type="info" variant="soft" @click="handleEdit">
             编辑
           </wd-button>
-          <wd-button class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+          <wd-button class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
             删除
           </wd-button>
         </template>

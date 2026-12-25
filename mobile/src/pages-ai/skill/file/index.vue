@@ -98,7 +98,7 @@ function getNodeActions(item: AiSkillFileRespVO) {
   actions.push(
     { name: '重命名', value: 'rename' },
     { name: '移动', value: 'move' },
-    { name: '删除', value: 'delete', color: '#f5222d' } as any,
+    { name: '删除', value: 'delete', color: 'var(--app-color-danger)' } as any,
   )
   return actions
 }
@@ -323,7 +323,7 @@ onUnload(() => {
             根目录
           </text>
           <template v-for="(item, index) in breadcrumbList" :key="item.id">
-            <wd-icon name="arrow-right" size="12px" color="#999" custom-class="mx-8rpx" />
+            <wd-icon name="arrow-right" size="12px" color="var(--app-text-color-secondary)" custom-class="mx-8rpx" />
             <text
               class="text-28rpx"
               :class="index < breadcrumbList.length - 1 ? 'text-[#1890ff]' : 'text-[#333]'"
@@ -341,19 +341,19 @@ onUnload(() => {
       <view
         v-for="item in currentList"
         :key="item.id"
-        class="mb-20rpx flex items-center gap-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-20rpx flex items-center gap-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         @click="handleOpen(item)"
       >
         <view
           class="h-64rpx w-64rpx flex shrink-0 items-center justify-center rounded-8rpx"
           :class="isDirectory(item) ? 'bg-[#fff7e6]' : 'bg-[#e6f4ff]'"
         >
-          <wd-icon :name="isDirectory(item) ? 'folder' : 'file'" size="36rpx" :color="isDirectory(item) ? '#faad14' : '#1677ff'" />
+          <wd-icon :name="isDirectory(item) ? 'folder' : 'file'" size="36rpx" :color="isDirectory(item) ? 'var(--app-color-warning)' : 'var(--app-link-color)'" />
         </view>
         <view class="min-w-0 flex-1">
           <view class="flex items-center gap-8rpx">
             <text class="min-w-0 truncate text-30rpx text-[#333] font-medium">{{ item.name }}</text>
-            <wd-icon v-if="item.locked" name="lock" size="28rpx" color="#faad14" />
+            <wd-icon v-if="item.locked" name="lock" size="28rpx" color="var(--app-color-warning)" />
           </view>
           <view class="mt-6rpx text-22rpx text-[#999]">
             {{ getNodeMeta(item) }}
@@ -364,9 +364,9 @@ onUnload(() => {
           class="shrink-0 px-8rpx py-8rpx"
           @click.stop="handleMore(item)"
         >
-          <wd-icon name="more" size="40rpx" color="#999" />
+          <wd-icon name="more" size="40rpx" color="var(--app-text-color-secondary)" />
         </view>
-        <wd-icon v-else-if="isDirectory(item)" name="arrow-right" size="30rpx" color="#bbb" />
+        <wd-icon v-else-if="isDirectory(item)" name="arrow-right" size="30rpx" color="var(--app-text-color-disabled)" />
       </view>
 
       <!-- 空状态 -->

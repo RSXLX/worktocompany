@@ -123,7 +123,7 @@ onMounted(getStatistics)
     <!-- 统计信息 -->
     <view class="p-24rpx pb-0">
       <view class="grid grid-cols-3 gap-16rpx">
-        <view v-for="item in statusOptions" :key="item.value" class="rounded-12rpx bg-white p-16rpx text-center shadow-sm" @click="handleStatus(item.value)">
+        <view v-for="item in statusOptions" :key="item.value" class="bg-white p-16rpx text-center shadow-sm rounded-12rpx" @click="handleStatus(item.value)">
           <view class="text-34rpx text-[#1677ff] font-semibold">
             {{ statistics[item.value] || 0 }}
           </view>
@@ -136,7 +136,7 @@ onMounted(getStatistics)
 
     <!-- 状态标签 -->
     <view class="px-24rpx py-16rpx">
-      <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+      <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
         <wd-tabs v-model="statusTabIndex" slidable="always" line-theme="text" @change="handleStatusChange">
           <wd-tab
             v-for="item in statusTabs"
@@ -161,7 +161,7 @@ onMounted(getStatistics)
       @query="queryList"
     >
       <view class="p-24rpx">
-        <view v-for="item in list" :key="item.id" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-for="item in list" :key="item.id" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
             <view class="min-w-0 flex-1 text-32rpx text-[#333] font-semibold">
               {{ item.deviceName || item.deviceId }}
@@ -169,16 +169,16 @@ onMounted(getStatistics)
             <dict-tag :type="DICT_TYPE.IOT_OTA_TASK_RECORD_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">当前版本：</text>{{ item.fromFirmwareVersion }}
+            <text class="mr-8rpx shrink-0 text-[#999]">当前版本：</text>{{ item.fromFirmwareVersion }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">目标固件：</text>{{ item.firmwareId }}
+            <text class="mr-8rpx shrink-0 text-[#999]">目标固件：</text>{{ item.firmwareId }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">升级进度：</text>{{ item.progress || 0 }}%
+            <text class="mr-8rpx shrink-0 text-[#999]">升级进度：</text>{{ item.progress || 0 }}%
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">状态描述：</text>{{ item.description }}
+            <text class="mr-8rpx shrink-0 text-[#999]">状态描述：</text>{{ item.description }}
           </view>
           <view class="flex items-center justify-between gap-16rpx">
             <text class="text-24rpx text-[#999]">{{ formatDateTime(item.updateTime) }}</text>

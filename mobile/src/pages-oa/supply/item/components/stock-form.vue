@@ -47,7 +47,7 @@ defineExpose({ reset })
     <view class="p-24rpx">
       <view class="mb-24rpx flex items-center justify-between">
         <text class="text-32rpx text-[#333] font-semibold">入库 - {{ itemName }}</text>
-        <wd-icon name="close" size="32rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="32rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view class="mb-16rpx text-26rpx text-[#999]">
         当前库存：{{ stockQuantity ?? 0 }}{{ unit }}

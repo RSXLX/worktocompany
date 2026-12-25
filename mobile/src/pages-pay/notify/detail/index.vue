@@ -92,7 +92,7 @@ onMounted(getDetail)
       <view
         v-for="log in detailData.logs"
         :key="log.id"
-        class="mx-24rpx mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mx-24rpx mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="mb-12rpx flex items-center justify-between gap-16rpx">
           <text class="text-28rpx text-[#333] font-semibold">日志编号：{{ log.id }}</text>

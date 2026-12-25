@@ -112,7 +112,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-24rpx bg-white p-24rpx rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-12rpx">
@@ -122,11 +122,11 @@ onUnload(() => {
             </text>
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">红头名称：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">红头名称：</text>
             <text class="line-clamp-1 min-w-0 flex-1">{{ item.authorityName }}</text>
           </view>
           <view class="flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">字号前缀：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">字号前缀：</text>
             <text>{{ item.noPrefix }}</text>
             <text class="ml-16rpx mr-8rpx text-[#999]">分隔线：</text>
             <dict-tag :type="DICT_TYPE.OA_OFFICIAL_DOC_SEPARATOR_TYPE" :value="item.separatorType" />

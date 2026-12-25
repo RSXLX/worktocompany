@@ -104,7 +104,7 @@ defineExpose({ reload: getOverview })
         <view
           v-for="card in cards"
           :key="card.label"
-          class="rounded-12rpx bg-white p-20rpx text-center shadow-sm"
+          class="bg-white p-20rpx text-center shadow-sm rounded-12rpx"
         >
           <view class="text-24rpx text-[#999]">
             {{ card.label }}
@@ -116,7 +116,7 @@ defineExpose({ reload: getOverview })
       </view>
 
       <!-- 项目公告 -->
-      <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-30rpx text-[#333] font-semibold">项目公告</text>
           <!-- 概况新建公告只要求可编辑 -->
@@ -147,7 +147,7 @@ defineExpose({ reload: getOverview })
       </view>
 
       <!-- 敏捷项目迭代 -->
-      <view v-if="isAgileProject" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view v-if="isAgileProject" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-30rpx text-[#333] font-semibold">项目迭代</text>
           <text class="text-28rpx text-[#1677ff]" @click="emit('open-tab', 'iteration')">
@@ -178,7 +178,7 @@ defineExpose({ reload: getOverview })
       </view>
 
       <!-- 通用项目工作项趋势 -->
-      <view v-else class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view v-else class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-30rpx text-[#333] font-semibold">工作项趋势</text>
           <text class="text-24rpx text-[#999]">近 14 日已完成 {{ trendTotal }} 项</text>
@@ -211,7 +211,7 @@ defineExpose({ reload: getOverview })
       </wd-cell-group>
 
       <!-- 分配给我的 -->
-      <view class="mt-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-30rpx text-[#333] font-semibold">分配给我的</text>
           <text class="text-28rpx text-[#1677ff]" @click="handleOpenAssigned">

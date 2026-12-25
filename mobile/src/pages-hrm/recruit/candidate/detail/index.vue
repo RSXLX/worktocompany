@@ -391,7 +391,7 @@ onShow(getDetail)
       <view
         v-for="(url, index) in detailData.resumeUrls || []"
         :key="`${url}-${index}`"
-        class="mb-24rpx flex items-center justify-between rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx flex items-center justify-between bg-white p-24rpx shadow-sm rounded-12rpx"
         @click="openAttachment(url)"
       >
         <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">
@@ -411,7 +411,7 @@ onShow(getDetail)
       <view
         v-for="item in interviewList"
         :key="item.id"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="mb-12rpx flex items-center justify-between gap-16rpx">
           <text class="text-30rpx text-[#333] font-semibold">
@@ -468,7 +468,8 @@ onShow(getDetail)
         <wd-button
           v-if="hasAccessByCodes(['hrm:recruit:candidate:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -477,6 +478,7 @@ onShow(getDetail)
           v-if="canDelete"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           @click="handleDelete"
         >

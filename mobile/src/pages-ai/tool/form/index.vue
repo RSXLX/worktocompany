@@ -297,7 +297,7 @@ onMounted(() => {
     </wd-form>
 
     <!-- 试运行：按已保存的配置执行 -->
-    <view v-if="props.id && hasAccessByCodes(['ai:tool:update'])" class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx">
+    <view v-if="props.id && hasAccessByCodes(['ai:tool:update'])" class="mx-24rpx mt-24rpx bg-white p-24rpx rounded-12rpx">
       <view class="mb-12rpx text-28rpx text-[#333] font-semibold">
         试运行
       </view>

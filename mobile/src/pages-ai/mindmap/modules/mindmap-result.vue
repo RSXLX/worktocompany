@@ -32,7 +32,7 @@ const statusTag = computed(() => STATUS_TAGS[props.status || ''])
 
 <template>
   <!-- 思维导图预览 -->
-  <view class="rounded-16rpx bg-white p-24rpx shadow-sm">
+  <view class="bg-white p-24rpx shadow-sm rounded-16rpx">
     <view class="mb-16rpx flex items-center justify-between gap-16rpx">
       <view class="flex items-center gap-12rpx">
         <text class="text-30rpx text-[#222] font-semibold">思维导图预览</text>

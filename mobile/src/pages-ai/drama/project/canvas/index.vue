@@ -599,8 +599,8 @@ onUnload(() => {
     <wd-navbar placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
-          <wd-icon name="more" size="40rpx" color="#333" @click="moreVisible = true" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
+          <wd-icon name="more" size="40rpx" color="var(--app-text-color-primary)" @click="moreVisible = true" />
         </view>
       </template>
       <template #title>
@@ -655,7 +655,7 @@ onUnload(() => {
         <view
           v-for="group in groups"
           :key="group.id"
-          class="mb-12rpx flex items-center gap-12rpx rounded-16rpx bg-white px-24rpx py-20rpx"
+          class="mb-12rpx flex items-center gap-12rpx bg-white px-24rpx py-20rpx rounded-16rpx"
           @click="handleCardClick(group.id)"
         >
           <wd-checkbox v-if="selectMode" :model-value="selectedIds.includes(group.id)" @click.stop="toggleSelected(group.id)" />
@@ -675,7 +675,7 @@ onUnload(() => {
       <view
         v-for="node in visibleNodes"
         :key="node.id"
-        class="mx-24rpx mt-16rpx rounded-16rpx bg-white p-24rpx"
+        class="mx-24rpx mt-16rpx bg-white p-24rpx rounded-16rpx"
         :class="selectedIds.includes(node.id) ? 'border-2rpx border-[#1677ff] border-solid' : ''"
         @click="handleCardClick(node.id)"
       >
@@ -722,7 +722,7 @@ onUnload(() => {
         <wd-button class="flex-1" variant="plain" :disabled="!selectedIds.length" @click="handleClone(selectedIds)">
           复制
         </wd-button>
-        <wd-button class="flex-1" type="danger" :disabled="!selectedIds.length" @click="handleRemove(selectedIds)">
+        <wd-button class="flex-1" type="danger" variant="soft" :disabled="!selectedIds.length" @click="handleRemove(selectedIds)">
           移除 {{ selectedIds.length || '' }}
         </wd-button>
       </view>

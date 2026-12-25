@@ -116,54 +116,42 @@ onMounted(async () => {
     <!-- 通讯录列表 -->
     <view class="p-24rpx">
       <!-- 部门列表 -->
-      <view
-        v-for="item in currentDeptList"
-        :key="`dept-${item.id}`"
-        class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
-        @click="handleEnterDept(item)"
-      >
-        <view class="flex items-center p-24rpx">
-          <view class="mr-16rpx h-80rpx w-80rpx flex items-center justify-center rounded-8rpx bg-[#1890ff]">
-            <wd-icon name="folder" size="32px" color="#fff" />
+      <view v-if="currentDeptList.length" class="contact-list">
+        <view
+          v-for="item in currentDeptList"
+          :key="`dept-${item.id}`"
+          class="contact-row"
+          @click="handleEnterDept(item)"
+        >
+          <view class="contact-dept">
+            <wd-icon name="folder" size="20px" />
           </view>
-          <view class="flex-1">
-            <view class="text-28rpx text-[#333] font-medium">
+          <view class="min-w-0 flex-1">
+            <view class="truncate text-30rpx text-[#333] font-medium">
               {{ item.name }}
             </view>
-            <view v-if="item.children && item.children.length > 0" class="mt-8rpx text-24rpx text-[#999]">
+            <view v-if="item.children?.length" class="mt-4rpx text-24rpx text-[#999]">
               {{ item.children.length }} 个子部门
             </view>
           </view>
-          <wd-icon name="arrow-right" size="16px" color="#999" />
+          <wd-icon name="right" size="16px" color="var(--app-text-color-placeholder)" />
         </view>
       </view>
 
       <!-- 用户列表 -->
-      <view v-if="currentDeptList.length > 0 && currentUserList.length > 0" class="my-24rpx flex items-center">
-        <view class="h-1rpx flex-1 bg-[#ddd]" />
-        <text class="mx-16rpx text-24rpx text-[#999]">部门成员</text>
-        <view class="h-1rpx flex-1 bg-[#ddd]" />
+      <view v-if="currentDeptList.length && currentUserList.length" class="px-8rpx pb-16rpx pt-32rpx text-26rpx text-[#999]">
+        部门成员
       </view>
-      <view
-        v-for="item in currentUserList"
-        :key="`user-${item.id}`"
-        class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
-        @click="handleUserClick(item)"
-      >
-        <view class="flex items-center p-24rpx">
-          <view v-if="item.avatar" class="mr-16rpx shrink-0">
-            <wd-img :src="item.avatar" width="80rpx" height="80rpx" mode="aspectFill" round />
-          </view>
-          <view
-            v-else
-            class="mr-16rpx h-80rpx w-80rpx flex items-center justify-center rounded-full bg-[#1890ff] text-32rpx text-white"
-          >
-            {{ item.nickname?.charAt(0) }}
-          </view>
-          <view class="flex-1">
-            <view class="text-28rpx text-[#333] font-medium">
-              {{ item.nickname }}
-            </view>
+      <view v-if="currentUserList.length" class="contact-list">
+        <view
+          v-for="item in currentUserList"
+          :key="`user-${item.id}`"
+          class="contact-row"
+          @click="handleUserClick(item)"
+        >
+          <yd-avatar :name="item.nickname" :src="item.avatar" :size="80" />
+          <view class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-medium">
+            {{ item.nickname }}
           </view>
         </view>
       </view>
@@ -183,3 +171,40 @@ onMounted(async () => {
     />
   </view>
 </template>
+
+<style lang="scss" scoped>
+.contact-list {
+  overflow: hidden;
+  background-color: var(--app-surface-color);
+  border-radius: var(--app-card-radius);
+  box-shadow: var(--app-ring);
+}
+
+.contact-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 64px;
+  padding: 0 14px;
+
+  &:not(:first-child) {
+    border-top: 1px solid var(--app-border-color-lighter);
+  }
+
+  &:active {
+    background-color: var(--app-fill-color-light);
+  }
+}
+
+.contact-dept {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 80rpx;
+  height: 80rpx;
+  color: var(--app-tone-1);
+  background-color: var(--app-tone-1-tint);
+  border-radius: 24rpx;
+}
+</style>

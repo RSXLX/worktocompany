@@ -209,7 +209,7 @@ defineExpose({ open })
           <view
             v-for="item in list"
             :key="item.pickerKey"
-            class="mb-20rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+            class="mb-20rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
             @click="toggleSelected(item)"
           >
             <view class="p-24rpx">

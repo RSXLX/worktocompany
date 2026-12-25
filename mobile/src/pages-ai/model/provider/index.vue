@@ -126,11 +126,11 @@ onUnload(() => {
       <view
         v-for="item in filteredList"
         :key="item.id"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="flex items-center gap-20rpx">
           <wd-img v-if="item.avatar" :src="item.avatar" width="72rpx" height="72rpx" radius="12rpx" mode="aspectFit" />
-          <view v-else class="h-72rpx w-72rpx flex shrink-0 items-center justify-center rounded-12rpx bg-[#f0f5ff] text-30rpx text-[#1677ff]">
+          <view v-else class="h-72rpx w-72rpx flex shrink-0 items-center justify-center bg-[#f0f5ff] text-30rpx text-[#1677ff] rounded-12rpx">
             {{ item.name?.charAt(0) }}
           </view>
           <view class="min-w-0 flex-1">

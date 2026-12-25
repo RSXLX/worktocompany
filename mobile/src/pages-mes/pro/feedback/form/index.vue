@@ -509,13 +509,13 @@ onMounted(async () => {
         <wd-button v-if="isEditable" class="flex-1" type="primary" :loading="formLoading" @click="submitForm">
           保存
         </wd-button>
-        <wd-button v-if="canSubmit" class="flex-1" type="warning" :loading="formLoading" @click="handleSubmit">
+        <wd-button v-if="canSubmit" class="flex-1" type="warning" variant="soft" :loading="formLoading" @click="handleSubmit">
           提交
         </wd-button>
-        <wd-button v-if="isApproveMode" class="flex-1" type="success" :loading="formLoading" @click="handleApprove">
+        <wd-button v-if="isApproveMode" class="flex-1" type="success" variant="soft" :loading="formLoading" @click="handleApprove">
           通过
         </wd-button>
-        <wd-button v-if="isApproveMode" class="flex-1" type="danger" :loading="formLoading" @click="handleReject">
+        <wd-button v-if="isApproveMode" class="flex-1" type="danger" variant="soft" :loading="formLoading" @click="handleReject">
           不通过
         </wd-button>
       </view>

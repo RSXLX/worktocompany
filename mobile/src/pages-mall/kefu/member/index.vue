@@ -127,10 +127,10 @@ loadMember()
     <!-- 会员信息 -->
     <scroll-view v-if="activeTab === 0" class="min-h-0 flex-1" scroll-y>
       <view class="p-24rpx">
-        <view class="mb-24rpx flex items-center gap-20rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx flex items-center gap-20rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <wd-img v-if="member.avatar" :src="member.avatar" width="112rpx" height="112rpx" radius="56rpx" mode="aspectFill" />
           <view v-else class="h-112rpx w-112rpx flex items-center justify-center rounded-full bg-[#e6f4ff]">
-            <wd-icon name="user" size="56rpx" color="#1677ff" />
+            <wd-icon name="user" size="56rpx" color="var(--app-link-color)" />
           </view>
           <view class="min-w-0 flex-1">
             <view class="truncate text-32rpx text-[#333] font-semibold">
@@ -142,7 +142,7 @@ loadMember()
           </view>
         </view>
 
-        <view class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
           <wd-cell-group border>
             <wd-cell title="用户名" :value="member.name" />
             <wd-cell title="手机号" :value="member.mobile" />
@@ -160,7 +160,7 @@ loadMember()
           </wd-cell-group>
         </view>
 
-        <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="border-b border-[#f0f0f0] px-24rpx py-18rpx text-30rpx text-[#333] font-semibold">
             账户信息
           </view>
@@ -190,7 +190,7 @@ loadMember()
         <view
           v-for="row in browseList"
           :key="row.id"
-          class="mb-20rpx flex items-center gap-16rpx rounded-12rpx bg-white p-20rpx shadow-sm"
+          class="mb-20rpx flex items-center gap-16rpx bg-white p-20rpx shadow-sm rounded-12rpx"
         >
           <wd-img v-if="row.picUrl" :src="row.picUrl" width="120rpx" height="120rpx" radius="8rpx" mode="aspectFill" />
           <view v-else class="h-120rpx w-120rpx rounded-8rpx bg-[#f5f5f5]" />
@@ -224,7 +224,7 @@ loadMember()
         <view
           v-for="order in orderList"
           :key="order.id"
-          class="mb-20rpx overflow-hidden rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx overflow-hidden bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx flex items-center justify-between gap-16rpx">
             <text class="min-w-0 flex-1 truncate text-28rpx text-[#333] font-semibold">{{ order.no }}</text>

@@ -699,8 +699,8 @@ onUnload(stop)
     <wd-navbar placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
-          <wd-icon name="more" size="40rpx" color="#333" @click="loaded && (moreVisible = true)" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
+          <wd-icon name="more" size="40rpx" color="var(--app-text-color-primary)" @click="loaded && (moreVisible = true)" />
         </view>
       </template>
       <template #title>
@@ -726,8 +726,8 @@ onUnload(stop)
     <template v-else>
       <!-- 工具栏：撤销、重做；保存状态、自动保存、保存 -->
       <view class="flex items-center gap-20rpx bg-white px-24rpx py-12rpx text-24rpx">
-        <wd-icon name="undo" size="40rpx" :color="undoStack.length ? '#333' : '#ccc'" @click="handleHistory('undo')" />
-        <wd-icon name="redo" size="40rpx" :color="redoStack.length ? '#333' : '#ccc'" @click="handleHistory('redo')" />
+        <wd-icon name="undo" size="40rpx" :color="undoStack.length ? 'var(--app-text-color-primary)' : 'var(--app-text-color-disabled)'" @click="handleHistory('undo')" />
+        <wd-icon name="redo" size="40rpx" :color="redoStack.length ? 'var(--app-text-color-primary)' : 'var(--app-text-color-disabled)'" @click="handleHistory('redo')" />
         <text class="min-w-0 flex-1 truncate" :class="autoSavePaused && dirty ? 'text-[#f5222d]' : dirty ? 'text-[#fa8c16]' : 'text-[#999]'">
           {{ saveStatus }}
         </text>
@@ -753,11 +753,11 @@ onUnload(stop)
       </view>
 
       <!-- 时间轴：播放、跳转、添加关键帧、动作标记 -->
-      <view class="mx-24rpx mt-16rpx rounded-12rpx bg-white px-24rpx pt-12rpx">
+      <view class="mx-24rpx mt-16rpx bg-white px-24rpx pt-12rpx rounded-12rpx">
         <view class="flex items-center gap-20rpx">
-          <wd-icon name="double-left" size="36rpx" color="#666" @click="seek(0)" />
-          <wd-icon :name="playing ? 'pause-circle-fill' : 'play-circle-fill'" size="52rpx" color="#1677ff" @click="handlePlay" />
-          <wd-icon name="double-right" size="36rpx" color="#666" @click="seek(end)" />
+          <wd-icon name="double-left" size="36rpx" color="var(--app-text-color-regular)" @click="seek(0)" />
+          <wd-icon :name="playing ? 'pause-circle-fill' : 'play-circle-fill'" size="52rpx" color="var(--app-link-color)" @click="handlePlay" />
+          <wd-icon name="double-right" size="36rpx" color="var(--app-text-color-regular)" @click="seek(end)" />
           <text class="text-24rpx text-[#333]">{{ (frame / 24).toFixed(2) }} / {{ doc.duration.toFixed(2) }} 秒 · 第 {{ frame }} 帧</text>
           <text class="ml-auto text-26rpx" :class="selected ? 'text-[#1677ff]' : 'text-[#ccc]'" @click="handleAddKey">+ 关键帧</text>
         </view>
@@ -790,26 +790,26 @@ onUnload(stop)
             </wd-button>
           </view>
           <view
-            class="mx-24rpx mt-16rpx flex items-center gap-16rpx rounded-12rpx bg-white px-24rpx py-20rpx"
+            class="mx-24rpx mt-16rpx flex items-center gap-16rpx bg-white px-24rpx py-20rpx rounded-12rpx"
             :class="selected === 'camera' ? 'border-2rpx border-[#1677ff] border-solid' : ''"
             @click="handleSelect('camera')"
           >
-            <wd-icon name="video-camera" size="32rpx" color="#fa8c16" />
+            <wd-icon name="video-camera" size="32rpx" color="var(--app-color-warning)" />
             <text class="min-w-0 flex-1 text-28rpx text-[#333]">摄影机</text>
             <text class="text-24rpx text-[#999]">{{ doc.camera.keys.length }} 帧{{ doc.camera.follow ? ' · 跟随中' : '' }}</text>
           </view>
           <view
             v-for="item in doc.objects"
             :key="item.id"
-            class="mx-24rpx mt-16rpx flex items-center gap-16rpx rounded-12rpx bg-white px-24rpx py-20rpx"
+            class="mx-24rpx mt-16rpx flex items-center gap-16rpx bg-white px-24rpx py-20rpx rounded-12rpx"
             :class="[selected === item.id ? 'border-2rpx border-[#1677ff] border-solid' : '', item.visible ? '' : 'opacity-50']"
             @click="handleSelect(item.id)"
           >
             <view class="h-24rpx w-24rpx shrink-0 rounded-4rpx" :style="{ background: item.color }" />
             <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ item.name }}</text>
             <text class="text-24rpx text-[#999]">{{ item.keys.length }} 帧</text>
-            <wd-icon :name="item.visible ? 'eye' : 'eye-invisible'" size="36rpx" color="#666" @click.stop="patchObject(item.id, { visible: !item.visible })" />
-            <wd-icon :name="item.locked ? 'lock' : 'unlock'" size="36rpx" :color="item.locked ? '#fa8c16' : '#666'" @click.stop="patchObject(item.id, { locked: !item.locked })" />
+            <wd-icon :name="item.visible ? 'eye' : 'eye-invisible'" size="36rpx" color="var(--app-text-color-regular)" @click.stop="patchObject(item.id, { visible: !item.visible })" />
+            <wd-icon :name="item.locked ? 'lock' : 'unlock'" size="36rpx" :color="item.locked ? 'var(--app-color-warning)' : 'var(--app-text-color-regular)'" @click.stop="patchObject(item.id, { locked: !item.locked })" />
           </view>
           <view v-if="!doc.objects.length" class="px-48rpx py-48rpx text-center text-26rpx text-[#999]">
             添加人物白模、道具后，沿时间轴设置动作与机位；也可在左上角「更多」中载入示例

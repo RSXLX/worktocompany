@@ -116,7 +116,7 @@ onMounted(getList)
         <view
           v-for="(item, index) in memberList"
           :key="index"
-          class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <template v-if="item.level === PmsKnowledgeLibraryMemberLevel.CREATOR">
             <view class="flex items-center gap-16rpx">

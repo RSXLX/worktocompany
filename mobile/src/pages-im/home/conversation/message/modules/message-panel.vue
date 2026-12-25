@@ -571,11 +571,11 @@ onUnmounted(() => {
     <wd-navbar :title="navbarTitle" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <!-- #ifndef MP-WEIXIN -->
-          <wd-icon v-if="!isChannel && !isQuitGroupConversation" name="phone" size="40rpx" color="#333" @click="openCallMenu" />
+          <wd-icon v-if="!isChannel && !isQuitGroupConversation" name="phone" size="40rpx" color="var(--app-text-color-primary)" @click="openCallMenu" />
           <!-- #endif -->
-          <wd-icon v-if="!isChannel" name="more" size="42rpx" color="#333" @click="openSetting" />
+          <wd-icon v-if="!isChannel" name="more" size="42rpx" color="var(--app-text-color-primary)" @click="openSetting" />
         </view>
       </template>
     </wd-navbar>
@@ -585,7 +585,7 @@ onUnmounted(() => {
       v-if="conversationType === ImConversationType.PRIVATE && friendLoaded && !isFriend"
       class="flex items-center gap-16rpx border-b border-b-[#eee] bg-[#fff8e8] px-24rpx py-18rpx"
     >
-      <wd-icon name="exclamation-circle" size="32rpx" color="#d48806" />
+      <wd-icon name="exclamation-circle" size="32rpx" color="var(--app-color-warning)" />
       <text class="min-w-0 flex-1 text-26rpx text-[#8f5b00]">对方还不是你的朋友</text>
       <text class="text-26rpx text-[#576b95]" @click="openFriendProfile">添加朋友</text>
     </view>
@@ -617,8 +617,8 @@ onUnmounted(() => {
       :fixed="false"
       class="min-h-0 flex-1 bg-[#ededed]"
       :default-page-size="MESSAGE_CHAT_PAGE_SIZE"
-      bg-color="#ededed"
-      bottom-bg-color="#fff"
+      bg-color="var(--app-fill-color)"
+      bottom-bg-color="var(--app-surface-color)"
       :hide-empty-view="historyLoadFailed"
       empty-view-text="暂无消息"
       @query="queryList"

@@ -205,7 +205,7 @@ const workspaceEnabled = computed(() => !!(activeAgent.value?.sandboxConfigId ||
 const sessionActions = computed(() => [
   { name: actionSession.value?.pinned ? '取消置顶' : '置顶', value: 'pin' },
   { name: '重命名', value: 'rename' },
-  { name: '删除', value: 'delete', color: '#f5222d' },
+  { name: '删除', value: 'delete', color: 'var(--app-color-danger)' },
 ])
 
 /** 加载会话列表 */
@@ -1636,13 +1636,13 @@ onUnload(() => {
       <template #left>
         <view class="flex items-center">
           <view class="h-56rpx w-56rpx flex items-center justify-center" @click.stop="handleBack">
-            <wd-icon name="left" size="40rpx" color="#333" />
+            <wd-icon name="left" size="40rpx" color="var(--app-text-color-primary)" />
           </view>
           <view class="h-56rpx w-56rpx flex items-center justify-center" @click.stop="sessionListVisible = true">
-            <wd-icon name="menu-unfold" size="38rpx" color="#333" />
+            <wd-icon name="menu-unfold" size="38rpx" color="var(--app-text-color-primary)" />
           </view>
           <view class="h-56rpx w-56rpx flex items-center justify-center" @click.stop="menuVisible = true">
-            <wd-icon name="more" size="38rpx" color="#333" />
+            <wd-icon name="more" size="38rpx" color="var(--app-text-color-primary)" />
           </view>
         </view>
       </template>
@@ -1655,7 +1655,7 @@ onUnload(() => {
         >
           <AgentAvatar :avatar="activeAgent?.avatar" size="40rpx" />
           <text class="truncate text-30rpx text-[#333] font-semibold">{{ activeAgent?.name || '选择 Agent' }}</text>
-          <wd-icon name="arrow-down" size="24rpx" color="#999" />
+          <wd-icon name="arrow-down" size="24rpx" color="var(--app-text-color-secondary)" />
         </view>
         <!-- 历史会话：会话标题、原绑定的 Agent 名称 -->
         <view v-else class="mx-auto max-w-280rpx flex flex-col items-center leading-tight">
@@ -1675,8 +1675,8 @@ onUnload(() => {
       :fixed="false"
       class="min-h-0 flex-1"
       :auto="false"
-      bg-color="#f7f8fa"
-      bottom-bg-color="#f7f8fa"
+      bg-color="var(--app-fill-color-lighter)"
+      bottom-bg-color="var(--app-fill-color-lighter)"
       @query="queryList"
       @cell-style-change="cellStyle = $event"
     >

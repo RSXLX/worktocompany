@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { BpmApprovalDetailActivityNode, BpmApprovalDetailActivityNodeTask, UserSimpleRespVO } from '@/api/bpm/process-instance'
+import type { BpmApprovalDetailActivityNode, BpmApprovalDetailActivityNodeTask } from '@/api/bpm/process-instance'
 import type { UserSimpleRespVO as SystemUser } from '@/api/system/user'
 
 import { nextTick, ref } from 'vue'
@@ -27,33 +27,33 @@ const emit = defineEmits<{
 }>()
 
 const statusIconMap: Record<string, { color: string, icon: string }> = {
-  '-2': { color: '#909398', icon: 'skip-next' }, // 跳过
-  '-1': { color: '#909398', icon: 'clock-circle' }, // 审批未开始
-  '0': { color: '#f59e0b', icon: 'clock-circle' }, // 待审批
-  '1': { color: '#f59e0b', icon: 'sync' }, // 审批中
-  '2': { color: '#00b32a', icon: 'check' }, // 审批通过
-  '3': { color: '#f46b6c', icon: 'close' }, // 审批不通过
-  '4': { color: '#cccccc', icon: 'delete' }, // 已取消
-  '5': { color: '#f46b6c', icon: 'arrow-left' }, // 退回
-  '6': { color: '#448ef7', icon: 'clock-circle' }, // 委派中
-  '7': { color: '#00b32a', icon: 'check' }, // 审批通过中
-  '8': { color: '#f46b6c', icon: 'arrow-left' }, // 已退回，等待退回目标处理人修改
+  '-2': { color: 'var(--app-text-color-placeholder)', icon: 'skip-next' }, // 跳过
+  '-1': { color: 'var(--app-text-color-placeholder)', icon: 'clock-circle' }, // 审批未开始
+  '0': { color: 'var(--app-chart-5)', icon: 'clock-circle' }, // 待审批
+  '1': { color: 'var(--app-chart-5)', icon: 'sync' }, // 审批中
+  '2': { color: 'var(--app-chart-3)', icon: 'check' }, // 审批通过
+  '3': { color: 'var(--app-danger-solid)', icon: 'close' }, // 审批不通过
+  '4': { color: 'var(--app-text-color-disabled)', icon: 'delete' }, // 已取消
+  '5': { color: 'var(--app-danger-solid)', icon: 'arrow-left' }, // 退回
+  '6': { color: 'var(--app-chart-1)', icon: 'clock-circle' }, // 委派中
+  '7': { color: 'var(--app-chart-3)', icon: 'check' }, // 审批通过中
+  '8': { color: 'var(--app-danger-solid)', icon: 'arrow-left' }, // 已退回，等待退回目标处理人修改
 }
 
 const nodeTypeSvgMap: Record<number, { color: string, icon: string }> = {
-  [BpmNodeTypeEnum.END_EVENT_NODE]: { color: '#909398', icon: 'poweroff' },
-  [BpmNodeTypeEnum.START_USER_NODE]: { color: '#909398', icon: 'user' },
-  [BpmNodeTypeEnum.USER_TASK_NODE]: { color: '#ff943e', icon: 'user' },
-  [BpmNodeTypeEnum.TRANSACTOR_NODE]: { color: '#ff943e', icon: 'edit' },
-  [BpmNodeTypeEnum.COPY_TASK_NODE]: { color: '#3296fb', icon: 'copy' },
-  [BpmNodeTypeEnum.DELAY_TIMER_NODE]: { color: '#448ef7', icon: 'clock-circle' },
-  [BpmNodeTypeEnum.TRIGGER_NODE]: { color: '#9b7feb', icon: 'thunderbolt' },
-  [BpmNodeTypeEnum.CONDITION_NODE]: { color: '#14bb83', icon: 'filter' },
-  [BpmNodeTypeEnum.CONDITION_BRANCH_NODE]: { color: '#14bb83', icon: 'branch' },
-  [BpmNodeTypeEnum.PARALLEL_BRANCH_NODE]: { color: '#14bb83', icon: 'branch' },
-  [BpmNodeTypeEnum.INCLUSIVE_BRANCH_NODE]: { color: '#14bb83', icon: 'branch' },
-  [BpmNodeTypeEnum.ROUTER_BRANCH_NODE]: { color: '#14bb83', icon: 'share-alt' },
-  [BpmNodeTypeEnum.CHILD_PROCESS_NODE]: { color: '#14bb83', icon: 'organization' },
+  [BpmNodeTypeEnum.END_EVENT_NODE]: { color: 'var(--app-text-color-placeholder)', icon: 'poweroff' },
+  [BpmNodeTypeEnum.START_USER_NODE]: { color: 'var(--app-text-color-placeholder)', icon: 'user' },
+  [BpmNodeTypeEnum.USER_TASK_NODE]: { color: 'var(--app-chart-2)', icon: 'user' },
+  [BpmNodeTypeEnum.TRANSACTOR_NODE]: { color: 'var(--app-chart-2)', icon: 'edit' },
+  [BpmNodeTypeEnum.COPY_TASK_NODE]: { color: 'var(--app-chart-1)', icon: 'copy' },
+  [BpmNodeTypeEnum.DELAY_TIMER_NODE]: { color: 'var(--app-chart-1)', icon: 'clock-circle' },
+  [BpmNodeTypeEnum.TRIGGER_NODE]: { color: 'var(--app-chart-4)', icon: 'thunderbolt' },
+  [BpmNodeTypeEnum.CONDITION_NODE]: { color: 'var(--app-chart-3)', icon: 'filter' },
+  [BpmNodeTypeEnum.CONDITION_BRANCH_NODE]: { color: 'var(--app-chart-3)', icon: 'branch' },
+  [BpmNodeTypeEnum.PARALLEL_BRANCH_NODE]: { color: 'var(--app-chart-3)', icon: 'branch' },
+  [BpmNodeTypeEnum.INCLUSIVE_BRANCH_NODE]: { color: 'var(--app-chart-3)', icon: 'branch' },
+  [BpmNodeTypeEnum.ROUTER_BRANCH_NODE]: { color: 'var(--app-chart-3)', icon: 'share-alt' },
+  [BpmNodeTypeEnum.CHILD_PROCESS_NODE]: { color: 'var(--app-chart-3)', icon: 'organization' },
 }
 
 const onlyStatusIconShow = [BpmTaskStatusEnum.NOT_START, BpmTaskStatusEnum.RUNNING, BpmTaskStatusEnum.WAIT, BpmTaskStatusEnum.WAIT_REVISION] // 只有状态是 -1、0、1、8 才展示头像右小角状态小 icon
@@ -66,7 +66,6 @@ const statusIconNodeTypes = [
 ] // 仅这些节点类型展示状态 icon，分支/条件等节点不展示
 
 const customApproveUsers = ref<Record<string, any[]>>({}) // 各节点的自定义审批人
-const failedAvatarKeys = ref<Set<string>>(new Set()) // 加载失败的头像缓存键
 const userPickerRef = ref<InstanceType<typeof UserPicker>>()
 const selectedUserIds = ref<number[]>([])
 const currentActivityId = ref<string>()
@@ -90,7 +89,7 @@ function getApprovalNodeIcon(taskStatus: number, nodeType: number) {
 
 /** 获取审批节点颜色 */
 function getApprovalNodeColor(taskStatus: number) {
-  return statusIconMap[taskStatus]?.color || '#909398'
+  return statusIconMap[taskStatus]?.color || 'var(--app-text-color-placeholder)'
 }
 
 /** 获取审批节点时间 */
@@ -110,31 +109,6 @@ function getApprovalNodeTime(node: BpmApprovalDetailActivityNode) {
 /** 获取任务处理人 */
 function getTaskUser(task: BpmApprovalDetailActivityNodeTask) {
   return task.assigneeUser || task.ownerUser
-}
-
-/** 获取用户头像兜底文字 */
-function getUserInitial(user?: Partial<UserSimpleRespVO>) {
-  return user?.nickname?.[0] || '?'
-}
-
-/** 是否显示用户头像 */
-function shouldShowAvatar(user?: Partial<UserSimpleRespVO>) {
-  return !!user?.avatar && !failedAvatarKeys.value.has(getUserAvatarKey(user))
-}
-
-/** 标记头像加载失败 */
-function handleAvatarError(user?: Partial<UserSimpleRespVO>) {
-  if (!user?.avatar) {
-    return
-  }
-  const nextKeys = new Set(failedAvatarKeys.value)
-  nextKeys.add(getUserAvatarKey(user))
-  failedAvatarKeys.value = nextKeys
-}
-
-/** 获取用户头像缓存键 */
-function getUserAvatarKey(user?: Partial<UserSimpleRespVO>) {
-  return `${user?.id || ''}:${user?.avatar || ''}`
 }
 
 /** 是否显示任务状态图标 */
@@ -185,11 +159,11 @@ function getTaskEvidenceReasonLabel(nodeType: number) {
 /** 获取状态文本样式类 */
 function getStatusTextClass(status: number) {
   const colorMap: Record<number, string> = {
-    [BpmTaskStatusEnum.RUNNING]: 'text-[#ff943e]',
-    [BpmTaskStatusEnum.APPROVE]: 'text-[#00b32a]',
-    [BpmTaskStatusEnum.REJECT]: 'text-[#f46b6c]',
-    [BpmTaskStatusEnum.CANCEL]: 'text-[#cccccc]',
-    [BpmTaskStatusEnum.RETURN]: 'text-[#f46b6c]',
+    [BpmTaskStatusEnum.RUNNING]: 'text-[var(--app-chart-2)]',
+    [BpmTaskStatusEnum.APPROVE]: 'text-[var(--app-chart-3)]',
+    [BpmTaskStatusEnum.REJECT]: 'text-[var(--app-danger-solid)]',
+    [BpmTaskStatusEnum.CANCEL]: 'text-[var(--app-text-color-disabled)]',
+    [BpmTaskStatusEnum.RETURN]: 'text-[var(--app-danger-solid)]',
     [BpmTaskStatusEnum.WAIT_REVISION]: 'text-[#fa8c16]',
   }
   return colorMap[status] || 'text-[#666]'
@@ -291,7 +265,7 @@ defineExpose({
     <!-- 状态小图标 -->
     <view
       v-if="showStatusIcon && statusIconNodeTypes.includes(activity.nodeType)"
-      class="absolute left-48rpx top-44rpx h-16rpx w-16rpx flex items-center justify-center border-2 border-white rounded-full"
+      class="absolute left-48rpx top-44rpx h-16rpx w-16rpx flex items-center justify-center rounded-full"
       :style="{ backgroundColor: getApprovalNodeColor(activity.status) }"
     >
       <wd-icon
@@ -343,10 +317,10 @@ defineExpose({
         <view class="flex flex-wrap items-center">
           <!-- 添加用户按钮 -->
           <view
-            class="mb-8rpx mr-16rpx h-48rpx w-48rpx flex items-center justify-center border-indigo-500 rounded-lg border-solid"
+            class="mb-8rpx mr-16rpx h-48rpx w-48rpx flex items-center justify-center border-[#ddd] rounded-lg border-solid"
             @click="openCustomUserPicker(activity.id)"
           >
-            <wd-icon name="user-add" size="32rpx" color="blue" />
+            <wd-icon name="user-add" size="32rpx" color="var(--app-link-color)" />
           </view>
           <!-- 已选择的用户 -->
           <view
@@ -354,18 +328,7 @@ defineExpose({
             :key="user.id || userIndex"
             class="mb-8rpx mr-16rpx flex items-center rounded-32rpx bg-[#f5f5f5] pr-16rpx"
           >
-            <view class="mr-8rpx h-48rpx w-48rpx flex items-center justify-center overflow-hidden rounded-full bg-[#1890ff] text-24rpx text-white">
-              <wd-img
-                v-if="shouldShowAvatar(user)"
-                :src="user.avatar"
-                width="48rpx"
-                height="48rpx"
-                mode="aspectFill"
-                round
-                @error="handleAvatarError(user)"
-              />
-              <text v-else>{{ getUserInitial(user) }}</text>
-            </view>
+            <yd-avatar class="mr-8rpx" :name="user.nickname" :src="user.avatar" :size="48" />
             <text class="text-24rpx text-[#333]">{{ user.nickname }}</text>
           </view>
         </view>
@@ -383,23 +346,12 @@ defineExpose({
             <!-- 审批人信息 -->
             <view v-if="task.assigneeUser || task.ownerUser" class="mb-8rpx flex items-center">
               <view class="relative mr-8rpx h-48rpx w-48rpx">
-                <view class="h-48rpx w-48rpx flex items-center justify-center overflow-hidden rounded-full bg-[#1890ff] text-24rpx text-white">
-                  <wd-img
-                    v-if="shouldShowAvatar(getTaskUser(task))"
-                    :src="getTaskUser(task)?.avatar"
-                    width="48rpx"
-                    height="48rpx"
-                    mode="aspectFill"
-                    round
-                    @error="handleAvatarError(getTaskUser(task))"
-                  />
-                  <text v-else>{{ getUserInitial(getTaskUser(task)) }}</text>
-                </view>
+                <yd-avatar :name="getTaskUser(task)?.nickname" :src="getTaskUser(task)?.avatar" :size="48" />
 
                 <!-- 任务状态小图标 -->
                 <view
                   v-if="showStatusIcon && shouldShowTaskStatusIcon(task.status)"
-                  class="absolute right--4rpx top-36rpx h-16rpx w-16rpx flex items-center justify-center border-2 border-white rounded-full"
+                  class="absolute right--6rpx top-32rpx h-22rpx w-22rpx flex items-center justify-center rounded-full"
                   :style="{ backgroundColor: getApprovalNodeColor(task.status) }"
                 >
                   <wd-icon
@@ -464,7 +416,7 @@ defineExpose({
                     radius="8rpx"
                   />
                   <view v-else class="max-w-520rpx flex items-center rounded-8rpx bg-white px-12rpx py-8rpx">
-                    <wd-icon name="file" size="28rpx" color="#666" />
+                    <wd-icon name="file" size="28rpx" color="var(--app-text-color-regular)" />
                     <text class="ml-8rpx truncate text-24rpx text-[#666]">{{ getFileNameFromUrl(attachment) }}</text>
                   </view>
                 </view>
@@ -480,7 +432,7 @@ defineExpose({
                   height="96rpx"
                   mode="aspectFit"
                   radius="8rpx"
-                  class="ml-8rpx bg-white"
+                  custom-style="margin-left: 8rpx; background: #fff"
                   enable-preview
                 />
               </view>
@@ -496,23 +448,12 @@ defineExpose({
             class="mb-8rpx flex items-center"
           >
             <view class="relative mr-8rpx h-48rpx w-48rpx">
-              <view class="h-48rpx w-48rpx flex items-center justify-center overflow-hidden rounded-full bg-[#1890ff] text-24rpx text-white">
-                <wd-img
-                  v-if="shouldShowAvatar(user)"
-                  :src="user.avatar"
-                  width="48rpx"
-                  height="48rpx"
-                  mode="aspectFill"
-                  round
-                  @error="handleAvatarError(user)"
-                />
-                <text v-else>{{ getUserInitial(user) }}</text>
-              </view>
+              <yd-avatar :name="user.nickname" :src="user.avatar" :size="48" />
 
               <!-- 候选状态图标 -->
               <view
                 v-if="showStatusIcon"
-                class="absolute right--4rpx top-36rpx h-16rpx w-16rpx flex items-center justify-center border-2 border-white rounded-full"
+                class="absolute right--6rpx top-32rpx h-22rpx w-22rpx flex items-center justify-center rounded-full"
                 :style="{ backgroundColor: getApprovalNodeColor(BpmTaskStatusEnum.NOT_START) }"
               >
                 <wd-icon name="clock-circle" size="12rpx" color="white" />

@@ -169,7 +169,7 @@ async function handleSubmit() {
     </view>
 
     <!-- 表单区域 -->
-    <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+    <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
         <wd-cell-group border>
           <!-- 格式 -->
@@ -178,7 +178,7 @@ async function handleSubmit() {
               <view
                 v-for="item in modeOptions"
                 :key="item.value"
-                class="border-2rpx rounded-12rpx border-solid p-20rpx"
+                class="border-2rpx border-solid p-20rpx rounded-12rpx"
                 :class="formData.mode === item.value ? 'border-[#1677ff] bg-[#eef4ff]' : 'border-[#e5e5e5]'"
                 @click="formData.mode = item.value"
               >
@@ -249,8 +249,8 @@ async function handleSubmit() {
             prop="fileUrl"
             layout="vertical"
           >
-            <view v-if="uploadFile" class="w-full flex items-center gap-12rpx rounded-12rpx bg-[#f8f8f8] px-20rpx py-16rpx">
-              <wd-icon name="file" size="36rpx" color="#1677ff" />
+            <view v-if="uploadFile" class="w-full flex items-center gap-12rpx bg-[#f8f8f8] px-20rpx py-16rpx rounded-12rpx">
+              <wd-icon name="file" size="36rpx" color="var(--app-link-color)" />
               <text class="min-w-0 flex-1 truncate text-26rpx text-[#333]">{{ uploadFile.name }}</text>
               <text class="shrink-0 text-22rpx text-[#999]">
                 {{ uploadFile.uploading ? '上传中...' : formatFileSize(uploadFile.size) }}

@@ -108,12 +108,12 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="flex gap-20rpx">
             <view class="h-96rpx w-96rpx flex shrink-0 items-center justify-center rounded-8rpx bg-[#e8f3ff]">
-              <wd-icon name="sound" size="48rpx" color="#1677ff" />
+              <wd-icon name="sound" size="48rpx" color="var(--app-link-color)" />
             </view>
             <view class="min-w-0 flex-1">
               <view class="flex items-center justify-between gap-12rpx">

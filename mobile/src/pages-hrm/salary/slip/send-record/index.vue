@@ -102,7 +102,7 @@ function handleDetail(item: HrmSalarySlipSendRecordRespVO) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -114,16 +114,16 @@ function handleDetail(item: HrmSalarySlipSendRecordRespVO) {
             </view>
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">创建人：</text>{{ item.creatorName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">创建人：</text>{{ item.creatorName }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">发放时间：</text>{{ formatDateTime(item.createTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">发放时间：</text>{{ formatDateTime(item.createTime) }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">工资表总人数：</text>{{ item.employeeCount ?? 0 }}
+            <text class="mr-8rpx shrink-0 text-[#999]">工资表总人数：</text>{{ item.employeeCount ?? 0 }}
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">发放人数：</text>{{ item.sendEmployeeCount ?? 0 }}
+            <text class="mr-8rpx shrink-0 text-[#999]">发放人数：</text>{{ item.sendEmployeeCount ?? 0 }}
           </view>
         </view>
       </view>

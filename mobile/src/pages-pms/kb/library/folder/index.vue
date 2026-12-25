@@ -245,15 +245,15 @@ onUnload(() => {
     <wd-navbar :title="folder?.title || '文件夹'" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-24rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <wd-icon
             v-if="folder"
             :name="folder.favoriteStatus ? 'star-fill' : 'star'"
             size="38rpx"
-            :color="folder.favoriteStatus ? '#fa8c16' : '#333'"
+            :color="folder.favoriteStatus ? 'var(--app-color-warning)' : 'var(--app-text-color-primary)'"
             @click="handleCollect"
           />
-          <wd-icon v-if="folder" name="more-vertical" size="38rpx" color="#333" @click="moreVisible = true" />
+          <wd-icon v-if="folder" name="more-vertical" size="38rpx" color="var(--app-text-color-primary)" @click="moreVisible = true" />
         </view>
       </template>
     </wd-navbar>
@@ -277,19 +277,19 @@ onUnload(() => {
         <view
           v-for="node in children"
           :key="node.key"
-          class="mb-12rpx flex items-center gap-12rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-12rpx flex items-center gap-12rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleNodeTap(node)"
         >
           <wd-icon
             :name="node.kind === 'folder' ? 'folder' : node.type === PmsKnowledgeDocumentType.FILE ? 'file' : 'textarea'"
             size="32rpx"
-            :color="node.kind === 'folder' ? '#fa8c16' : '#1677ff'"
+            :color="node.kind === 'folder' ? 'var(--app-color-warning)' : 'var(--app-link-color)'"
             class="shrink-0"
           />
           <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ node.label }}</text>
           <text class="shrink-0 text-24rpx text-[#999]">{{ getKnowledgeTreeNodeTypeName(node) }}</text>
           <wd-icon
-            name="more-vertical" size="32rpx" color="#999"
+            name="more-vertical" size="32rpx" color="var(--app-text-color-secondary)"
             class="shrink-0"
             @click.stop="handleNodeMore(node)"
           />

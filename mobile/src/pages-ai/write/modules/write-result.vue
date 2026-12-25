@@ -28,7 +28,7 @@ function handleCopy() {
 
 <template>
   <!-- 预览：可编辑生成的内容 -->
-  <view class="rounded-16rpx bg-white p-24rpx shadow-sm">
+  <view class="bg-white p-24rpx shadow-sm rounded-16rpx">
     <view class="mb-16rpx flex items-center justify-between">
       <view class="flex items-center gap-12rpx">
         <text class="text-30rpx text-[#222] font-semibold">预览</text>

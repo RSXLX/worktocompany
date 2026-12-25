@@ -66,7 +66,7 @@ defineExpose({ getSalaryCard, openForm })
 
 <template>
   <view class="p-24rpx pb-160rpx">
-    <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-16rpx flex items-center justify-between gap-16rpx">
         <text class="text-30rpx text-[#333] font-semibold">
           工资卡信息
@@ -107,7 +107,7 @@ defineExpose({ getSalaryCard, openForm })
       </template>
     </view>
 
-    <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
         社保公积金账号
       </view>

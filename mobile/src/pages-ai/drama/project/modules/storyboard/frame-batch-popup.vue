@@ -74,7 +74,7 @@ watch(visible, (value) => {
     <view class="pb-24rpx pt-24rpx">
       <view class="mb-12rpx flex items-center justify-between px-24rpx">
         <text class="text-32rpx text-[#222] font-semibold">批量生成关键帧</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view class="flex items-center gap-16rpx px-24rpx py-16rpx">
         <text class="text-28rpx text-[#333]">镜头序号</text>

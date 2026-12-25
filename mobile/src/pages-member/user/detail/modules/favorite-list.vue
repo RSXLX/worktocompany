@@ -62,7 +62,7 @@ watch(
       <view
         v-for="item in list"
         :key="item.id"
-        class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="flex gap-16rpx">
           <wd-img
@@ -81,11 +81,11 @@ watch(
               <dict-tag :type="DICT_TYPE.PRODUCT_SPU_STATUS" :value="item.status" />
             </view>
             <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">商品售价：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">商品售价：</text>
               <text>{{ formatDisplayMoney(item.price) }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">销量：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">销量：</text>
               <text>{{ item.salesCount ?? 0 }}</text>
             </view>
             <view class="text-24rpx text-[#999]">

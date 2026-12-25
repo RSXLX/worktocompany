@@ -98,7 +98,7 @@ defineExpose({ getList })
       <view
         v-for="option in group.options"
         :key="option.value"
-        class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         @click="openFileDialog(option)"
       >
         <view class="mb-12rpx flex items-center justify-between gap-16rpx">

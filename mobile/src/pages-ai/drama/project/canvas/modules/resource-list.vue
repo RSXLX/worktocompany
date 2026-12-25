@@ -127,7 +127,7 @@ async function handleUnbind(link: DramaResourceLink) {
 
     <!-- 按镜头：镜头引用的资源 -->
     <template v-if="view === VIEW_OPTIONS[0]">
-      <view v-for="shot in shots" :key="shot.id" class="mx-24rpx mt-16rpx rounded-16rpx bg-white p-24rpx">
+      <view v-for="shot in shots" :key="shot.id" class="mx-24rpx mt-16rpx bg-white p-24rpx rounded-16rpx">
         <view class="flex gap-16rpx">
           <view v-if="shot.imageUrl" class="h-96rpx w-96rpx shrink-0">
             <wd-img :src="shot.imageUrl" width="96rpx" height="96rpx" radius="8rpx" mode="aspectFill" />
@@ -161,7 +161,7 @@ async function handleUnbind(link: DramaResourceLink) {
 
     <!-- 按资源：引用该资源的镜头 -->
     <template v-else>
-      <view v-for="asset in assets" :key="asset.id" class="mx-24rpx mt-16rpx rounded-16rpx bg-white p-24rpx">
+      <view v-for="asset in assets" :key="asset.id" class="mx-24rpx mt-16rpx bg-white p-24rpx rounded-16rpx">
         <view class="flex gap-16rpx">
           <view v-if="asset.imageUrl" class="h-96rpx w-96rpx shrink-0">
             <wd-img :src="asset.imageUrl" width="96rpx" height="96rpx" radius="8rpx" mode="aspectFill" />

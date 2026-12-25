@@ -134,7 +134,7 @@ onMounted(getList)
         </view>
 
         <!-- 半小时占用格 -->
-        <view class="mb-24rpx rounded-12rpx bg-white p-16rpx">
+        <view class="mb-24rpx bg-white p-16rpx rounded-12rpx">
           <view
             v-for="period in [0, 1]"
             :key="period"
@@ -159,7 +159,7 @@ onMounted(getList)
         </view>
 
         <!-- 当日预定信息 -->
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx">
+        <view class="mb-24rpx bg-white p-24rpx rounded-12rpx">
           <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
             {{ formatDate(selectedDate, 'MM 月 DD 日') }}已预约
           </view>

@@ -172,7 +172,7 @@ onMounted(getDetail)
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           异常堆栈
         </view>
-        <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <scroll-view scroll-y class="max-h-600rpx">
             <text class="whitespace-pre-wrap break-all text-24rpx text-[#666] leading-relaxed">{{ detailData.exceptionStackTrace }}</text>
           </scroll-view>
@@ -186,10 +186,10 @@ onMounted(getDetail)
       class="yd-detail-footer"
     >
       <view class="yd-detail-footer-actions">
-        <wd-button class="flex-1" type="success" :loading="processing" @click="handleProcess(InfraApiErrorLogProcessStatusEnum.DONE)">
+        <wd-button class="flex-1" type="success" variant="soft" :loading="processing" @click="handleProcess(InfraApiErrorLogProcessStatusEnum.DONE)">
           已处理
         </wd-button>
-        <wd-button class="flex-1" type="warning" :loading="processing" @click="handleProcess(InfraApiErrorLogProcessStatusEnum.IGNORE)">
+        <wd-button class="flex-1" type="warning" variant="soft" :loading="processing" @click="handleProcess(InfraApiErrorLogProcessStatusEnum.IGNORE)">
           已忽略
         </wd-button>
       </view>

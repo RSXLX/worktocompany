@@ -140,7 +140,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id || item.userId"
-          class="mb-20rpx rounded-12rpx bg-[#f8fafc] p-20rpx"
+          class="mb-20rpx bg-[#f8fafc] p-20rpx rounded-12rpx"
         >
           <view class="mb-12rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1">

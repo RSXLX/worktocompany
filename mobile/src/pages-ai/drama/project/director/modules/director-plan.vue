@@ -202,7 +202,7 @@ onMounted(() => setTimeout(measure, 50))
 <template>
   <!-- 俯视图：点选对象、摄影机，拖动选中的对象、机位或拍摄目标在地面（X / Z）移动 -->
   <view
-    class="director-plan relative overflow-hidden rounded-12rpx bg-[#eef2f7]"
+    class="director-plan relative overflow-hidden bg-[#eef2f7] rounded-12rpx"
     :style="planStyle"
     @touchmove.stop.prevent="handleTouchMove"
     @touchend="handleTouchEnd"
@@ -289,7 +289,7 @@ onMounted(() => setTimeout(measure, 50))
   border: 2rpx solid rgba(0, 0, 0, 0.25);
 
   &.is-selected {
-    border: 4rpx solid #1677ff;
+    border: 4rpx solid var(--app-solid-color);
   }
 }
 
@@ -301,7 +301,7 @@ onMounted(() => setTimeout(measure, 50))
   width: 10rpx;
   height: 10rpx;
   border-radius: 50%;
-  background: #1677ff;
+  background: var(--app-solid-color);
   transform: translate(-50%, 50%);
 }
 
@@ -324,7 +324,7 @@ onMounted(() => setTimeout(measure, 50))
   z-index: 5;
   max-width: 280rpx;
   font-weight: 600;
-  color: #1677ff;
+  color: var(--app-link-color);
   background: rgb(255 255 255 / 92%);
 }
 
@@ -357,7 +357,7 @@ onMounted(() => setTimeout(measure, 50))
   width: 44rpx;
   height: 44rpx;
   border-radius: 50%;
-  background: #fa8c16;
+  background: var(--app-color-warning);
   align-items: center;
   justify-content: center;
   transform: translate(-50%, -50%);

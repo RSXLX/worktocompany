@@ -95,9 +95,9 @@ onMounted(() => {
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
         <wd-cell-group border>
           <!-- 友情提醒 -->
-          <view class="mb-24rpx border border-[#ffd591] rounded-16rpx bg-[#fff7e6] p-24rpx">
+          <view class="mb-24rpx border border-[#ffd591] bg-[#fff7e6] p-24rpx rounded-16rpx">
             <view class="mb-12rpx flex items-center">
-              <wd-icon name="exclamation-circle" color="#faad14" size="32rpx" />
+              <wd-icon name="exclamation-circle" color="var(--app-color-warning)" size="32rpx" />
               <text class="ml-12rpx text-28rpx text-[#faad14] font-bold">友情提醒</text>
             </view>
             <text class="text-26rpx text-[#666]">取消后，该审批流程将自动结束。</text>

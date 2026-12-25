@@ -91,7 +91,7 @@ watch(
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
@@ -104,15 +104,15 @@ watch(
             {{ item.spuName }}
           </view>
           <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">订单编号：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">订单编号：</text>
             <text>{{ item.orderNo }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">退款金额：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">退款金额：</text>
             <text>{{ formatDisplayMoney(item.refundPrice) }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">售后方式：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">售后方式：</text>
             <dict-tag :type="DICT_TYPE.TRADE_AFTER_SALE_WAY" :value="item.way" />
           </view>
           <view class="text-24rpx text-[#999]">

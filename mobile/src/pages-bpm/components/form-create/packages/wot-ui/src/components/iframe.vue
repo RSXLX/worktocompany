@@ -112,20 +112,20 @@ function copyUrl() {
   display: block;
   width: 100%;
   min-height: 320rpx;
-  border: 1px solid #eee;
+  border: 1px solid var(--app-border-color-lighter);
   border-radius: 8rpx;
-  background: #fff;
+  background: var(--app-surface-color);
 }
 
 .fc-iframe__card {
-  border: 1px solid #eee;
+  border: 1px solid var(--app-border-color-lighter);
   border-radius: 8rpx;
-  background: #fafafa;
+  background: var(--app-fill-color-lighter);
   padding: 20rpx 24rpx;
 }
 
 .fc-iframe__url {
-  color: #333;
+  color: var(--app-text-color-primary);
   font-size: 26rpx;
   line-height: 38rpx;
   overflow: hidden;
@@ -134,14 +134,14 @@ function copyUrl() {
 }
 
 .fc-iframe__action {
-  color: #1677ff;
+  color: var(--app-link-color);
   font-size: 24rpx;
   line-height: 34rpx;
   margin-top: 12rpx;
 }
 
 .fc-iframe__empty {
-  color: #999;
+  color: var(--app-text-color-secondary);
   font-size: 26rpx;
   padding: 8rpx 0;
 }

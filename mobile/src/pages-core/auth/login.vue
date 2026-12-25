@@ -146,11 +146,11 @@ function validateTenant() {
         :disabled="Boolean(socialBindingContext) || authLoading"
         :preferred-tenant-id="socialBindingContext?.tenantId"
       />
-      <view v-if="socialBindingContext" class="mb-24rpx rounded-12rpx bg-[#e8f4ff] px-24rpx py-20rpx text-26rpx text-[#1890ff]">
+      <view v-if="socialBindingContext" class="mb-24rpx bg-[#e8f4ff] px-24rpx py-20rpx text-26rpx text-[#1890ff] rounded-12rpx">
         三方授权成功，请使用账号密码登录完成绑定
       </view>
       <view class="input-item">
-        <wd-icon name="user" size="20px" color="#1890ff" />
+        <wd-icon name="user" size="20px" color="var(--app-text-color-secondary)" />
         <wd-input
           v-model="formData.username"
           placeholder="请输入用户名"
@@ -159,7 +159,7 @@ function validateTenant() {
         />
       </view>
       <view class="input-item">
-        <wd-icon name="lock" size="20px" color="#1890ff" />
+        <wd-icon name="lock" size="20px" color="var(--app-text-color-secondary)" />
         <wd-input
           v-model="formData.password"
           placeholder="请输入密码"
@@ -180,7 +180,7 @@ function validateTenant() {
       </view>
 
       <!-- 登录按钮 -->
-      <view class="mb-2 mt-2 flex justify-between">
+      <view class="mb-40rpx mt-32rpx flex justify-between">
         <text v-if="!socialBindingContext && !authLoading" class="text-28rpx text-[#1890ff]" @click="goToSmsLogin">
           验证码登录
         </text>

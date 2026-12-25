@@ -267,7 +267,7 @@ onLoad((options) => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-12rpx flex items-start justify-between gap-16rpx">
@@ -293,19 +293,19 @@ onLoad((options) => {
             />
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">工号：</text>{{ item.jobNumber }}
+            <text class="mr-8rpx shrink-0 text-[#999]">工号：</text>{{ item.jobNumber }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">手机：</text>{{ item.mobile }}
+            <text class="mr-8rpx shrink-0 text-[#999]">手机：</text>{{ item.mobile }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">部门：</text>{{ item.deptName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">部门：</text>{{ item.deptName }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">岗位：</text>{{ item.postName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">岗位：</text>{{ item.postName }}
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">入职时间：</text>{{ formatDateTime(item.entryTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">入职时间：</text>{{ formatDateTime(item.entryTime) }}
           </view>
         </view>
       </view>

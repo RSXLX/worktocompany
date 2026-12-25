@@ -105,7 +105,7 @@ onMounted(getList)
     />
 
     <!-- 权限级别说明 -->
-    <view class="m-24rpx rounded-12rpx bg-[#e6f4ff] p-24rpx text-26rpx text-[#1677ff] leading-40rpx">
+    <view class="m-24rpx bg-[#e6f4ff] p-24rpx text-26rpx text-[#1677ff] leading-40rpx rounded-12rpx">
       查看者可以查看账套数据，会计可以维护账套数据，主管可以管理账套及成员
     </view>
 
@@ -114,7 +114,7 @@ onMounted(getList)
       <view
         v-for="(member, index) in memberList"
         :key="member.userId"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="mb-16rpx flex items-start justify-between gap-16rpx">
           <view class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
@@ -128,10 +128,10 @@ onMounted(getList)
           </view>
         </view>
         <view class="mb-12rpx text-28rpx text-[#666]">
-          <text class="mr-8rpx text-[#999]">部门：</text>{{ member.deptName }}
+          <text class="mr-8rpx shrink-0 text-[#999]">部门：</text>{{ member.deptName }}
         </view>
         <view class="mb-16rpx text-28rpx text-[#666]">
-          <text class="mr-8rpx text-[#999]">手机号码：</text>{{ member.mobile }}
+          <text class="mr-8rpx shrink-0 text-[#999]">手机号码：</text>{{ member.mobile }}
         </view>
         <view class="flex items-center justify-between gap-16rpx">
           <wd-radio-group
@@ -168,7 +168,7 @@ onMounted(getList)
         disabled-text="已在账套中"
         @confirm="handleAddConfirm"
       >
-        <view class="mb-24rpx flex items-center justify-center rounded-12rpx bg-white p-24rpx text-28rpx text-[#1677ff] shadow-sm">
+        <view class="mb-24rpx flex items-center justify-center bg-white p-24rpx text-28rpx text-[#1677ff] shadow-sm rounded-12rpx">
           + 添加成员
         </view>
       </UserPicker>

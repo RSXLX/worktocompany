@@ -323,7 +323,7 @@ onBeforeUnmount(() => {
 <template>
   <view class="pb-160rpx">
     <!-- 新建生成中：进度与实时正文，成功后进入剧本审阅，失败时回到表单并保留输入 -->
-    <view v-if="creating" class="m-24rpx rounded-12rpx bg-white p-24rpx">
+    <view v-if="creating" class="m-24rpx bg-white p-24rpx rounded-12rpx">
       <view class="mb-12rpx flex items-center gap-12rpx">
         <text class="text-30rpx text-[#333] font-semibold">正在生成剧本</text>
         <wd-loading size="32rpx" />
@@ -365,7 +365,7 @@ onBeforeUnmount(() => {
 
     <!-- 表单区域 -->
     <template v-else>
-      <view v-if="createError" class="m-24rpx rounded-12rpx bg-[#fff1f0] p-24rpx text-26rpx leading-40rpx" :class="createInterrupted ? 'text-[#fa8c16]' : 'text-[#f5222d]'">
+      <view v-if="createError" class="m-24rpx bg-[#fff1f0] p-24rpx text-26rpx leading-40rpx rounded-12rpx" :class="createInterrupted ? 'text-[#fa8c16]' : 'text-[#f5222d]'">
         <view class="font-semibold">
           {{ createStopped ? '已停止接收' : createInterrupted ? '连接已中断' : `生成失败：${createError}` }}
         </view>

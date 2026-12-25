@@ -1,9 +1,9 @@
 import type { MenuModule } from '../types'
 
 const menu: MenuModule = {
-  order: 90,
+  order: 60,
   key: 'crm',
-  name: 'CRM 系统',
+  name: '客户管理',
   subGroups: [
     {
       key: 'biz',

@@ -218,7 +218,7 @@ defineExpose({ validate })
 
       <view
         v-if="!section.projects.length"
-        class="mx-24rpx rounded-12rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm"
+        class="mx-24rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
       >
         暂无{{ section.label }}项目
       </view>
@@ -226,7 +226,7 @@ defineExpose({ validate })
       <view
         v-for="(project, index) in section.projects"
         :key="project.id || `${section.key}-${project.type}-${index}`"
-        class="mx-24rpx mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+        class="mx-24rpx mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
       >
         <view class="flex items-start justify-between gap-16rpx border-b border-[#f0f0f0] px-24rpx py-20rpx">
           <view class="min-w-0 flex-1">
@@ -317,7 +317,7 @@ defineExpose({ validate })
 
       <view
         v-if="section.projects.length"
-        class="mx-24rpx mb-8rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mx-24rpx mb-8rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="text-28rpx text-[#333] font-semibold">
           {{ section.label }}合计

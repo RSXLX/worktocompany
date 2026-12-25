@@ -113,21 +113,21 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx truncate text-32rpx text-[#333] font-semibold">
             {{ item.name }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">等级设置：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">等级设置：</text>
             {{ formatHrmPerformanceResultLevels(item.levels) }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">创建人：</text>{{ item.creatorName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">创建人：</text>{{ item.creatorName }}
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">最近更新：</text>{{ formatDateTime(item.updateTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">最近更新：</text>{{ formatDateTime(item.updateTime) }}
           </view>
         </view>
       </view>

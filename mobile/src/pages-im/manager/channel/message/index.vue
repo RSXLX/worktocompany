@@ -140,7 +140,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
           @longpress="handleDelete(item.id)"
         >
@@ -153,7 +153,7 @@ onUnload(() => {
               radius="12rpx"
               mode="aspectFill"
             />
-            <view v-else class="h-120rpx w-120rpx flex items-center justify-center rounded-12rpx bg-[#f0f2f5] text-24rpx text-[#bbb]">
+            <view v-else class="h-120rpx w-120rpx flex items-center justify-center bg-[#f0f2f5] text-24rpx text-[#bbb] rounded-12rpx">
               无封面
             </view>
             <view class="min-w-0 flex-1">

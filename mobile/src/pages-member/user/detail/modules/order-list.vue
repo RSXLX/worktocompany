@@ -91,7 +91,7 @@ watch(
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
@@ -101,15 +101,15 @@ watch(
             <dict-tag :type="DICT_TYPE.TRADE_ORDER_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">支付金额：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">支付金额：</text>
             <text>{{ formatDisplayMoney(item.payPrice) }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">商品数量：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">商品数量：</text>
             <text>{{ item.productCount }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">配送方式：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">配送方式：</text>
             <dict-tag :type="DICT_TYPE.TRADE_DELIVERY_TYPE" :value="item.deliveryType" />
           </view>
           <view v-if="item.items?.length" class="mb-12rpx text-26rpx text-[#666]">

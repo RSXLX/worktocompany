@@ -408,18 +408,18 @@ onMounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-16rpx flex items-center gap-16rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-16rpx flex items-center gap-16rpx bg-white p-24rpx rounded-12rpx"
           @click="handleOpen(item)"
         >
           <wd-icon
             :name="item.type === OA_FILE_NODE_TYPE.FOLDER ? 'folder' : 'file'"
             size="44rpx"
-            :color="item.type === OA_FILE_NODE_TYPE.FOLDER ? '#e6a23c' : '#1677ff'"
+            :color="item.type === OA_FILE_NODE_TYPE.FOLDER ? 'var(--app-color-warning)' : 'var(--app-link-color)'"
           />
           <view class="min-w-0 flex-1">
             <view class="line-clamp-1 text-28rpx text-[#333]">
               {{ item.name }}
-              <wd-icon v-if="item.favorite" name="star-fill" size="24rpx" color="#f7ba2a" />
+              <wd-icon v-if="item.favorite" name="star-fill" size="24rpx" color="var(--app-tone-5)" />
             </view>
             <view class="mt-4rpx text-24rpx text-[#999]">
               {{ formatNodeMeta(item) }}
@@ -440,7 +440,7 @@ onMounted(() => {
               彻底删除
             </wd-button>
           </view>
-          <wd-icon v-else name="more" size="36rpx" color="#999" @click.stop="handleMore(item)" />
+          <wd-icon v-else name="more" size="36rpx" color="var(--app-text-color-secondary)" @click.stop="handleMore(item)" />
         </view>
       </view>
     </z-paging>

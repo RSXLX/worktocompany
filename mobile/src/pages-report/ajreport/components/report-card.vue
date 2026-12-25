@@ -8,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-  <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+  <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
     <!-- 基本信息 -->
     <view class="flex gap-20rpx">
       <view class="shrink-0">
@@ -20,8 +20,8 @@ defineProps<{
           radius="8"
           mode="aspectFill"
         />
-        <view v-else class="h-96rpx w-96rpx flex items-center justify-center rounded-12rpx bg-[#f0f5ff]">
-          <wd-icon :name="icon" size="48rpx" color="#1677ff" />
+        <view v-else class="h-96rpx w-96rpx flex items-center justify-center bg-[#f0f5ff] rounded-12rpx">
+          <wd-icon :name="icon" size="48rpx" color="var(--app-link-color)" />
         </view>
       </view>
       <view class="min-w-0 flex-1">

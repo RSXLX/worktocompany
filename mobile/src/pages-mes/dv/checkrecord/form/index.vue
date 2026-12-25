@@ -298,6 +298,7 @@ onMounted(initPage)
           v-if="canSubmit"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="submitLoading"
           @click="handleSubmitRecord"
         >

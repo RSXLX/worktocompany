@@ -143,7 +143,7 @@ onUnload(() => {
 
     <!-- 同步标签 -->
     <view v-if="hasAccessByCodes(['mp:tag:sync'])" class="flex justify-end bg-white px-24rpx py-16rpx">
-      <wd-button type="success" size="small" :loading="syncing" @click="handleSync">
+      <wd-button type="success" variant="soft" size="small" :loading="syncing" @click="handleSync">
         同步标签
       </wd-button>
     </view>
@@ -165,7 +165,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx flex items-center justify-between">
             <view class="text-32rpx text-[#333] font-semibold">
@@ -181,13 +181,13 @@ onUnload(() => {
           <view class="flex gap-16rpx">
             <wd-button
               v-if="hasAccessByCodes(['mp:tag:update'])"
-              class="flex-1" size="small" type="warning" @click="handleEdit(item)"
+              class="flex-1" size="small" type="info" variant="soft" @click="handleEdit(item)"
             >
               修改
             </wd-button>
             <wd-button
               v-if="hasAccessByCodes(['mp:tag:delete'])"
-              class="flex-1" size="small" type="danger" @click="handleDelete(item)"
+              class="flex-1" size="small" type="danger" variant="soft" @click="handleDelete(item)"
             >
               删除
             </wd-button>

@@ -209,13 +209,13 @@ onMounted(getDetail)
         </wd-button>
       </view>
       <view class="px-24rpx">
-        <view v-if="!courses.length" class="rounded-12rpx bg-white py-40rpx text-center text-26rpx text-[#999]">
+        <view v-if="!courses.length" class="bg-white py-40rpx text-center text-26rpx text-[#999] rounded-12rpx">
           暂无课程，点击右上「添加课程」
         </view>
         <view
           v-for="(course, index) in courses"
           :key="index"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx flex items-center justify-between">
             <text class="text-28rpx text-[#666]">课程 {{ index + 1 }}</text>
@@ -233,7 +233,7 @@ onMounted(getDetail)
         <text class="text-28rpx text-[#333] font-semibold">学生班级</text>
       </view>
       <view class="px-24rpx">
-        <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <wd-input v-model="grade.name" label="名字" label-width="120rpx" placeholder="请输入班级名字" />
           <wd-input v-model="grade.teacher" label="班主任" label-width="120rpx" placeholder="请输入班主任" />
         </view>

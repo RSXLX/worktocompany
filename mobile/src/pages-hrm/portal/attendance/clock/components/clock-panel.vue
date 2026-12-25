@@ -337,7 +337,7 @@ onUnmounted(() => {
       <!-- 个人信息 -->
       <view
         v-if="employee"
-        class="mx-24rpx mt-24rpx flex items-center gap-20rpx rounded-16rpx bg-white p-24rpx shadow-sm"
+        class="mx-24rpx mt-24rpx flex items-center gap-20rpx bg-white p-24rpx shadow-sm rounded-16rpx"
       >
         <view
           class="h-88rpx w-88rpx shrink-0 overflow-hidden rounded-full bg-[#f0f2f5]"
@@ -370,7 +370,7 @@ onUnmounted(() => {
 
       <!-- 考勤组与班次 -->
       <view
-        class="mx-24rpx mt-20rpx rounded-16rpx bg-white px-24rpx py-20rpx shadow-sm"
+        class="mx-24rpx mt-20rpx bg-white px-24rpx py-20rpx shadow-sm rounded-16rpx"
       >
         <view class="flex items-center justify-between gap-16rpx">
           <text class="text-26rpx text-[#999]"> 考勤组 </text>
@@ -392,10 +392,10 @@ onUnmounted(() => {
 
       <!-- WiFi / 定位要求 -->
       <view
-        class="mx-24rpx mt-20rpx rounded-16rpx bg-white px-24rpx py-20rpx shadow-sm"
+        class="mx-24rpx mt-20rpx bg-white px-24rpx py-20rpx shadow-sm rounded-16rpx"
       >
         <view class="flex items-start gap-12rpx">
-          <wd-icon name="wifi" size="32rpx" color="#1677ff" />
+          <wd-icon name="wifi" size="32rpx" color="var(--app-link-color)" />
           <view class="min-w-0 flex-1">
             <template v-if="clockDetail?.openWifiCard">
               <view class="text-28rpx text-[#333]">
@@ -437,7 +437,7 @@ onUnmounted(() => {
           </wd-button>
         </view>
         <view class="mt-16rpx flex items-start gap-12rpx">
-          <wd-icon name="location" size="32rpx" color="#1677ff" />
+          <wd-icon name="location" size="32rpx" color="var(--app-link-color)" />
           <view class="min-w-0 flex-1">
             <template v-if="clockDetail?.openPointCard">
               <view class="text-28rpx text-[#333]">
@@ -495,7 +495,7 @@ onUnmounted(() => {
       </view>
 
       <!-- 当日打卡详情 -->
-      <view class="mx-24rpx mt-48rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+      <view class="mx-24rpx mt-48rpx bg-white p-24rpx shadow-sm rounded-16rpx">
         <view class="mb-20rpx text-30rpx text-[#333] font-semibold">
           打卡详情
         </view>
@@ -563,20 +563,19 @@ onUnmounted(() => {
 
 <style lang="scss" scoped>
 .clock-btn {
-  box-shadow: 0 12rpx 40rpx rgba(22, 119, 255, 0.35);
-
   &.is-primary {
-    background: linear-gradient(180deg, #3b8bff 0%, #1677ff 100%);
+    background: var(--app-solid-color);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--app-solid-color) 22%, transparent);
   }
 
   &.is-warn {
-    background: linear-gradient(180deg, #ff9f40 0%, #fa8c16 100%);
-    box-shadow: 0 12rpx 40rpx rgba(250, 140, 22, 0.35);
+    background: var(--app-chart-2);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--app-chart-2) 22%, transparent);
   }
 
   &.is-disabled {
-    background: linear-gradient(180deg, #c0c4cc 0%, #909399 100%);
-    box-shadow: none;
+    color: var(--app-text-color-secondary) !important;
+    background: var(--app-fill-color);
   }
 }
 </style>

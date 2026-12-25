@@ -1011,7 +1011,7 @@ onBeforeUnmount(() => {
 
 .fc-sub-form__item {
   overflow: hidden;
-  background: #f8f9fb;
+  background: var(--app-fill-color-lighter);
   border: 1rpx solid #eceff3;
   border-radius: 12rpx;
 }
@@ -1023,7 +1023,7 @@ onBeforeUnmount(() => {
   gap: 16rpx;
   min-height: 80rpx;
   padding: 0 20rpx;
-  background: #fff;
+  background: var(--app-surface-color);
   border-bottom: 1rpx solid #eceff3;
 }
 
@@ -1037,7 +1037,7 @@ onBeforeUnmount(() => {
 
 .fc-sub-form__title {
   overflow: hidden;
-  color: #1f2329;
+  color: var(--app-text-color-primary);
   flex: 1;
   font-size: 28rpx;
   font-weight: 600;
@@ -1063,7 +1063,7 @@ onBeforeUnmount(() => {
 }
 
 .fc-sub-form__layout-title {
-  color: #1f2329;
+  color: var(--app-text-color-primary);
   font-size: 28rpx;
   font-weight: 600;
   line-height: 40rpx;
@@ -1075,7 +1075,7 @@ onBeforeUnmount(() => {
 }
 
 .fc-sub-form__text {
-  color: #333;
+  color: var(--app-text-color-primary);
   font-size: 28rpx;
   line-height: 1.6;
   word-break: break-all;
@@ -1083,7 +1083,7 @@ onBeforeUnmount(() => {
 
 .fc-sub-form__unsupported,
 .fc-sub-form__empty {
-  color: #999;
+  color: var(--app-text-color-secondary);
   font-size: 26rpx;
   padding: 24rpx;
   text-align: center;

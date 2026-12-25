@@ -230,7 +230,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-20rpx rounded-12rpx bg-[#f8f9fb] p-20rpx last:mb-0"
+          class="mb-20rpx bg-[#f8f9fb] p-20rpx rounded-12rpx last:mb-0"
         >
           <view class="mb-12rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1">
@@ -244,16 +244,16 @@ onUnmounted(() => {
             <dict-tag v-if="item.indicatorType != null" :type="DICT_TYPE.MES_INDICATOR_TYPE" :value="item.indicatorType" />
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">检测工具：</text>{{ item.indicatorTool }}
+            <text class="shrink-0 text-[#999]">检测工具：</text>{{ item.indicatorTool }}
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">检测方法：</text>{{ item.checkMethod }}
+            <text class="shrink-0 text-[#999]">检测方法：</text>{{ item.checkMethod }}
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">标准值：</text>{{ formatValueWithUnit(item.standardValue, item.unitMeasureName) }}
+            <text class="shrink-0 text-[#999]">标准值：</text>{{ formatValueWithUnit(item.standardValue, item.unitMeasureName) }}
           </view>
           <view class="mb-16rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">误差范围：</text>{{ formatThresholdRange(item.thresholdMin, item.thresholdMax) }}
+            <text class="shrink-0 text-[#999]">误差范围：</text>{{ formatThresholdRange(item.thresholdMin, item.thresholdMax) }}
           </view>
           <view v-if="hasAccessByCodes(['mes:qc-template:update'])" class="flex gap-16rpx">
             <wd-button class="flex-1" size="small" variant="plain" @click="handleEdit(item)">

@@ -206,7 +206,7 @@ onUnmounted(() => {
         <view v-if="loading && list.length === 0" class="flex justify-center py-100rpx">
           <wd-loading />
         </view>
-        <view v-for="item in list" :key="item.id" class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-for="item in list" :key="item.id" class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-12rpx flex items-center justify-between gap-16rpx">
             <view class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">
               {{ item.bomItemCode }}

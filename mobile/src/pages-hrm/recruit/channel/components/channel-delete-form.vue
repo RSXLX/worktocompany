@@ -87,7 +87,7 @@ async function handleSubmit() {
       <view class="mb-24rpx text-center text-32rpx text-[#333] font-semibold">
         删除招聘渠道
       </view>
-      <view class="mb-24rpx rounded-12rpx bg-[#fff7e6] px-24rpx py-20rpx text-26rpx text-[#d48806]">
+      <view class="mb-24rpx bg-[#fff7e6] px-24rpx py-20rpx text-26rpx text-[#d48806] rounded-12rpx">
         删除后，相关员工和候选人的招聘渠道将同步变更
       </view>
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
@@ -106,7 +106,7 @@ async function handleSubmit() {
         <wd-button class="flex-1" variant="plain" @click="handleClose">
           取消
         </wd-button>
-        <wd-button class="flex-1" type="danger" :loading="formLoading" @click="handleSubmit">
+        <wd-button class="flex-1" type="danger" variant="soft" :loading="formLoading" @click="handleSubmit">
           确定删除
         </wd-button>
       </view>

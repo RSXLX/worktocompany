@@ -225,7 +225,7 @@ onMounted(restoreSocialBindingContext)
         @click="handleLogin(item)"
       >
         <view class="icon-item">
-          <wd-icon :name="item.icon" size="24px" :color="item.color" />
+          <wd-icon :name="item.icon" size="24px" color="var(--app-text-color-regular)" />
         </view>
         <text>{{ item.label }}</text>
       </view>

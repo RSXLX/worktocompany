@@ -100,7 +100,7 @@ function handleDetail(item: HrmAttendanceLeaveRespVO) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -119,7 +119,7 @@ function handleDetail(item: HrmAttendanceLeaveRespVO) {
             />
           </view>
           <view class="mb-12rpx flex items-center gap-12rpx text-28rpx text-[#666]">
-            <text class="text-[#999]">请假类型：</text>
+            <text class="shrink-0 text-[#999]">请假类型：</text>
             <dict-tag
               v-if="item.type"
               :type="DICT_TYPE.HRM_ATTENDANCE_LEAVE_TYPE"
@@ -127,20 +127,20 @@ function handleDetail(item: HrmAttendanceLeaveRespVO) {
             />
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">开始时间：</text>{{ formatDateTime(item.startTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">开始时间：</text>{{ formatDateTime(item.startTime) }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">结束时间：</text>{{ formatDateTime(item.endTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">结束时间：</text>{{ formatDateTime(item.endTime) }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">请假天数：</text>{{ item.day != null ? `${item.day} 天` : '' }}
+            <text class="mr-8rpx shrink-0 text-[#999]">请假天数：</text>{{ item.day != null ? `${item.day} 天` : '' }}
           </view>
           <view v-if="item.reason" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">事由：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">事由：</text>
             <text class="line-clamp-1">{{ item.reason }}</text>
           </view>
           <view v-if="item.remark" class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">备注：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">备注：</text>
             <text class="line-clamp-1">{{ item.remark }}</text>
           </view>
         </view>

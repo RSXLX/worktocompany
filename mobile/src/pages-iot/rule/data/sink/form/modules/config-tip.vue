@@ -26,7 +26,7 @@ function handleHover(value: boolean) {
       </view>
     </template>
     <view class="flex items-center" @mouseenter="handleHover(true)" @mouseleave="handleHover(false)">
-      <wd-icon name="question-circle" size="32rpx" color="#999" />
+      <wd-icon name="question-circle" size="32rpx" color="var(--app-text-color-secondary)" />
     </view>
   </wd-tooltip>
 </template>

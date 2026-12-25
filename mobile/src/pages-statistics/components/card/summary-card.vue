@@ -52,7 +52,7 @@ const rateClass = computed(() => {
 
 <template>
   <!-- 单个总结卡片：标签 + 数值 + 环比，复用基础 card 壳 -->
-  <view v-if="!item" class="rounded-12rpx p-20rpx" :class="highlight ? 'bg-[#ecf5ff]' : 'bg-[#f8fafc]'">
+  <view v-if="!item" class="p-20rpx rounded-12rpx" :class="highlight ? 'bg-[#ecf5ff]' : 'bg-[#f8fafc]'">
     <view class="text-24rpx text-[#999]">
       {{ title }}
     </view>

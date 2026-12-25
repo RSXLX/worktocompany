@@ -110,7 +110,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="erp-list-card relative mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="erp-list-card relative mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="p-24rpx">
@@ -121,20 +121,20 @@ onUnload(() => {
               <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="item.status" />
             </view>
             <view v-if="item.barCode" class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">条码：</text>{{ item.barCode }}
+              <text class="mr-8rpx shrink-0 text-[#999]">条码：</text>{{ item.barCode }}
             </view>
             <view v-if="item.standard" class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">规格：</text>{{ item.standard }}
+              <text class="mr-8rpx shrink-0 text-[#999]">规格：</text>{{ item.standard }}
             </view>
             <view class="grid grid-cols-2 mb-12rpx gap-12rpx text-28rpx text-[#666]">
               <view>
-                <text class="text-[#999]">分类：</text>{{ item.categoryName }}
+                <text class="shrink-0 text-[#999]">分类：</text>{{ item.categoryName }}
               </view>
               <view>
-                <text class="text-[#999]">单位：</text>{{ item.unitName }}
+                <text class="shrink-0 text-[#999]">单位：</text>{{ item.unitName }}
               </view>
             </view>
-            <view class="grid grid-cols-3 gap-12rpx rounded-12rpx bg-[#f8fafc] p-16rpx text-center">
+            <view class="grid grid-cols-3 gap-12rpx bg-[#f8fafc] p-16rpx text-center rounded-12rpx">
               <view>
                 <view class="text-22rpx text-[#999]">
                   采购价

@@ -113,7 +113,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-24rpx bg-white p-24rpx rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-12rpx">
@@ -122,15 +122,15 @@ onUnload(() => {
             <dict-tag v-else :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">紧急程度：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">紧急程度：</text>
             <dict-tag :type="DICT_TYPE.OA_APPLY_URGENCY" :value="item.urgency" />
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">开始时间：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">开始时间：</text>
             <text>{{ formatDateTime(item.startTime) }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">结束时间：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">结束时间：</text>
             <text>{{ formatDateTime(item.endTime) }}</text>
             <text v-if="item.days != null" class="ml-16rpx text-[#999]">试用期 {{ item.days }} 天</text>
           </view>

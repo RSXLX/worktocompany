@@ -278,10 +278,10 @@ onUnload(() => {
     <wd-navbar title="我的项目" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-24rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <wd-icon
             v-if="hasAccessByCodes(['pms:pm:project-group:query'])"
-            name="menu-fold" size="38rpx" color="#333"
+            name="menu-fold" size="38rpx" color="var(--app-text-color-primary)"
             @click="handleGroupManage"
           />
         </view>
@@ -297,12 +297,12 @@ onUnload(() => {
         <view
           v-for="item in favoriteList"
           :key="item.id"
-          class="mr-16rpx inline-block w-280rpx rounded-12rpx bg-[#f7f8fa] p-20rpx align-top"
+          class="mr-16rpx inline-block w-280rpx bg-[#f7f8fa] p-20rpx align-top rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-8rpx flex items-center justify-between gap-8rpx">
             <text class="min-w-0 flex-1 truncate text-28rpx text-[#1677ff]">{{ item.name }}</text>
-            <wd-icon name="star-fill" size="32rpx" color="#fa8c16" @click.stop="handleCollect(item)" />
+            <wd-icon name="star-fill" size="32rpx" color="var(--app-color-warning)" @click.stop="handleCollect(item)" />
           </view>
           <view class="mb-8rpx truncate text-24rpx text-[#999]">
             {{ formatProjectTypeShort(item.type) }} · {{ item.description || '暂无项目描述' }}
@@ -351,7 +351,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -365,10 +365,10 @@ onUnload(() => {
               <wd-icon
                 v-if="sceneType !== PmsProjectSceneType.ALL"
                 :name="item.favoriteStatus ? 'star-fill' : 'star'" size="36rpx"
-                :color="item.favoriteStatus ? '#fa8c16' : '#999'"
+                :color="item.favoriteStatus ? 'var(--app-color-warning)' : 'var(--app-text-color-secondary)'"
                 @click.stop="handleCollect(item)"
               />
-              <wd-icon name="more-vertical" size="36rpx" color="#666" @click.stop="handleMore(item)" />
+              <wd-icon name="more-vertical" size="36rpx" color="var(--app-text-color-regular)" @click.stop="handleMore(item)" />
             </view>
           </view>
           <view class="mb-12rpx flex items-center gap-16rpx">
@@ -379,7 +379,7 @@ onUnload(() => {
           </view>
           <view class="flex items-center justify-between text-28rpx text-[#666]">
             <text class="min-w-0 flex-1 truncate">
-              <text class="mr-8rpx text-[#999]">管理员：</text>{{ item.adminNames.join('、') }}
+              <text class="mr-8rpx shrink-0 text-[#999]">管理员：</text>{{ item.adminNames.join('、') }}
             </text>
             <text class="shrink-0 text-[#999]">
               {{ item.endTime ? `${formatDate(item.endTime)} 截止` : `创建于 ${formatDate(item.createTime)}` }}

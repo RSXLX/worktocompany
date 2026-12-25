@@ -219,12 +219,12 @@ onMounted(getDetail)
         </wd-cell-group>
       </wd-form>
 
-      <view v-if="props.id" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] p-20rpx text-26rpx text-[#8a5a00]">
+      <view v-if="props.id" class="mx-24rpx mt-24rpx bg-[#fff7e6] p-20rpx text-26rpx text-[#8a5a00] rounded-12rpx">
         新增排班计划会自动生成默认班次。确认计划前，请检查班次和班组数量；确认后不可再编辑。
       </view>
       <PlanShiftList v-if="props.id" :plan-id="parseId(props.id) as number" :editable="isPrepare" />
       <PlanTeamList v-if="props.id" :plan-id="parseId(props.id) as number" :editable="isPrepare" />
-      <view v-else class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] p-20rpx text-26rpx text-[#8a5a00]">
+      <view v-else class="mx-24rpx mt-24rpx bg-[#fff7e6] p-20rpx text-26rpx text-[#8a5a00] rounded-12rpx">
         保存排班计划后，可继续维护班次和班组。
       </view>
       <view class="h-180rpx" />
@@ -233,7 +233,7 @@ onMounted(getDetail)
     <!-- 底部操作 -->
     <view class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="formData.id && isPrepare" class="flex-1" type="warning" :loading="confirmLoading" @click="handleConfirm">
+        <wd-button v-if="formData.id && isPrepare" class="flex-1" type="warning" variant="soft" :loading="confirmLoading" @click="handleConfirm">
           确认计划
         </wd-button>
         <wd-button class="flex-1" type="primary" :loading="formLoading" @click="handleSubmit">

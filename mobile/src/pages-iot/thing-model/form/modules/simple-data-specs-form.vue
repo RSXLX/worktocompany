@@ -115,7 +115,7 @@ function handleEnumRemove(index: number) {
     <view v-for="(item, index) in targetData.dataSpecsList" :key="index" class="mb-16rpx flex items-center gap-12rpx">
       <wd-input v-model="item.value" class="flex-1" placeholder="枚举值，如 0" />
       <wd-input v-model="item.name" class="flex-1" placeholder="枚举描述" />
-      <wd-icon name="delete" size="40rpx" color="#fa4350" @click="handleEnumRemove(Number(index))" />
+      <wd-icon name="delete" size="40rpx" color="var(--app-color-danger)" @click="handleEnumRemove(Number(index))" />
     </view>
     <wd-button size="small" type="primary" variant="plain" @click="handleEnumAdd">
       + 添加枚举项

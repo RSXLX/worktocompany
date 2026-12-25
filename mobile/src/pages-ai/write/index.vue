@@ -139,7 +139,7 @@ onUnmounted(stopStream)
         <wd-button class="flex-1" variant="plain" :disabled="isWriting" @click="inputRef?.reset()">
           重置
         </wd-button>
-        <wd-button v-if="isWriting" class="flex-1" type="danger" @click="stopStream">
+        <wd-button v-if="isWriting" class="flex-1" type="danger" variant="soft" @click="stopStream">
           终止生成
         </wd-button>
         <wd-button v-else class="flex-1" type="primary" @click="handleSubmit">

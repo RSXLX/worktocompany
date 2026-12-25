@@ -199,7 +199,7 @@ onMounted(loadData)
         </view>
 
         <!-- 商品概况 -->
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <text class="mb-20rpx block text-30rpx text-[#333] font-semibold">商品概况</text>
           <SummaryGrid :items="summaryItems" reference-label="较前一周期" />
         </view>

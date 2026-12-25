@@ -176,7 +176,7 @@ onUnload(() => {
     />
 
     <!-- 流程信息（基本信息） -->
-    <view class="relative mx-24rpx mt-24rpx overflow-hidden rounded-16rpx bg-white">
+    <view class="relative mx-24rpx mt-24rpx overflow-hidden bg-white rounded-16rpx">
       <!-- 审批状态图标（盖章效果） -->
       <wd-img
         v-if="processInstance?.status !== undefined"
@@ -193,9 +193,7 @@ onUnload(() => {
         </view>
         <!-- 发起人信息 -->
         <view class="flex items-center">
-          <view class="mr-12rpx h-64rpx w-64rpx flex items-center justify-center rounded-full bg-[#1890ff] text-white">
-            {{ processInstance?.startUser?.nickname?.[0] || '?' }}
-          </view>
+          <yd-avatar class="mr-12rpx" :name="processInstance?.startUser?.nickname" :size="64" />
           <view>
             <text class="text-28rpx text-[#333]">{{ processInstance?.startUser?.nickname }}</text>
             <text v-if="processInstance?.startUser?.deptName" class="ml-8rpx text-24rpx text-[#999]">
@@ -211,7 +209,7 @@ onUnload(() => {
     </view>
 
     <!-- 详情 Tabs -->
-    <view class="mx-24rpx mt-24rpx overflow-hidden rounded-16rpx bg-white">
+    <view class="mx-24rpx mt-24rpx overflow-hidden bg-white rounded-16rpx">
       <wd-tabs v-model="tabIndex" shrink>
         <wd-tab title="详情" />
         <wd-tab title="进度" />
@@ -230,7 +228,7 @@ onUnload(() => {
     />
 
     <!-- 审批进度 -->
-    <view v-show="tabType === 'progress'" class="mx-24rpx mt-24rpx rounded-16rpx bg-white">
+    <view v-show="tabType === 'progress'" class="mx-24rpx mt-24rpx bg-white rounded-16rpx">
       <view class="p-24rpx">
         <view class="mb-16rpx flex">
           <text class="text-28rpx text-[#333] font-bold">审批进度</text>
@@ -244,7 +242,7 @@ onUnload(() => {
     <ProcessInstanceCommentList v-show="tabType === 'comment'" :id="props.id" ref="commentListRef" />
 
     <!-- 流程图（仅 PC 预览，移动端不支持） -->
-    <view v-show="tabType === 'diagram'" class="mx-24rpx mt-24rpx rounded-16rpx bg-white">
+    <view v-show="tabType === 'diagram'" class="mx-24rpx mt-24rpx bg-white rounded-16rpx">
       <view class="p-24rpx">
         <view class="flex items-center justify-between">
           <view class="flex items-center">

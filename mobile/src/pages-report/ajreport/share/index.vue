@@ -149,7 +149,7 @@ async function handleAction({ item }: { item: { value: string } }) {
       v-if="!hasAccessByCodes([AJ_PERMISSION.SHARE.query])"
       class="flex flex-1 flex-col items-center px-48rpx pt-200rpx text-center"
     >
-      <wd-icon name="lock" size="96rpx" color="#faad14" />
+      <wd-icon name="lock" size="96rpx" color="var(--app-color-warning)" />
       <view class="mt-24rpx text-30rpx text-[#333]">
         暂无报表分享查看权限
       </view>

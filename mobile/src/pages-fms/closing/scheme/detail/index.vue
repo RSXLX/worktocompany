@@ -158,7 +158,7 @@ onMounted(async () => {
         <view
           v-for="(rule, index) in detailData.subjects || []"
           :key="index"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx flex items-center justify-between gap-16rpx">
             <view class="min-w-0 flex-1 truncate text-28rpx text-[#333] font-semibold">
@@ -169,10 +169,10 @@ onMounted(async () => {
             </wd-tag>
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">科目：</text>{{ formatSubject(rule.subjectId, rule.subjectCode) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">科目：</text>{{ formatSubject(rule.subjectId, rule.subjectCode) }}
           </view>
           <view class="text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">金额比例：</text>{{ rule.amountRatio }}%
+            <text class="mr-8rpx shrink-0 text-[#999]">金额比例：</text>{{ rule.amountRatio }}%
           </view>
         </view>
         <view v-if="!detailData.subjects?.length" class="py-48rpx text-center text-26rpx text-[#999]">

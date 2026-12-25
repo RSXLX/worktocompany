@@ -254,7 +254,7 @@ defineExpose({ submit, setValues })
           <view
             v-for="size in capability.sizes"
             :key="size"
-            class="border-2rpx rounded-12rpx border-solid py-16rpx text-center"
+            class="border-2rpx border-solid py-16rpx text-center rounded-12rpx"
             :class="getChipClass(!customSize && formData.size === size)"
             @click="handleSizeClick(size)"
           >
@@ -267,7 +267,7 @@ defineExpose({ submit, setValues })
           </view>
           <view
             v-if="capability.custom"
-            class="border-2rpx rounded-12rpx border-solid py-16rpx text-center"
+            class="border-2rpx border-solid py-16rpx text-center rounded-12rpx"
             :class="getChipClass(customSize)"
             @click="customSize = true"
           >

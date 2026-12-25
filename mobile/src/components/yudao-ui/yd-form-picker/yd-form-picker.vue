@@ -54,6 +54,7 @@ const selectPickerRef = ref<SelectPickerInstance>() // 可搜索/多选选择器
 const pickerModelValue = computed(() => // Wot picker 使用数组值，业务层保持标量
   props.modelValue == null || props.modelValue === '' || Array.isArray(props.modelValue) ? [] : [props.modelValue],
 )
+const hasValue = computed(() => !isEmptyValue(props.modelValue)) // 是否已选择，决定是否展示清空
 const selectPickerModelValue = computed(() => {
   if (props.type === 'checkbox') {
     return Array.isArray(props.modelValue) ? props.modelValue : []
@@ -157,7 +158,7 @@ defineExpose<YdFormPickerExpose>({ format })
       <view class="min-w-0 flex-1 truncate text-right text-28rpx" :class="displayValue ? 'text-[#333]' : 'text-[#999]'" @click="handleOpen">
         {{ displayValue || placeholder }}
       </view>
-      <wd-button v-if="!isEmptyValue(modelValue)" size="small" variant="plain" @click.stop="handleClear">
+      <wd-button v-if="hasValue" size="small" variant="plain" @click.stop="handleClear">
         清空
       </wd-button>
     </view>

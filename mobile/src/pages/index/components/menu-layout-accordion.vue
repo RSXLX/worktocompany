@@ -43,7 +43,7 @@ function toggle(groupKey: string, subKey: string, index: number) {
     <MenuRecent :menus="recents" />
 
     <!-- 菜单分组 -->
-    <view v-for="group in groups" :key="group.key" class="mx-20rpx mt-20rpx overflow-hidden rounded-16rpx bg-white">
+    <view v-for="group in groups" :key="group.key" class="mx-20rpx mt-20rpx overflow-hidden bg-white rounded-16rpx">
       <view class="px-24rpx pb-0 pt-20rpx">
         <text class="text-28rpx text-#333 font-500">{{ group.name }}</text>
       </view>
@@ -58,7 +58,7 @@ function toggle(groupKey: string, subKey: string, index: number) {
             class="flex items-center border-t-1rpx border-#f5f5f5 px-24rpx py-22rpx"
             @click="toggle(group.key, sub.key, idx)"
           >
-            <wd-icon :name="isOpen(group.key, sub.key, idx) ? 'down' : 'right'" size="26rpx" color="#999" />
+            <wd-icon :name="isOpen(group.key, sub.key, idx) ? 'down' : 'right'" size="26rpx" color="var(--app-text-color-secondary)" />
             <text class="ml-12rpx text-26rpx text-#333 font-500">{{ sub.name || group.name }}</text>
             <view class="flex-1" />
             <text class="rounded-full bg-#f2f3f5 px-16rpx py-3rpx text-22rpx text-#999">{{ sub.menus.length }}</text>

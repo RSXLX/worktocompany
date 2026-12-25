@@ -69,7 +69,7 @@ onUnmounted(() => {
 
 <template>
   <view class="input-item">
-    <wd-icon name="lock" size="20px" color="#1890ff" />
+    <wd-icon name="lock" size="20px" color="var(--app-text-color-secondary)" />
     <wd-input
       :model-value="modelValue"
       placeholder="请输入验证码"

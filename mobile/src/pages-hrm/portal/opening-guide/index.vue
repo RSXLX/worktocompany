@@ -52,7 +52,7 @@ onMounted(async () => {
         {{ description }}
       </view>
 
-      <view class="mt-48rpx w-full overflow-hidden rounded-12rpx bg-white p-32rpx shadow-sm">
+      <view class="mt-48rpx w-full overflow-hidden bg-white p-32rpx shadow-sm rounded-12rpx">
         <view class="mb-24rpx text-center text-30rpx text-[#333] font-semibold">
           完成员工端开通
         </view>

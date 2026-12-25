@@ -258,7 +258,7 @@ onUnload(() => {
         <view class="flex items-center justify-between px-24rpx py-20rpx">
           <text class="text-30rpx text-[#333] font-semibold">产品清单</text>
         </view>
-        <view v-for="(row, index) in products" :key="index" class="mx-24rpx mb-20rpx rounded-12rpx bg-[#f7f8fa] p-24rpx">
+        <view v-for="(row, index) in products" :key="index" class="mx-24rpx mb-20rpx bg-[#f7f8fa] p-24rpx rounded-12rpx">
           <view class="mb-12rpx text-28rpx text-[#333] font-semibold">
             {{ row.productName }}
           </view>
@@ -325,10 +325,10 @@ onUnload(() => {
     <view v-if="hasFooter" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
         <template v-if="activeTab === 'basic'">
-          <wd-button v-if="canEdit" class="flex-1" type="warning" @click="handleEdit">
+          <wd-button v-if="canEdit" class="flex-1" type="info" variant="soft" @click="handleEdit">
             编辑
           </wd-button>
-          <wd-button v-if="hasAccessByCodes(['crm:contract:delete'])" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+          <wd-button v-if="hasAccessByCodes(['crm:contract:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
             删除
           </wd-button>
           <wd-button v-if="moreActions.length" class="flex-1" type="info" @click="moreActionVisible = true">

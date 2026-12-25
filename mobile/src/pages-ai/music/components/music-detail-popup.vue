@@ -73,7 +73,7 @@ defineExpose({ open })
     <view class="px-24rpx pb-28rpx pt-24rpx">
       <view class="mb-20rpx flex items-center justify-between">
         <text class="text-32rpx text-[#222] font-semibold">作品详情</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view v-if="loading" class="py-80rpx text-center">
         <wd-loading />
@@ -83,8 +83,8 @@ defineExpose({ open })
         <view class="flex gap-24rpx">
           <view class="shrink-0">
             <wd-img v-if="detail.coverUrl" :src="detail.coverUrl" width="200rpx" height="200rpx" radius="12rpx" mode="aspectFill" enable-preview />
-            <view v-else class="h-200rpx w-200rpx flex items-center justify-center rounded-12rpx bg-[#f5f5f5]">
-              <wd-icon name="headset" size="72rpx" color="#bbb" />
+            <view v-else class="h-200rpx w-200rpx flex items-center justify-center bg-[#f5f5f5] rounded-12rpx">
+              <wd-icon name="headset" size="72rpx" color="var(--app-text-color-disabled)" />
             </view>
           </view>
           <view class="min-w-0 flex-1">

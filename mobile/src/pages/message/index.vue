@@ -12,9 +12,7 @@ import {
   updateAllNotifyMessageRead,
   updateNotifyMessageRead,
 } from '@/api/system/notify/message'
-import { getDictLabel } from '@/hooks/useDict'
-import { DICT_TYPE } from '@/utils/constants'
-import { formatDateTime } from '@/utils/date'
+import { formatPast } from '@/utils/date'
 
 import DetailPopup from './components/detail-popup.vue'
 import SearchForm from './modules/search-form.vue'
@@ -68,21 +66,18 @@ function reload() {
 function handleDetail(item: NotifyMessageRespVO) {
   // 如果未读，先标记已读
   if (!item.readStatus) {
-    handleReadOne(item, false)
+    handleReadOne(item)
   }
   // 打开详情弹窗
   detailPopupRef.value?.open(item)
 }
 
-/** 标记单条已读 */
-async function handleReadOne(item: NotifyMessageRespVO, showToast = true) {
+/** 查看时标记已读 */
+async function handleReadOne(item: NotifyMessageRespVO) {
   await updateNotifyMessageRead(item.id)
   // 更新本地状态
   item.readStatus = true
   item.readTime = new Date()
-  if (showToast) {
-    toast.success('已标记为已读')
-  }
 }
 
 /** 标记全部已读 */
@@ -106,7 +101,7 @@ async function handleReadAll() {
   <view class="yd-page-container yd-page-container-paging">
     <!-- 导航栏 -->
     <wd-navbar
-      title="我的消息"
+      title="消息"
       placeholder safe-area-inset-top fixed
     />
 
@@ -126,47 +121,23 @@ async function handleReadAll() {
       empty-view-text="暂无消息"
       @query="queryList"
     >
-      <view class="p-24rpx">
+      <view class="px-24rpx pb-24rpx pt-8rpx">
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="message-row"
+          :class="{ 'is-read': item.readStatus }"
           @click="handleDetail(item)"
         >
-          <view class="p-24rpx">
-            <!-- 消息头部 -->
-            <view class="mb-16rpx flex items-center justify-between">
-              <view class="flex items-center">
-                <view
-                  v-if="!item.readStatus"
-                  class="mr-8rpx h-12rpx w-12rpx flex-shrink-0 rounded-full bg-red-500"
-                />
-                <view class="text-32rpx text-[#333] font-semibold">
-                  {{ item.templateNickname }}
-                </view>
-              </view>
-              <view class="text-26rpx text-[#999]">
-                {{ formatDateTime(item.createTime) }}
-              </view>
+          <yd-avatar :name="item.templateNickname" :size="76" />
+          <view class="min-w-0 flex-1">
+            <view class="flex items-center gap-12rpx">
+              <text class="message-row__title">{{ item.templateNickname }}</text>
+              <text class="shrink-0 text-24rpx text-[#999]">{{ formatPast(item.createTime) }}</text>
+              <view v-if="!item.readStatus" class="message-row__dot" />
             </view>
-            <!-- 消息内容 -->
-            <view class="mb-12rpx rounded-8rpx bg-[#f7f8f9] p-20rpx">
-              <view class="line-clamp-1 mb-8rpx text-30rpx text-[#323333] font-bold">
-                {{ getDictLabel(DICT_TYPE.SYSTEM_NOTIFY_TEMPLATE_TYPE, item.templateType) }}
-              </view>
-              <view class="line-clamp-2 text-28rpx text-[#777]">
-                {{ item.templateContent }}
-              </view>
-            </view>
-            <!-- 底部操作区 -->
-            <view class="flex items-center justify-between text-26rpx text-[#999]">
-              <view
-                v-if="!item.readStatus"
-                class="text-[#1890ff]"
-                @click.stop="handleReadOne(item)"
-              >
-                标记已读
-              </view>
+            <view class="line-clamp-2 mt-6rpx text-26rpx text-[#666]">
+              {{ item.templateContent }}
             </view>
           </view>
         </view>
@@ -177,3 +148,46 @@ async function handleReadAll() {
     <DetailPopup ref="detailPopupRef" />
   </view>
 </template>
+
+<style lang="scss" scoped>
+.message-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  margin-bottom: 10px;
+  background-color: var(--app-surface-color);
+  border-radius: var(--app-card-radius);
+  box-shadow: var(--app-ring);
+
+  &:active {
+    background-color: var(--app-fill-color-light);
+  }
+
+  &__title {
+    flex: 1;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--app-text-color-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background-color: var(--app-tone-2);
+    border-radius: 50%;
+  }
+
+  &.is-read {
+    background-color: transparent;
+  }
+
+  &.is-read &__title {
+    font-weight: 400;
+  }
+}
+</style>

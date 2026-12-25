@@ -107,12 +107,12 @@ watch(visible, (value) => {
     position="bottom"
     root-portal
     safe-area-inset-bottom
-    custom-style="max-height: 88vh; box-sizing: border-box; border-radius: 32rpx 32rpx 0 0; background-color: #f5f5f5;"
+    custom-style="max-height: 88vh; box-sizing: border-box; border-radius: 32rpx 32rpx 0 0; background-color: var(--app-page-color);"
   >
     <view class="pb-24rpx pt-24rpx">
       <view class="mb-12rpx flex items-center justify-between px-24rpx">
         <text class="text-32rpx text-[#222] font-semibold">提交记录 · 镜 {{ storyboard.sceneNo }}</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view class="px-24rpx pb-12rpx text-22rpx text-[#999]">
         提交结果未知（超时、网络中断）时，服务商可能已创建任务并计费：请到服务商控制台核对，有任务时填写任务编号，没有时确认失败后再重新生成
@@ -125,7 +125,7 @@ watch(visible, (value) => {
       </view>
       <scroll-view v-else scroll-y class="max-h-[64vh]">
         <view class="px-24rpx">
-          <view v-for="item in list" :key="item.id" class="mb-16rpx rounded-12rpx bg-white p-20rpx">
+          <view v-for="item in list" :key="item.id" class="mb-16rpx bg-white p-20rpx rounded-12rpx">
             <view class="flex items-center justify-between gap-12rpx">
               <text class="text-24rpx text-[#999]">{{ formatDateTime(item.createTime) }}</text>
               <wd-tag v-if="isUnknown(item)" type="warning">

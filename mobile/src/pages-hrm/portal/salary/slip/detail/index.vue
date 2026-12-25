@@ -72,7 +72,7 @@ onMounted(async () => {
     <template v-if="accessible">
       <!-- 详情内容 -->
       <view class="pb-48rpx">
-        <view class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-32rpx text-center shadow-sm">
+        <view class="mx-24rpx mt-24rpx bg-white p-32rpx text-center shadow-sm rounded-12rpx">
           <view class="text-44rpx text-[#1677ff] font-semibold">
             {{ formatYuan(detailData.realPaySalary) }}
           </view>
@@ -106,7 +106,7 @@ onMounted(async () => {
           <view
             v-for="option in displayOptions"
             :key="getOptionKey(option)"
-            class="mb-16rpx rounded-12rpx bg-white px-24rpx py-20rpx shadow-sm"
+            class="mb-16rpx bg-white px-24rpx py-20rpx shadow-sm rounded-12rpx"
             :class="option.children?.length ? 'bg-[#fafafa]' : ''"
           >
             <view class="flex items-center justify-between">
@@ -144,7 +144,7 @@ onMounted(async () => {
           </view>
           <view
             v-if="!displayOptions.length"
-            class="rounded-12rpx bg-white p-48rpx text-center text-28rpx text-[#999]"
+            class="bg-white p-48rpx text-center text-28rpx text-[#999] rounded-12rpx"
           >
             暂无工资项
           </view>

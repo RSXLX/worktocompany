@@ -110,7 +110,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white"
+          class="mb-24rpx bg-white rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="relative p-24rpx">
@@ -118,20 +118,7 @@ onUnload(() => {
               <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="item.status" />
             </view>
             <view class="flex items-center gap-16rpx">
-              <wd-img
-                v-if="item.avatar"
-                :src="item.avatar"
-                :width="40"
-                :height="40"
-                mode="aspectFill"
-                round
-              />
-              <view
-                v-else
-                class="h-80rpx w-80rpx flex items-center justify-center rounded-full bg-[#1890ff] text-32rpx text-white"
-              >
-                {{ (item.nickname || item.username)?.charAt(0) }}
-              </view>
+              <yd-avatar :src="item.avatar" :name="(item.nickname || item.username)" :size="80" />
               <view>
                 <view class="text-32rpx text-[#333] font-semibold">
                   {{ item.nickname || item.username }}

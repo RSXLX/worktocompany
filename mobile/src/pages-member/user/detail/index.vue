@@ -190,20 +190,7 @@ onUnload(() => {
       <!-- 会员概览 -->
       <view class="bg-white p-24rpx">
         <view class="mb-24rpx flex items-center gap-20rpx">
-          <wd-img
-            v-if="detailData?.avatar"
-            :src="detailData.avatar"
-            :width="56"
-            :height="56"
-            mode="aspectFill"
-            round
-          />
-          <view
-            v-else
-            class="h-112rpx w-112rpx flex items-center justify-center rounded-full bg-[#1890ff] text-40rpx text-white"
-          >
-            {{ (detailData?.nickname || detailData?.mobile || '会').charAt(0) }}
-          </view>
+          <yd-avatar :src="detailData?.avatar" :name="(detailData?.nickname || detailData?.mobile || '会')" :size="112" />
           <view class="min-w-0 flex-1">
             <view class="truncate text-36rpx text-[#333] font-semibold">
               {{ detailData?.nickname || detailData?.name }}
@@ -302,7 +289,7 @@ onUnload(() => {
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="hasAccessByCodes(['member:user:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>

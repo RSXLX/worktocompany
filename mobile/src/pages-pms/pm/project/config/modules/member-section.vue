@@ -139,7 +139,7 @@ onMounted(getList)
       <view
         v-for="item in list"
         :key="item.userId"
-        class="mb-16rpx flex items-center justify-between rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-16rpx flex items-center justify-between bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="min-w-0 flex flex-1 items-center gap-16rpx">
           <view

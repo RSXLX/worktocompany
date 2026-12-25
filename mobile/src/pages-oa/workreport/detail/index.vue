@@ -190,7 +190,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 工作总结 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           工作总结
         </view>
@@ -203,7 +203,7 @@ onUnload(() => {
       </view>
 
       <!-- 已完成工作 -->
-      <view v-if="detailData?.workItems?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.workItems?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-26rpx text-[#999]">
           已完成工作（{{ detailData.workItems.length }}）
         </view>
@@ -220,7 +220,7 @@ onUnload(() => {
       </view>
 
       <!-- 工作计划 -->
-      <view v-if="detailData?.planItems?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.planItems?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-26rpx text-[#999]">
           工作计划（{{ detailData.planItems.length }}）
         </view>
@@ -236,7 +236,7 @@ onUnload(() => {
       </view>
 
       <!-- 计划补充说明 -->
-      <view v-if="detailData?.plan" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.plan" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           工作计划补充说明
         </view>
@@ -246,7 +246,7 @@ onUnload(() => {
       </view>
 
       <!-- 问题与协调事项 -->
-      <view v-if="detailData?.problem" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.problem" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           问题与协调事项
         </view>
@@ -256,7 +256,7 @@ onUnload(() => {
       </view>
 
       <!-- 附件 -->
-      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           附件（{{ detailData.fileUrls.length }}）
         </view>
@@ -284,20 +284,20 @@ onUnload(() => {
           </wd-button>
           <wd-button
             v-if="hasAccessByCodes(['oa:work-report:update'])"
-            class="flex-1" type="warning" @click="handleEdit"
+            class="flex-1" type="info" variant="soft" @click="handleEdit"
           >
             编辑
           </wd-button>
           <wd-button
             v-if="hasAccessByCodes(['oa:work-report:delete'])"
-            class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+            class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
           >
             删除
           </wd-button>
         </template>
         <wd-button
           v-else-if="hasAccessByCodes(['oa:work-report:update'])"
-          class="flex-1" type="warning" :loading="submitting" @click="handleCancel"
+          class="flex-1" type="warning" variant="soft" :loading="submitting" @click="handleCancel"
         >
           取消提交
         </wd-button>

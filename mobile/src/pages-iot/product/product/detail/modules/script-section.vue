@@ -112,7 +112,7 @@ async function handleRestore() {
     </wd-cell-group>
 
     <!-- 脚本编辑区 -->
-    <view class="m-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+    <view class="m-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
       <view class="mb-12rpx flex items-center justify-between gap-16rpx">
         <text class="text-28rpx text-[#333] font-semibold">脚本内容</text>
         <view v-if="dirty" class="shrink-0 rounded-6rpx bg-[#fff7e6] px-12rpx py-4rpx text-22rpx text-[#fa8c16]">

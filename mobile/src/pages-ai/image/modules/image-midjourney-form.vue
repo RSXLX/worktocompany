@@ -386,7 +386,7 @@ defineExpose({ submit, setValues })
             <view
               v-for="item in MJ_VERSIONS"
               :key="item.key"
-              class="border-2rpx rounded-12rpx border-solid px-20rpx py-12rpx"
+              class="border-2rpx border-solid px-20rpx py-12rpx rounded-12rpx"
               :class="getChipClass(versionKey === item.key)"
               @click="handleVersionChange(item.key)"
             >
@@ -406,7 +406,7 @@ defineExpose({ submit, setValues })
             <view
               v-for="ratio in MJ_RATIOS"
               :key="ratio"
-              class="border-2rpx rounded-12rpx border-solid py-12rpx text-center text-24rpx text-[#333]"
+              class="border-2rpx border-solid py-12rpx text-center text-24rpx text-[#333] rounded-12rpx"
               :class="getChipClass(formData.aspectRatio === ratio)"
               @click="formData.aspectRatio = ratio"
             >
@@ -464,13 +464,13 @@ defineExpose({ submit, setValues })
             </wd-form-item>
           </template>
           <!-- 官方新能力：中转未适配，禁用并说明 -->
-          <view v-if="version.omni" class="mx-32rpx my-12rpx border-2rpx border-[#e5e5e5] rounded-12rpx border-dashed p-20rpx text-22rpx text-[#999] leading-34rpx">
+          <view v-if="version.omni" class="mx-32rpx my-12rpx border-2rpx border-[#e5e5e5] border-dashed p-20rpx text-22rpx text-[#999] leading-34rpx rounded-12rpx">
             <view class="text-[#666] font-semibold">
               Omni Reference（--oref / --ow）· 暂不可用
             </view>
             {{ MJ_ADAPTER.omniReference.reason }}
           </view>
-          <view v-if="version.edit" class="mx-32rpx my-12rpx border-2rpx border-[#e5e5e5] rounded-12rpx border-dashed p-20rpx text-22rpx text-[#999] leading-34rpx">
+          <view v-if="version.edit" class="mx-32rpx my-12rpx border-2rpx border-[#e5e5e5] border-dashed p-20rpx text-22rpx text-[#999] leading-34rpx rounded-12rpx">
             <view class="text-[#666] font-semibold">
               V8 Edit（--edit）· 暂不可用
             </view>
@@ -519,7 +519,7 @@ defineExpose({ submit, setValues })
           </view>
         </wd-collapse-item>
       </wd-collapse>
-      <view class="mt-24rpx break-all rounded-12rpx bg-white p-24rpx text-22rpx text-[#666] leading-34rpx">
+      <view class="mt-24rpx break-all bg-white p-24rpx text-22rpx text-[#666] leading-34rpx rounded-12rpx">
         <view class="mb-8rpx text-[#999]">
           提交预览
         </view>

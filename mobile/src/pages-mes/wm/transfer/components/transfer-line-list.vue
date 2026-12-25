@@ -465,14 +465,14 @@ onUnmounted(() => {
             class="border-t border-t-[#eee] py-12rpx first:border-t-0"
           >
             <view class="mb-8rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">移入位置：</text>
+              <text class="shrink-0 text-[#999]">移入位置：</text>
               {{ detail.toWarehouseName }} / {{ detail.toLocationName }} / {{ detail.toAreaName }}
             </view>
             <view class="mb-8rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">上架数量：</text>{{ detail.quantity }}
+              <text class="shrink-0 text-[#999]">上架数量：</text>{{ detail.quantity }}
             </view>
             <view class="text-26rpx text-[#666]">
-              <text class="text-[#999]">备注：</text>{{ detail.remark }}
+              <text class="shrink-0 text-[#999]">备注：</text>{{ detail.remark }}
             </view>
             <view v-if="stockMode" class="mt-12rpx flex justify-end gap-16rpx">
               <wd-button size="small" type="warning" variant="plain" @click.stop="openUpdateDetailForm(item, detail)">

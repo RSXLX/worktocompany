@@ -137,7 +137,7 @@ onUnload(() => {
         部门编号：{{ detailData.id }}
       </view>
       <view class="grid grid-cols-3 gap-16rpx">
-        <view class="rounded-12rpx bg-[#f5f5f5] px-16rpx py-16rpx text-center">
+        <view class="bg-[#f5f5f5] px-16rpx py-16rpx text-center rounded-12rpx">
           <view class="text-24rpx text-[#999]">
             在职员工
           </view>
@@ -145,7 +145,7 @@ onUnload(() => {
             {{ statistics.activeCount }}
           </view>
         </view>
-        <view class="rounded-12rpx bg-[#f5f5f5] px-16rpx py-16rpx text-center">
+        <view class="bg-[#f5f5f5] px-16rpx py-16rpx text-center rounded-12rpx">
           <view class="text-24rpx text-[#999]">
             全职员工
           </view>
@@ -153,7 +153,7 @@ onUnload(() => {
             {{ statistics.fullTimeCount }}
           </view>
         </view>
-        <view class="rounded-12rpx bg-[#f5f5f5] px-16rpx py-16rpx text-center">
+        <view class="bg-[#f5f5f5] px-16rpx py-16rpx text-center rounded-12rpx">
           <view class="text-24rpx text-[#999]">
             非全职人数
           </view>
@@ -163,10 +163,10 @@ onUnload(() => {
         </view>
       </view>
       <view class="mt-16rpx text-26rpx text-[#666]">
-        <text class="mr-8rpx text-[#999]">上级部门：</text>{{ parentDeptName }}
+        <text class="mr-8rpx shrink-0 text-[#999]">上级部门：</text>{{ parentDeptName }}
       </view>
       <view class="mt-8rpx text-26rpx text-[#666]">
-        <text class="mr-8rpx text-[#999]">部门负责人：</text>{{ leaderUserName }}
+        <text class="mr-8rpx shrink-0 text-[#999]">部门负责人：</text>{{ leaderUserName }}
       </view>
     </view>
 
@@ -204,7 +204,8 @@ onUnload(() => {
         <wd-button
           v-if="hasAccessByCodes(['system:dept:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -213,6 +214,7 @@ onUnload(() => {
           v-if="hasAccessByCodes(['system:dept:delete'])"
           class="flex-1"
           type="danger"
+          variant="soft"
           @click="handleDelete"
         >
           删除

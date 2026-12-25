@@ -168,7 +168,7 @@ onMounted(getDetail)
                 {{ selectedRoomName || '请选择会议室' }}
               </text>
               <text v-if="selectedRoomLocation" class="shrink-0 text-24rpx text-[#999]">{{ selectedRoomLocation }}</text>
-              <wd-icon name="arrow-right" size="26rpx" color="#999" />
+              <wd-icon name="arrow-right" size="26rpx" color="var(--app-text-color-secondary)" />
             </view>
           </wd-form-item>
           <wd-form-item title="会议主题" title-width="200rpx" prop="title">

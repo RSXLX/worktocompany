@@ -263,19 +263,19 @@ onShow(getDetail)
         <wd-button v-if="detailData" class="flex-1" variant="plain" @click="handleBarcode">
           条码
         </wd-button>
-        <wd-button v-if="canEdit" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="canEdit" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
-        <wd-button v-if="canDelete" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="canDelete" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
         <wd-button v-if="canAddChild" class="flex-1" type="primary" @click="handleAddChild">
           子工单
         </wd-button>
-        <wd-button v-if="canFinish" class="flex-1" type="success" @click="handleFinish">
+        <wd-button v-if="canFinish" class="flex-1" type="success" variant="soft" @click="handleFinish">
           完成
         </wd-button>
-        <wd-button v-if="canFinish" class="flex-1" type="warning" @click="handleCancel">
+        <wd-button v-if="canFinish" class="flex-1" type="warning" variant="soft" @click="handleCancel">
           取消
         </wd-button>
       </view>

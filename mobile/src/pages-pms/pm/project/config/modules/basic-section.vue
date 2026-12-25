@@ -77,7 +77,7 @@ async function handleRecycle() {
 
       <!-- 项目生命周期管理 -->
       <template v-if="project.adminStatus && editable">
-        <view class="mt-32rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mt-32rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
             <view class="min-w-0 flex-1">
               <view class="text-30rpx text-[#333] font-semibold">

@@ -192,12 +192,13 @@ onUnload(() => {
           v-if="canUpdate"
           class="flex-1"
           type="warning"
+          variant="soft"
           :loading="statusUpdating"
           @click="handleStatusChange"
         >
           {{ detailData.status === CommonStatusEnum.ENABLE ? '停用' : '启用' }}
         </wd-button>
-        <wd-button v-if="canDelete" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="canDelete" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

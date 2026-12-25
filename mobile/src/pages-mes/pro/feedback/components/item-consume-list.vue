@@ -80,7 +80,7 @@ onUnmounted(() => {
       @query="queryList"
     >
       <view class="space-y-16rpx">
-        <view v-for="item in list" :key="item.id" class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-for="item in list" :key="item.id" class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
             {{ item.itemCode }}
           </view>

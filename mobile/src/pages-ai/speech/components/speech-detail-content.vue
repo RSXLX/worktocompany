@@ -40,7 +40,7 @@ function copy(text?: string) {
 <template>
   <view class="p-24rpx">
     <!-- 状态与操作 -->
-    <view class="rounded-16rpx bg-white p-24rpx shadow-sm">
+    <view class="bg-white p-24rpx shadow-sm rounded-16rpx">
       <view class="flex items-center justify-between">
         <wd-tag :type="getSpeechStatusTagType(detail?.status)">
           {{ detail ? AiSpeechStatusLabels[detail.status] : '' }}
@@ -52,7 +52,7 @@ function copy(text?: string) {
       </view>
       <view class="mt-20rpx">
         <AsrAudioPlayer v-if="canPlaySpeech(detail)" :src="detail.audioUrl!" :name="`speech-${detail.id}`" />
-        <view v-else class="rounded-12rpx bg-[#f7f8fa] py-24rpx text-center text-24rpx text-[#999]">
+        <view v-else class="bg-[#f7f8fa] py-24rpx text-center text-24rpx text-[#999] rounded-12rpx">
           {{ isSpeechRunning(detail) ? '生成中，完成后可播放' : '暂无音频' }}
         </view>
       </view>
@@ -72,7 +72,7 @@ function copy(text?: string) {
     </view>
 
     <!-- 基本信息 -->
-    <view class="mt-24rpx overflow-hidden rounded-16rpx bg-white shadow-sm">
+    <view class="mt-24rpx overflow-hidden bg-white shadow-sm rounded-16rpx">
       <wd-cell-group border>
         <wd-cell v-if="showUser" title="用户" :value="detail?.userNickname" />
         <wd-cell title="平台">
@@ -89,7 +89,7 @@ function copy(text?: string) {
     </view>
 
     <!-- 朗读文本 -->
-    <view class="mt-24rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+    <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-16rpx">
       <view class="mb-16rpx flex items-center justify-between">
         <text class="text-28rpx text-[#333] font-semibold">朗读文本</text>
         <text class="text-24rpx text-[#1677ff]" @click="copy(detail?.inputText)">复制</text>

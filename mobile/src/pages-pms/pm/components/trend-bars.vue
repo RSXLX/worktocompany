@@ -7,7 +7,7 @@ const props = withDefaults(defineProps<{
   color?: string // 柱子颜色
 }>(), {
   height: '120rpx',
-  color: '#1677ff',
+  color: 'var(--app-chart-1)',
 })
 
 const maxValue = computed(() => Math.max(0, ...props.values)) // 最大值，用于计算柱子高度占比

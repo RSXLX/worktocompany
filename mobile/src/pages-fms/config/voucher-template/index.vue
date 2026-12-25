@@ -144,7 +144,7 @@ onUnload(() => {
         <view
           v-for="item in currentTemplates"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="flex items-center justify-between gap-16rpx">

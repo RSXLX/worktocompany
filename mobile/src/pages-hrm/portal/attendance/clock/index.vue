@@ -120,8 +120,8 @@ onUnload(() => {
         bordered
         safe-area-inset-bottom
         fixed
-        active-color="#1677ff"
-        inactive-color="#666"
+        active-color="var(--app-link-color)"
+        inactive-color="var(--app-text-color-regular)"
         :z-index="20"
         @change="handleTabChange"
       >

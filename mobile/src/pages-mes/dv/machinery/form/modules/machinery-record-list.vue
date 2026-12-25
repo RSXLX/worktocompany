@@ -127,7 +127,7 @@ onMounted(loadRecords)
     </view>
 
     <!-- 点检记录 -->
-    <view class="mx-24rpx mb-20rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+    <view class="mx-24rpx mb-20rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
       <view class="flex items-center justify-between border-b border-[#f0f0f0] px-24rpx py-20rpx">
         <view class="text-28rpx text-[#333] font-semibold">
           点检记录
@@ -164,7 +164,7 @@ onMounted(loadRecords)
     </view>
 
     <!-- 保养记录 -->
-    <view class="mx-24rpx mb-20rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+    <view class="mx-24rpx mb-20rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
       <view class="flex items-center justify-between border-b border-[#f0f0f0] px-24rpx py-20rpx">
         <view class="text-28rpx text-[#333] font-semibold">
           保养记录
@@ -201,7 +201,7 @@ onMounted(loadRecords)
     </view>
 
     <!-- 维修记录 -->
-    <view class="mx-24rpx mb-20rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+    <view class="mx-24rpx mb-20rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
       <view class="flex items-center justify-between border-b border-[#f0f0f0] px-24rpx py-20rpx">
         <view class="text-28rpx text-[#333] font-semibold">
           维修记录

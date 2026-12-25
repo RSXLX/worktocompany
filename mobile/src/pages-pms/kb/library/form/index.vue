@@ -172,12 +172,12 @@ onMounted(async () => {
     <scroll-view v-if="templateSelecting" scroll-y class="min-h-0 flex-1">
       <view class="p-24rpx pb-200rpx">
         <view
-          class="mb-16rpx flex items-center gap-16rpx rounded-12rpx p-24rpx"
+          class="mb-16rpx flex items-center gap-16rpx p-24rpx rounded-12rpx"
           :class="selectedTemplateId === 0 ? 'bg-[#e6f4ff] b-2rpx b-solid b-[#1677ff]' : 'bg-white shadow-sm'"
           @click="selectedTemplateId = 0"
         >
           <view class="h-96rpx w-108rpx flex shrink-0 items-center justify-center b-2rpx b-[#1677ff] rounded-8rpx b-dashed">
-            <wd-icon name="plus" size="40rpx" color="#1677ff" />
+            <wd-icon name="plus" size="40rpx" color="var(--app-link-color)" />
           </view>
           <view class="min-w-0 flex-1">
             <view class="text-30rpx text-[#333] font-semibold">
@@ -191,13 +191,13 @@ onMounted(async () => {
         <view
           v-for="item in templateList"
           :key="item.id"
-          class="mb-16rpx flex items-center gap-16rpx rounded-12rpx p-24rpx"
+          class="mb-16rpx flex items-center gap-16rpx p-24rpx rounded-12rpx"
           :class="selectedTemplateId === item.id ? 'bg-[#e6f4ff] b-2rpx b-solid b-[#1677ff]' : 'bg-white shadow-sm'"
           @click="selectedTemplateId = item.id"
         >
           <view class="h-96rpx w-108rpx flex shrink-0 items-center justify-center overflow-hidden rounded-8rpx bg-[#e6f4ff]">
             <wd-img v-if="item.coverUrl" :src="item.coverUrl" width="108rpx" height="96rpx" mode="aspectFill" />
-            <wd-icon v-else name="book" size="44rpx" color="#1677ff" />
+            <wd-icon v-else name="book" size="44rpx" color="var(--app-link-color)" />
           </view>
           <view class="min-w-0 flex-1">
             <view class="text-30rpx text-[#333] font-semibold">

@@ -95,12 +95,12 @@ watch(() => props.modelValue, (value) => {
 
 <template>
   <!-- 月历网格：日程打点，纯样式实现 -->
-  <view class="rounded-12rpx bg-white p-24rpx">
+  <view class="bg-white p-24rpx rounded-12rpx">
     <!-- 月份切换 -->
     <view class="mb-16rpx flex items-center justify-between">
-      <wd-icon name="arrow-left" size="36rpx" color="#666" @click="handleMonthChange(-1)" />
+      <wd-icon name="arrow-left" size="36rpx" color="var(--app-text-color-regular)" @click="handleMonthChange(-1)" />
       <text class="text-30rpx text-[#333] font-semibold">{{ formatDate(currentMonth, 'YYYY 年 MM 月') }}</text>
-      <wd-icon name="arrow-right" size="36rpx" color="#666" @click="handleMonthChange(1)" />
+      <wd-icon name="arrow-right" size="36rpx" color="var(--app-text-color-regular)" @click="handleMonthChange(1)" />
     </view>
     <!-- 星期表头 -->
     <view class="grid grid-cols-7 mb-8rpx">

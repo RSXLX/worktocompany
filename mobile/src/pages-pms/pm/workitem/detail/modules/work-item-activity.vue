@@ -30,7 +30,7 @@ defineExpose({ reload: getList })
     <view
       v-for="activity in activityList"
       :key="activity.id"
-      class="mb-16rpx flex gap-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+      class="mb-16rpx flex gap-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
     >
       <view class="h-48rpx w-48rpx flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1677ff] text-24rpx text-white">
         <wd-img

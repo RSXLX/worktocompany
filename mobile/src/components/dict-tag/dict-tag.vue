@@ -73,7 +73,7 @@ const dictTags = computed(() => {
       v-for="(tag, index) in dictTags"
       :key="index"
       :type="tag.tagType"
-      :variant="plain ? 'plain' : undefined"
+      :variant="plain ? (tag.color ? 'plain' : 'light') : undefined"
       :custom-class="tag.color ? undefined : tag.cssClass"
       :color="tag.color ? (plain ? tag.color : '#fff') : undefined"
       :bg-color="tag.color"

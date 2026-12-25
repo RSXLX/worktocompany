@@ -159,13 +159,13 @@ function normalizeSignatureUrl(value: any): string {
 .fc-signature__image {
   width: 100%;
   height: 220rpx;
-  border: 1px solid #eee;
+  border: 1px solid var(--app-border-color-lighter);
   border-radius: 8rpx;
-  background: #fafafa;
+  background: var(--app-fill-color-lighter);
 }
 
 .fc-signature__tip {
-  color: #999;
+  color: var(--app-text-color-secondary);
   font-size: 24rpx;
   line-height: 34rpx;
   margin-top: 12rpx;
@@ -173,7 +173,7 @@ function normalizeSignatureUrl(value: any): string {
 }
 
 .fc-signature__empty {
-  color: #999;
+  color: var(--app-text-color-secondary);
   font-size: 26rpx;
   padding: 8rpx 0;
 }

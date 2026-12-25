@@ -114,7 +114,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white"
+          class="mb-24rpx bg-white rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="p-24rpx">
@@ -125,12 +125,12 @@ onUnload(() => {
               <dict-tag :type="DICT_TYPE.OA_TASK_STATUS" :value="item.status" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">任务类型：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">任务类型：</text>
               <dict-tag :type="DICT_TYPE.OA_TASK_TYPE" :value="item.type" />
               <text v-if="item.canceled" class="ml-16rpx text-[#f5222d]">已取消</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">任务周期：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">任务周期：</text>
               <text>{{ formatDate(item.startTime) }} 至 {{ formatDate(item.endTime) }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
@@ -144,7 +144,7 @@ onUnload(() => {
               <text class="line-clamp-1 min-w-0 flex-1">{{ item.receivers.map(receiver => receiver.userName).join('、') }}</text>
             </view>
             <view class="flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">发布时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">发布时间：</text>
               <text>{{ formatDateTime(item.publishTime) }}</text>
             </view>
           </view>

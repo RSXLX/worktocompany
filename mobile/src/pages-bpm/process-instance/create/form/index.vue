@@ -308,7 +308,7 @@ onLoad(async (options) => {
 
     <template v-else>
       <!-- 流程表单 -->
-      <view v-if="initialized" class="mx-24rpx mt-24rpx overflow-hidden rounded-16rpx bg-white">
+      <view v-if="initialized" class="mx-24rpx mt-24rpx overflow-hidden bg-white rounded-16rpx">
         <FormCreate
           v-model="detailForm.value"
           v-model:api="fApi"
@@ -320,7 +320,7 @@ onLoad(async (options) => {
       </view>
 
       <!-- 流程预览 -->
-      <view class="mx-24rpx mt-24rpx rounded-16rpx bg-white">
+      <view class="mx-24rpx mt-24rpx bg-white rounded-16rpx">
         <view class="p-24rpx">
           <view class="mb-16rpx flex items-center justify-between">
             <text class="text-28rpx text-[#333] font-bold">流程预览</text>

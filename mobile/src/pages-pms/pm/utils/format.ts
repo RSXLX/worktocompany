@@ -24,11 +24,11 @@ export function getWorkItemTypeCode(type: number) {
 export function getPriorityColor(priority?: number) {
   return (
     {
-      [PmsWorkItemPriority.NONE]: '#8c8c8c',
-      [PmsWorkItemPriority.LOW]: '#52c41a',
-      [PmsWorkItemPriority.MEDIUM]: '#fa8c16',
-      [PmsWorkItemPriority.HIGH]: '#f5222d',
-    }[priority ?? -1] || '#8c8c8c'
+      [PmsWorkItemPriority.NONE]: 'var(--app-text-color-placeholder)',
+      [PmsWorkItemPriority.LOW]: 'var(--app-chart-3)',
+      [PmsWorkItemPriority.MEDIUM]: 'var(--app-chart-2)',
+      [PmsWorkItemPriority.HIGH]: 'var(--app-danger-solid)',
+    }[priority ?? -1] || 'var(--app-text-color-placeholder)'
   )
 }
 

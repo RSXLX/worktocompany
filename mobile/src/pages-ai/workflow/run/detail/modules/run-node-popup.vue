@@ -84,7 +84,7 @@ onBeforeUnmount(() => {
     <view v-if="row" class="px-24rpx pb-32rpx pt-24rpx">
       <view class="mb-20rpx flex items-center justify-between gap-16rpx">
         <text class="min-w-0 flex-1 truncate text-32rpx text-[#222] font-semibold">{{ row.label }}</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view class="overflow-hidden rounded-12rpx">
         <wd-cell-group border>
@@ -110,7 +110,7 @@ onBeforeUnmount(() => {
         节点未执行，没有输入输出
       </view>
       <template v-else>
-        <view v-if="row.errorMessage" class="mt-24rpx whitespace-pre-wrap break-all rounded-12rpx bg-[#fff1f0] p-20rpx text-24rpx text-[#f5222d]">
+        <view v-if="row.errorMessage" class="mt-24rpx whitespace-pre-wrap break-all bg-[#fff1f0] p-20rpx text-24rpx text-[#f5222d] rounded-12rpx">
           {{ row.errorMessage }}
         </view>
         <view v-if="loading && !detail" class="mt-24rpx text-center text-26rpx text-[#999]">
@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
           <view class="mb-12rpx mt-24rpx text-26rpx text-[#333] font-semibold">
             节点输入
           </view>
-          <view class="whitespace-pre-wrap break-all rounded-12rpx bg-[#f7f8fa] p-20rpx text-24rpx text-[#666] font-mono">
+          <view class="whitespace-pre-wrap break-all bg-[#f7f8fa] p-20rpx text-24rpx text-[#666] font-mono rounded-12rpx">
             {{ formatJson(detail?.inputs, '') }}
           </view>
 
@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
           <view v-else-if="videoUrl" class="mb-16rpx">
             <video :src="videoUrl" class="h-360rpx w-full rounded-12rpx" controls />
           </view>
-          <view class="whitespace-pre-wrap break-all rounded-12rpx bg-[#f7f8fa] p-20rpx text-24rpx text-[#666] font-mono">
+          <view class="whitespace-pre-wrap break-all bg-[#f7f8fa] p-20rpx text-24rpx text-[#666] font-mono rounded-12rpx">
             {{ formatJson(detail?.outputs, '') }}
           </view>
         </template>

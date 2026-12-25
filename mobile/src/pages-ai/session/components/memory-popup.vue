@@ -166,11 +166,11 @@ defineExpose({ open })
         <wd-icon
           name="close"
           size="36rpx"
-          :color="editing?.saving || editing?.clearing ? '#ccc' : '#666'"
+          :color="editing?.saving || editing?.clearing ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-regular)'"
           @click="handleClose"
         />
       </view>
-      <view class="mb-16rpx rounded-12rpx bg-[#e6f4ff] px-20rpx py-16rpx text-24rpx text-[#1677ff] leading-38rpx">
+      <view class="mb-16rpx bg-[#e6f4ff] px-20rpx py-16rpx text-24rpx text-[#1677ff] leading-38rpx rounded-12rpx">
         长期记忆由历史对话定期归档生成，对话时会作为背景信息提供给 Agent。你可以修改或清空。
       </view>
       <view v-if="!editing || editing.loading" class="py-80rpx text-center">
@@ -185,7 +185,7 @@ defineExpose({ open })
         </wd-button>
       </view>
       <template v-else>
-        <view class="rounded-12rpx bg-[#f7f8fa] p-8rpx">
+        <view class="bg-[#f7f8fa] p-8rpx rounded-12rpx">
           <wd-textarea
             v-model="editing.content"
             :maxlength="-1"

@@ -56,7 +56,7 @@ defineExpose({ open })
 
       <view class="p-24rpx">
         <!-- 平衡结果 -->
-        <view class="mb-24rpx rounded-12rpx bg-white p-32rpx text-center shadow-sm">
+        <view class="mb-24rpx bg-white p-32rpx text-center shadow-sm rounded-12rpx">
           <view class="text-32rpx font-semibold" :class="result?.balanced ? 'text-[#34a853]' : 'text-[#fa8c16]'">
             {{ result?.balanced ? '期初余额试算平衡' : '期初余额试算不平衡' }}
           </view>
@@ -66,7 +66,7 @@ defineExpose({ open })
         </view>
 
         <!-- 试算明细 -->
-        <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="flex py-12rpx text-26rpx text-[#999]">
             <text class="min-w-0 flex-1">项目</text>
             <text class="w-170rpx text-right">借方</text>

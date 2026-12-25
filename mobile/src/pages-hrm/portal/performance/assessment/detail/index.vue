@@ -344,7 +344,7 @@ onShow(async () => {
               <view
                 v-for="quota in detailData.quotas"
                 :key="quota.id || `${quota.dimensionId}-${quota.name}`"
-                class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+                class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
               >
                 <view class="mb-8rpx text-28rpx text-[#333] font-semibold">
                   {{ quota.dimensionName }} / {{ quota.name }}
@@ -371,7 +371,7 @@ onShow(async () => {
               <view
                 v-for="stage in detailData.reviewStages"
                 :key="stage.id"
-                class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+                class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
               >
                 <view class="mb-8rpx text-28rpx text-[#333] font-semibold">
                   {{ stage.name }}
@@ -394,7 +394,7 @@ onShow(async () => {
             <view
               v-for="(record, index) in recordList"
               :key="index"
-              class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+              class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             >
               <view class="mb-8rpx flex items-center justify-between gap-16rpx">
                 <text class="min-w-0 flex-1 text-28rpx text-[#333] font-semibold">{{ record.title }}</text>
@@ -452,6 +452,7 @@ onShow(async () => {
               v-if="canConfirmResult"
               class="flex-1"
               type="success"
+              variant="soft"
               @click="handleConfirmResult"
             >
               确认结果
@@ -460,6 +461,7 @@ onShow(async () => {
               v-if="canAppeal"
               class="flex-1"
               type="warning"
+              variant="soft"
               @click="handleAppeal"
             >
               提交申诉

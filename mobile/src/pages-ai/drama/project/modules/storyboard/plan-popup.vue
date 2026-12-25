@@ -139,12 +139,12 @@ watch(visible, (value) => {
     position="bottom"
     root-portal
     safe-area-inset-bottom
-    custom-style="max-height: 88vh; box-sizing: border-box; border-radius: 32rpx 32rpx 0 0; background-color: #f5f5f5;"
+    custom-style="max-height: 88vh; box-sizing: border-box; border-radius: 32rpx 32rpx 0 0; background-color: var(--app-page-color);"
   >
     <view class="pb-24rpx pt-24rpx">
       <view class="mb-12rpx flex items-center justify-between px-24rpx">
         <text class="text-32rpx text-[#222] font-semibold">规划分镜</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
 
       <!-- 方案切换 -->
@@ -176,7 +176,7 @@ watch(visible, (value) => {
             合计 {{ totalDuration }} 秒；当前已有 {{ detail.storyboards.length }} 个镜头
           </view>
           <!-- 规划提示：导入前请检查 -->
-          <view v-if="planWarnings.length" class="mb-12rpx rounded-12rpx bg-[#fff7e6] p-20rpx text-24rpx text-[#d46b08]">
+          <view v-if="planWarnings.length" class="mb-12rpx bg-[#fff7e6] p-20rpx text-24rpx text-[#d46b08] rounded-12rpx">
             <view class="mb-8rpx font-semibold">
               有 {{ planWarnings.length }} 处需要检查
             </view>
@@ -190,7 +190,7 @@ watch(visible, (value) => {
             <view class="mb-8rpx text-26rpx text-[#333] font-semibold">
               场次 {{ group.sceneNumber }} · {{ group.items.length }} 镜 · {{ group.duration }} 秒
             </view>
-            <view v-for="item in group.items" :key="item.sceneNo" class="mb-12rpx rounded-12rpx bg-white p-20rpx">
+            <view v-for="item in group.items" :key="item.sceneNo" class="mb-12rpx bg-white p-20rpx rounded-12rpx">
               <view class="flex items-center gap-12rpx">
                 <text class="shrink-0 text-26rpx text-[#999]">镜 {{ item.sceneNo }}</text>
                 <wd-input v-model="item.title" class="min-w-0 flex-1" placeholder="镜头标题" :maxlength="255" no-border />

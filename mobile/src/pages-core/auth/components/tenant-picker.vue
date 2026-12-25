@@ -156,7 +156,7 @@ defineExpose({ validate })
 
 <template>
   <view v-if="tenantEnabled" class="input-item">
-    <wd-icon name="home" size="20px" color="#1890ff" />
+    <wd-icon name="home" size="20px" color="var(--app-text-color-secondary)" />
     <view class="ml-16rpx flex flex-1 items-center justify-between" @click="handleOpen">
       <text class="text-28rpx text-[#333]">
         {{ getWotPickerDisplay(tenantList, tenantId, { valueKey: 'id', labelKey: 'name', placeholder: '请选择租户' }) }}

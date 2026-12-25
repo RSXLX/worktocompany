@@ -38,17 +38,17 @@ const reasoningSheetVisible = ref(false)
 const canSend = computed(() => !props.disabled && !props.streaming && !!prompt.value.trim())
 const modelName = computed(() => props.modelList.find(item => item.id === props.modelId)?.name || 'Agent 默认模型')
 const modelActions = computed(() => [
-  { name: 'Agent 默认模型', value: undefined, color: props.modelId ? undefined : '#1677ff' },
+  { name: 'Agent 默认模型', value: undefined, color: props.modelId ? undefined : 'var(--app-link-color)' },
   ...props.modelList.map(item => ({
     name: item.name || item.model || '',
     value: item.id,
-    color: item.id === props.modelId ? '#1677ff' : undefined,
+    color: item.id === props.modelId ? 'var(--app-link-color)' : undefined,
   })),
 ]) // 模型选项：首项恢复 Agent 默认模型
 const reasoningActions = computed(() => props.reasoningLevels.map(level => ({
   name: `思考 · ${getReasoningLevelLabel(level)}`,
   value: level,
-  color: level === reasoningLevel.value ? '#1677ff' : undefined,
+  color: level === reasoningLevel.value ? 'var(--app-link-color)' : undefined,
 })))
 
 /** 打开模型选择 */
@@ -111,9 +111,9 @@ function handleSubmit() {
           :key="url"
           class="max-w-full flex items-center gap-8rpx rounded-full bg-[#f5f5f5] px-14rpx py-8rpx"
         >
-          <wd-icon name="file" size="24rpx" color="#1677ff" />
+          <wd-icon name="file" size="24rpx" color="var(--app-link-color)" />
           <text class="max-w-360rpx truncate text-22rpx text-[#666]">{{ getFileNameFromUrl(url) || '附件' }}</text>
-          <wd-icon v-if="!disabled && !streaming" name="close" size="24rpx" color="#999" @click="handleRemoveAttachment(index)" />
+          <wd-icon v-if="!disabled && !streaming" name="close" size="24rpx" color="var(--app-text-color-secondary)" @click="handleRemoveAttachment(index)" />
         </view>
       </view>
       <wd-textarea
@@ -166,7 +166,7 @@ function handleSubmit() {
           class="relative h-60rpx w-60rpx flex shrink-0 items-center justify-center rounded-full bg-[#f5f5f5]"
           @click="openAttachment"
         >
-          <wd-icon name="link" size="30rpx" :color="disabled || streaming ? '#bbb' : '#666'" />
+          <wd-icon name="link" size="30rpx" :color="disabled || streaming ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-regular)'" />
           <view
             v-if="attachmentUrls.length"
             class="absolute min-w-28rpx rounded-full bg-[#f5222d] px-6rpx text-center text-18rpx text-white leading-28rpx -right-6rpx -top-6rpx"
@@ -211,7 +211,7 @@ function handleSubmit() {
               最多 {{ ATTACHMENT_LIMIT }} 个，单个不超过 {{ ATTACHMENT_MAX_SIZE }}MB；上传完成后再关闭
             </view>
           </view>
-          <wd-icon name="close" size="36rpx" color="#666" @click="attachmentVisible = false" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-regular)" @click="attachmentVisible = false" />
         </view>
         <yd-upload-file
           v-model="attachmentUrls"

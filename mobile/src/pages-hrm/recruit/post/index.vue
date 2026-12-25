@@ -167,7 +167,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="min-w-0" @click.stop="handleDetail(item)">
             <view class="mb-12rpx flex items-start justify-between gap-16rpx">
@@ -181,26 +181,26 @@ onUnload(() => {
               />
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">用人部门：</text>{{ item.deptName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">用人部门：</text>{{ item.deptName }}
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">工作性质：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">工作性质：</text>
               <dict-tag
                 :type="DICT_TYPE.HRM_RECRUIT_JOB_NATURE"
                 :value="item.jobNature"
               />
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">工作城市：</text>{{ item.areaName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">工作城市：</text>{{ item.areaName }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">招聘进度：</text>{{ formatRecruitPostProgress(item) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">招聘进度：</text>{{ formatRecruitPostProgress(item) }}
             </view>
             <view class="mb-12rpx text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">薪资：</text>{{ formatRecruitPostSalary(item) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">薪资：</text>{{ formatRecruitPostSalary(item) }}
             </view>
             <view class="text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">负责人：</text>{{ item.ownerEmployeeName }}
+              <text class="mr-8rpx shrink-0 text-[#999]">负责人：</text>{{ item.ownerEmployeeName }}
             </view>
           </view>
         </view>

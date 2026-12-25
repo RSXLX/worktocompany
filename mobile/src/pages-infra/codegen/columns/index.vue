@@ -123,7 +123,7 @@ onMounted(getDetail)
         <view
           v-for="(col, index) in columns"
           :key="col.id ?? index"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="openColumn(index)"
         >
           <view class="mb-12rpx flex items-center justify-between">
@@ -131,7 +131,7 @@ onMounted(getDetail)
               {{ col.javaField }}
               <text class="ml-8rpx text-24rpx text-[#999] font-normal">{{ col.columnName }}</text>
             </view>
-            <wd-icon name="arrow-right" size="14px" color="#ccc" />
+            <wd-icon name="arrow-right" size="14px" color="var(--app-text-color-disabled)" />
           </view>
           <view v-if="col.columnComment" class="mb-12rpx text-26rpx text-[#666]">
             {{ col.columnComment }}

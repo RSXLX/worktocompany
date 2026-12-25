@@ -24,11 +24,11 @@ export interface WorkflowRunConfirmField {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  primary: '#1677ff',
-  success: '#52c41a',
-  danger: '#f5222d',
-  warning: '#faad14',
-  info: '#bfbfbf',
+  primary: 'var(--app-chart-1)',
+  success: 'var(--app-chart-3)',
+  danger: 'var(--app-danger-solid)',
+  warning: 'var(--app-chart-5)',
+  info: 'var(--app-text-color-placeholder)',
 } // 节点运行状态字典颜色 → 卡片左边框颜色
 
 /** 行编号：节点编号#轮次，循环外的轮次为 -1 */

@@ -31,11 +31,11 @@ definePage({
 })
 
 const PRIORITY_COLOR_MAP: Record<string, { bg: string, text: string }> = {
-  primary: { bg: '#e8f4ff', text: '#1677ff' },
-  success: { bg: '#f0f9eb', text: '#52c41a' },
-  warning: { bg: '#fdf6ec', text: '#e6a23c' },
-  error: { bg: '#fef0f0', text: '#f56c6c' },
-  info: { bg: '#f4f4f5', text: '#909399' },
+  primary: { bg: 'var(--app-link-tint)', text: 'var(--app-link-color)' },
+  success: { bg: 'var(--app-success-tint)', text: 'var(--app-color-success)' },
+  warning: { bg: 'var(--app-warning-tint)', text: 'var(--app-color-warning)' },
+  error: { bg: 'var(--app-danger-tint)', text: 'var(--app-color-danger)' },
+  info: { bg: 'var(--app-info-tint)', text: 'var(--app-text-color-secondary)' },
 } // 优先级字典颜色映射
 const weekDays = ['日', '一', '二', '三', '四', '五', '六'] // 星期表头
 const { hasAccessByCodes } = useAccess()
@@ -218,15 +218,15 @@ onUnload(() => {
     <scroll-view scroll-y class="min-h-0 flex-1">
       <view class="p-24rpx">
         <!-- 月历网格 -->
-        <view class="rounded-12rpx bg-white p-16rpx">
+        <view class="bg-white p-16rpx rounded-12rpx">
           <!-- 月份切换 -->
           <view class="mb-16rpx flex items-center justify-between px-8rpx">
-            <wd-icon name="arrow-left" size="36rpx" color="#666" @click="handleMonthChange(-1)" />
+            <wd-icon name="arrow-left" size="36rpx" color="var(--app-text-color-regular)" @click="handleMonthChange(-1)" />
             <view class="flex items-center gap-16rpx">
               <text class="text-30rpx text-[#333] font-semibold">{{ formatDate(currentMonth, 'YYYY 年 MM 月') }}</text>
               <text class="text-24rpx text-[#1677ff]" @click="handleToday">今天</text>
             </view>
-            <wd-icon name="arrow-right" size="36rpx" color="#666" @click="handleMonthChange(1)" />
+            <wd-icon name="arrow-right" size="36rpx" color="var(--app-text-color-regular)" @click="handleMonthChange(1)" />
           </view>
           <!-- 星期表头 -->
           <view class="grid grid-cols-7 mb-4rpx">
@@ -274,7 +274,7 @@ onUnload(() => {
         </view>
 
         <!-- 选中日期日程 -->
-        <view class="mb-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx">
+        <view class="mb-24rpx mt-24rpx bg-white p-24rpx rounded-12rpx">
           <view class="mb-12rpx text-28rpx text-[#333] font-semibold">
             {{ formatDate(selectedDate, 'MM 月 DD 日日程') }}
           </view>

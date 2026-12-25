@@ -165,7 +165,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -179,21 +179,21 @@ onUnload(() => {
             />
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">参保：</text>{{ item.insuredEmployeeCount ?? 0 }} 人
+            <text class="mr-8rpx shrink-0 text-[#999]">参保：</text>{{ item.insuredEmployeeCount ?? 0 }} 人
             <text class="mx-8rpx text-[#ddd]">|</text>
-            <text class="mr-8rpx text-[#999]">停保：</text>{{ item.stoppedEmployeeCount ?? 0 }} 人
+            <text class="mr-8rpx shrink-0 text-[#999]">停保：</text>{{ item.stoppedEmployeeCount ?? 0 }} 人
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">个人社保：</text>{{ formatYuan(item.personalInsuranceAmount) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">个人社保：</text>{{ formatYuan(item.personalInsuranceAmount) }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">公司社保：</text>{{ formatYuan(item.corporateInsuranceAmount) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">公司社保：</text>{{ formatYuan(item.corporateInsuranceAmount) }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">个人公积金：</text>{{ formatYuan(item.personalProvidentFundAmount) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">个人公积金：</text>{{ formatYuan(item.personalProvidentFundAmount) }}
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">公司公积金：</text>{{ formatYuan(item.corporateProvidentFundAmount) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">公司公积金：</text>{{ formatYuan(item.corporateProvidentFundAmount) }}
           </view>
         </view>
       </view>

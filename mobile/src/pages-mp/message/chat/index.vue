@@ -395,8 +395,8 @@ onMounted(async () => {
       :auto="false"
       class="min-h-0 flex-1 bg-[#f3f5f7]"
       :default-page-size="PAGE_SIZE"
-      bg-color="#f3f5f7"
-      bottom-bg-color="#fff"
+      bg-color="var(--app-surface-color)"
+      bottom-bg-color="var(--app-surface-color)"
       empty-view-text="暂无消息"
       @query="queryList"
       @cell-style-change="cellStyle = $event"
@@ -422,7 +422,7 @@ onMounted(async () => {
               {{ item.sendFrom === 2 ? '号' : '粉' }}
             </view>
             <view
-              class="max-w-[560rpx] rounded-12rpx px-20rpx py-16rpx text-28rpx shadow-sm"
+              class="max-w-[560rpx] px-20rpx py-16rpx text-28rpx shadow-sm rounded-12rpx"
               :class="item.sendFrom === 2 ? 'bg-[#dff5d8] text-[#1f1f1f]' : 'bg-white text-[#333]'"
             >
               <ReplyContent

@@ -179,7 +179,7 @@ defineExpose({ open })
         class="flex items-center border-t border-[#eee] border-t-solid bg-white px-24rpx py-16rpx"
         @click="handleBackParent"
       >
-        <wd-icon name="arrow-left" size="14px" color="#1890ff" />
+        <wd-icon name="arrow-left" size="14px" color="var(--app-link-color)" />
         <text class="ml-8rpx text-26rpx text-[#1890ff]">返回上级（{{ backTargetName }}）</text>
       </view>
 
@@ -189,7 +189,7 @@ defineExpose({ open })
           <view
             v-for="item in displayList"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             @click="handleSelect(item)"
           >
             <view class="flex items-center justify-between gap-16rpx">
@@ -213,7 +213,7 @@ defineExpose({ open })
                 @click.stop="handleEnterChildren(item)"
               >
                 <text class="text-24rpx text-[#1890ff]">子科目 ({{ getChildCount(item) }})</text>
-                <wd-icon name="arrow-right" size="12px" color="#1890ff" />
+                <wd-icon name="arrow-right" size="12px" color="var(--app-link-color)" />
               </view>
             </view>
           </view>

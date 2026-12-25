@@ -140,7 +140,7 @@ defineExpose({ open })
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="selected?.id === item.id ? 'ring-2 ring-[#1677ff]' : ''"
             @click="selected = item"
           >

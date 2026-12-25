@@ -121,7 +121,8 @@ onMounted(getDetail)
     <view class="yd-detail-footer">
       <wd-button
         v-if="hasAccessByCodes(['mp:user:update'])"
-        type="warning"
+        type="info"
+        variant="soft"
         block
         @click="handleEdit"
       >

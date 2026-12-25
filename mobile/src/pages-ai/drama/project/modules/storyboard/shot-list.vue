@@ -82,7 +82,7 @@ const visibleGroups = computed(() => sceneFilter.value ? groups.value.filter(gro
       <view
         v-for="item in group.items"
         :key="item.id"
-        class="mb-12rpx rounded-12rpx bg-[#f8f8f8] p-20rpx"
+        class="mb-12rpx bg-[#f8f8f8] p-20rpx rounded-12rpx"
         @click="emit('open', item)"
       >
         <view class="flex items-center gap-12rpx">

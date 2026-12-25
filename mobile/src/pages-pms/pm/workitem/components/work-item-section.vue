@@ -537,7 +537,7 @@ defineExpose({ reload })
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -570,7 +570,7 @@ defineExpose({ reload })
                 v-if="editable"
                 name="more-vertical"
                 size="36rpx"
-                color="#666"
+                color="var(--app-text-color-regular)"
                 @click.stop="handleMore(item)"
               />
             </view>
@@ -632,7 +632,7 @@ defineExpose({ reload })
           <view
             v-for="column in boardColumns"
             :key="column.id"
-            class="w-560rpx shrink-0 rounded-12rpx bg-[#f7f8fa] p-16rpx"
+            class="w-560rpx shrink-0 bg-[#f7f8fa] p-16rpx rounded-12rpx"
           >
             <!-- 看板列头 -->
             <view class="mb-12rpx flex items-center justify-between">

@@ -198,7 +198,7 @@ defineExpose({ reload: () => pagingRef.value?.reload() })
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -211,7 +211,7 @@ defineExpose({ reload: () => pagingRef.value?.reload() })
               </wd-tag>
               <wd-icon
                 v-if="editable"
-                name="more-vertical" size="36rpx" color="#666"
+                name="more-vertical" size="36rpx" color="var(--app-text-color-regular)"
                 @click.stop="handleMore(item)"
               />
             </view>

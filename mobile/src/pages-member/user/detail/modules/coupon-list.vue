@@ -109,7 +109,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
             <view class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">
@@ -118,15 +118,15 @@ onUnmounted(() => {
             <dict-tag :type="DICT_TYPE.PROMOTION_COUPON_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">优惠类型：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">优惠类型：</text>
             <dict-tag :type="DICT_TYPE.PROMOTION_DISCOUNT_TYPE" :value="item.discountType" />
           </view>
           <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">领取方式：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">领取方式：</text>
             <dict-tag :type="DICT_TYPE.PROMOTION_COUPON_TAKE_TYPE" :value="item.takeType" />
           </view>
           <view class="mb-12rpx flex items-center text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">领取时间：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">领取时间：</text>
             <text>{{ formatDateTime(item.createTime) }}</text>
           </view>
           <view class="flex items-center justify-between gap-16rpx">

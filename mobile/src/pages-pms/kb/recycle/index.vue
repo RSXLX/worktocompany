@@ -182,7 +182,7 @@ onMounted(async () => {
     </view>
 
     <!-- 提示 -->
-    <view class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fffbe6] p-20rpx text-26rpx text-[#fa8c16]">
+    <view class="mx-24rpx mt-24rpx bg-[#fffbe6] p-20rpx text-26rpx text-[#fa8c16] rounded-12rpx">
       恢复时会保留此前单独删除的子项；彻底删除后无法恢复。内容最多保留 30 天，之后将被永久删除。
     </view>
 
@@ -204,7 +204,7 @@ onMounted(async () => {
         <view
           v-for="item in displayList"
           :key="item.id"
-          class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-8rpx flex items-center justify-between gap-16rpx">
             <text
@@ -260,7 +260,7 @@ onMounted(async () => {
             <wd-icon
               :name="child.type === PmsKnowledgeObjectType.FOLDER ? 'folder' : child.type === PmsKnowledgeObjectType.FILE ? 'file' : 'textarea'"
               size="32rpx"
-              :color="child.type === PmsKnowledgeObjectType.FOLDER ? '#fa8c16' : '#1677ff'"
+              :color="child.type === PmsKnowledgeObjectType.FOLDER ? 'var(--app-color-warning)' : 'var(--app-link-color)'"
             />
             <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ child.name }}</text>
             <text
@@ -279,7 +279,7 @@ onMounted(async () => {
           <wd-button class="flex-1" type="primary" variant="plain" @click="handleRestore(detail.root)">
             恢复
           </wd-button>
-          <wd-button class="flex-1" type="danger" @click="handlePermanentDelete(detail.root)">
+          <wd-button class="flex-1" type="danger" variant="soft" @click="handlePermanentDelete(detail.root)">
             彻底删除
           </wd-button>
         </view>

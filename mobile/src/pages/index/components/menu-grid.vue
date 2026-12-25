@@ -2,6 +2,7 @@
 import type { MenuItem } from '../index'
 
 import { useMenuNavigate } from '../index'
+import { getIconStyle } from '../tone'
 
 defineOptions({
   name: 'MenuGrid',
@@ -15,14 +16,6 @@ withDefaults(defineProps<{
 })
 
 const { navigateToMenu } = useMenuNavigate()
-
-/** 获取图标样式 */
-function getIconStyle(menu: MenuItem) {
-  return {
-    backgroundColor: menu.iconColor ? `${menu.iconColor}20` : '#f5f5f5',
-    color: menu.iconColor || '#666',
-  }
-}
 </script>
 
 <template>
@@ -36,10 +29,10 @@ function getIconStyle(menu: MenuItem) {
       >
         <template #icon>
           <view
-            class="h-80rpx w-80rpx flex items-center justify-center rounded-16rpx"
-            :style="getIconStyle(menu)"
+            class="h-84rpx w-84rpx flex items-center justify-center rounded-24rpx"
+            :style="getIconStyle(menu.iconColor)"
           >
-            <wd-icon :name="menu.icon" size="50rpx" :color="menu.iconColor" />
+            <wd-icon :name="menu.icon" size="42rpx" />
           </view>
         </template>
       </wd-grid-item>
@@ -53,7 +46,7 @@ function getIconStyle(menu: MenuItem) {
   min-height: 40rpx;
   font-size: 24rpx;
   line-height: 32rpx;
-  color: #333;
+  color: var(--app-text-color-primary);
   overflow: hidden;
   display: -webkit-box;
   white-space: normal;

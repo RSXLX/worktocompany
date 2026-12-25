@@ -95,7 +95,7 @@ const kpiCards = computed<MesHomeKpiCard[]>(() => [
     value: summary.value.workOrderActiveCount,
     unit: '进行中',
     icon: 'settings',
-    color: '#409eff',
+    color: 'var(--app-chart-1)',
     url: '/pages-mes/pro/workorder/index',
     subItems: [
       { label: `待排产 ${summary.value.workOrderPrepareCount}` },
@@ -108,7 +108,7 @@ const kpiCards = computed<MesHomeKpiCard[]>(() => [
     value: summary.value.todayOutput,
     unit: '件',
     icon: 'folder',
-    color: '#67c23a',
+    color: 'var(--app-chart-3)',
     url: '/pages-mes/pro/feedback/index',
     subItems: [
       { label: `昨日 ${summary.value.yesterdayOutput} 件` },
@@ -120,12 +120,12 @@ const kpiCards = computed<MesHomeKpiCard[]>(() => [
     value: qualityRateText.value,
     unit: '%',
     icon: 'check-circle',
-    color: '#e6a23c',
+    color: 'var(--app-chart-5)',
     url: '/pages-mes/pro/feedback/index',
     subItems: hasQualityData.value
       ? [
-          { label: `合格 ${summary.value.todayQualifiedQuantity}`, color: '#67c23a' },
-          { label: `不良 ${summary.value.todayUnqualifiedQuantity}`, color: '#f56c6c' },
+          { label: `合格 ${summary.value.todayQualifiedQuantity}`, color: 'var(--app-chart-3)' },
+          { label: `不良 ${summary.value.todayUnqualifiedQuantity}`, color: 'var(--app-danger-solid)' },
         ]
       : [{ label: '暂无数据' }],
   },
@@ -135,11 +135,11 @@ const kpiCards = computed<MesHomeKpiCard[]>(() => [
     value: summary.value.machineryProducing,
     unit: `/ ${summary.value.machineryTotal} 运行中`,
     icon: 'settings',
-    color: '#7c3aed',
+    color: 'var(--app-chart-4)',
     url: '/pages-mes/dv/machinery/index',
     subItems: [
-      { label: `停机 ${summary.value.machineryStop}`, color: '#f56c6c' },
-      { label: `维护 ${summary.value.machineryMaintenance}`, color: '#e6a23c' },
+      { label: `停机 ${summary.value.machineryStop}`, color: 'var(--app-danger-solid)' },
+      { label: `维护 ${summary.value.machineryMaintenance}`, color: 'var(--app-chart-5)' },
     ],
   },
 ]) // 生产总览指标
@@ -152,8 +152,8 @@ const alertItems = computed(() => [
     url: '/pages-mes/pro/andon/record/index',
     permission: 'mes:pro-andon-record:query',
     icon: 'settings',
-    color: '#f56c6c',
-    bgColor: '#fff1f0',
+    color: 'var(--app-danger-solid)',
+    bgColor: 'var(--app-danger-tint)',
   },
   {
     key: 'repair',
@@ -163,8 +163,8 @@ const alertItems = computed(() => [
     url: '/pages-mes/dv/repair/index',
     permission: 'mes:dv-repair:query',
     icon: 'settings',
-    color: '#e6a23c',
-    bgColor: '#fff7e6',
+    color: 'var(--app-chart-5)',
+    bgColor: 'var(--app-warning-tint)',
   },
   {
     key: 'workOrderPrepare',
@@ -174,8 +174,8 @@ const alertItems = computed(() => [
     url: '/pages-mes/pro/workorder/index',
     permission: 'mes:pro-work-order:query',
     icon: 'apps',
-    color: '#409eff',
-    bgColor: '#ecf5ff',
+    color: 'var(--app-chart-1)',
+    bgColor: 'var(--app-link-tint)',
   },
 ].filter(item => hasAccessByCodes([item.permission]))) // 待办与异常
 const trendChartOption = computed(() => ({
@@ -208,7 +208,7 @@ const trendChartOption = computed(() => ({
       type: 'line',
       smooth: true,
       data: productionTrend.value.map(item => item.quantity),
-      itemStyle: { color: '#409eff' },
+      itemStyle: { color: 'var(--app-chart-1)' },
       areaStyle: { color: 'rgba(64, 158, 255, 0.12)' },
     },
     {
@@ -216,14 +216,14 @@ const trendChartOption = computed(() => ({
       type: 'line',
       smooth: true,
       data: productionTrend.value.map(item => item.qualifiedQuantity),
-      itemStyle: { color: '#67c23a' },
+      itemStyle: { color: 'var(--app-chart-3)' },
     },
     {
       name: '不良品',
       type: 'line',
       smooth: true,
       data: productionTrend.value.map(item => item.unqualifiedQuantity),
-      itemStyle: { color: '#f56c6c' },
+      itemStyle: { color: 'var(--app-danger-solid)' },
     },
   ],
 }))
@@ -240,7 +240,7 @@ const workOrderChartOption = computed(() => ({
         borderRadius: 6,
         borderWidth: 2,
       },
-      label: { formatter: '{b}\\n{c}' },
+      label: { formatter: '{b}\n{c}' },
       data: workOrderStatus.value.map(item => ({
         name: item.statusName,
         value: item.count,
@@ -255,7 +255,7 @@ const shortcuts: MesHomeShortcut[] = [
     title: '生产工单',
     url: '/pages-mes/pro/workorder/index',
     icon: 'settings',
-    color: '#409eff',
+    color: 'var(--app-chart-1)',
     permission: 'mes:pro-work-order:query',
   },
   {
@@ -263,7 +263,7 @@ const shortcuts: MesHomeShortcut[] = [
     title: '生产报工',
     url: '/pages-mes/pro/feedback/index',
     icon: 'settings',
-    color: '#67c23a',
+    color: 'var(--app-chart-3)',
     permission: 'mes:pro-feedback:query',
   },
   {
@@ -271,7 +271,7 @@ const shortcuts: MesHomeShortcut[] = [
     title: '质量检验',
     url: '/pages-mes/qc/iqc/index',
     icon: 'search-line',
-    color: '#e6a23c',
+    color: 'var(--app-chart-5)',
     permission: 'mes:qc-iqc:query',
   },
   {
@@ -279,7 +279,7 @@ const shortcuts: MesHomeShortcut[] = [
     title: '库存查询',
     url: '/pages-mes/wm/materialstock/index',
     icon: 'folder',
-    color: '#f56c6c',
+    color: 'var(--app-danger-solid)',
     permission: 'mes:wm-material-stock:query',
   },
   {
@@ -287,7 +287,7 @@ const shortcuts: MesHomeShortcut[] = [
     title: '设备管理',
     url: '/pages-mes/dv/machinery/index',
     icon: 'settings',
-    color: '#7c3aed',
+    color: 'var(--app-chart-4)',
     permission: 'mes:dv-machinery:query',
   },
   {
@@ -295,7 +295,7 @@ const shortcuts: MesHomeShortcut[] = [
     title: '生产任务',
     url: '/pages-mes/pro/task/index',
     icon: 'list',
-    color: '#0ea5e9',
+    color: 'var(--app-chart-1)',
     permission: 'mes:pro-task:query',
   },
   {
@@ -303,7 +303,7 @@ const shortcuts: MesHomeShortcut[] = [
     title: '到货通知',
     url: '/pages-mes/wm/arrivalnotice/index',
     icon: 'folder',
-    color: '#14b8a6',
+    color: 'var(--app-chart-3)',
     permission: 'mes:wm-arrival-notice:query',
   },
   {
@@ -311,7 +311,7 @@ const shortcuts: MesHomeShortcut[] = [
     title: '设备维修',
     url: '/pages-mes/dv/repair/index',
     icon: 'settings',
-    color: '#f59e0b',
+    color: 'var(--app-chart-2)',
     permission: 'mes:dv-repair:query',
   },
   {
@@ -319,7 +319,7 @@ const shortcuts: MesHomeShortcut[] = [
     title: '流转卡',
     url: '/pages-mes/pro/card/index',
     icon: 'list',
-    color: '#ec4899',
+    color: 'var(--app-chart-6)',
     permission: 'mes:pro-card:query',
   },
 ]
@@ -338,18 +338,18 @@ function handleNavigate(url: string) {
 /** 获取工单状态颜色 */
 function getWorkOrderStatusColor(status: number) {
   if (status === 0) {
-    return '#909399'
+    return 'var(--app-text-color-placeholder)'
   }
   if (status === 1) {
-    return '#409eff'
+    return 'var(--app-chart-1)'
   }
   if (status === 2) {
-    return '#67c23a'
+    return 'var(--app-chart-3)'
   }
   if (status === 3) {
-    return '#f56c6c'
+    return 'var(--app-danger-solid)'
   }
-  return '#409eff'
+  return 'var(--app-chart-1)'
 }
 
 /** 切换趋势周期 */
@@ -439,7 +439,7 @@ onMounted(reloadSummary)
                     <text class="text-24rpx text-[#8c8c8c]">{{ item.unit }}</text>
                   </view>
                   <view class="mt-12rpx flex flex-wrap gap-x-18rpx gap-y-6rpx text-22rpx">
-                    <text v-for="subItem in item.subItems" :key="subItem.label" :style="{ color: subItem.color || '#9ca3af' }">
+                    <text v-for="subItem in item.subItems" :key="subItem.label" :style="{ color: subItem.color || 'var(--app-text-color-secondary)' }">
                       {{ subItem.label }}
                     </text>
                   </view>

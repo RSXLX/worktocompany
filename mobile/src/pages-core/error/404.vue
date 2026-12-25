@@ -22,7 +22,7 @@ function handleBack() {
     />
 
     <view class="flex flex-1 flex-col items-center bg-white px-48rpx pt-1/3">
-      <wd-icon name="exclamation-circle" size="96rpx" color="#faad14" />
+      <wd-icon name="exclamation-circle" size="96rpx" color="var(--app-color-warning)" />
       <view class="mt-24rpx text-34rpx text-[#333] font-semibold">
         404
       </view>

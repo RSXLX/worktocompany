@@ -73,7 +73,7 @@ function handleBack() {
             >
               <template #title>
                 <view class="flex items-center">
-                  <wd-icon name="edit" size="18px" color="#1890ff" class="mr-16rpx" />
+                  <wd-icon name="edit" size="18px" color="var(--app-link-color)" class="mr-16rpx" />
                   <text>{{ item.title }}</text>
                 </view>
               </template>
@@ -90,14 +90,14 @@ function handleBack() {
 
 <style lang="scss" scoped>
 :deep(.faq-collapse) {
-  background: #fff;
+  background: var(--app-surface-color);
 
   .wd-collapse-item__header {
     padding: 24rpx;
   }
 
   .wd-collapse-item__wrapper {
-    background: #f9fafb;
+    background: var(--app-fill-color-lighter);
   }
 }
 </style>

@@ -145,7 +145,7 @@ function openChat() {
           </template>
           <text v-if="hasDraft && mutedUnreadText">{{ mutedUnreadText }} </text>{{ contentText || ' ' }}
         </view>
-        <wd-icon v-if="conversation.silent" name="notification-close" size="27rpx" color="#b2b2b2" />
+        <wd-icon v-if="conversation.silent" name="notification-close" size="27rpx" color="var(--app-text-color-placeholder)" />
       </view>
     </view>
   </view>
@@ -157,14 +157,14 @@ function openChat() {
   align-items: center;
   gap: 22rpx;
   padding-left: 28rpx;
-  background: #fff;
+  background: var(--app-surface-color);
 
   &:active {
-    background: #ececec;
+    background: var(--app-fill-color-light);
   }
 
   &.is-top {
-    background: #f5f5f5;
+    background: var(--app-page-color);
   }
 }
 
@@ -172,14 +172,14 @@ function openChat() {
   min-width: 0;
   flex: 1;
   padding: 22rpx 28rpx 22rpx 0;
-  border-bottom: 1rpx solid #ededed;
+  border-bottom: 1rpx solid var(--app-border-color-lighter);
 }
 
 .conversation-name {
   min-width: 0;
   flex: 1;
   overflow: hidden;
-  color: #191919;
+  color: var(--app-text-color-primary);
   font-size: 34rpx;
   font-weight: 400;
   line-height: 44rpx;
@@ -190,9 +190,9 @@ function openChat() {
 .group-tag {
   flex-shrink: 0;
   padding: 0 7rpx;
-  border: 1rpx solid #1677ff;
+  border: 1rpx solid var(--app-solid-color);
   border-radius: 5rpx;
-  color: #1677ff;
+  color: var(--app-link-color);
   font-size: 20rpx;
   line-height: 28rpx;
 }
@@ -200,7 +200,7 @@ function openChat() {
 .conversation-time {
   flex-shrink: 0;
   margin-left: 16rpx;
-  color: #b2b2b2;
+  color: var(--app-text-color-secondary);
   font-size: 23rpx;
   line-height: 34rpx;
 }
@@ -212,9 +212,9 @@ function openChat() {
   min-width: 34rpx;
   height: 34rpx;
   padding: 0 7rpx;
-  border: 2rpx solid #fff;
+  border: 2rpx solid var(--app-surface-color);
   border-radius: 18rpx;
-  background: #fa5151;
+  background: var(--app-danger-solid);
   color: #fff;
   font-size: 20rpx;
   line-height: 30rpx;

@@ -141,12 +141,12 @@ onMounted(getDetail)
           <wd-button class="flex-1" type="primary" :loading="submitting" @click="handleApprove">
             通过申请
           </wd-button>
-          <wd-button class="flex-1" type="danger" @click="rejectVisible = true">
+          <wd-button class="flex-1" type="danger" variant="soft" @click="rejectVisible = true">
             驳回申请
           </wd-button>
         </template>
         <!-- 提现失败(21) 可重新转账：复用 /approve 重新发起 -->
-        <wd-button v-if="canRetry" class="flex-1" type="warning" :loading="submitting" @click="handleApprove">
+        <wd-button v-if="canRetry" class="flex-1" type="warning" variant="soft" :loading="submitting" @click="handleApprove">
           重新转账
         </wd-button>
       </view>
@@ -169,7 +169,7 @@ onMounted(getDetail)
           <wd-button class="flex-1" variant="plain" @click="rejectVisible = false">
             取消
           </wd-button>
-          <wd-button class="flex-1" type="danger" :loading="submitting" @click="handleReject">
+          <wd-button class="flex-1" type="danger" variant="soft" :loading="submitting" @click="handleReject">
             确定驳回
           </wd-button>
         </view>

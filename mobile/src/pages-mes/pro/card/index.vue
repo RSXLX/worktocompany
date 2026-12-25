@@ -91,7 +91,7 @@ onUnload(() => {
     <!-- 列表 -->
     <z-paging ref="pagingRef" v-model="list" :fixed="false" class="min-h-0 flex-1" :default-page-size="10" :refresher-enabled="true" :inside-more="true" :loading-more-default-as-loading="true" empty-view-text="暂无生产流转卡数据" @query="queryList">
       <view class="p-24rpx">
-        <view v-for="item in list" :key="item.id" class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view v-for="item in list" :key="item.id" class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="p-24rpx" @click="handleDetail(item.id)">
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1">

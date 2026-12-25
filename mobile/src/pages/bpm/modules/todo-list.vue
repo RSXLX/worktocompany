@@ -106,9 +106,7 @@ onUnmounted(() => {
             </view>
             <view class="bpm-card-info">
               <view class="bpm-user">
-                <view class="bpm-avatar">
-                  {{ item.processInstance?.startUser?.nickname?.[0] || '?' }}
-                </view>
+                <yd-avatar class="mr-12rpx" :name="item.processInstance?.startUser?.nickname" :size="48" />
                 <text class="bpm-nickname">{{ item.processInstance?.startUser?.nickname }}</text>
               </view>
               <text class="bpm-time--warning">{{ formatPast(item.createTime) }}</text>

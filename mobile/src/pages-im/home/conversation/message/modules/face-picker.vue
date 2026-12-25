@@ -148,15 +148,15 @@ watch(visible, async (value) => {
         <view v-else class="grid grid-cols-5 gap-20rpx p-24rpx">
           <view
             v-if="activeTab === 'user'"
-            class="h-104rpx flex items-center justify-center border border-[#ddd] rounded-12rpx border-dashed"
+            class="h-104rpx flex items-center justify-center border border-[#ddd] border-dashed rounded-12rpx"
             @click="handleUpload"
           >
-            <wd-icon name="plus" size="48rpx" color="#999" />
+            <wd-icon name="plus" size="48rpx" color="var(--app-text-color-secondary)" />
           </view>
           <view
             v-for="item in currentItems"
             :key="`${activeTab}-${item.id}`"
-            class="h-104rpx flex items-center justify-center rounded-12rpx bg-[#f7f8fa]"
+            class="h-104rpx flex items-center justify-center bg-[#f7f8fa] rounded-12rpx"
             @click="emit('select', item)"
             @longpress="handleDelete(item)"
           >

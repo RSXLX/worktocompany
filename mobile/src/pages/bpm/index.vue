@@ -55,13 +55,13 @@ onShow(() => {
     />
 
     <!-- 页签 -->
-    <view class="bg-white">
-      <wd-tabs v-model="tabIndex" shrink @change="handleTabChange">
-        <wd-tab title="待办任务" />
-        <wd-tab title="待我修改" />
-        <wd-tab title="已办任务" />
-        <wd-tab title="我的流程" />
-        <wd-tab title="抄送我的" />
+    <view>
+      <wd-tabs v-model="tabIndex" @change="handleTabChange">
+        <wd-tab title="待审批" />
+        <wd-tab title="待修改" />
+        <wd-tab title="已处理" />
+        <wd-tab title="我发起" />
+        <wd-tab title="抄送我" />
       </wd-tabs>
     </view>
     <!-- 列表 -->

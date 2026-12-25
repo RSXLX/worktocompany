@@ -20,7 +20,7 @@ const emit = defineEmits<{
 
 <template>
   <!-- 继续会话：最近会话，最新一条高亮 -->
-  <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+  <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
     <view class="mb-20rpx flex items-center gap-12rpx">
       <text class="shrink-0 text-30rpx text-[#333] font-semibold">继续会话</text>
       <text v-if="total > 0" class="min-w-0 flex-1 truncate text-22rpx text-[#999]">
@@ -28,7 +28,7 @@ const emit = defineEmits<{
       </text>
       <view class="ml-auto flex shrink-0 items-center gap-4rpx text-24rpx text-[#1677ff]" @click="emit('more')">
         <text>全部会话</text>
-        <wd-icon name="arrow-right" size="24rpx" color="#1677ff" />
+        <wd-icon name="arrow-right" size="24rpx" color="var(--app-link-color)" />
       </view>
     </view>
 
@@ -39,7 +39,7 @@ const emit = defineEmits<{
       <view
         v-for="(session, index) in sessions"
         :key="session.id"
-        class="border rounded-12rpx border-solid p-20rpx"
+        class="border border-solid p-20rpx rounded-12rpx"
         :class="index === 0 ? 'border-[#b3d8ff] bg-[#ecf5ff]' : 'border-[#f0f0f0] bg-[#fafafa]'"
         @click="emit('openSession', session)"
       >

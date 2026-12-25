@@ -1,9 +1,9 @@
 import type { MenuModule } from '../types'
 
 const menu: MenuModule = {
-  order: 170,
+  order: 160,
   key: 'ai',
-  name: 'AI Agent 平台',
+  name: 'AI 助手',
   subGroups: [
     {
       key: 'overview',

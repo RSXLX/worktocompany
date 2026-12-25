@@ -303,6 +303,7 @@ onMounted(async () => {
           v-if="canSubmit"
           class="flex-1"
           type="warning"
+          variant="soft"
           :loading="submitLoading" @click="handleSubmitSalesNotice"
         >
           提交
@@ -311,6 +312,7 @@ onMounted(async () => {
           v-if="canFinish"
           class="flex-1"
           type="success"
+          variant="soft"
           @click="handleFinishSalesNotice"
         >
           执行出库

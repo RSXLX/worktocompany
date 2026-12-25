@@ -528,7 +528,7 @@ defineExpose({ reload: getPlanningData })
       </view>
 
       <!-- Backlog 待规划 -->
-      <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+      <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
         <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
           Backlog 共 {{ unplannedWorkItems.length }} 个事项
         </view>
@@ -556,7 +556,7 @@ defineExpose({ reload: getPlanningData })
                 v-if="editable"
                 name="more-vertical"
                 size="32rpx"
-                color="#666"
+                color="var(--app-text-color-regular)"
                 @click.stop="handleWorkItemMore(item, undefined)"
               />
             </view>
@@ -631,7 +631,7 @@ defineExpose({ reload: getPlanningData })
       <view
         v-for="iteration in iterationList"
         :key="iteration.id"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view
           class="mb-16rpx flex items-center justify-between gap-16rpx"
@@ -641,7 +641,7 @@ defineExpose({ reload: getPlanningData })
             <wd-icon
               :name="iteration.expanded ? 'arrow-down' : 'arrow-right'"
               size="28rpx"
-              color="#666"
+              color="var(--app-text-color-regular)"
             />
             <text
               class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold"
@@ -667,7 +667,7 @@ defineExpose({ reload: getPlanningData })
               v-if="editable"
               name="more-vertical"
               size="32rpx"
-              color="#666"
+              color="var(--app-text-color-regular)"
               @click.stop="handleIterationMore(iteration)"
             />
           </view>
@@ -699,7 +699,7 @@ defineExpose({ reload: getPlanningData })
                   v-if="editable"
                   name="more-vertical"
                   size="32rpx"
-                  color="#666"
+                  color="var(--app-text-color-regular)"
                   @click.stop="handleWorkItemMore(item, iteration)"
                 />
               </view>
@@ -795,7 +795,7 @@ defineExpose({ reload: getPlanningData })
             && hasAccessByCodes(['pms:pm:iteration:create'])
             && !iterationComposingKey
         "
-        class="rounded-12rpx bg-white p-24rpx text-26rpx text-[#999] shadow-sm"
+        class="bg-white p-24rpx text-26rpx text-[#999] shadow-sm rounded-12rpx"
         @click="iterationComposingKey = true"
       >
         快速创建迭代…

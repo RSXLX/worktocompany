@@ -232,7 +232,7 @@ onShow(async () => {
             @click="monthVisible = true"
           >
             <text class="min-w-0 flex-1 truncate text-[#333]">{{ monthText }}</text>
-            <wd-icon name="arrow-right" size="32rpx" color="#666" />
+            <wd-icon name="arrow-right" size="32rpx" color="var(--app-text-color-regular)" />
           </view>
           <wd-datetime-picker
             v-model="selectedMonth"
@@ -267,7 +267,7 @@ onShow(async () => {
         <view
           v-for="item in summaryItems"
           :key="item.label"
-          class="rounded-12rpx bg-white px-16rpx py-20rpx shadow-sm"
+          class="bg-white px-16rpx py-20rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-8rpx text-22rpx text-[#999]">
             {{ item.label }}
@@ -338,7 +338,7 @@ onShow(async () => {
           <view
             v-for="item in filteredDailyDetails"
             :key="String(item.attendanceTime)"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="getDailyBorderClass(item)"
           >
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -354,7 +354,7 @@ onShow(async () => {
               </view>
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">班次：</text>{{ item.shiftName || '未排班' }}
+              <text class="mr-8rpx shrink-0 text-[#999]">班次：</text>{{ item.shiftName || '未排班' }}
             </view>
             <view
               v-for="clock in item.clockList || []"
@@ -398,7 +398,7 @@ onShow(async () => {
           <view
             v-for="item in leaveList"
             :key="item.id || `${item.type}-${item.startTime}`"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-16rpx flex items-center justify-between gap-12rpx">
               <dict-tag
@@ -413,16 +413,16 @@ onShow(async () => {
               />
             </view>
             <view class="mb-8rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">开始：</text>{{ formatDateTime(item.startTime) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">开始：</text>{{ formatDateTime(item.startTime) }}
             </view>
             <view class="mb-8rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">结束：</text>{{ formatDateTime(item.endTime) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">结束：</text>{{ formatDateTime(item.endTime) }}
             </view>
             <view class="mb-8rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">天数：</text>{{ formatHrmDays(item.day) }} 天
+              <text class="mr-8rpx shrink-0 text-[#999]">天数：</text>{{ formatHrmDays(item.day) }} 天
             </view>
             <view v-if="item.reason" class="mb-16rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">事由：</text>{{ item.reason }}
+              <text class="mr-8rpx shrink-0 text-[#999]">事由：</text>{{ item.reason }}
             </view>
             <view class="flex gap-16rpx">
               <wd-button

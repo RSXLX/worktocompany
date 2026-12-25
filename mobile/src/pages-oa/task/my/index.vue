@@ -105,7 +105,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white"
+          class="mb-24rpx bg-white rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="p-24rpx">
@@ -116,12 +116,12 @@ onUnload(() => {
               <dict-tag v-if="item.receiverStatus != null" :type="DICT_TYPE.OA_TASK_STATUS" :value="item.receiverStatus" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">发布人：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">发布人：</text>
               <text>{{ item.publisherUserName }}</text>
               <text v-if="item.publisherDeptName" class="ml-8rpx text-[#999]">（{{ item.publisherDeptName }}）</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">任务周期：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">任务周期：</text>
               <text>{{ formatDate(item.startTime) }} 至 {{ formatDate(item.endTime) }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
@@ -131,7 +131,7 @@ onUnload(() => {
               </view>
             </view>
             <view class="flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">发布时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">发布时间：</text>
               <text>{{ formatDateTime(item.publishTime) }}</text>
               <text v-if="item.canceled" class="ml-16rpx text-[#f5222d]">已取消</text>
             </view>

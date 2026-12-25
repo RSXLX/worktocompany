@@ -177,7 +177,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 任务描述 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           任务描述
         </view>
@@ -190,7 +190,7 @@ onUnload(() => {
       </view>
 
       <!-- 接收人列表 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-26rpx text-[#999]">
           接收人（{{ detailData?.receivers?.length ?? 0 }}）
         </view>
@@ -212,7 +212,7 @@ onUnload(() => {
       </view>
 
       <!-- 反馈日志列表 -->
-      <view v-if="detailData?.logs?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.logs?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-26rpx text-[#999]">
           反馈日志（{{ detailData.logs.length }}）
         </view>
@@ -247,13 +247,13 @@ onUnload(() => {
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['oa:task:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['oa:task:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>
@@ -268,7 +268,7 @@ onUnload(() => {
         </wd-button>
         <wd-button
           v-if="detailData?.canceled"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

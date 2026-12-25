@@ -187,7 +187,7 @@ onShow(() => {
         <view
           v-for="item in list"
           :key="item.employeeId"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-12rpx flex items-start justify-between gap-16rpx">
@@ -201,31 +201,31 @@ onShow(() => {
             />
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">工号：</text>{{ item.jobNumber }}
+            <text class="mr-8rpx shrink-0 text-[#999]">工号：</text>{{ item.jobNumber }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">部门：</text>{{ item.deptName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">部门：</text>{{ item.deptName }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">岗位：</text>{{ item.postName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">岗位：</text>{{ item.postName }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">入职：</text>{{ formatHrmDate(item.entryTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">入职：</text>{{ formatHrmDate(item.entryTime) }}
             <text class="mx-8rpx text-[#ddd]">|</text>
             转正：{{ formatHrmDate(item.regularTime) }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">最近调整：</text>{{ formatHrmDate(item.effectTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">最近调整：</text>{{ formatHrmDate(item.effectTime) }}
           </view>
           <view class="mb-12rpx flex items-center gap-12rpx text-28rpx text-[#666]">
-            <text class="text-[#999]">调薪原因：</text>
+            <text class="shrink-0 text-[#999]">调薪原因：</text>
             <dict-tag
               :type="DICT_TYPE.HRM_SALARY_CHANGE_REASON"
               :value="item.changeReason"
             />
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">工资合计：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">工资合计：</text>
             <text class="text-[#333] font-medium">{{ formatYuan(getSalaryTotal(item)) }}</text>
           </view>
         </view>

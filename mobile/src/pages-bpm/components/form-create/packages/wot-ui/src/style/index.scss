@@ -1,28 +1,28 @@
 .fc-wot {
-  background: #fff;
+  background: var(--app-surface-color);
 }
 
 .fc-wot__text {
-  color: #333;
+  color: var(--app-text-color-primary);
   font-size: 28rpx;
   line-height: 1.6;
   word-break: break-all;
 }
 
 .fc-wot__empty {
-  color: #999;
+  color: var(--app-text-color-secondary);
   font-size: 26rpx;
   padding: 32rpx 24rpx;
   text-align: center;
 }
 
 .fc-wot__unsupported {
-  color: #999;
+  color: var(--app-text-color-secondary);
   font-size: 24rpx;
 }
 
 .fc-wot__layout-title {
-  color: #1f2329;
+  color: var(--app-text-color-primary);
   font-size: 30rpx;
   font-weight: 600;
   line-height: 44rpx;

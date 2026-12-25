@@ -42,7 +42,7 @@ function handleTap() {
       <wd-icon
         v-if="node.kind === 'folder' || node.children.length > 0"
         :name="expanded ? 'arrow-down' : 'arrow-right'"
-        size="28rpx" color="#999"
+        size="28rpx" color="var(--app-text-color-secondary)"
         class="shrink-0"
         @click.stop="emit('toggle', node.key)"
       />
@@ -50,13 +50,13 @@ function handleTap() {
       <wd-icon
         :name="node.kind === 'folder' ? 'folder' : node.type === PmsKnowledgeDocumentType.FILE ? 'file' : 'textarea'"
         size="32rpx"
-        :color="node.kind === 'folder' ? '#fa8c16' : '#1677ff'"
+        :color="node.kind === 'folder' ? 'var(--app-color-warning)' : 'var(--app-link-color)'"
         class="shrink-0"
       />
       <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ node.label }}</text>
       <wd-icon
         v-if="showMore"
-        name="more-vertical" size="32rpx" color="#999"
+        name="more-vertical" size="32rpx" color="var(--app-text-color-secondary)"
         class="shrink-0"
         @click.stop="emit('more', node)"
       />

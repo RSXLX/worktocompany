@@ -23,7 +23,7 @@ watch(() => props.active, (active) => {
   <!-- 思考过程：思考时展开，结束后自动收起一次，之后由用户点击切换 -->
   <view v-if="reasoning">
     <view class="inline-flex items-center gap-8rpx py-6rpx text-24rpx text-[#999]" @click="expanded = !expanded">
-      <wd-icon name="arrow-right" size="22rpx" color="#999" :custom-class="expanded ? 'rotate-90 transition-transform' : 'transition-transform'" />
+      <wd-icon name="arrow-right" size="22rpx" color="var(--app-text-color-secondary)" :custom-class="expanded ? 'rotate-90 transition-transform' : 'transition-transform'" />
       <text>{{ active ? '思考中' : '思考过程' }}</text>
     </view>
     <view

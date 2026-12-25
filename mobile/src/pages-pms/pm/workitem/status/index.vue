@@ -424,7 +424,7 @@ onUnmounted(() => {
             <view
               v-for="(status, index) in statusList"
               :key="status.id"
-              class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+              class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             >
               <view class="mb-8rpx flex items-center justify-between gap-16rpx">
                 <text
@@ -500,7 +500,7 @@ onUnmounted(() => {
           <view class="mb-16rpx text-24rpx text-[#999]">
             未放入看板的状态仍可用于工作项流转，但不会显示为看板列。
           </view>
-          <view class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-12rpx text-28rpx text-[#666] font-semibold">
               未放入看板
             </view>
@@ -524,7 +524,7 @@ onUnmounted(() => {
             <view
               v-for="(board, index) in boardList"
               :key="board.id"
-              class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+              class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             >
               <view class="mb-12rpx">
                 <wd-input

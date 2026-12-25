@@ -113,7 +113,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -126,10 +126,10 @@ onUnload(() => {
             </view>
           </view>
           <view class="text-26rpx text-[#666]">
-            <text class="text-[#999]">开始时间：</text>{{ formatDateTime(item.startTime) }}
+            <text class="shrink-0 text-[#999]">开始时间：</text>{{ formatDateTime(item.startTime) }}
           </view>
           <view class="mt-4rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">结束时间：</text>{{ formatDateTime(item.endTime) }}
+            <text class="shrink-0 text-[#999]">结束时间：</text>{{ formatDateTime(item.endTime) }}
           </view>
         </view>
       </view>

@@ -151,19 +151,19 @@ onShow(getDetail)
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="hasAccessByCodes(['mes:md-item-type:create'])"
-          class="flex-1" type="success" @click="handleAddChild"
+          class="flex-1" type="success" variant="soft" @click="handleAddChild"
         >
           新增子分类
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['mes:md-item-type:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['mes:md-item-type:delete']) && (detailData?.parentId ?? 0) !== 0"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

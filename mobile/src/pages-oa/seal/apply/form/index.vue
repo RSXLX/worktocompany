@@ -155,7 +155,7 @@ onMounted(getDetail)
               <text class="text-28rpx" :class="selectedSealName ? 'text-[#333]' : 'text-[#999]'">
                 {{ selectedSealName || '请选择印章' }}
               </text>
-              <wd-icon name="arrow-right" size="26rpx" color="#999" />
+              <wd-icon name="arrow-right" size="26rpx" color="var(--app-text-color-secondary)" />
             </view>
           </wd-form-item>
           <wd-form-item title="用印事由" title-width="220rpx" prop="reason">

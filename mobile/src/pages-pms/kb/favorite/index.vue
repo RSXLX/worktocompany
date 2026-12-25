@@ -114,7 +114,7 @@ async function handleCancelFavorite(item: PmsKnowledgeInteractionItemRespVO) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-8rpx flex items-start justify-between gap-16rpx">
@@ -125,7 +125,7 @@ async function handleCancelFavorite(item: PmsKnowledgeInteractionItemRespVO) {
               <wd-tag type="primary" plain>
                 {{ getDictLabel(DICT_TYPE.PMS_KNOWLEDGE_OBJECT_TYPE, item.type) }}
               </wd-tag>
-              <wd-icon name="star-fill" size="36rpx" color="#fa8c16" @click.stop="handleCancelFavorite(item)" />
+              <wd-icon name="star-fill" size="36rpx" color="var(--app-color-warning)" @click.stop="handleCancelFavorite(item)" />
             </view>
           </view>
           <view v-if="item.description" class="mb-8rpx truncate text-26rpx text-[#999]">

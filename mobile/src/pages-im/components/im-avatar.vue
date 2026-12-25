@@ -1,11 +1,8 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
-
-import { getAvatarBgColor, getAvatarText } from '@/pages-im/utils'
-
-const props = withDefaults(defineProps<{
+/** 会话头像：样式与全局 yd-avatar 一致，这里只保留 IM 页面原有的 rpx 字符串尺寸 */
+withDefaults(defineProps<{
   name?: string
-  round?: boolean
+  round?: boolean // 历史参数，头像统一为圆角方形
   size?: string
   src?: string
 }>(), {
@@ -14,30 +11,8 @@ const props = withDefaults(defineProps<{
   size: '80rpx',
   src: '',
 })
-
-const letter = computed(() => getAvatarText(props.name))
-const fallbackStyle = computed(() => {
-  if (props.src) {
-    return {}
-  }
-  return {
-    backgroundColor: getAvatarBgColor(props.name),
-    color: '#fff',
-  }
-}) // 无头像时按 PC 规则稳定分配底色
-const fontSize = computed(() => {
-  const value = Number.parseInt(props.size)
-  return Number.isNaN(value) ? '32rpx' : `${Math.max(22, Math.floor(value * 0.42))}rpx`
-})
 </script>
 
 <template>
-  <view
-    class="flex flex-shrink-0 items-center justify-center overflow-hidden font-semibold"
-    :class="round ? 'rounded-full' : 'rounded-12rpx'"
-    :style="{ width: size, height: size, fontSize, ...fallbackStyle }"
-  >
-    <wd-img v-if="src" :src="src" width="100%" height="100%" mode="aspectFill" />
-    <text v-else>{{ letter }}</text>
-  </view>
+  <yd-avatar :name="name" :src="src" :size="Number.parseInt(size)" />
 </template>

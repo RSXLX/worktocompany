@@ -107,7 +107,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -119,15 +119,15 @@ onUnload(() => {
             </view>
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">版本号：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">版本号：</text>
             {{ item.version }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">所属产品：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">所属产品：</text>
             {{ item.productName || item.productId }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">文件大小：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">文件大小：</text>
             {{ formatFileSize(item.fileSize) }}
           </view>
           <view class="mb-16rpx text-24rpx text-[#999]">

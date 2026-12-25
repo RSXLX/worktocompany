@@ -152,7 +152,7 @@ defineExpose({ show })
   position: relative;
   top: 50%;
   left: 50%;
-  background-color: #fff;
+  background-color: var(--app-surface-color);
   border: 1px solid #e4e7eb;
   border-radius: 5px;
   transform: translate(-50%, -50%);
@@ -252,7 +252,7 @@ defineExpose({ show })
   font-size: 20px;
   text-align: center;
   cursor: pointer;
-  border: 1px solid #ddd;
+  border: 1px solid var(--app-border-color);
 }
 
 .cerify-code-panel {
@@ -300,8 +300,8 @@ defineExpose({ show })
 ::v-deep .verify-bar-area {
   position: relative;
   text-align: center;
-  background: #fff;
-  border: 1px solid #ddd;
+  background: var(--app-surface-color);
+  border: 1px solid var(--app-border-color);
   border-radius: 8px;
   box-sizing: content-box;
 }
@@ -316,7 +316,7 @@ defineExpose({ show })
   left: -1px;
   cursor: pointer;
   background: #f0fff0;
-  border: 1px solid #ddd;
+  border: 1px solid var(--app-border-color);
   border-radius: 8px;
   box-sizing: content-box;
 
@@ -325,7 +325,7 @@ defineExpose({ show })
     top: 0;
     left: 0;
     cursor: pointer;
-    background: #fff;
+    background: var(--app-surface-color);
     border-radius: 8px;
     box-shadow: 0 0 2px #888;
     box-sizing: content-box;
@@ -352,8 +352,8 @@ defineExpose({ show })
 ::v-deep .verify-img-panel {
   position: relative;
   margin: 0;
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
+  border-top: 1px solid var(--app-border-color);
+  border-bottom: 1px solid var(--app-border-color);
   border-radius: 3px;
   box-sizing: content-box;
 
@@ -420,7 +420,7 @@ defineExpose({ show })
   .verify-gap {
     position: relative;
     z-index: 2;
-    background-color: #fff;
+    background-color: var(--app-surface-color);
     border: 1px solid #fff;
   }
 }

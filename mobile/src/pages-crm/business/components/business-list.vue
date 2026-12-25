@@ -74,7 +74,7 @@ defineExpose({ reload, getList: reload, openAdd })
       @query="queryList"
     >
       <view class="p-24rpx pb-160rpx">
-        <view v-for="item in list" :key="item.id" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm" @click="handleDetail(item)">
+        <view v-for="item in list" :key="item.id" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx" @click="handleDetail(item)">
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
               {{ item.name }}
@@ -84,10 +84,10 @@ defineExpose({ reload, getList: reload, openAdd })
             </wd-tag>
           </view>
           <view v-if="item.totalPrice != null" class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">金额：</text>{{ formatYuan(item.totalPrice) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">金额：</text>{{ formatYuan(item.totalPrice) }}
           </view>
           <view v-if="item.ownerUserName" class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">负责人：</text>{{ item.ownerUserName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">负责人：</text>{{ item.ownerUserName }}
           </view>
         </view>
       </view>

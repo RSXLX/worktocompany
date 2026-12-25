@@ -113,7 +113,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white"
+          class="mb-24rpx bg-white rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="p-24rpx">
@@ -122,17 +122,17 @@ onUnload(() => {
               <dict-tag :type="DICT_TYPE.OA_WORK_REPORT_STATUS" :value="item.status" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">汇报类型：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">汇报类型：</text>
               <dict-tag :type="DICT_TYPE.OA_WORK_REPORT_TYPE" :value="item.type" />
               <text v-if="item.periodKey" class="ml-16rpx text-26rpx text-[#999]">{{ item.type === OA_WORK_REPORT_TYPE.WEEKLY ? `周次 ${item.periodKey}` : item.type === OA_WORK_REPORT_TYPE.MONTHLY ? `月份 ${item.periodKey}` : '' }}</text>
               <text v-if="item.no" class="line-clamp-1 ml-16rpx min-w-0 flex-1 text-26rpx text-[#999]">{{ item.no }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">汇报周期：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">汇报周期：</text>
               <text>{{ formatDate(item.startTime) }} 至 {{ formatDate(item.endTime) }}</text>
             </view>
             <view class="flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">创建时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">创建时间：</text>
               <text>{{ formatDateTime(item.createTime) }}</text>
             </view>
           </view>

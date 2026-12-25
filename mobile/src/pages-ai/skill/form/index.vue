@@ -115,7 +115,7 @@ onMounted(getDetail)
     />
 
     <!-- 新增提示 -->
-    <view v-if="!props.id" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#e6f4ff] px-24rpx py-16rpx text-24rpx text-[#1677ff] leading-36rpx">
+    <view v-if="!props.id" class="mx-24rpx mt-24rpx bg-[#e6f4ff] px-24rpx py-16rpx text-24rpx text-[#1677ff] leading-36rpx rounded-12rpx">
       创建后自动生成 SKILL.md 与 scripts/、reference/，可在「文件管理」中编辑
     </view>
 

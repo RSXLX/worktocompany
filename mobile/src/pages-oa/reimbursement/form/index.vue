@@ -231,7 +231,7 @@ onMounted(getDetail)
       </wd-form>
 
       <!-- 报销明细 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-28rpx text-[#333] font-semibold">报销明细</text>
           <wd-button size="small" variant="plain" @click="handleAddItem">
@@ -244,11 +244,11 @@ onMounted(getDetail)
         <view
           v-for="(row, index) in items"
           :key="index"
-          class="mb-16rpx rounded-12rpx bg-[#f7f8fa] p-24rpx"
+          class="mb-16rpx bg-[#f7f8fa] p-24rpx rounded-12rpx"
         >
           <view class="mb-8rpx flex items-center justify-between">
             <text class="text-28rpx text-[#333] font-semibold">明细 {{ index + 1 }}</text>
-            <wd-icon name="delete" size="32rpx" color="#ee0a24" @click="handleRemoveItem(index)" />
+            <wd-icon name="delete" size="32rpx" color="var(--app-color-danger)" @click="handleRemoveItem(index)" />
           </view>
           <wd-form-item title="费用时间" title-width="180rpx">
             <view class="flex items-center justify-end gap-12rpx" @click="openItemDatePicker(index)">
@@ -302,7 +302,7 @@ onMounted(getDetail)
       </view>
 
       <!-- 合计 -->
-      <view v-if="items.length > 0" class="mt-20rpx flex items-center justify-between rounded-12rpx bg-white p-24rpx">
+      <view v-if="items.length > 0" class="mt-20rpx flex items-center justify-between bg-white p-24rpx rounded-12rpx">
         <text class="text-28rpx text-[#666]">票据总数 {{ totalInvoiceCount }} 张</text>
         <text class="text-28rpx text-[#ee0a24] font-semibold">合计 {{ totalPrice }} 元</text>
       </view>

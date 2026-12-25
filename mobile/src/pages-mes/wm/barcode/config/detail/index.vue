@@ -120,7 +120,7 @@ onShow(getDetail)
         <wd-cell title="备注" :value="detailData?.remark" />
         <wd-cell title="创建时间" :value="formatDateTime(detailData?.createTime)" />
       </wd-cell-group>
-      <view class="mx-24rpx mt-24rpx rounded-12rpx bg-[#f7faff] p-24rpx text-26rpx text-[#666] leading-40rpx">
+      <view class="mx-24rpx mt-24rpx bg-[#f7faff] p-24rpx text-26rpx text-[#666] leading-40rpx rounded-12rpx">
         默认打印模板暂不在移动端选择；正式打印和模板维护归入报表/打印专项。
       </view>
     </view>
@@ -130,13 +130,13 @@ onShow(getDetail)
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="hasAccessByCodes(['mes:wm-barcode-config:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['mes:wm-barcode-config:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

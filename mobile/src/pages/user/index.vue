@@ -54,11 +54,6 @@ function handleGoFeedback() {
   uni.navigateTo({ url: '/pages-core/user/feedback/index' })
 }
 
-/** 跳转联系客服 */
-function handleGoContact() {
-  uni.navigateTo({ url: '/pages-core/user/contact/index' })
-}
-
 /** 跳转到应用设置 */
 function handleGoSettings() {
   uni.navigateTo({ url: '/pages-core/user/settings/index' })
@@ -128,32 +123,23 @@ onMounted(async () => {
 
 <template>
   <view class="yd-page-container">
-    <!-- 顶部背景区域 -->
-    <view class="header-bg h-120rpx w-full flex items-center justify-center" />
-
-    <!-- 用户信息卡片 -->
-    <view class="relative mx-24rpx -mt-60rpx">
-      <view
-        class="user-card flex items-center rounded-12rpx bg-white p-32rpx"
-        @click="handleGoProfile"
-      >
-        <view class="avatar-wrapper mr-24rpx">
-          <wd-img :src="userInfo.avatar" width="120rpx" height="120rpx" mode="aspectFill" round />
+    <!-- 用户信息 -->
+    <view class="user-head" @click="handleGoProfile">
+      <yd-avatar :name="userInfo.nickname || userInfo.username" :src="userInfo.avatar" :size="128" />
+      <view class="min-w-0 flex-1">
+        <view class="truncate text-40rpx text-[#333] font-semibold">
+          {{ userInfo.nickname || userInfo.username }}
         </view>
-        <view class="flex-1">
-          <view class="mb-8rpx text-40rpx text-[#323333] font-semibold">
-            {{ userInfo.nickname || userInfo.username }}
-          </view>
-          <view class="text-30rpx text-[#777]">
-            {{ userProfile ? (userProfile.dept?.name || '暂无部门') : '' }}
-          </view>
+        <view class="mt-8rpx text-28rpx text-[#999]">
+          {{ userProfile ? (userProfile.dept?.name || '暂无部门') : '' }}
         </view>
       </view>
+      <wd-icon name="right" size="18px" color="var(--app-text-color-placeholder)" />
     </view>
 
     <!-- 菜单区域 -->
-    <view class="mx-24rpx mt-32rpx">
-      <wd-cell-group custom-class="menu-group" border>
+    <view class="mx-24rpx mt-8rpx pb-48rpx">
+      <wd-cell-group custom-class="yd-cell-group" border>
         <TenantVisitPicker
           v-if="tenantEnabled && hasAccessByCodes(['system:tenant:visit'])"
           @confirm="handleTenantConfirm"
@@ -161,46 +147,41 @@ onMounted(async () => {
           <template #default="{ value }">
             <wd-cell title="当前租户" :value="value" is-link>
               <template #prefix>
-                <wd-icon name="home" size="20px" color="#1677ff" class="mr-16rpx" />
+                <wd-icon name="home" size="20px" color="var(--app-text-color-regular)" class="mr-16rpx" />
               </template>
             </wd-cell>
           </template>
         </TenantVisitPicker>
         <wd-cell title="个人资料" is-link @click="handleGoProfile">
           <template #prefix>
-            <wd-icon name="user" size="20px" color="#1890ff" class="mr-16rpx" />
+            <wd-icon name="user" size="20px" color="var(--app-text-color-regular)" class="mr-16rpx" />
           </template>
         </wd-cell>
         <wd-cell title="账号安全" is-link @click="handleGoSecurity">
           <template #prefix>
-            <wd-icon name="lock" size="20px" color="#52c41a" class="mr-16rpx" />
+            <wd-icon name="lock" size="20px" color="var(--app-text-color-regular)" class="mr-16rpx" />
           </template>
         </wd-cell>
       </wd-cell-group>
-      <wd-cell-group custom-class="menu-group mt-24rpx" border>
+      <wd-cell-group custom-class="yd-cell-group mt-24rpx" border>
         <wd-cell title="常见问题" is-link @click="handleGoFaq">
           <template #prefix>
-            <wd-icon name="exclamation-circle" size="20px" color="#faad14" class="mr-16rpx" />
+            <wd-icon name="exclamation-circle" size="20px" color="var(--app-text-color-regular)" class="mr-16rpx" />
           </template>
         </wd-cell>
         <wd-cell title="意见反馈" is-link @click="handleGoFeedback">
           <template #prefix>
-            <wd-icon name="edit" size="20px" color="#722ed1" class="mr-16rpx" />
-          </template>
-        </wd-cell>
-        <wd-cell title="联系客服" is-link @click="handleGoContact">
-          <template #prefix>
-            <wd-icon name="phone" size="20px" color="#13c2c2" class="mr-16rpx" />
+            <wd-icon name="edit" size="20px" color="var(--app-text-color-regular)" class="mr-16rpx" />
           </template>
         </wd-cell>
         <wd-cell title="应用设置" is-link @click="handleGoSettings">
           <template #prefix>
-            <wd-icon name="settings" size="20px" color="#1890ff" class="mr-16rpx" />
+            <wd-icon name="settings" size="20px" color="var(--app-text-color-regular)" class="mr-16rpx" />
           </template>
         </wd-cell>
       </wd-cell-group>
       <view class="mt-48rpx">
-        <wd-button block type="danger" @click="handleLogout">
+        <wd-button block variant="plain" type="danger" @click="handleLogout">
           退出登录
         </wd-button>
       </view>
@@ -209,26 +190,10 @@ onMounted(async () => {
 </template>
 
 <style lang="scss" scoped>
-// 顶部渐变背景
-.header-bg {
-  background: linear-gradient(135deg, #1890ff 0%, #36cfc9 100%);
-}
-
-// 用户卡片阴影
-.user-card {
-  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.08);
-}
-
-// 头像边框
-.avatar-wrapper {
-  border: 4rpx solid #f5f5f5;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
-}
-
-// 菜单组样式
-:deep(.menu-group) {
-  border-radius: 12rpx;
-  overflow: hidden;
-  box-shadow: 0 3rpx 8rpx rgba(24, 144, 255, 0.06);
+.user-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + 32px) 24px 24px;
 }
 </style>

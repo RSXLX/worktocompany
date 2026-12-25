@@ -283,7 +283,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-20rpx rounded-12rpx bg-[#f8f9fb] p-20rpx last:mb-0"
+          class="mb-20rpx bg-[#f8f9fb] p-20rpx rounded-12rpx last:mb-0"
         >
           <view class="mb-12rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0 flex-1">
@@ -298,16 +298,16 @@ onUnmounted(() => {
           </view>
 
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">检测工具：</text>{{ item.tool }}
+            <text class="shrink-0 text-[#999]">检测工具：</text>{{ item.tool }}
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">检测方法：</text>{{ item.checkMethod }}
+            <text class="shrink-0 text-[#999]">检测方法：</text>{{ item.checkMethod }}
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">标准值：</text>{{ formatValueWithUnit(item.standardValue, item.unitMeasureName) }}
+            <text class="shrink-0 text-[#999]">标准值：</text>{{ formatValueWithUnit(item.standardValue, item.unitMeasureName) }}
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">误差范围：</text>{{ formatThresholdRange(item.minThreshold, item.maxThreshold) }}
+            <text class="shrink-0 text-[#999]">误差范围：</text>{{ formatThresholdRange(item.minThreshold, item.maxThreshold) }}
           </view>
           <view class="grid grid-cols-3 gap-12rpx rounded-10rpx bg-white px-16rpx py-14rpx text-center">
             <view>
@@ -398,7 +398,7 @@ onUnmounted(() => {
             <view
               v-for="record in defectList"
               :key="record.id"
-              class="mb-20rpx rounded-12rpx bg-white p-20rpx last:mb-0"
+              class="mb-20rpx bg-white p-20rpx rounded-12rpx last:mb-0"
             >
               <view class="mb-10rpx flex items-start justify-between gap-16rpx">
                 <view class="min-w-0 flex-1 text-28rpx text-[#333] font-semibold">
@@ -407,7 +407,7 @@ onUnmounted(() => {
                 <dict-tag v-if="record.level != null" :type="DICT_TYPE.MES_DEFECT_LEVEL" :value="record.level" />
               </view>
               <view class="mb-8rpx text-26rpx text-[#666]">
-                <text class="text-[#999]">缺陷数量：</text>{{ formatDisplayValue(record.quantity) }}
+                <text class="shrink-0 text-[#999]">缺陷数量：</text>{{ formatDisplayValue(record.quantity) }}
               </view>
               <view class="mb-8rpx text-24rpx text-[#999]">
                 备注：{{ record.remark }}

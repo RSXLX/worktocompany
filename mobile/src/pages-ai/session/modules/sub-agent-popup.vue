@@ -91,7 +91,7 @@ defineExpose({ open })
     <view class="h-full flex flex-col overflow-hidden bg-[#f7f8fa]">
       <view class="flex shrink-0 items-center gap-16rpx border-b border-b-[#eee] border-b-solid bg-white px-28rpx py-24rpx">
         <text class="min-w-0 flex-1 truncate text-30rpx text-[#333] font-semibold">{{ title }}</text>
-        <wd-icon name="close" size="32rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="32rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <scroll-view scroll-y class="min-h-0 flex-1">
         <view class="flex flex-col gap-28rpx px-28rpx py-24rpx">
@@ -101,7 +101,7 @@ defineExpose({ open })
               <view class="mb-8rpx text-22rpx text-[#999]">
                 任务
               </view>
-              <view class="whitespace-pre-wrap break-all rounded-16rpx bg-white px-24rpx py-16rpx text-26rpx text-[#333] leading-42rpx">
+              <view class="whitespace-pre-wrap break-all bg-white px-24rpx py-16rpx text-26rpx text-[#333] leading-42rpx rounded-16rpx">
                 {{ getSessionMessageText(item) }}
               </view>
             </view>

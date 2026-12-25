@@ -454,7 +454,8 @@ onShow(getDetail)
           <wd-button
             v-if="hasAccessByCodes(['hrm:employee:update'])"
             class="flex-1"
-            type="warning"
+            type="info"
+            variant="soft"
             @click="handleEdit"
           >
             编辑
@@ -463,6 +464,7 @@ onShow(getDetail)
             v-if="canConfirmEntry"
             class="flex-1"
             type="success"
+            variant="soft"
             @click="handleConfirmEntry"
           >
             确认入职
@@ -471,6 +473,7 @@ onShow(getDetail)
             v-if="canRehire"
             class="flex-1"
             type="warning"
+            variant="soft"
             @click="handleRehire"
           >
             再入职

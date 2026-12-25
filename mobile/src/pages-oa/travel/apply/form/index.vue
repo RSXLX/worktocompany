@@ -270,7 +270,7 @@ onMounted(async () => {
       />
 
       <!-- 行程明细 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-28rpx text-[#333] font-semibold">行程明细</text>
           <wd-button size="small" variant="plain" @click="handleAddItem">
@@ -283,11 +283,11 @@ onMounted(async () => {
         <view
           v-for="(row, index) in items"
           :key="index"
-          class="mb-16rpx rounded-12rpx bg-[#f7f8fa] p-24rpx"
+          class="mb-16rpx bg-[#f7f8fa] p-24rpx rounded-12rpx"
         >
           <view class="mb-8rpx flex items-center justify-between">
             <text class="text-28rpx text-[#333] font-semibold">行程 {{ index + 1 }}</text>
-            <wd-icon name="delete" size="32rpx" color="#ee0a24" @click="handleRemoveItem(index)" />
+            <wd-icon name="delete" size="32rpx" color="var(--app-color-danger)" @click="handleRemoveItem(index)" />
           </view>
           <yd-tree-select
             v-model="row.departureAreaId"

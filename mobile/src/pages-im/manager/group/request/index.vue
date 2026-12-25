@@ -88,7 +88,7 @@ function handleReset() {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="flex items-center justify-between">
             <text class="line-clamp-1 flex-1 text-30rpx text-[#333] font-semibold">{{ item.groupName || `群 ${item.groupId}` }}</text>

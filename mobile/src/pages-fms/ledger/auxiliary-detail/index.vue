@@ -123,7 +123,7 @@ onMounted(async () => {
             <!-- 加载状态 -->
             <view
               v-if="loading"
-              class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm"
+              class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx"
             >
               <wd-loading size="32rpx" />
               <view class="mt-12rpx">
@@ -131,7 +131,7 @@ onMounted(async () => {
               </view>
             </view>
 
-            <view v-else-if="list.length" class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+            <view v-else-if="list.length" class="overflow-hidden bg-white shadow-sm rounded-12rpx">
               <!-- 辅助项目标题 -->
               <view class="border-0 border-b border-[#eee] border-b-solid px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
                 {{ queryParams.auxiliaryTypeName }}：{{ queryParams.auxiliaryItemCode }}_{{ queryParams.auxiliaryItemName }}
@@ -173,7 +173,7 @@ onMounted(async () => {
             </view>
 
             <!-- 空状态 -->
-            <view v-else class="rounded-12rpx bg-white py-96rpx shadow-sm">
+            <view v-else class="bg-white py-96rpx shadow-sm rounded-12rpx">
               <wd-empty
                 icon="content"
                 :tip="queryParams.auxiliaryItemId ? '暂无核算项目明细账数据' : '当前辅助类别下暂无核算项目'"

@@ -93,7 +93,7 @@ defineExpose({ open })
 
       <view class="p-24rpx">
         <!-- 所属科目 -->
-        <view class="mb-20rpx rounded-12rpx bg-white p-24rpx text-28rpx text-[#333] shadow-sm">
+        <view class="mb-20rpx bg-white p-24rpx text-28rpx text-[#333] shadow-sm rounded-12rpx">
           {{ subject?.subjectCode }} {{ subject?.subjectName }}
         </view>
 
@@ -101,7 +101,7 @@ defineExpose({ open })
         <view
           v-for="config in subject?.auxiliaryConfigs || []"
           :key="config.auxiliaryTypeId"
-          class="mb-20rpx flex items-center justify-between rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx flex items-center justify-between bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleOpen(config)"
         >
           <text class="text-28rpx text-[#666]">{{ config.name }}</text>
@@ -109,7 +109,7 @@ defineExpose({ open })
             <text class="text-28rpx" :class="selections[config.auxiliaryTypeId] ? 'text-[#333]' : 'text-[#999]'">
               {{ selections[config.auxiliaryTypeId]?.name || `请选择${config.name}` }}
             </text>
-            <wd-icon name="arrow-right" size="12px" color="#999" />
+            <wd-icon name="arrow-right" size="12px" color="var(--app-text-color-secondary)" />
           </view>
         </view>
       </view>

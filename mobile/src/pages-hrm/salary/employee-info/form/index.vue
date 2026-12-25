@@ -415,7 +415,7 @@ onMounted(init)
 
       <view
         v-if="isPendingChange"
-        class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] px-24rpx py-20rpx text-26rpx text-[#d48806]"
+        class="mx-24rpx mt-24rpx bg-[#fff7e6] px-24rpx py-20rpx text-26rpx text-[#d48806] rounded-12rpx"
       >
         该调整将在生效日期前保持待生效，当前薪资档案不会提前变化
       </view>
@@ -427,7 +427,7 @@ onMounted(init)
         <view
           v-for="row in salaryOptionRows"
           :key="row.code"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-8rpx text-28rpx text-[#333] font-medium">
             {{ row.name }}
@@ -456,7 +456,7 @@ onMounted(init)
             :max="100000000"
           />
         </view>
-        <view v-if="!salaryOptionRows.length" class="rounded-12rpx bg-white p-48rpx text-center text-28rpx text-[#999]">
+        <view v-if="!salaryOptionRows.length" class="bg-white p-48rpx text-center text-28rpx text-[#999] rounded-12rpx">
           暂无薪资项，请先选择调薪模板
         </view>
       </view>

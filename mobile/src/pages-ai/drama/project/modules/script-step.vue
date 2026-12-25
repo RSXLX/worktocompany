@@ -154,7 +154,7 @@ async function handleAnalyze() {
 <template>
   <view class="pb-160rpx">
     <!-- 剧本已修改提示 -->
-    <view v-if="detail.project.status === AiDramaProjectStatusEnum.SCRIPT_CHANGED" class="m-24rpx rounded-12rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#d46b08] leading-40rpx">
+    <view v-if="detail.project.status === AiDramaProjectStatusEnum.SCRIPT_CHANGED" class="m-24rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#d46b08] leading-40rpx rounded-12rpx">
       剧本已修改：请重新分析资产、拆分分镜后，再生成关键帧和镜头视频；原有资产保留
     </view>
 
@@ -267,13 +267,13 @@ async function handleAnalyze() {
       <view class="p-24rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-32rpx text-[#222] font-semibold">版本历史</text>
-          <wd-icon name="close" size="36rpx" color="#999" @click="historyVisible = false" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="historyVisible = false" />
         </view>
         <scroll-view scroll-y class="max-h-[56vh]">
           <view
             v-for="item in versions"
             :key="item.id"
-            class="mb-16rpx rounded-12rpx bg-[#f8f8f8] p-20rpx"
+            class="mb-16rpx bg-[#f8f8f8] p-20rpx rounded-12rpx"
             @click="openVersion(item)"
           >
             <view class="flex items-center justify-between gap-12rpx">
@@ -303,7 +303,7 @@ async function handleAnalyze() {
           <text class="text-32rpx text-[#222] font-semibold">
             剧本版本 · {{ formatDateTime(version?.createTime) }}{{ version?.id === detail.script?.id ? '（当前）' : '' }}
           </text>
-          <wd-icon name="close" size="36rpx" color="#999" @click="versionVisible = false" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="versionVisible = false" />
         </view>
         <scroll-view v-if="version" scroll-y class="min-h-0 flex-1">
           <wd-cell-group border>
@@ -330,7 +330,7 @@ async function handleAnalyze() {
           <view v-if="versionStoryboardLoading" class="flex justify-center py-24rpx">
             <wd-loading />
           </view>
-          <view v-for="item in versionStoryboards" :key="item.id" class="mb-12rpx rounded-12rpx bg-[#f8f8f8] p-20rpx">
+          <view v-for="item in versionStoryboards" :key="item.id" class="mb-12rpx bg-[#f8f8f8] p-20rpx rounded-12rpx">
             <view class="text-26rpx text-[#333] font-semibold">
               {{ item.sceneNo }}. {{ item.title || '未命名镜头' }}
             </view>

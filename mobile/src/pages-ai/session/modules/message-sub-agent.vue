@@ -70,9 +70,9 @@ function handleView() {
 
 <template>
   <!-- 子 Agent：call_agent 的调用卡片，或后台子 Agent 的结束通知；可查看只读子会话，后台运行中可停止 -->
-  <view class="my-8rpx border border-[#eee] rounded-16rpx border-solid bg-[#fafafa] px-24rpx py-16rpx text-24rpx text-[#999]">
+  <view class="my-8rpx border border-[#eee] border-solid bg-[#fafafa] px-24rpx py-16rpx text-24rpx text-[#999] rounded-16rpx">
     <view class="flex items-center gap-10rpx">
-      <wd-icon name="branch" size="24rpx" color="#1677ff" />
+      <wd-icon name="branch" size="24rpx" color="var(--app-link-color)" />
       <text class="min-w-0 flex-1 truncate text-[#666] font-medium">
         {{ notice ? '后台结果' : '子 Agent' }} · {{ agentName }}
       </text>

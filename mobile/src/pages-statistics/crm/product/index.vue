@@ -165,7 +165,7 @@ onMounted(async () => {
     <scroll-view scroll-y class="min-h-0 flex-1">
       <view class="p-24rpx">
         <!-- 筛选条件 -->
-        <view class="mb-24rpx rounded-12rpx bg-white p-8rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-8rpx shadow-sm rounded-12rpx">
           <wd-form-item title="开始日期" title-width="160rpx" is-link :value="formatDate(filters.startTime)" placeholder="请选择开始日期" @click="startVisible = true" />
           <wd-datetime-picker v-model="filters.startTime" v-model:visible="startVisible" title="请选择开始日期" type="date" @confirm="loadData" />
           <wd-form-item title="结束日期" title-width="160rpx" is-link :value="formatDate(filters.endTime)" placeholder="请选择结束日期" @click="endVisible = true" />

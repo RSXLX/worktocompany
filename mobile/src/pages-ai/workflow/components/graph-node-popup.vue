@@ -236,7 +236,7 @@ watch(() => [props.node?.id, JSON.stringify(props.node?.data?.config ?? {})], ()
             {{ getNodeTypeTitle(node.type) }} · {{ node.id }}{{ node.parentNode ? ` · 位于循环 ${node.parentNode}` : '' }}
           </view>
         </view>
-        <wd-icon name="close" size="36rpx" color="#999" @click="handleDone" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="handleDone" />
       </view>
 
       <!-- 基础信息 -->
@@ -419,21 +419,21 @@ watch(() => [props.node?.id, JSON.stringify(props.node?.data?.config ?? {})], ()
             />
           </wd-cell-group>
         </view>
-        <view class="mt-16rpx rounded-12rpx bg-[#fffbe6] p-20rpx text-24rpx text-[#ad6800] leading-36rpx">
+        <view class="mt-16rpx bg-[#fffbe6] p-20rpx text-24rpx text-[#ad6800] leading-36rpx rounded-12rpx">
           其余配置请在下方 JSON 中编辑，未修改的字段原样保留
         </view>
       </template>
 
       <!-- 其余节点：表单在 PC 端编辑，移动端编辑配置 JSON -->
-      <view v-else class="mt-16rpx rounded-12rpx bg-[#fffbe6] p-20rpx text-24rpx text-[#ad6800] leading-36rpx">
+      <view v-else class="mt-16rpx bg-[#fffbe6] p-20rpx text-24rpx text-[#ad6800] leading-36rpx rounded-12rpx">
         {{ node.type === AiWorkflowNodeTypeEnum.LOOP ? '循环体内的节点在节点列表中缩进展示；' : '' }}该节点的配置请在下方 JSON 中编辑，未修改的字段原样保留
       </view>
 
       <!-- 配置 JSON -->
-      <view class="mt-24rpx overflow-hidden rounded-12rpx bg-white">
+      <view class="mt-24rpx overflow-hidden bg-white rounded-12rpx">
         <view class="flex items-center justify-between px-24rpx py-20rpx" @click="jsonVisible = !jsonVisible">
           <text class="text-28rpx text-[#333] font-semibold">配置 JSON（data.config）{{ configDirty ? ' · 未应用' : '' }}</text>
-          <wd-icon :name="jsonVisible ? 'arrow-up' : 'arrow-down'" size="28rpx" color="#999" />
+          <wd-icon :name="jsonVisible ? 'arrow-up' : 'arrow-down'" size="28rpx" color="var(--app-text-color-secondary)" />
         </view>
         <template v-if="jsonVisible">
           <view class="px-24rpx">

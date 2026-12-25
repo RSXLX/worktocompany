@@ -211,7 +211,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 会议描述 -->
-      <view v-if="detailData?.description" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.description" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           会议描述
         </view>
@@ -221,7 +221,7 @@ onUnload(() => {
       </view>
 
       <!-- 附件 -->
-      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           附件（{{ detailData.fileUrls.length }}）
         </view>
@@ -243,13 +243,13 @@ onUnload(() => {
         <template v-if="detailData?.status === BpmProcessInstanceStatus.NOT_START">
           <wd-button
             v-if="hasAccessByCodes(['oa:meeting-room-booking:update'])"
-            class="flex-1" type="warning" @click="handleEdit"
+            class="flex-1" type="info" variant="soft" @click="handleEdit"
           >
             编辑
           </wd-button>
           <wd-button
             v-if="hasAccessByCodes(['oa:meeting-room-booking:delete'])"
-            class="flex-1" type="danger" :loading="operating" @click="handleDelete"
+            class="flex-1" type="danger" variant="soft" :loading="operating" @click="handleDelete"
           >
             删除
           </wd-button>
@@ -274,7 +274,7 @@ onUnload(() => {
         </wd-button>
         <wd-button
           v-if="canCancel"
-          class="flex-1" type="danger" :loading="operating" @click="handleCancel"
+          class="flex-1" type="danger" variant="soft" :loading="operating" @click="handleCancel"
         >
           取消预定
         </wd-button>

@@ -141,13 +141,13 @@ onMounted(getDetail)
     <!-- 底部操作 -->
     <view v-if="hasAccessByCodes(['promotion:seckill-config:update', 'promotion:seckill-config:delete'])" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="hasAccessByCodes(['promotion:seckill-config:update'])" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="hasAccessByCodes(['promotion:seckill-config:update'])" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
         <wd-button v-if="hasAccessByCodes(['promotion:seckill-config:update'])" class="flex-1" type="info" :loading="submitting" @click="handleToggle">
           {{ detailData.status === CommonStatusEnum.ENABLE ? '禁用' : '启用' }}
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['promotion:seckill-config:delete'])" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="hasAccessByCodes(['promotion:seckill-config:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

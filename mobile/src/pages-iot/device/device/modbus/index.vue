@@ -444,7 +444,7 @@ onMounted(getDetail)
     <!-- 点位列表 -->
     <z-paging ref="pagingRef" v-model="pointList" :fixed="false" class="min-h-0 flex-1" :default-page-size="10" :refresher-enabled="true" :inside-more="true" :loading-more-default-as-loading="true" empty-view-text="暂无 Modbus 点位" @query="queryPointList">
       <view class="p-24rpx">
-        <view v-for="item in pointList" :key="item.id" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-for="item in pointList" :key="item.id" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
             <view class="min-w-0 flex-1 text-32rpx text-[#333] font-semibold">
               {{ item.name || item.identifier }}
@@ -452,16 +452,16 @@ onMounted(getDetail)
             <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">标识符：</text>{{ item.identifier }}
+            <text class="mr-8rpx shrink-0 text-[#999]">标识符：</text>{{ item.identifier }}
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">功能码：</text>{{ getModbusFunctionCodeLabel(item.functionCode) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">功能码：</text>{{ getModbusFunctionCodeLabel(item.functionCode) }}
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">寄存器地址：</text>{{ formatRegisterAddress(item.registerAddress, item.bitIndex) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">寄存器地址：</text>{{ formatRegisterAddress(item.registerAddress, item.bitIndex) }}
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">数据类型：</text>{{ item.rawDataType }} / {{ item.byteOrder }}
+            <text class="mr-8rpx shrink-0 text-[#999]">数据类型：</text>{{ item.rawDataType }} / {{ item.byteOrder }}
           </view>
           <view class="mb-16rpx text-24rpx text-[#999]">
             轮询间隔：{{ item.pollInterval ? `${item.pollInterval} ms` : '' }}

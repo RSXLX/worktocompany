@@ -115,7 +115,7 @@ onMounted(getList)
       <view
         v-for="item in list"
         :key="item.id"
-        class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="line-clamp-3 mb-12rpx whitespace-pre-wrap text-28rpx text-[#333] leading-40rpx">
           {{ item.content }}

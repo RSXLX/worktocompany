@@ -91,9 +91,9 @@ onMounted(getPreview)
         class="min-w-0 flex flex-1 items-center rounded-8rpx bg-[#f5f6f8] px-20rpx py-16rpx"
         @click="filePickerVisible = true"
       >
-        <wd-icon name="file" size="32rpx" color="#1677ff" />
+        <wd-icon name="file" size="32rpx" color="var(--app-link-color)" />
         <text class="mx-12rpx min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ currentFileName || '请选择文件' }}</text>
-        <wd-icon name="arrow-down" size="28rpx" color="#999" />
+        <wd-icon name="arrow-down" size="28rpx" color="var(--app-text-color-secondary)" />
       </view>
       <wd-button size="small" variant="plain" :disabled="!current" @click="handleCopy">
         复制
@@ -134,7 +134,7 @@ onMounted(getPreview)
                 {{ file.filePath }}
               </view>
             </view>
-            <wd-icon v-if="index === activeIndex" name="check" size="32rpx" color="#1677ff" />
+            <wd-icon v-if="index === activeIndex" name="check" size="32rpx" color="var(--app-link-color)" />
           </view>
         </scroll-view>
       </view>
@@ -149,7 +149,7 @@ onMounted(getPreview)
   font-family: 'SF Mono', Menlo, Consolas, Monaco, monospace;
   font-size: 24rpx;
   line-height: 1.6;
-  color: #333;
+  color: var(--app-text-color-primary);
   white-space: pre;
 }
 </style>

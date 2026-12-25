@@ -121,7 +121,7 @@ onMounted(async () => {
       <view
         v-for="item in list"
         :key="`${item.type}-${item.id}`"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+        class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
       >
         <view class="flex items-start justify-between gap-16rpx">
           <view class="min-w-0 flex flex-1 flex-wrap items-center gap-8rpx">

@@ -337,7 +337,7 @@ onMounted(getDetail)
         <wd-button class="flex-1" type="primary" :loading="formLoading" @click="handleSubmit">
           保存
         </wd-button>
-        <wd-button v-if="canConfirm" class="flex-1" type="warning" :loading="formLoading" @click="handleConfirm">
+        <wd-button v-if="canConfirm" class="flex-1" type="warning" variant="soft" :loading="formLoading" @click="handleConfirm">
           确认
         </wd-button>
       </view>

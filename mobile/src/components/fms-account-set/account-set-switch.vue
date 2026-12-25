@@ -78,11 +78,11 @@ onMounted(async () => {
   <!-- 账套切换条：展示当前账套与会计期间，点击弹窗切换 -->
   <view>
     <view
-      class="flex items-center justify-between rounded-12rpx bg-white px-24rpx py-20rpx shadow-sm"
+      class="flex items-center justify-between bg-white px-24rpx py-20rpx shadow-sm rounded-12rpx"
       @click="openSheet"
     >
       <view class="min-w-0 flex items-center gap-12rpx">
-        <wd-icon name="organization" size="32rpx" color="#1677ff" />
+        <wd-icon name="organization" size="32rpx" color="var(--app-link-color)" />
         <text class="max-w-320rpx overflow-hidden text-ellipsis whitespace-nowrap text-28rpx text-[#333]">
           {{ fmsStore.accountSet?.companyName || '请选择账套' }}
         </text>
@@ -90,7 +90,7 @@ onMounted(async () => {
       </view>
       <view class="flex flex-shrink-0 items-center gap-8rpx text-26rpx text-[#1677ff]">
         <text>切换</text>
-        <wd-icon name="arrow-down" size="24rpx" color="#1677ff" />
+        <wd-icon name="arrow-down" size="24rpx" color="var(--app-link-color)" />
       </view>
     </view>
 

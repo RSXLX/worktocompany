@@ -223,7 +223,7 @@ onMounted(getDetail)
         <view
           v-for="(doc, index) in formData.documents"
           :key="index"
-          class="mb-16rpx flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-20rpx"
+          class="mb-16rpx flex items-center justify-between bg-[#f7f8fa] p-20rpx rounded-12rpx"
         >
           <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ index + 1 }}. {{ doc.title }}</text>
           <view class="flex shrink-0 gap-16rpx">

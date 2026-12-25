@@ -98,10 +98,10 @@ defineExpose({ format })
         v-if="clearable && !disabled && modelValue"
         name="close-circle"
         size="30rpx"
-        custom-style="color: #c0c4cc;"
+        custom-style="color: var(--app-text-color-disabled);"
         @click.stop="handleClear"
       />
-      <wd-icon v-else name="arrow-right" size="28rpx" color="#c0c4cc" />
+      <wd-icon v-else name="arrow-right" size="28rpx" color="var(--app-text-color-disabled)" />
     </view>
 
     <!-- 表情包选择弹窗 -->

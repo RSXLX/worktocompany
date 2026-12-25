@@ -141,7 +141,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 申请原因 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           申请原因
         </view>
@@ -154,7 +154,7 @@ onUnload(() => {
       </view>
 
       <!-- 未完成事宜 -->
-      <view v-if="detailData?.unfinishedWork" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.unfinishedWork" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           未完成事宜
         </view>
@@ -170,7 +170,7 @@ onUnload(() => {
         <template v-if="detailData?.status === BpmProcessInstanceStatus.NOT_START">
           <wd-button
             v-if="hasAccessByCodes(['oa:resign-apply:create'])"
-            class="flex-1" type="warning" @click="handleEdit"
+            class="flex-1" type="info" variant="soft" @click="handleEdit"
           >
             编辑
           </wd-button>

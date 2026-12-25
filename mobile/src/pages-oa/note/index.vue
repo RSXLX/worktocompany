@@ -194,19 +194,19 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white"
+          class="mb-24rpx bg-white rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="p-24rpx">
             <view class="mb-16rpx flex items-center justify-between gap-12rpx">
               <view class="min-w-0 flex flex-1 items-center gap-12rpx">
-                <wd-icon v-if="item.favorite" name="star-fill" size="28rpx" color="#fa8c16" />
+                <wd-icon v-if="item.favorite" name="star-fill" size="28rpx" color="var(--app-color-warning)" />
                 <text class="line-clamp-1 text-32rpx text-[#333] font-semibold">{{ item.title }}</text>
               </view>
               <dict-tag :type="DICT_TYPE.OA_PRIORITY" :value="item.priority" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">笔记类型：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">笔记类型：</text>
               <dict-tag :type="DICT_TYPE.OA_NOTE_TYPE" :value="item.type" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
@@ -220,7 +220,7 @@ onUnload(() => {
               <text class="line-clamp-1">{{ item.receiverUserNames.join('、') }}</text>
             </view>
             <view class="flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">创建时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">创建时间：</text>
               <text>{{ formatDateTime(item.createTime) }}</text>
             </view>
           </view>

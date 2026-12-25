@@ -107,7 +107,7 @@ onUnload(() => {
       <view class="p-24rpx">
         <view
           v-for="item in list" :key="item.id"
-          class="erp-list-card relative mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="erp-list-card relative mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view>
@@ -119,29 +119,29 @@ onUnload(() => {
                 <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="item.status" />
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">供应商：</text>{{ item.supplierName }}
+                <text class="mr-8rpx shrink-0 text-[#999]">供应商：</text>{{ item.supplierName }}
               </view>
               <view v-if="item.productNames" class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">产品：</text>
+                <text class="mr-8rpx shrink-0 text-[#999]">产品：</text>
                 <text class="line-clamp-1">{{ item.productNames }}</text>
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">入库时间：</text>{{ formatDateTime(item.inTime) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">入库时间：</text>{{ formatDateTime(item.inTime) }}
               </view>
               <view class="mb-12rpx flex text-28rpx text-[#666]">
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">总数量：</text>{{ formatCount(item.totalCount) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">总数量：</text>{{ formatCount(item.totalCount) }}
                 </view>
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">已付：</text>{{ formatYuan(item.paymentPrice) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">已付：</text>{{ formatYuan(item.paymentPrice) }}
                 </view>
               </view>
               <view class="flex text-28rpx text-[#666]">
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">应付：</text>{{ formatYuan(item.totalPrice) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">应付：</text>{{ formatYuan(item.totalPrice) }}
                 </view>
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">未付：</text>{{ formatYuan(getUnpaidPrice(item)) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">未付：</text>{{ formatYuan(getUnpaidPrice(item)) }}
                 </view>
               </view>
             </view>

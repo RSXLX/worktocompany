@@ -107,7 +107,7 @@ onMounted(async () => {
           <view
             v-for="item in filteredList"
             :key="item.id"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
@@ -118,13 +118,13 @@ onMounted(async () => {
               </wd-tag>
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">来源科目：</text>{{ formatSubject(item.subjectId) || '使用模板时补充' }}
+              <text class="mr-8rpx shrink-0 text-[#999]">来源科目：</text>{{ formatSubject(item.subjectId) || '使用模板时补充' }}
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">取数规则：</text>{{ formatFormulaRule(item.formulaRule) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">取数规则：</text>{{ formatFormulaRule(item.formulaRule) }}
             </view>
             <view class="mb-12rpx text-26rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">时间类型：</text>{{ formatTimeType(item.timeType) }}
+              <text class="mr-8rpx shrink-0 text-[#999]">时间类型：</text>{{ formatTimeType(item.timeType) }}
             </view>
             <!-- 分录规则 -->
             <view class="mt-16rpx border-0 border-t border-[#f0f0f0] border-solid pt-16rpx">

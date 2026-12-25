@@ -69,7 +69,7 @@ function buildChartOptions(
 ) {
   const chartData = data.filter(item => item.count > 0)
   return {
-    color: ['#409eff', '#67c23a', '#e6a23c', '#f56c6c', '#909399', '#00a6a6', '#7b61ff', '#d97706'],
+    color: ['var(--app-chart-1)', 'var(--app-chart-2)', 'var(--app-chart-3)', 'var(--app-chart-4)', 'var(--app-chart-5)', 'var(--app-chart-6)'],
     tooltip: {
       trigger: 'item',
       confine: true,
@@ -94,7 +94,7 @@ function buildChartOptions(
 </script>
 
 <template>
-  <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+  <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
     <view class="border-b border-b-[#f0f0f0] px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
       团队概况
     </view>

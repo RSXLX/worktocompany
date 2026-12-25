@@ -103,7 +103,7 @@ onMounted(loadAgents)
           <view
             v-for="item in filteredAgents"
             :key="item.id"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             @click="openMemory(item)"
           >
             <view class="flex items-center gap-20rpx">

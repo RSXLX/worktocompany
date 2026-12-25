@@ -10,7 +10,7 @@ import { navigateBackPlus } from '@/utils'
 import Card from '../../components/card/card.vue'
 import YdChart from '../../components/yd-chart/yd-chart.vue'
 
-const CHART_COLORS = ['#1677ff', '#52c41a', '#fa8c16', '#eb2f96', '#722ed1', '#13c2c2', '#faad14', '#f5222d', '#2f54eb', '#a0d911', '#bfbfbf']
+const CHART_COLORS = ['var(--app-chart-1)', 'var(--app-chart-2)', 'var(--app-chart-3)', 'var(--app-chart-4)', 'var(--app-chart-5)', 'var(--app-chart-6)']
 const TABS = [
   { key: 'memory', title: '内存' },
   { key: 'command', title: '命令统计' },
@@ -37,29 +37,29 @@ const overviewCards = computed(() => [
     label: '客户端数',
     value: info.value.connected_clients,
     icon: 'user',
-    color: '#1677ff',
-    bg: '#eaf2ff',
+    color: 'var(--app-chart-1)',
+    bg: 'var(--app-tone-1-tint)',
   },
   {
     label: 'Key 数量',
     value: monitor.value?.dbSize,
     icon: 'folder',
-    color: '#52c41a',
-    bg: '#e8f8ee',
+    color: 'var(--app-chart-3)',
+    bg: 'var(--app-tone-3-tint)',
   },
   {
     label: '每秒指令',
     value: info.value.instantaneous_ops_per_sec,
     icon: 'settings',
-    color: '#fa8c16',
-    bg: '#fff3e6',
+    color: 'var(--app-chart-2)',
+    bg: 'var(--app-tone-2-tint)',
   },
   {
     label: '运行天数',
     value: info.value.uptime_in_days,
     icon: 'clock-circle',
-    color: '#722ed1',
-    bg: '#f3ecfd',
+    color: 'var(--app-chart-4)',
+    bg: 'var(--app-tone-4-tint)',
   },
 ]) // 概览卡片（淡色底 + 同色图标）
 
@@ -102,8 +102,8 @@ const memoryOption = computed(() => {
         endAngle: 0,
         center: ['50%', '82%'],
         radius: '135%',
-        progress: { show: true, width: 16, roundCap: true, itemStyle: { color: '#1677ff' } },
-        axisLine: { lineStyle: { width: 16, color: [[1, '#eef1f6']] } },
+        progress: { show: true, width: 16, roundCap: true, itemStyle: { color: 'var(--app-chart-1)' } },
+        axisLine: { lineStyle: { width: 16, color: [[1, 'var(--app-fill-color)']] } },
         pointer: { show: false },
         axisTick: { show: false },
         splitLine: { show: false },
@@ -113,7 +113,7 @@ const memoryOption = computed(() => {
           offsetCenter: [0, '-38%'],
           fontSize: 40,
           fontWeight: 'bold',
-          color: '#333',
+          color: 'var(--app-text-color-primary)',
           formatter: '{value}%',
         },
         data: [{ value: Number(percent.toFixed(1)) }],
@@ -133,14 +133,14 @@ const commandOption = computed(() => {
   return {
     color: CHART_COLORS,
     tooltip: { trigger: 'item', confine: true, formatter: '{b}: {c} ({d}%)' },
-    legend: { bottom: 0, type: 'scroll', textStyle: { color: '#666', fontSize: 11 } },
+    legend: { bottom: 0, type: 'scroll', textStyle: { color: 'var(--app-text-color-regular)', fontSize: 11 } },
     series: [
       {
         name: '命令调用',
         type: 'pie',
         radius: ['38%', '64%'],
         center: ['50%', '42%'],
-        label: { show: true, formatter: '{b}\n{d}%', color: '#666', fontSize: 10 },
+        label: { show: true, formatter: '{b}\n{d}%', color: 'var(--app-text-color-regular)', fontSize: 10 },
         data,
       },
     ],
@@ -185,8 +185,8 @@ onShow(loadData)
     <wd-navbar title="Redis 监控" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
-          <wd-icon name="refresh" size="40rpx" color="#333" @click="loadData" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
+          <wd-icon name="refresh" size="40rpx" color="var(--app-text-color-primary)" @click="loadData" />
         </view>
       </template>
     </wd-navbar>
@@ -198,7 +198,7 @@ onShow(loadData)
           <view
             v-for="card in overviewCards"
             :key="card.label"
-            class="rounded-16rpx bg-white p-24rpx shadow-sm"
+            class="bg-white p-24rpx shadow-sm rounded-16rpx"
           >
             <view class="flex items-center gap-16rpx">
               <view

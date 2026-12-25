@@ -113,7 +113,7 @@ defineExpose({ format })
         v-if="clearable && displayValue"
         name="close-circle"
         size="30rpx"
-        custom-style="color: #c0c4cc;"
+        custom-style="color: var(--app-text-color-disabled);"
         @click.stop="handleClear"
       />
     </view>

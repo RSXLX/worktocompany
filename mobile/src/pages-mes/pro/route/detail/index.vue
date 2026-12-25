@@ -180,10 +180,10 @@ onShow(getDetail)
         <wd-button v-if="hasAccessByCodes(['mes:pro-route:update'])" class="flex-1" type="primary" variant="plain" @click="handleStatusChange">
           {{ detailData?.status === CommonStatusEnum.ENABLE ? '停用' : '启用' }}
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['mes:pro-route:update'])" class="flex-1" type="warning" :disabled="!isDisabled" @click="handleEdit">
+        <wd-button v-if="hasAccessByCodes(['mes:pro-route:update'])" class="flex-1" type="info" variant="soft" :disabled="!isDisabled" @click="handleEdit">
           编辑
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['mes:pro-route:delete'])" class="flex-1" type="danger" :loading="deleting" :disabled="!isDisabled" @click="handleDelete">
+        <wd-button v-if="hasAccessByCodes(['mes:pro-route:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" :disabled="!isDisabled" @click="handleDelete">
           删除
         </wd-button>
       </view>

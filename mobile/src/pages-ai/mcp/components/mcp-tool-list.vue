@@ -21,7 +21,7 @@ withDefaults(defineProps<{
     <view
       v-for="(tool, index) in tools"
       :key="tool.name"
-      class="mb-16rpx rounded-12rpx bg-[#f8f8f8] p-20rpx"
+      class="mb-16rpx bg-[#f8f8f8] p-20rpx rounded-12rpx"
     >
       <view class="flex items-start gap-12rpx">
         <text class="shrink-0 text-24rpx text-[#999]">{{ index + 1 }}.</text>

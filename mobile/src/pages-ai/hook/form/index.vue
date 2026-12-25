@@ -201,7 +201,7 @@ onMounted(getDetail)
       </view>
 
       <!-- 脚本代码 -->
-      <view v-else class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx">
+      <view v-else class="mx-24rpx mt-24rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-12rpx flex items-center justify-between gap-16rpx">
           <text class="text-28rpx text-[#333] font-semibold">
             <text class="text-[#f5222d]">*</text>脚本代码

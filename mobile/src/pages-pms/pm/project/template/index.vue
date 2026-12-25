@@ -124,7 +124,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleEdit(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -134,7 +134,7 @@ onUnload(() => {
             <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">项目类型：</text>{{ getDictLabel(DICT_TYPE.PMS_PROJECT_TYPE, item.projectType) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">项目类型：</text>{{ getDictLabel(DICT_TYPE.PMS_PROJECT_TYPE, item.projectType) }}
           </view>
           <view class="mb-12rpx flex flex-wrap items-center gap-8rpx">
             <text class="text-28rpx text-[#999]">事项类型：</text>

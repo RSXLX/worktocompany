@@ -129,7 +129,7 @@ onShow(() => {
 
   <!-- 工具栏 -->
   <view class="mb-16rpx bg-white p-24rpx">
-    <view v-if="scriptChanged" class="mb-16rpx rounded-12rpx bg-[#fff7e6] p-20rpx text-24rpx text-[#d46b08]">
+    <view v-if="scriptChanged" class="mb-16rpx bg-[#fff7e6] p-20rpx text-24rpx text-[#d46b08] rounded-12rpx">
       剧本已修改，请重新分析资产并从剧本生成分镜后，再生成关键帧和视频
     </view>
     <wd-button type="primary" block @click="planVisible = true">

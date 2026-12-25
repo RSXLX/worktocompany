@@ -145,7 +145,7 @@ watch(() => props.parentWorkItem.id, getList, { immediate: true })
     <!-- 快速创建 -->
     <view
       v-if="editable && !composing"
-      class="mb-24rpx rounded-12rpx bg-white p-24rpx text-26rpx text-[#999] shadow-sm"
+      class="mb-24rpx bg-white p-24rpx text-26rpx text-[#999] shadow-sm rounded-12rpx"
       @click="composing = true"
     >
       添加子工作项…
@@ -175,7 +175,7 @@ watch(() => props.parentWorkItem.id, getList, { immediate: true })
     <view
       v-for="item in subtaskList"
       :key="item.id"
-      class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+      class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
     >
       <view class="mb-8rpx flex items-center gap-16rpx">
         <wd-checkbox

@@ -157,7 +157,7 @@ onUnmounted(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-20rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-20rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="p-24rpx">
             <view class="mb-12rpx flex items-start justify-between gap-16rpx">
@@ -172,16 +172,16 @@ onUnmounted(() => {
               <dict-tag v-if="item.status != null" :type="DICT_TYPE.MES_WM_PACKAGE_STATUS" :value="item.status" />
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">客户：</text>{{ getClientText(item) }}
+              <text class="shrink-0 text-[#999]">客户：</text>{{ getClientText(item) }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">尺寸：</text>{{ getSizeText(item) }}
+              <text class="shrink-0 text-[#999]">尺寸：</text>{{ getSizeText(item) }}
             </view>
             <view class="mb-10rpx text-26rpx text-[#666]">
-              <text class="text-[#999]">重量：</text>{{ getWeightText(item) }}
+              <text class="shrink-0 text-[#999]">重量：</text>{{ getWeightText(item) }}
             </view>
             <view class="text-26rpx text-[#666]">
-              <text class="text-[#999]">检查员：</text>{{ item.inspectorName }}
+              <text class="shrink-0 text-[#999]">检查员：</text>{{ item.inspectorName }}
             </view>
           </view>
           <view v-if="editable" class="flex justify-end gap-16rpx px-24rpx pb-24rpx">

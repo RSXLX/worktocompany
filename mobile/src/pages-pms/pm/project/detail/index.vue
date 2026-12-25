@@ -161,15 +161,15 @@ onUnload(() => {
     <wd-navbar :title="detailData?.name || '项目详情'" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-24rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <wd-icon
             v-if="detailData?.memberStatus"
             :name="detailData.favoriteStatus ? 'star-fill' : 'star'"
             size="38rpx"
-            :color="detailData.favoriteStatus ? '#fa8c16' : '#333'"
+            :color="detailData.favoriteStatus ? 'var(--app-color-warning)' : 'var(--app-text-color-primary)'"
             @click="handleCollect"
           />
-          <wd-icon v-if="moreActions.length" name="more-vertical" size="38rpx" color="#333" @click="moreVisible = true" />
+          <wd-icon v-if="moreActions.length" name="more-vertical" size="38rpx" color="var(--app-text-color-primary)" @click="moreVisible = true" />
         </view>
       </template>
     </wd-navbar>

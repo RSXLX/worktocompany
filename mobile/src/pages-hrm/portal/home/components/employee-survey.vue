@@ -30,7 +30,7 @@ function goClock() {
 </script>
 
 <template>
-  <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+  <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
     <view class="border-b border-b-[#f0f0f0] px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
       我的概况
     </view>
@@ -93,12 +93,12 @@ function goClock() {
     <!-- 快捷入口：打卡 -->
     <view v-if="employee" class="border-t border-t-[#f0f0f0] px-24rpx py-20rpx">
       <view
-        class="flex items-center justify-between rounded-12rpx bg-[#f7f8fa] px-24rpx py-20rpx"
+        class="flex items-center justify-between bg-[#f7f8fa] px-24rpx py-20rpx rounded-12rpx"
         @click="goClock"
       >
         <view class="flex items-center gap-16rpx">
-          <view class="h-64rpx w-64rpx flex items-center justify-center rounded-12rpx bg-[#e8f3ff]">
-            <wd-icon name="location" size="36rpx" color="#1677ff" />
+          <view class="h-64rpx w-64rpx flex items-center justify-center bg-[#e8f3ff] rounded-12rpx">
+            <wd-icon name="location" size="36rpx" color="var(--app-link-color)" />
           </view>
           <view>
             <view class="text-28rpx text-[#333] font-medium">
@@ -109,7 +109,7 @@ function goClock() {
             </view>
           </view>
         </view>
-        <wd-icon name="arrow-right" size="28rpx" color="#999" />
+        <wd-icon name="arrow-right" size="28rpx" color="var(--app-text-color-secondary)" />
       </view>
     </view>
 

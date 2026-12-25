@@ -98,7 +98,7 @@ onMounted(getDetail)
     <!-- 详情内容：只查看，不提供重新识别 -->
     <scroll-view scroll-y class="min-h-0 flex-1">
       <view class="p-24rpx">
-        <view class="overflow-hidden rounded-16rpx bg-white shadow-sm">
+        <view class="overflow-hidden bg-white shadow-sm rounded-16rpx">
           <wd-cell-group border>
             <wd-cell title="编号" :value="detailData.id" />
             <wd-cell title="用户" :value="detailData.userNickname" />
@@ -122,7 +122,7 @@ onMounted(getDetail)
         </view>
 
         <!-- 图片 -->
-        <view class="mt-24rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+        <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-16rpx">
           <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
             图片
           </view>
@@ -132,7 +132,7 @@ onMounted(getDetail)
         </view>
 
         <!-- 识别原文 -->
-        <view class="mt-24rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+        <view class="mt-24rpx bg-white p-24rpx shadow-sm rounded-16rpx">
           <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
             识别原文
           </view>
@@ -146,7 +146,7 @@ onMounted(getDetail)
     <!-- 底部操作按钮 -->
     <view v-if="hasAccessByCodes(['ai:ocr:delete'])" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

@@ -123,7 +123,7 @@ defineExpose({ validate })
         <view v-else class="min-w-0 flex-1">
           <wd-input v-model="row.key" :maxlength="100" no-border :placeholder="keyPlaceholder" @input="emitValue" />
         </view>
-        <wd-icon name="delete" size="36rpx" color="#f56c6c" @click="removeRow(index)" />
+        <wd-icon name="delete" size="36rpx" color="var(--app-color-danger)" @click="removeRow(index)" />
       </view>
       <view class="border-t border-t-[#ebedf0] border-t-solid">
         <wd-input

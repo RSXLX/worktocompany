@@ -115,7 +115,7 @@ function handleSelect(item: any) {
           <view
             v-for="item in list"
             :key="getItemKey(item)"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <NewsCard v-if="type === 'news'" :articles="getNewsArticles(item)" />
             <template v-else-if="type === 'image'">
@@ -143,7 +143,7 @@ function handleSelect(item: any) {
                 {{ item.url }}
               </view>
             </template>
-            <wd-button class="mt-20rpx" type="success" size="small" block @click="handleSelect(item)">
+            <wd-button class="mt-20rpx" type="success" variant="soft" size="small" block @click="handleSelect(item)">
               选择
             </wd-button>
           </view>

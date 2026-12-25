@@ -48,31 +48,29 @@ function isActiveGroup(group: MenuGroup): boolean {
 </script>
 
 <template>
-  <view class="h-full min-h-0 flex flex-1 overflow-hidden bg-white">
+  <view class="h-full min-h-0 flex flex-1 overflow-hidden border-t-1px border-#f0f0f0">
     <!-- 左侧模块栏 -->
-    <scroll-view class="h-full w-172rpx flex-shrink-0 bg-#f5f6f8" scroll-y>
+    <scroll-view class="h-full w-172rpx flex-shrink-0" scroll-y>
       <view
-        class="relative py-26rpx text-center text-24rpx leading-tight"
-        :class="active === FAVORITE_TAB_KEY ? 'bg-white text-#3370ff font-500' : 'text-#666'"
+        class="mx-12rpx mb-4rpx rounded-9px px-6rpx py-22rpx text-center text-24rpx leading-tight"
+        :class="active === FAVORITE_TAB_KEY ? 'bg-#f2f3f5 text-#333 font-500' : 'text-#999'"
         @click="active = FAVORITE_TAB_KEY"
       >
-        <view v-if="active === FAVORITE_TAB_KEY" class="absolute bottom-16rpx left-0 top-16rpx w-6rpx rounded-r-4rpx bg-#3370ff" />
         我的常用
       </view>
       <view
         v-for="group in groups"
         :key="group.key"
-        class="relative px-6rpx py-26rpx text-center text-24rpx leading-tight"
-        :class="isActiveGroup(group) ? 'bg-white text-#3370ff font-500' : 'text-#666'"
+        class="mx-12rpx mb-4rpx rounded-9px px-6rpx py-22rpx text-center text-24rpx leading-tight"
+        :class="isActiveGroup(group) ? 'bg-#f2f3f5 text-#333 font-500' : 'text-#999'"
         @click="active = group.key"
       >
-        <view v-if="isActiveGroup(group)" class="absolute bottom-16rpx left-0 top-16rpx w-6rpx rounded-r-4rpx bg-#3370ff" />
         {{ group.name }}
       </view>
     </scroll-view>
 
     <!-- 右侧内容区 -->
-    <scroll-view class="h-full min-w-0 flex-1 bg-white" scroll-y scroll-with-animation :scroll-into-view="topAnchor">
+    <scroll-view class="h-full min-w-0 flex-1" scroll-y scroll-with-animation :scroll-into-view="topAnchor">
       <view id="pane-top" />
       <!-- 我的常用 + 最近使用 -->
       <template v-if="active === FAVORITE_TAB_KEY">
@@ -86,8 +84,7 @@ function isActiveGroup(group: MenuGroup): boolean {
         </view>
         <template v-for="sub in activeGroup.subGroups" :key="sub.key">
           <view v-if="sub.name" class="flex items-center px-24rpx pb-8rpx pt-28rpx">
-            <view class="mr-12rpx h-22rpx w-6rpx rounded-4rpx bg-#3370ff" />
-            <text class="text-24rpx text-#666">{{ sub.name }}</text>
+            <text class="text-24rpx text-#999">{{ sub.name }}</text>
           </view>
           <MenuGrid :menus="sub.menus" :column="3" />
         </template>

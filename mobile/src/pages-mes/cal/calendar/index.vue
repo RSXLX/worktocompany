@@ -261,7 +261,7 @@ onMounted(async () => {
 
     <!-- 视图筛选 -->
     <view class="bg-white px-24rpx py-16rpx">
-      <view class="grid grid-cols-3 overflow-hidden rounded-12rpx bg-[#f5f7fa] p-6rpx">
+      <view class="grid grid-cols-3 overflow-hidden bg-[#f5f7fa] p-6rpx rounded-12rpx">
         <view
           v-for="tab in tabs"
           :key="tab.key"
@@ -346,7 +346,7 @@ onMounted(async () => {
     <!-- 日历视图 -->
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <view class="px-24rpx py-18rpx">
-        <view class="mx-auto max-w-760rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view class="mx-auto max-w-760rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="grid grid-cols-7 border-b border-[#e5e7eb]">
             <view
               v-for="week in weekLabels"

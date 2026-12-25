@@ -96,7 +96,7 @@ defineExpose({ open })
         <wd-button class="flex-1" variant="plain" @click="visible = false">
           取消
         </wd-button>
-        <wd-button class="flex-1" type="warning" :loading="formLoading" @click="handleSubmit">
+        <wd-button class="flex-1" type="warning" variant="soft" :loading="formLoading" @click="handleSubmit">
           确认停止
         </wd-button>
       </view>

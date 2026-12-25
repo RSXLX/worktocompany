@@ -72,7 +72,7 @@ function handleConfirm() {
           <text class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
             移动「{{ node?.name }}」到
           </text>
-          <wd-icon name="close" size="36rpx" color="#666" @click="visible = false" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-regular)" @click="visible = false" />
         </view>
       </view>
 
@@ -82,16 +82,16 @@ function handleConfirm() {
           <view
             v-for="item in options"
             :key="item.id"
-            class="mb-16rpx flex items-center gap-16rpx rounded-12rpx bg-white px-24rpx py-22rpx"
+            class="mb-16rpx flex items-center gap-16rpx bg-white px-24rpx py-22rpx rounded-12rpx"
             :class="item.id === node?.parentId ? 'opacity-50' : ''"
             @click="handleSelect(item.id)"
           >
             <view class="min-w-0 flex flex-1 items-center gap-12rpx" :style="{ paddingLeft: `${item.depth * 32}rpx` }">
-              <wd-icon name="folder" size="32rpx" color="#faad14" />
+              <wd-icon name="folder" size="32rpx" color="var(--app-color-warning)" />
               <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ item.name }}</text>
               <text v-if="item.id === node?.parentId" class="shrink-0 text-22rpx text-[#999]">当前位置</text>
             </view>
-            <wd-icon v-if="selectedId === item.id" name="check" size="32rpx" color="#1677ff" />
+            <wd-icon v-if="selectedId === item.id" name="check" size="32rpx" color="var(--app-link-color)" />
           </view>
         </view>
       </scroll-view>

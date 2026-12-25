@@ -225,7 +225,7 @@ onMounted(getList)
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
@@ -240,10 +240,10 @@ onMounted(getList)
             <dict-tag :type="DICT_TYPE.IOT_DEVICE_STATE" :value="item.state" />
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">备注名称：</text>{{ item.nickname }}
+            <text class="mr-8rpx shrink-0 text-[#999]">备注名称：</text>{{ item.nickname }}
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">所属产品：</text>{{ item.productName || item.productId }}
+            <text class="mr-8rpx shrink-0 text-[#999]">所属产品：</text>{{ item.productName || item.productId }}
           </view>
           <view class="flex items-center justify-between">
             <text class="text-24rpx text-[#999]">{{ formatDateTime(item.onlineTime) }}</text>

@@ -111,7 +111,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.employeeId"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-12rpx flex items-start justify-between gap-16rpx">
@@ -125,26 +125,26 @@ onUnload(() => {
             />
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">工号：</text>{{ item.jobNumber }}
+            <text class="mr-8rpx shrink-0 text-[#999]">工号：</text>{{ item.jobNumber }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">部门：</text>{{ item.deptName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">部门：</text>{{ item.deptName }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">职位：</text>{{ item.postName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">职位：</text>{{ item.postName }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">手机：</text>{{ item.mobile }}
+            <text class="mr-8rpx shrink-0 text-[#999]">手机：</text>{{ item.mobile }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">最近计划：</text>{{ item.latestPlanName }}
+            <text class="mr-8rpx shrink-0 text-[#999]">最近计划：</text>{{ item.latestPlanName }}
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">评分：</text>{{ item.latestScore }}
+            <text class="mr-8rpx shrink-0 text-[#999]">评分：</text>{{ item.latestScore }}
             <text class="mx-8rpx text-[#ddd]">|</text>
-            <text class="mr-8rpx text-[#999]">等级：</text>{{ item.latestResultLevel }}
+            <text class="mr-8rpx shrink-0 text-[#999]">等级：</text>{{ item.latestResultLevel }}
             <text class="mx-8rpx text-[#ddd]">|</text>
-            <text class="mr-8rpx text-[#999]">次数：</text>{{ item.assessmentCount ?? 0 }}
+            <text class="mr-8rpx shrink-0 text-[#999]">次数：</text>{{ item.assessmentCount ?? 0 }}
           </view>
         </view>
       </view>

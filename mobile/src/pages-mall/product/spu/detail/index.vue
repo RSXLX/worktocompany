@@ -168,7 +168,7 @@ onUnload(() => {
     <scroll-view class="min-h-0 flex-1" scroll-y>
       <view class="p-24rpx">
         <!-- 基础设置 -->
-        <view v-show="activeTab === 0" class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view v-show="activeTab === 0" class="overflow-hidden bg-white shadow-sm rounded-12rpx">
           <wd-cell-group border>
             <wd-cell title="商品名称" :value="detailData.name" />
             <wd-cell title="商品分类" :value="categoryName" />
@@ -202,7 +202,7 @@ onUnload(() => {
         </view>
 
         <!-- 价格库存 -->
-        <view v-show="activeTab === 1" class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view v-show="activeTab === 1" class="overflow-hidden bg-white shadow-sm rounded-12rpx">
           <wd-cell-group border>
             <wd-cell title="商品规格" :value="detailData.specType == null ? '' : (detailData.specType ? '多规格' : '单规格')" />
             <!-- 单规格：直接展示 SPU 价格 -->
@@ -249,7 +249,7 @@ onUnload(() => {
         </view>
 
         <!-- 物流设置 -->
-        <view v-show="activeTab === 2" class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view v-show="activeTab === 2" class="overflow-hidden bg-white shadow-sm rounded-12rpx">
           <wd-cell-group border>
             <wd-cell title="配送方式">
               <view v-if="detailData.deliveryTypes?.length" class="flex flex-wrap justify-end gap-8rpx">
@@ -270,14 +270,14 @@ onUnload(() => {
         </view>
 
         <!-- 商品详情 -->
-        <view v-show="activeTab === 3" class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view v-show="activeTab === 3" class="overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="p-24rpx text-28rpx text-[#666] leading-relaxed">
             {{ detailData.description }}
           </view>
         </view>
 
         <!-- 其它设置 -->
-        <view v-show="activeTab === 4" class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view v-show="activeTab === 4" class="overflow-hidden bg-white shadow-sm rounded-12rpx">
           <wd-cell-group border>
             <wd-cell title="排序" :value="detailData.sort" />
             <wd-cell title="赠送积分" :value="detailData.giveIntegral" />
@@ -294,7 +294,7 @@ onUnload(() => {
     <!-- 底部操作 -->
     <view v-if="detailData.id && hasAccessByCodes(['product:spu:update', 'product:spu:delete'])" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="hasAccessByCodes(['product:spu:update'])" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="hasAccessByCodes(['product:spu:update'])" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
         <wd-button
@@ -314,7 +314,7 @@ onUnload(() => {
         >
           回收
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['product:spu:delete'])" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="hasAccessByCodes(['product:spu:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

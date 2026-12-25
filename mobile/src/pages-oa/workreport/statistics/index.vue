@@ -128,11 +128,11 @@ onMounted(getStatistics)
 
     <!-- 统计周期 -->
     <view class="flex items-center justify-between gap-12rpx bg-white px-24rpx py-16rpx">
-      <view class="flex-1 rounded-12rpx bg-[#f5f5f5] px-24rpx py-16rpx text-center text-28rpx text-[#333]" @click="startDateVisible = true">
+      <view class="flex-1 bg-[#f5f5f5] px-24rpx py-16rpx text-center text-28rpx text-[#333] rounded-12rpx" @click="startDateVisible = true">
         {{ formatDate(rangeStart) }}
       </view>
       <text class="text-28rpx text-[#999]">至</text>
-      <view class="flex-1 rounded-12rpx bg-[#f5f5f5] px-24rpx py-16rpx text-center text-28rpx text-[#333]" @click="endDateVisible = true">
+      <view class="flex-1 bg-[#f5f5f5] px-24rpx py-16rpx text-center text-28rpx text-[#333] rounded-12rpx" @click="endDateVisible = true">
         {{ formatDate(rangeEnd) }}
       </view>
       <wd-button size="small" type="primary" :loading="loading" @click="getStatistics">
@@ -161,7 +161,7 @@ onMounted(getStatistics)
 
     <!-- 汇总卡片 -->
     <view class="flex gap-16rpx p-24rpx">
-      <view class="flex-1 rounded-12rpx bg-white p-20rpx text-center">
+      <view class="flex-1 bg-white p-20rpx text-center rounded-12rpx">
         <view class="text-36rpx text-[#333] font-semibold">
           {{ statistics?.userCount }}
         </view>
@@ -169,7 +169,7 @@ onMounted(getStatistics)
           成员数
         </view>
       </view>
-      <view class="flex-1 rounded-12rpx bg-white p-20rpx text-center">
+      <view class="flex-1 bg-white p-20rpx text-center rounded-12rpx">
         <view class="text-36rpx text-[#333] font-semibold">
           {{ statistics?.expectedCount }}
         </view>
@@ -177,7 +177,7 @@ onMounted(getStatistics)
           应填
         </view>
       </view>
-      <view class="flex-1 rounded-12rpx bg-white p-20rpx text-center">
+      <view class="flex-1 bg-white p-20rpx text-center rounded-12rpx">
         <view class="text-36rpx text-[#52c41a] font-semibold">
           {{ statistics?.submittedCount }}
         </view>
@@ -185,7 +185,7 @@ onMounted(getStatistics)
           已填
         </view>
       </view>
-      <view class="flex-1 rounded-12rpx bg-white p-20rpx text-center">
+      <view class="flex-1 bg-white p-20rpx text-center rounded-12rpx">
         <view class="text-36rpx text-[#f5222d] font-semibold">
           {{ statistics?.missingCount }}
         </view>
@@ -193,7 +193,7 @@ onMounted(getStatistics)
           未填
         </view>
       </view>
-      <view class="flex-1 rounded-12rpx bg-white p-20rpx text-center">
+      <view class="flex-1 bg-white p-20rpx text-center rounded-12rpx">
         <view class="text-36rpx text-[#1677ff] font-semibold">
           {{ fillRate }}%
         </view>
@@ -208,7 +208,7 @@ onMounted(getStatistics)
       <view
         v-for="user in statistics?.users ?? []"
         :key="user.userId"
-        class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+        class="mb-24rpx bg-white p-24rpx rounded-12rpx"
         @click="handleUserDetail(user, 0)"
       >
         <view class="mb-12rpx flex items-center justify-between gap-12rpx">

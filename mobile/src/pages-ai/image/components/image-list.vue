@@ -94,7 +94,7 @@ function getMoreActions(item: AiImageRespVO): Action[] {
       ? { name: getButtonText(button), value: 'inpaint' }
       : { name: getButtonText(button), button })
   if (item.status !== AiImageStatusEnum.IN_PROGRESS) {
-    actions.push({ name: '删除', color: '#f5222d', value: 'delete' })
+    actions.push({ name: '删除', color: 'var(--app-color-danger)', value: 'delete' })
   }
   return actions
 }
@@ -233,7 +233,7 @@ defineExpose({ reload })
       <view
         v-for="item in list"
         :key="item.id"
-        class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+        class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
       >
         <!-- 图片 -->
         <view class="relative bg-[#f5f5f5]">

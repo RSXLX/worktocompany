@@ -197,7 +197,7 @@ async function handleDelete(item: MesProAndonConfigRespVO) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <view class="p-24rpx">
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -294,7 +294,7 @@ async function handleDelete(item: MesProAndonConfigRespVO) {
               </wd-form-item>
             </wd-cell-group>
 
-            <view class="mx-24rpx mt-20rpx rounded-12rpx bg-[#fff7e6] p-20rpx text-24rpx text-[#ad6800]">
+            <view class="mx-24rpx mt-20rpx bg-[#fff7e6] p-20rpx text-24rpx text-[#ad6800] rounded-12rpx">
               处置角色和处置人至少选择一个；保存前会再次确认，避免误维护安灯处置规则。
             </view>
           </wd-form>

@@ -89,7 +89,7 @@ defineExpose({ open })
     <view class="px-24rpx pb-28rpx pt-24rpx">
       <view class="mb-20rpx flex items-center justify-between">
         <text class="text-32rpx text-[#222] font-semibold">智能创建</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <wd-form ref="formRef" :model="formData" :schema="formSchema">
         <wd-cell-group border>

@@ -1,4 +1,4 @@
-<!-- OA 工作台页 -->
+<!-- OA 首页 -->
 <script lang="ts" setup>
 import { useAccess } from '@/hooks/useAccess'
 import { navigateBackPlus } from '@/utils'
@@ -32,7 +32,7 @@ function handleBack() {
   <view class="yd-page-container">
     <!-- 导航栏 -->
     <wd-navbar
-      title="OA 工作台"
+      title="OA 首页"
       left-arrow placeholder safe-area-inset-top fixed
       @click-left="handleBack"
     />
@@ -40,11 +40,11 @@ function handleBack() {
     <scroll-view scroll-y class="min-h-0 flex-1">
       <view class="p-24rpx">
         <!-- 统计卡片 -->
-        <view class="grid grid-cols-2 gap-24rpx">
-          <Attendance />
+        <Attendance />
+        <view class="mt-24rpx flex gap-24rpx [&>*]:(min-w-0 flex-1)">
+          <TaskCount />
           <ContactCount v-if="hasAccessByCodes(['oa:contact:query'])" />
           <DiscussionCount v-if="hasAccessByCodes(['oa:discussion:query'])" />
-          <TaskCount />
         </view>
 
         <!-- 公告通知 -->

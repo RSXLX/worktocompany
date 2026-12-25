@@ -160,35 +160,35 @@ onShow(getDetail)
       <view class="mb-16rpx text-28rpx text-[#666] font-semibold">
         SN 码明细
       </view>
-      <view v-if="loading" class="rounded-12rpx bg-white py-48rpx text-center">
+      <view v-if="loading" class="bg-white py-48rpx text-center rounded-12rpx">
         <wd-loading />
       </view>
-      <view v-else-if="detailList.length === 0" class="rounded-12rpx bg-white py-48rpx">
+      <view v-else-if="detailList.length === 0" class="bg-white py-48rpx rounded-12rpx">
         <wd-empty icon="content" tip="暂无 SN 码明细" />
       </view>
       <template v-else>
         <view
           v-for="item in visibleDetailList"
           :key="item.id"
-          class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx truncate text-30rpx text-[#333] font-semibold">
             {{ item.code }}
           </view>
           <view class="mb-10rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">物料编码：</text>{{ item.itemCode }}
+            <text class="shrink-0 text-[#999]">物料编码：</text>{{ item.itemCode }}
           </view>
           <view class="mb-10rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">物料名称：</text>{{ item.itemName }}
+            <text class="shrink-0 text-[#999]">物料名称：</text>{{ item.itemName }}
           </view>
           <view class="mb-10rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">规格型号：</text>{{ item.specification }}
+            <text class="shrink-0 text-[#999]">规格型号：</text>{{ item.specification }}
           </view>
           <view class="mb-10rpx text-26rpx text-[#666]">
-            <text class="text-[#999]">批次号：</text>{{ item.batchCode }}
+            <text class="shrink-0 text-[#999]">批次号：</text>{{ item.batchCode }}
           </view>
           <view class="text-26rpx text-[#666]">
-            <text class="text-[#999]">生成时间：</text>{{ formatDateTime(item.createTime) }}
+            <text class="shrink-0 text-[#999]">生成时间：</text>{{ formatDateTime(item.createTime) }}
           </view>
           <view v-if="item.id" class="mt-16rpx flex justify-end">
             <wd-button size="small" type="primary" variant="plain" @click="handleBarcode(item)">
@@ -216,7 +216,7 @@ onShow(getDetail)
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="canDelete"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

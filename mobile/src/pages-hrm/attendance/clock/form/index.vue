@@ -286,12 +286,12 @@ onMounted(getDetail)
       </wd-form>
 
       <!-- 班次提示 -->
-      <view v-if="shiftInfo" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#e6f4ff] p-24rpx text-26rpx text-[#1677ff]">
+      <view v-if="shiftInfo" class="mx-24rpx mt-24rpx bg-[#e6f4ff] p-24rpx text-26rpx text-[#1677ff] rounded-12rpx">
         {{ shiftTimeTip }}
       </view>
       <view
         v-else-if="formData.employeeId && formData.attendanceDate && !shiftLoading"
-        class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#fa8c16]"
+        class="mx-24rpx mt-24rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#fa8c16] rounded-12rpx"
       >
         该员工当天未配置有效班次，不能补录打卡
       </view>

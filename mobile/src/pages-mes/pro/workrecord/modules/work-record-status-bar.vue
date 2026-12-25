@@ -104,7 +104,7 @@ defineExpose({ loadCurrent })
 
 <template>
   <view class="bg-white px-24rpx py-20rpx">
-    <view class="rounded-16rpx bg-[#f6f9ff] p-24rpx">
+    <view class="bg-[#f6f9ff] p-24rpx rounded-16rpx">
       <view class="mb-12rpx flex items-start justify-between gap-16rpx">
         <view class="min-w-0 flex-1">
           <view class="text-30rpx text-[#333] font-semibold">

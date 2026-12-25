@@ -117,7 +117,7 @@ async function handleDelete(item: MpFreePublishItem) {
         <view
           v-for="item in list"
           :key="item.articleId"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <NewsCard :articles="getArticles(item)" @article-click="article => openUrl(article.url)" />
           <view class="p-24rpx">
@@ -128,6 +128,7 @@ async function handleDelete(item: MpFreePublishItem) {
               v-if="hasAccessByCodes(['mp:free-publish:delete'])"
               size="small"
               type="danger"
+              variant="soft"
               block
               @click="handleDelete(item)"
             >

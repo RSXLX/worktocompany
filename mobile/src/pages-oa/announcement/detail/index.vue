@@ -184,7 +184,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 公告内容：富文本消毒后渲染；纯文本（移动端自产）用 pre-wrap 保留换行 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <rich-text
           v-if="detailData?.content && isHtmlContent(detailData.content)"
           :nodes="sanitizeRichText(detailData.content)"
@@ -201,7 +201,7 @@ onUnload(() => {
       </view>
 
       <!-- 相关链接 -->
-      <view v-if="detailData?.url" class="mt-20rpx rounded-12rpx bg-white p-24rpx" @click="handleCopyUrl">
+      <view v-if="detailData?.url" class="mt-20rpx bg-white p-24rpx rounded-12rpx" @click="handleCopyUrl">
         <view class="mb-8rpx text-26rpx text-[#999]">
           相关链接（点击复制）
         </view>
@@ -216,13 +216,13 @@ onUnload(() => {
       <view v-if="!isReceived" class="yd-detail-footer-actions">
         <wd-button
           v-if="hasAccessByCodes(['oa:announcement:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['oa:announcement:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>
@@ -236,7 +236,7 @@ onUnload(() => {
         </wd-button>
         <wd-button
           v-if="detailData?.readStatus"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

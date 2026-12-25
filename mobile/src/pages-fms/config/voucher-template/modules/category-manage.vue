@@ -180,11 +180,11 @@ defineExpose({ open })
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-20rpx flex items-center justify-between gap-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx flex items-center justify-between gap-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             @click="handleEdit(item)"
           >
             <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ item.name }}</text>
-            <wd-icon name="arrow-right" size="28rpx" color="#999" />
+            <wd-icon name="arrow-right" size="28rpx" color="var(--app-text-color-secondary)" />
           </view>
 
           <!-- 空状态 -->

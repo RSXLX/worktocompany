@@ -35,20 +35,20 @@ onMounted(loadData)
 
 <template>
   <view
-    class="rounded-12rpx bg-[linear-gradient(135deg,#722ed1,#9254de)] p-24rpx text-white"
+    class="bg-white p-24rpx shadow-sm rounded-12rpx"
     @click="handleGo('/pages-oa/discussion/list/index')"
   >
     <view v-if="loadError" class="py-24rpx text-center text-26rpx" @click.stop="loadData">
       讨论区加载失败，点击重试
     </view>
     <template v-else>
-      <view class="mb-8rpx text-26rpx opacity-90">
+      <view class="mb-8rpx text-26rpx text-[#999]">
         讨论区
       </view>
-      <view class="truncate text-36rpx font-semibold">
+      <view class="truncate text-44rpx text-[#333] font-semibold">
         {{ discussionTotal }}
       </view>
-      <view class="mt-4rpx truncate text-22rpx opacity-85">
+      <view class="mt-4rpx truncate text-24rpx text-[#999]">
         全部讨论与投票总数
       </view>
     </template>

@@ -205,7 +205,7 @@ async function handleDelete(item: MpMaterialRespVO) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <template v-if="currentType === 'image'">
             <wd-img
@@ -242,7 +242,7 @@ async function handleDelete(item: MpMaterialRespVO) {
           </view>
           <wd-button
             v-if="hasAccessByCodes(['mp:material:delete'])"
-            block size="small" type="danger" @click="handleDelete(item)"
+            block size="small" type="danger" variant="soft" @click="handleDelete(item)"
           >
             删除
           </wd-button>

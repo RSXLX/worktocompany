@@ -121,7 +121,7 @@ onLoad((options) => {
     <view class="form-container">
       <TenantPicker ref="tenantPickerRef" />
       <view class="input-item">
-        <wd-icon name="phone" size="20px" color="#1890ff" />
+        <wd-icon name="phone" size="20px" color="var(--app-text-color-secondary)" />
         <wd-input
           v-model="formData.mobile"
           placeholder="请输入手机号"

@@ -103,7 +103,7 @@ function handleDetail(item: HrmSalaryMonthRecordRespVO) {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -115,16 +115,16 @@ function handleDetail(item: HrmSalaryMonthRecordRespVO) {
             </view>
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">计薪人数：</text>{{ item.employeeCount ?? 0 }}
+            <text class="mr-8rpx shrink-0 text-[#999]">计薪人数：</text>{{ item.employeeCount ?? 0 }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">应发工资：</text>{{ formatYuan(item.expectedPaySalary) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">应发工资：</text>{{ formatYuan(item.expectedPaySalary) }}
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">实发工资：</text>{{ formatYuan(item.realPaySalary) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">实发工资：</text>{{ formatYuan(item.realPaySalary) }}
           </view>
           <view class="text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">个税总额：</text>{{ formatYuan(item.personalTax) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">个税总额：</text>{{ formatYuan(item.personalTax) }}
           </view>
         </view>
       </view>

@@ -152,7 +152,7 @@ onShow(async () => {
           <view
             v-for="item in salaryEmployee.salaryOptions || []"
             :key="`regular-${item.code}`"
-            class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-8rpx flex items-center justify-between gap-16rpx">
               <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ item.name }}</text>
@@ -177,7 +177,7 @@ onShow(async () => {
           <view
             v-for="item in salaryEmployee.probationSalaryOptions || []"
             :key="`probation-${item.code}`"
-            class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-8rpx flex items-center justify-between gap-16rpx">
               <text class="min-w-0 flex-1 truncate text-28rpx text-[#333]">{{ item.name }}</text>

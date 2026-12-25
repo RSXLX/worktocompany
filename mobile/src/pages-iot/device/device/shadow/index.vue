@@ -340,7 +340,7 @@ onMounted(() => {
       <wd-loading v-else-if="loading" />
       <view v-else-if="loaded">
         <!-- 影子概览 -->
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx flex items-center justify-between">
             <text class="text-30rpx text-[#333] font-semibold">影子概览</text>
             <wd-button size="small" variant="plain" @click="loadShadow">
@@ -348,10 +348,10 @@ onMounted(() => {
             </wd-button>
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">版本号：</text>{{ shadow.version ?? 0 }}
+            <text class="mr-8rpx shrink-0 text-[#999]">版本号：</text>{{ shadow.version ?? 0 }}
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">最后更新：</text>{{ formatTime(shadow.shadowTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">最后更新：</text>{{ formatTime(shadow.shadowTime) }}
           </view>
           <view class="flex items-center justify-between text-26rpx">
             <text class="text-[#999]">影子开关</text>
@@ -371,13 +371,13 @@ onMounted(() => {
           <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
             属性对比
           </view>
-          <view v-if="shadow.properties.length === 0" class="rounded-12rpx bg-white py-60rpx text-center text-26rpx text-[#999] shadow-sm">
+          <view v-if="shadow.properties.length === 0" class="bg-white py-60rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx">
             暂无属性数据
           </view>
           <view
             v-for="item in shadow.properties"
             :key="item.identifier"
-            class="mb-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="isDelta(item) ? 'border-2rpx border-[#ffd591] border-solid' : ''"
           >
             <view class="mb-8rpx flex items-center justify-between gap-16rpx">
@@ -422,7 +422,7 @@ onMounted(() => {
         </view>
 
         <!-- 下发期望 -->
-        <view v-if="hasAccessByCodes(['iot:device:shadow-update'])" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-if="hasAccessByCodes(['iot:device:shadow-update'])" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx flex items-center justify-between">
             <text class="text-28rpx text-[#333] font-semibold">下发期望 (desired)</text>
             <wd-button size="small" variant="plain" @click="handleClearDesired">
@@ -491,7 +491,7 @@ onMounted(() => {
         </view>
 
         <!-- 原始影子文档 -->
-        <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
           <wd-collapse v-model="activeNames">
             <wd-collapse-item name="raw" title="原始影子文档 (JSON)">
               <view class="max-h-[760rpx] overflow-y-auto rounded-8rpx bg-[#f7f8fa] p-20rpx">

@@ -113,7 +113,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-24rpx bg-white p-24rpx rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-12rpx">
@@ -122,11 +122,11 @@ onUnload(() => {
             <dict-tag v-else :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">申请事由：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">申请事由：</text>
             <text class="line-clamp-1 min-w-0 flex-1">{{ item.reason }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">使用类型：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">使用类型：</text>
             <dict-tag :type="DICT_TYPE.OA_SUPPLY_USE_TYPE" :value="item.useType" />
             <dict-tag class="ml-16rpx" :type="DICT_TYPE.OA_SUPPLY_PICKUP_METHOD" :value="item.pickupMethod" />
           </view>

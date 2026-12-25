@@ -379,7 +379,7 @@ function findDeptOption(value: CustomSelectValue) {
             清空
           </wd-button>
           <text class="fc-dept-select__title">{{ rule.title || '选择部门' }}</text>
-          <wd-icon name="close" size="20px" color="#666" @click="cancelMultiPicker" />
+          <wd-icon name="close" size="20px" color="var(--app-text-color-regular)" @click="cancelMultiPicker" />
         </view>
 
         <wd-search
@@ -430,7 +430,7 @@ function findDeptOption(value: CustomSelectValue) {
                 @click.stop="activeDept = option"
               >
                 <text>下级</text>
-                <wd-icon name="arrow-right" size="14px" color="#999" />
+                <wd-icon name="arrow-right" size="14px" color="var(--app-text-color-secondary)" />
               </view>
             </view>
           </template>
@@ -454,7 +454,7 @@ function findDeptOption(value: CustomSelectValue) {
   display: flex;
   flex-direction: column;
   height: 78vh;
-  background: #f7f8fa;
+  background: var(--app-fill-color-lighter);
 }
 
 .fc-dept-select__header {
@@ -463,14 +463,14 @@ function findDeptOption(value: CustomSelectValue) {
   justify-content: space-between;
   min-height: 96rpx;
   padding: 0 28rpx;
-  background: #fff;
-  border-bottom: 1rpx solid #f0f0f0;
+  background: var(--app-surface-color);
+  border-bottom: 1rpx solid var(--app-border-color-lighter);
 }
 
 .fc-dept-select__title {
   max-width: 420rpx;
   overflow: hidden;
-  color: #1f2937;
+  color: var(--app-text-color-primary);
   font-size: 32rpx;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -487,18 +487,18 @@ function findDeptOption(value: CustomSelectValue) {
   gap: 12rpx;
   overflow-x: auto;
   padding: 0 24rpx 16rpx;
-  background: #fff;
+  background: var(--app-surface-color);
   white-space: nowrap;
 }
 
 .fc-dept-select__breadcrumb-item {
-  color: #1677ff;
+  color: var(--app-link-color);
   font-size: 26rpx;
 }
 
 .fc-dept-select__breadcrumb-item:not(:last-child)::after {
   margin-left: 12rpx;
-  color: #999;
+  color: var(--app-text-color-secondary);
   content: '/';
 }
 
@@ -516,13 +516,13 @@ function findDeptOption(value: CustomSelectValue) {
   min-height: 92rpx;
   margin-bottom: 12rpx;
   overflow: hidden;
-  background: #fff;
+  background: var(--app-surface-color);
   border: 1rpx solid transparent;
   border-radius: 12rpx;
 }
 
 .fc-dept-select__item.is-selected {
-  border-color: #1677ff;
+  border-color: var(--app-solid-color);
 }
 
 .fc-dept-select__item.is-disabled {
@@ -545,15 +545,15 @@ function findDeptOption(value: CustomSelectValue) {
   width: 36rpx;
   height: 36rpx;
   margin-right: 20rpx;
-  background: #fff;
+  background: var(--app-surface-color);
   border: 2rpx solid #c8c9cc;
   border-radius: 50%;
   box-sizing: border-box;
 }
 
 .fc-dept-select__item.is-selected .fc-dept-select__check {
-  background: #1677ff;
-  border-color: #1677ff;
+  background: var(--app-solid-color);
+  border-color: var(--app-solid-color);
 }
 
 .fc-dept-select__text {
@@ -565,7 +565,7 @@ function findDeptOption(value: CustomSelectValue) {
 
 .fc-dept-select__name {
   overflow: hidden;
-  color: #1f2937;
+  color: var(--app-text-color-primary);
   font-size: 30rpx;
   line-height: 40rpx;
   text-overflow: ellipsis;
@@ -588,14 +588,14 @@ function findDeptOption(value: CustomSelectValue) {
   align-items: center;
   gap: 4rpx;
   padding: 0 24rpx;
-  color: #6b7280;
+  color: var(--app-text-color-secondary);
   font-size: 26rpx;
-  border-left: 1rpx solid #f0f0f0;
+  border-left: 1rpx solid var(--app-border-color-lighter);
 }
 
 .fc-dept-select__empty {
   padding: 80rpx 0;
-  color: #999;
+  color: var(--app-text-color-secondary);
   font-size: 28rpx;
   text-align: center;
 }
@@ -606,12 +606,12 @@ function findDeptOption(value: CustomSelectValue) {
   align-items: center;
   justify-content: space-between;
   padding: 20rpx 28rpx;
-  background: #fff;
-  border-top: 1rpx solid #f0f0f0;
+  background: var(--app-surface-color);
+  border-top: 1rpx solid var(--app-border-color-lighter);
 }
 
 .fc-dept-select__count {
-  color: #6b7280;
+  color: var(--app-text-color-secondary);
   font-size: 26rpx;
 }
 </style>

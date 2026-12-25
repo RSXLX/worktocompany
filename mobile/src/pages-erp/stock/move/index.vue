@@ -91,7 +91,7 @@ onUnload(() => {
       <view class="p-24rpx">
         <view
           v-for="item in list" :key="item.id"
-          class="erp-list-card relative mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="erp-list-card relative mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view>
@@ -103,18 +103,18 @@ onUnload(() => {
                 <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="item.status" />
               </view>
               <view v-if="item.productNames" class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">产品：</text>
+                <text class="mr-8rpx shrink-0 text-[#999]">产品：</text>
                 <text class="line-clamp-1">{{ item.productNames }}</text>
               </view>
               <view class="mb-12rpx text-28rpx text-[#666]">
-                <text class="mr-8rpx text-[#999]">调拨时间：</text>{{ formatDateTime(item.moveTime) }}
+                <text class="mr-8rpx shrink-0 text-[#999]">调拨时间：</text>{{ formatDateTime(item.moveTime) }}
               </view>
               <view class="mb-12rpx flex text-28rpx text-[#666]">
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">总数量：</text>{{ formatCount(item.totalCount) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">总数量：</text>{{ formatCount(item.totalCount) }}
                 </view>
                 <view class="flex-1">
-                  <text class="mr-8rpx text-[#999]">金额：</text>{{ formatYuan(item.totalPrice) }}
+                  <text class="mr-8rpx shrink-0 text-[#999]">金额：</text>{{ formatYuan(item.totalPrice) }}
                 </view>
               </view>
               <view class="text-24rpx text-[#999]">

@@ -104,7 +104,7 @@ onUnload(() => {
           <view
             v-for="item in list"
             :key="item.id"
-            class="mb-24rpx flex items-center justify-between gap-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx flex items-center justify-between gap-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             @click="handleItems(item)"
           >
             <view class="min-w-0 flex flex-1 items-center gap-12rpx">
@@ -118,7 +118,7 @@ onUnload(() => {
               @click.stop="handleDetail(item)"
             >
               <text>详情</text>
-              <wd-icon name="arrow-right" size="24rpx" color="#999" />
+              <wd-icon name="arrow-right" size="24rpx" color="var(--app-text-color-secondary)" />
             </view>
           </view>
         </view>

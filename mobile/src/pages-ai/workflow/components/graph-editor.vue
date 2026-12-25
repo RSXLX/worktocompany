@@ -398,19 +398,19 @@ watch(graph, (value) => {
 <template>
   <view class="px-24rpx py-16rpx">
     <!-- 图无法解析 -->
-    <view v-if="parseError" class="rounded-12rpx bg-[#fff1f0] p-24rpx text-26rpx text-[#f5222d] leading-40rpx">
+    <view v-if="parseError" class="bg-[#fff1f0] p-24rpx text-26rpx text-[#f5222d] leading-40rpx rounded-12rpx">
       {{ parseError }}{{ readonly ? '' : '，请切换到 JSON 编辑修正后再使用结构化编辑' }}
     </view>
 
     <template v-else-if="graph">
       <!-- 旧版 Tinyflow 编排 -->
-      <view v-if="legacy" class="mb-16rpx rounded-12rpx bg-[#fffbe6] p-24rpx text-26rpx text-[#ad6800] leading-40rpx">
+      <view v-if="legacy" class="mb-16rpx bg-[#fffbe6] p-24rpx text-26rpx text-[#ad6800] leading-40rpx rounded-12rpx">
         <view>当前是旧版 Tinyflow 编排，节点缺少 data.config，无法运行，也不能结构化编辑。</view>
         <view v-if="!readonly" class="mt-8rpx">
           可切换到 JSON 编辑手动迁移，或替换为默认编排后重新配置。
         </view>
         <view v-if="!readonly" class="mt-16rpx flex justify-end">
-          <wd-button size="small" type="warning" @click="handleUseDefault">
+          <wd-button size="small" type="warning" variant="soft" @click="handleUseDefault">
             替换为默认编排
           </wd-button>
         </view>
@@ -444,7 +444,7 @@ watch(graph, (value) => {
         </wd-button>
       </view>
 
-      <view v-if="nodeCount === 0" class="rounded-12rpx bg-white py-48rpx text-center text-26rpx text-[#999]">
+      <view v-if="nodeCount === 0" class="bg-white py-48rpx text-center text-26rpx text-[#999] rounded-12rpx">
         <view>暂无节点</view>
         <view v-if="!readonly" class="mt-24rpx flex justify-center">
           <wd-button size="small" type="primary" @click="handleUseDefault">
@@ -457,7 +457,7 @@ watch(graph, (value) => {
       <view
         v-for="item in orderedNodes"
         :key="item.node.id"
-        class="mb-16rpx rounded-16rpx bg-white p-24rpx"
+        class="mb-16rpx bg-white p-24rpx rounded-16rpx"
         :style="{ marginLeft: `${item.depth * 32}rpx` }"
         @click="openNode(item.node)"
       >
@@ -528,10 +528,10 @@ watch(graph, (value) => {
       </view>
 
       <!-- 连线列表 -->
-      <view v-if="edgeCount" class="mt-8rpx rounded-16rpx bg-white p-24rpx">
+      <view v-if="edgeCount" class="mt-8rpx bg-white p-24rpx rounded-16rpx">
         <view class="flex items-center justify-between" @click="edgeListVisible = !edgeListVisible">
           <text class="text-28rpx text-[#333] font-semibold">全部连线（{{ edgeCount }}）</text>
-          <wd-icon :name="edgeListVisible ? 'arrow-up' : 'arrow-down'" size="28rpx" color="#999" />
+          <wd-icon :name="edgeListVisible ? 'arrow-up' : 'arrow-down'" size="28rpx" color="var(--app-text-color-secondary)" />
         </view>
         <template v-if="edgeListVisible">
           <view
@@ -570,7 +570,7 @@ watch(graph, (value) => {
       <view class="px-24rpx pb-32rpx pt-24rpx">
         <view class="mb-20rpx flex items-center justify-between">
           <text class="text-32rpx text-[#222] font-semibold">新增连线</text>
-          <wd-icon name="close" size="36rpx" color="#999" @click="connectVisible = false" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="connectVisible = false" />
         </view>
         <view class="overflow-hidden rounded-12rpx">
           <wd-cell-group border>

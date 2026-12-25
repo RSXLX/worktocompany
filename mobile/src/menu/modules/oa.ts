@@ -1,17 +1,17 @@
 import type { MenuModule } from '../types'
 
 const menu: MenuModule = {
-  order: 160,
+  order: 10,
   key: 'oa',
-  name: 'OA 办公协同',
+  name: '办公协同',
   subGroups: [
     {
       key: 'home',
-      name: '工作台',
+      name: '首页',
       menus: [
         {
           key: 'oaHome',
-          name: '工作台',
+          name: 'OA 首页',
           icon: 'dashboard',
           iconColor: '#1677ff',
           url: '/pages-oa/home/index',

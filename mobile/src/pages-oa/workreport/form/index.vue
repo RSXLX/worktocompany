@@ -300,7 +300,7 @@ onMounted(getDetail)
       </wd-form>
 
       <!-- 已完成工作项 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-28rpx text-[#333] font-semibold">已完成工作</text>
           <text class="text-26rpx text-[#1677ff]" @click="addWorkItem">+ 添加</text>
@@ -308,7 +308,7 @@ onMounted(getDetail)
         <view
           v-for="(item, index) in formData.workItems"
           :key="index"
-          class="mb-16rpx rounded-12rpx bg-[#f7f8fa] p-20rpx"
+          class="mb-16rpx bg-[#f7f8fa] p-20rpx rounded-12rpx"
         >
           <view class="mb-12rpx flex items-center gap-12rpx">
             <wd-input
@@ -318,7 +318,7 @@ onMounted(getDetail)
               :maxlength="1000"
               placeholder="请输入工作内容"
             />
-            <wd-icon name="delete" size="32rpx" color="#f5222d" @click="removeWorkItem(index)" />
+            <wd-icon name="delete" size="32rpx" color="var(--app-color-danger)" @click="removeWorkItem(index)" />
           </view>
           <view class="flex items-center gap-12rpx">
             <text class="shrink-0 text-26rpx text-[#999]">完成进度</text>
@@ -332,7 +332,7 @@ onMounted(getDetail)
       </view>
 
       <!-- 工作计划项 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx flex items-center justify-between">
           <text class="text-28rpx text-[#333] font-semibold">工作计划</text>
           <text class="text-26rpx text-[#1677ff]" @click="addPlanItem">+ 添加</text>
@@ -340,7 +340,7 @@ onMounted(getDetail)
         <view
           v-for="(item, index) in formData.planItems"
           :key="index"
-          class="mb-16rpx flex items-center gap-12rpx rounded-12rpx bg-[#f7f8fa] p-20rpx"
+          class="mb-16rpx flex items-center gap-12rpx bg-[#f7f8fa] p-20rpx rounded-12rpx"
         >
           <wd-input
             v-model="item.content"
@@ -349,7 +349,7 @@ onMounted(getDetail)
             :maxlength="1000"
             placeholder="请输入计划内容"
           />
-          <wd-icon name="delete" size="32rpx" color="#f5222d" @click="removePlanItem(index)" />
+          <wd-icon name="delete" size="32rpx" color="var(--app-color-danger)" @click="removePlanItem(index)" />
         </view>
         <view v-if="!formData.planItems?.length" class="text-26rpx text-[#999]">
           暂无计划项，点击右上角添加

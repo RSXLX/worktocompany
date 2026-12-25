@@ -297,6 +297,7 @@ onMounted(getDetail)
           v-if="canSubmit"
           class="flex-1"
           type="warning"
+          variant="soft"
           :loading="submitLoading" @click="handleSubmitReceipt"
         >
           提交
@@ -305,6 +306,7 @@ onMounted(getDetail)
           v-if="isFinish"
           class="flex-1"
           type="success"
+          variant="soft"
           :loading="finishLoading" @click="handleFinishReceipt"
         >
           执行入库

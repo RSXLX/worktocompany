@@ -124,7 +124,7 @@ defineExpose({ open })
     <view class="flex flex-col" style="max-height: 85vh;">
       <view class="flex shrink-0 items-center justify-between px-24rpx pb-16rpx pt-24rpx">
         <text class="text-32rpx text-[#222] font-semibold">能力预览</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <scroll-view scroll-y class="min-h-0 flex-1">
         <view class="px-24rpx pb-32rpx">
@@ -135,10 +135,10 @@ defineExpose({ open })
           <view
             v-for="group in inputs"
             :key="group.key"
-            class="mb-16rpx rounded-12rpx bg-[#f7f8fa] px-20rpx py-16rpx"
+            class="mb-16rpx bg-[#f7f8fa] px-20rpx py-16rpx rounded-12rpx"
           >
             <view class="flex items-center gap-8rpx">
-              <wd-icon :name="group.icon" size="30rpx" color="#1677ff" />
+              <wd-icon :name="group.icon" size="30rpx" color="var(--app-link-color)" />
               <text class="text-26rpx text-[#333] font-semibold">{{ group.title }}</text>
               <wd-tag v-if="group.names.length > 1" type="primary" variant="light" round>
                 {{ group.names.length }}
@@ -152,14 +152,14 @@ defineExpose({ open })
             </view>
           </view>
           <view v-if="inputs.length" class="flex justify-center py-4rpx">
-            <wd-icon name="arrow-down" size="36rpx" color="#bbb" />
+            <wd-icon name="arrow-down" size="36rpx" color="var(--app-text-color-disabled)" />
           </view>
 
           <!-- Agent -->
-          <view class="flex items-center gap-20rpx border-2rpx border-[#1677ff] rounded-12rpx border-solid bg-white px-24rpx py-20rpx">
+          <view class="flex items-center gap-20rpx border-2rpx border-[#1677ff] border-solid bg-white px-24rpx py-20rpx rounded-12rpx">
             <view class="h-72rpx w-72rpx flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#e8f3ff]">
               <wd-img v-if="agent.avatar" :src="agent.avatar" width="72rpx" height="72rpx" mode="aspectFill" />
-              <wd-icon v-else name="robot" size="36rpx" color="#1677ff" />
+              <wd-icon v-else name="robot" size="36rpx" color="var(--app-link-color)" />
             </view>
             <view class="min-w-0 flex-1">
               <view class="truncate text-30rpx text-[#333] font-semibold">
@@ -173,16 +173,16 @@ defineExpose({ open })
 
           <!-- Agent 挂载 -->
           <view v-if="outputs.length" class="flex justify-center py-4rpx">
-            <wd-icon name="arrow-down" size="36rpx" color="#bbb" />
+            <wd-icon name="arrow-down" size="36rpx" color="var(--app-text-color-disabled)" />
           </view>
           <view class="grid grid-cols-2 gap-16rpx">
             <view
               v-for="group in outputs"
               :key="group.key"
-              class="min-w-0 rounded-12rpx bg-[#f7f8fa] px-20rpx py-16rpx"
+              class="min-w-0 bg-[#f7f8fa] px-20rpx py-16rpx rounded-12rpx"
             >
               <view class="flex items-center gap-8rpx">
-                <wd-icon :name="group.icon" size="30rpx" color="#1677ff" />
+                <wd-icon :name="group.icon" size="30rpx" color="var(--app-link-color)" />
                 <text class="truncate text-26rpx text-[#333] font-semibold">{{ group.title }}</text>
                 <wd-tag v-if="group.names.length > 1" type="primary" variant="light" round>
                   {{ group.names.length }}

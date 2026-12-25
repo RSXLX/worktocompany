@@ -80,13 +80,13 @@ onMounted(getList)
         <view
           v-for="item in activeItems"
           :key="item.id"
-          class="mb-16rpx flex items-center gap-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-16rpx flex items-center gap-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item)"
         >
           <wd-icon
             :name="item.type === PmsKnowledgeObjectType.FOLDER ? 'folder' : item.type === PmsKnowledgeObjectType.FILE ? 'file' : 'textarea'"
             size="36rpx"
-            :color="item.type === PmsKnowledgeObjectType.FOLDER ? '#fa8c16' : '#1677ff'"
+            :color="item.type === PmsKnowledgeObjectType.FOLDER ? 'var(--app-color-warning)' : 'var(--app-link-color)'"
             class="shrink-0"
           />
           <view class="min-w-0 flex-1">

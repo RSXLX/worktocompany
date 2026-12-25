@@ -111,7 +111,7 @@ async function handleImport() {
         <view
           v-for="t in tables"
           :key="t.name"
-          class="mb-16rpx flex items-center rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-16rpx flex items-center bg-white p-24rpx shadow-sm rounded-12rpx"
           :class="selected.includes(t.name) ? 'bg-[#eef4ff]!' : ''"
           @click="toggle(t.name)"
         >
@@ -123,7 +123,7 @@ async function handleImport() {
               {{ t.comment }}
             </view>
           </view>
-          <wd-icon v-if="selected.includes(t.name)" name="check" size="36rpx" color="#1677ff" />
+          <wd-icon v-if="selected.includes(t.name)" name="check" size="36rpx" color="var(--app-link-color)" />
         </view>
       </view>
     </scroll-view>

@@ -203,34 +203,34 @@ onShow(getDetail)
 
       <ReturnSalesLineList :return-id="currentId" readonly />
 
-      <view v-if="canQuality" class="mx-24rpx mt-24rpx rounded-12rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#ad6800] leading-40rpx">
+      <view v-if="canQuality" class="mx-24rpx mt-24rpx bg-[#fff7e6] p-24rpx text-26rpx text-[#ad6800] leading-40rpx rounded-12rpx">
         当前单据处于待检验状态，请前往【质量管理 - 退货检验（RQC）】中进行退货检验操作。
       </view>
 
-      <view v-if="hasFooter" class="mx-24rpx mt-24rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="hasFooter" class="mx-24rpx mt-24rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-20rpx text-28rpx text-[#333] font-semibold">
           销售退货操作
         </view>
         <view class="flex flex-wrap gap-16rpx text-28rpx">
-          <wd-button v-if="canUpdatePrepare" class="min-w-180rpx flex-1" type="warning" @click="handleEdit">
+          <wd-button v-if="canUpdatePrepare" class="min-w-180rpx flex-1" type="info" variant="soft" @click="handleEdit">
             编辑
           </wd-button>
-          <wd-button v-if="canSubmitPrepare" class="min-w-180rpx flex-1" type="warning" :loading="submitting" @click="handleSubmitReturnSales">
+          <wd-button v-if="canSubmitPrepare" class="min-w-180rpx flex-1" type="warning" variant="soft" :loading="submitting" @click="handleSubmitReturnSales">
             提交
           </wd-button>
-          <wd-button v-if="canQuality" class="min-w-180rpx flex-1" type="warning" @click="handleQuality">
+          <wd-button v-if="canQuality" class="min-w-180rpx flex-1" type="warning" variant="soft" @click="handleQuality">
             执行质检
           </wd-button>
-          <wd-button v-if="canFinish" class="min-w-180rpx flex-1" type="success" @click="handleFinish">
+          <wd-button v-if="canFinish" class="min-w-180rpx flex-1" type="success" variant="soft" @click="handleFinish">
             执行退货
           </wd-button>
-          <wd-button v-if="canStock" class="min-w-180rpx flex-1" type="success" @click="handleStock">
+          <wd-button v-if="canStock" class="min-w-180rpx flex-1" type="success" variant="soft" @click="handleStock">
             执行上架
           </wd-button>
-          <wd-button v-if="canDeletePrepare" class="min-w-180rpx flex-1" type="danger" :loading="deleting" @click="handleDelete">
+          <wd-button v-if="canDeletePrepare" class="min-w-180rpx flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
             删除
           </wd-button>
-          <wd-button v-if="canCancelStatus" class="min-w-180rpx flex-1" type="danger" @click="handleCancel">
+          <wd-button v-if="canCancelStatus" class="min-w-180rpx flex-1" type="danger" variant="soft" @click="handleCancel">
             取消
           </wd-button>
         </view>

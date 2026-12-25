@@ -42,13 +42,13 @@ defineExpose({ open })
     position="bottom"
     root-portal
     safe-area-inset-bottom
-    custom-style="max-height: 86vh; border-radius: 32rpx 32rpx 0 0; background-color: #f5f5f5;"
+    custom-style="max-height: 86vh; border-radius: 32rpx 32rpx 0 0; background-color: var(--app-page-color);"
     @after-leave="detail = undefined"
   >
     <view class="pb-24rpx pt-24rpx">
       <view class="mb-20rpx flex items-center justify-between gap-16rpx px-24rpx">
         <text class="min-w-0 flex-1 truncate text-32rpx text-[#222] font-semibold">{{ detail?.name || '短剧详情' }}</text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view v-if="loading" class="py-80rpx text-center">
         <wd-loading />
@@ -95,8 +95,8 @@ defineExpose({ open })
                   mode="aspectFill"
                   enable-preview
                 />
-                <view v-else class="h-140rpx w-140rpx flex items-center justify-center rounded-12rpx bg-[#f5f5f5]">
-                  <wd-icon name="user" size="48rpx" color="#bbb" />
+                <view v-else class="h-140rpx w-140rpx flex items-center justify-center bg-[#f5f5f5] rounded-12rpx">
+                  <wd-icon name="user" size="48rpx" color="var(--app-text-color-disabled)" />
                 </view>
                 <view class="mt-8rpx truncate text-22rpx text-[#666]">
                   {{ item.name }}

@@ -107,7 +107,7 @@ function onProductChange() {
 </script>
 
 <template>
-  <view class="mb-20rpx rounded-12rpx bg-white">
+  <view class="mb-20rpx bg-white rounded-12rpx">
     <view class="flex items-center justify-between px-24rpx py-16rpx">
       <text class="text-28rpx text-[#333] font-semibold">触发器 {{ index + 1 }}</text>
       <text class="text-26rpx text-[#fa4350]" @click="emit('remove')">删除</text>

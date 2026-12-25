@@ -208,7 +208,7 @@ onMounted(() => {
       <view class="mx-24rpx mb-12rpx mt-32rpx text-28rpx text-[#333] font-bold">
         {{ detailData?.type === 'http' ? '请求定义' : '查询 SQL' }}
       </view>
-      <view class="mx-24rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mx-24rpx bg-white p-24rpx rounded-12rpx">
         <text class="break-all text-24rpx text-[#333] leading-40rpx" user-select>{{ queryText }}</text>
       </view>
 
@@ -249,7 +249,7 @@ onMounted(() => {
       <view class="mx-24rpx mb-12rpx mt-32rpx text-28rpx text-[#333] font-bold">
         {{ testResult ? testTitle : '结果样例' }}
       </view>
-      <view class="mx-24rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mx-24rpx bg-white p-24rpx rounded-12rpx">
         <text class="break-all text-24rpx text-[#333] leading-40rpx" user-select>{{ resultText }}</text>
       </view>
       <view class="px-32rpx py-16rpx text-24rpx text-[#999] leading-40rpx">
@@ -281,6 +281,7 @@ onMounted(() => {
           v-if="hasAccessByCodes([AJ_DATA_SET_PERMISSION.COPY])"
           class="flex-1"
           type="warning"
+          variant="soft"
           :disabled="!detailData"
           @click="openCopy"
         >
@@ -290,6 +291,7 @@ onMounted(() => {
           v-if="hasAccessByCodes([AJ_DATA_SET_PERMISSION.DELETE])"
           class="flex-1"
           type="danger"
+          variant="soft"
           :loading="deleting"
           :disabled="!detailData"
           @click="handleDelete"

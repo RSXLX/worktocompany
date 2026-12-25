@@ -45,7 +45,7 @@ function handleSelect(item: AiAgentRespVO) {
       <view class="shrink-0 px-28rpx pb-12rpx pt-24rpx">
         <view class="flex items-center justify-between">
           <text class="text-31rpx text-[#333] font-semibold">选择 Agent</text>
-          <wd-icon name="close" size="36rpx" color="#666" @click="visible = false" />
+          <wd-icon name="close" size="36rpx" color="var(--app-text-color-regular)" @click="visible = false" />
         </view>
         <view class="mt-6rpx text-22rpx text-[#999]">
           发出首条消息后，会话固定使用该 Agent
@@ -72,7 +72,7 @@ function handleSelect(item: AiAgentRespVO) {
                 {{ item.description }}
               </view>
             </view>
-            <wd-icon v-if="item.id === activeId" name="check" size="32rpx" color="#1677ff" />
+            <wd-icon v-if="item.id === activeId" name="check" size="32rpx" color="var(--app-link-color)" />
           </view>
           <view v-if="filteredList.length === 0" class="py-80rpx text-center text-26rpx text-[#999]">
             没有匹配的 Agent

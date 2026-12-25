@@ -105,7 +105,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
@@ -152,10 +152,10 @@ onUnload(() => {
             <dict-tag :type="DICT_TYPE.MES_QC_CHECK_RESULT" :value="item.checkResult" />
           </view>
           <view class="mb-12rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">检测日期：</text>{{ formatDateTime(item.inspectDate) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">检测日期：</text>{{ formatDateTime(item.inspectDate) }}
           </view>
           <view v-if="item.inspectorNickname" class="mb-16rpx text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">检测人员：</text>{{ item.inspectorNickname }}
+            <text class="mr-8rpx shrink-0 text-[#999]">检测人员：</text>{{ item.inspectorNickname }}
           </view>
         </view>
       </view>

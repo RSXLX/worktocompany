@@ -69,7 +69,7 @@ function handleDetail(id: number) {
     <!-- 列表 -->
     <z-paging ref="pagingRef" v-model="list" :fixed="false" class="min-h-0 flex-1" :default-page-size="10" :refresher-enabled="true" :inside-more="true" :loading-more-default-as-loading="true" empty-view-text="暂无产品库存数据" @query="queryList">
       <view class="p-24rpx">
-        <view v-for="item in list" :key="item.id" class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm" @click="handleDetail(item.id)">
+        <view v-for="item in list" :key="item.id" class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx" @click="handleDetail(item.id)">
           <view class="p-24rpx">
             <view class="mb-16rpx flex items-start justify-between gap-16rpx">
               <view class="min-w-0 flex-1 truncate text-32rpx text-[#333] font-semibold">
@@ -81,13 +81,13 @@ function handleDetail(id: number) {
             </view>
             <view class="grid grid-cols-2 mb-12rpx gap-12rpx text-28rpx text-[#666]">
               <view>
-                <text class="text-[#999]">分类：</text>{{ item.categoryName }}
+                <text class="shrink-0 text-[#999]">分类：</text>{{ item.categoryName }}
               </view>
               <view>
-                <text class="text-[#999]">仓库：</text>{{ item.warehouseName }}
+                <text class="shrink-0 text-[#999]">仓库：</text>{{ item.warehouseName }}
               </view>
             </view>
-            <view class="rounded-12rpx bg-[#f8fafc] p-20rpx text-center">
+            <view class="bg-[#f8fafc] p-20rpx text-center rounded-12rpx">
               <view class="text-22rpx text-[#999]">
                 当前库存
               </view>

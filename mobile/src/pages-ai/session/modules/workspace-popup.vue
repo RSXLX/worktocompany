@@ -96,7 +96,7 @@ const actionSheetActions = computed(() => {
     actions.push({ name: '打开', value: 'open' })
   }
   if (modifiable.value) {
-    actions.push({ name: '删除', value: 'delete', color: '#f5222d' })
+    actions.push({ name: '删除', value: 'delete', color: 'var(--app-color-danger)' })
   }
   return actions
 }) // 单项操作
@@ -438,8 +438,8 @@ defineExpose({ refresh })
             <text v-if="workspace?.available" class="text-22rpx text-[#999]">{{ fileCount }} 个文件</text>
           </view>
           <view class="flex items-center gap-28rpx">
-            <wd-icon name="refresh" size="34rpx" :color="loading ? '#ccc' : '#666'" @click="refresh" />
-            <wd-icon name="close" size="36rpx" color="#666" @click="visible = false" />
+            <wd-icon name="refresh" size="34rpx" :color="loading ? 'var(--app-text-color-disabled)' : 'var(--app-text-color-regular)'" @click="refresh" />
+            <wd-icon name="close" size="36rpx" color="var(--app-text-color-regular)" @click="visible = false" />
           </view>
         </view>
         <view v-if="workspace?.workingDirectory" class="mt-8rpx break-all text-22rpx text-[#999]">
@@ -478,7 +478,7 @@ defineExpose({ refresh })
             打包下载
           </wd-button>
           <!-- #endif -->
-          <wd-button v-if="modifiable" size="small" type="danger" :disabled="checkedPaths.length === 0" @click="handleDelete(checkedPaths)">
+          <wd-button v-if="modifiable" size="small" type="danger" variant="soft" :disabled="checkedPaths.length === 0" @click="handleDelete(checkedPaths)">
             删除
           </wd-button>
           <wd-button size="small" variant="plain" @click="toggleSelecting">
@@ -486,8 +486,8 @@ defineExpose({ refresh })
           </wd-button>
         </view>
         <!-- #ifdef MP-WEIXIN -->
-        <view v-if="zipFile" class="mt-12rpx flex items-center gap-12rpx rounded-12rpx bg-[#f0f7ff] px-20rpx py-16rpx">
-          <wd-icon name="file" size="36rpx" color="#1677ff" />
+        <view v-if="zipFile" class="mt-12rpx flex items-center gap-12rpx bg-[#f0f7ff] px-20rpx py-16rpx rounded-12rpx">
+          <wd-icon name="file" size="36rpx" color="var(--app-link-color)" />
           <view class="min-w-0 flex-1">
             <view class="truncate text-24rpx text-[#333]">
               {{ zipFile.fileName }}
@@ -499,7 +499,7 @@ defineExpose({ refresh })
           <wd-button size="small" @click="handleShareZip">
             转发到聊天
           </wd-button>
-          <wd-icon name="close" size="30rpx" color="#999" @click="zipFile = undefined" />
+          <wd-icon name="close" size="30rpx" color="var(--app-text-color-secondary)" @click="zipFile = undefined" />
         </view>
         <!-- #endif -->
         <view v-if="uploading" class="mt-12rpx text-22rpx text-[#1677ff]">
@@ -543,9 +543,9 @@ defineExpose({ refresh })
               v-if="selecting"
               :name="checkedPaths.includes(file.path) ? 'check-circle-fill' : 'check-circle'"
               size="36rpx"
-              :color="checkedPaths.includes(file.path) ? '#1677ff' : '#ccc'"
+              :color="checkedPaths.includes(file.path) ? 'var(--app-link-color)' : 'var(--app-text-color-disabled)'"
             />
-            <wd-icon :name="file.directory ? 'folder' : 'file'" size="40rpx" :color="file.directory ? '#faad14' : '#1677ff'" />
+            <wd-icon :name="file.directory ? 'folder' : 'file'" size="40rpx" :color="file.directory ? 'var(--app-color-warning)' : 'var(--app-link-color)'" />
             <view class="min-w-0 flex-1">
               <view class="break-all text-27rpx text-[#333]">
                 {{ getEntryName(file) }}
@@ -554,7 +554,7 @@ defineExpose({ refresh })
                 {{ formatFileSize(file.size) }}<text v-if="file.updateTime"> · {{ formatDateTime(file.updateTime) }}</text>
               </view>
             </view>
-            <wd-icon v-if="!selecting && (modifiable || !file.directory)" name="more" size="36rpx" color="#999" @click.stop="openAction(file)" />
+            <wd-icon v-if="!selecting && (modifiable || !file.directory)" name="more" size="36rpx" color="var(--app-text-color-secondary)" @click.stop="openAction(file)" />
           </view>
         </view>
       </scroll-view>

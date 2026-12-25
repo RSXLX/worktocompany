@@ -78,7 +78,7 @@ onShow(async () => {
     <wd-navbar :title="navbarTitle" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-24rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <text
             v-if="showAddFriend"
             class="whitespace-nowrap text-26rpx text-[#333]"

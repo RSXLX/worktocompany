@@ -25,7 +25,7 @@ const visible = defineModel<boolean>({ default: false })
         <text class="min-w-0 flex-1 truncate text-32rpx text-[#222] font-semibold">
           {{ tool?.name || '工具预览' }}
         </text>
-        <wd-icon name="close" size="36rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="36rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <scroll-view v-if="tool" scroll-y class="max-h-[70vh]">
         <wd-cell-group border>

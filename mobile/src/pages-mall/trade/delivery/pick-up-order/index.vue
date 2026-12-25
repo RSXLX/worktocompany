@@ -165,7 +165,7 @@ onUnload(() => {
 
     <!-- 核销码核销入口 -->
     <view v-if="hasAccessByCodes(['trade:order:pick-up'])" class="px-24rpx pt-24rpx">
-      <wd-button block type="success" @click="openVerifyPopup">
+      <wd-button block type="success" variant="soft" @click="openVerifyPopup">
         核销码核销
       </wd-button>
     </view>
@@ -187,7 +187,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white p-24rpx shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">

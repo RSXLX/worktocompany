@@ -235,7 +235,7 @@ onUnmounted(() => {
       empty-view-text="暂无工单 BOM"
       @query="queryList"
     >
-      <view v-for="item in list" :key="item.id || item.itemId" class="mb-16rpx rounded-12rpx bg-white p-20rpx shadow-sm">
+      <view v-for="item in list" :key="item.id || item.itemId" class="mb-16rpx bg-white p-20rpx shadow-sm rounded-12rpx">
         <view class="mb-12rpx flex items-start justify-between gap-16rpx">
           <view class="min-w-0 flex-1">
             <view class="truncate text-28rpx text-[#333] font-semibold">

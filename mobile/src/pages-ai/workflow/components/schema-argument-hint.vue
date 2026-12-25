@@ -6,7 +6,7 @@ defineProps<{
 
 <template>
   <!-- 入参结构：来自工具的入参 JSON Schema -->
-  <view v-if="schemaArguments.length > 0" class="mt-12rpx rounded-12rpx bg-white px-24rpx py-16rpx text-22rpx text-[#999] leading-34rpx">
+  <view v-if="schemaArguments.length > 0" class="mt-12rpx bg-white px-24rpx py-16rpx text-22rpx text-[#999] leading-34rpx rounded-12rpx">
     <view class="mb-4rpx text-[#666]">
       工具入参（* 为必填）
     </view>

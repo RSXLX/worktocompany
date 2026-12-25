@@ -74,7 +74,7 @@ defineExpose({ open })
     <view class="p-24rpx">
       <view class="mb-24rpx flex items-center justify-between">
         <text class="text-32rpx text-[#333] font-semibold">发放 - {{ item?.itemName || '' }}</text>
-        <wd-icon name="close" size="32rpx" color="#999" @click="visible = false" />
+        <wd-icon name="close" size="32rpx" color="var(--app-text-color-secondary)" @click="visible = false" />
       </view>
       <view class="mb-16rpx text-26rpx text-[#999]">
         申请数量：{{ item?.applyQuantity ?? 0 }}{{ item?.unit || '' }}

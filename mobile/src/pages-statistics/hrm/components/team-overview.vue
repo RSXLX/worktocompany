@@ -44,7 +44,7 @@ function openEmployeeList(surveyType?: HrmEmployeeSurveyTypeValue) {
 </script>
 
 <template>
-  <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+  <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
     <view class="border-b border-b-[#f0f0f0] px-24rpx py-20rpx text-30rpx text-[#333] font-semibold">
       我的团队（{{ currentMonthRange }}）
     </view>
@@ -52,7 +52,7 @@ function openEmployeeList(surveyType?: HrmEmployeeSurveyTypeValue) {
       <view
         v-for="item in overviewItems"
         :key="item.label"
-        class="rounded-12rpx bg-[#f7f8fa] px-12rpx py-24rpx text-center"
+        class="bg-[#f7f8fa] px-12rpx py-24rpx text-center rounded-12rpx"
         :class="canOpenEmployeeList ? 'active:opacity-80' : 'opacity-80'"
         @click="openEmployeeList(item.surveyType)"
       >

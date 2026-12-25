@@ -113,7 +113,7 @@ onMounted(getDetail)
         <view
           v-for="clock in detail.clockList"
           :key="clock.id || String(clock.clockTime)"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-12rpx flex items-center justify-between gap-12rpx">
             <dict-tag
@@ -127,13 +127,13 @@ onMounted(getDetail)
             />
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">应打卡：</text>{{ formatDateTime(clock.attendanceTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">应打卡：</text>{{ formatDateTime(clock.attendanceTime) }}
           </view>
           <view class="mb-8rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">打卡时间：</text>{{ formatDateTime(clock.clockTime) }}
+            <text class="mr-8rpx shrink-0 text-[#999]">打卡时间：</text>{{ formatDateTime(clock.clockTime) }}
           </view>
           <view v-if="clock.address" class="text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">地点：</text>{{ clock.address }}
+            <text class="mr-8rpx shrink-0 text-[#999]">地点：</text>{{ clock.address }}
           </view>
         </view>
       </view>

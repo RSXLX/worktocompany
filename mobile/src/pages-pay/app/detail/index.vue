@@ -160,10 +160,10 @@ onUnload(() => {
         <wd-button v-if="hasAccessByCodes(['pay:app:update']) && detailData.status != null" class="flex-1" :type="detailData.status === CommonStatusEnum.ENABLE ? 'info' : 'success'" :loading="statusChanging" @click="handleToggleStatus">
           {{ detailData.status === CommonStatusEnum.ENABLE ? '停用' : '启用' }}
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['pay:app:update'])" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="hasAccessByCodes(['pay:app:update'])" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['pay:app:delete'])" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="hasAccessByCodes(['pay:app:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>

@@ -193,7 +193,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 申请事由 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           申请事由
         </view>
@@ -206,7 +206,7 @@ onUnload(() => {
       </view>
 
       <!-- 领用明细 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           领用明细（{{ detailData?.items?.length ?? 0 }}）
         </view>
@@ -216,7 +216,7 @@ onUnload(() => {
         <view
           v-for="row in detailData?.items"
           :key="row.id"
-          class="mb-16rpx rounded-12rpx bg-[#f7f8fa] p-24rpx"
+          class="mb-16rpx bg-[#f7f8fa] p-24rpx rounded-12rpx"
         >
           <view class="mb-12rpx flex items-center justify-between gap-12rpx">
             <text class="line-clamp-1 min-w-0 flex-1 text-30rpx text-[#333] font-semibold">{{ row.itemName }}</text>
@@ -234,7 +234,7 @@ onUnload(() => {
       </view>
 
       <!-- 附件 -->
-      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           附件（{{ detailData.fileUrls.length }}）
         </view>
@@ -256,13 +256,13 @@ onUnload(() => {
         <template v-if="canRework">
           <wd-button
             v-if="hasAccessByCodes(['oa:supply-apply:update'])"
-            class="flex-1" type="warning" @click="handleEdit"
+            class="flex-1" type="info" variant="soft" @click="handleEdit"
           >
             编辑
           </wd-button>
           <wd-button
             v-if="hasAccessByCodes(['oa:supply-apply:delete'])"
-            class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+            class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
           >
             删除
           </wd-button>
@@ -275,7 +275,7 @@ onUnload(() => {
         </template>
         <wd-button
           v-if="detailData?.status === BpmProcessInstanceStatus.RUNNING && hasAccessByCodes(['oa:supply-apply:update'])"
-          class="flex-1" type="danger" :loading="cancelling" @click="handleCancel"
+          class="flex-1" type="danger" variant="soft" :loading="cancelling" @click="handleCancel"
         >
           取消申请
         </wd-button>

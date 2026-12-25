@@ -55,15 +55,15 @@ function getUserTypeColor(userType?: number) {
   const dict = getDictObj(DICT_TYPE.USER_TYPE, userType ?? 0)
   switch (dict?.colorType) {
     case 'success':
-      return '#67C23A'
+      return 'var(--app-color-success)'
     case 'info':
-      return '#909399'
+      return 'var(--app-text-color-secondary)'
     case 'warning':
-      return '#E6A23C'
+      return 'var(--app-color-warning)'
     case 'danger':
-      return '#F56C6C'
+      return 'var(--app-color-danger)'
   }
-  return '#409EFF'
+  return 'var(--app-link-color)'
 }
 
 /** 售后日志：节点文案（用户类型首字，缺省为「系」） */
@@ -189,7 +189,7 @@ onMounted(loadDetail)
     <!-- 详情内容 -->
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <view v-if="detailData" class="p-24rpx">
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx flex items-start justify-between gap-16rpx">
             <view class="min-w-0">
               <view class="truncate text-32rpx text-[#333] font-semibold">
@@ -202,14 +202,14 @@ onMounted(loadDetail)
             <dict-tag :type="DICT_TYPE.TRADE_AFTER_SALE_STATUS" :value="detailData.status" />
           </view>
           <view class="grid grid-cols-2 gap-x-20rpx gap-y-12rpx text-26rpx">
-            <view><text class="text-[#999]">订单号：</text>{{ detailData.orderNo }}</view>
-            <view><text class="text-[#999]">售后方式：</text>{{ getDictLabel(DICT_TYPE.TRADE_AFTER_SALE_WAY, detailData.way) }}</view>
-            <view><text class="text-[#999]">售后类型：</text>{{ getDictLabel(DICT_TYPE.TRADE_AFTER_SALE_TYPE, detailData.type) }}</view>
-            <view><text class="text-[#999]">退款金额：</text>{{ formatDisplayMoney(detailData.refundPrice) }}</view>
+            <view><text class="shrink-0 text-[#999]">订单号：</text>{{ detailData.orderNo }}</view>
+            <view><text class="shrink-0 text-[#999]">售后方式：</text>{{ getDictLabel(DICT_TYPE.TRADE_AFTER_SALE_WAY, detailData.way) }}</view>
+            <view><text class="shrink-0 text-[#999]">售后类型：</text>{{ getDictLabel(DICT_TYPE.TRADE_AFTER_SALE_TYPE, detailData.type) }}</view>
+            <view><text class="shrink-0 text-[#999]">退款金额：</text>{{ formatDisplayMoney(detailData.refundPrice) }}</view>
           </view>
         </view>
 
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             售后商品
           </view>
@@ -235,30 +235,30 @@ onMounted(loadDetail)
         </view>
 
         <!-- 订单信息 -->
-        <view v-if="detailData.order" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-if="detailData.order" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             订单信息
           </view>
           <view class="text-26rpx space-y-10rpx">
             <view class="flex items-center">
-              <text class="text-[#999]">配送方式：</text>
+              <text class="shrink-0 text-[#999]">配送方式：</text>
               <dict-tag :type="DICT_TYPE.TRADE_DELIVERY_TYPE" :value="detailData.order.deliveryType" />
             </view>
-            <view><text class="text-[#999]">收货人：</text>{{ detailData.order.receiverName }}</view>
-            <view><text class="text-[#999]">手机号：</text>{{ detailData.order.receiverMobile }}</view>
-            <view><text class="text-[#999]">买家留言：</text>{{ detailData.order.userRemark }}</view>
+            <view><text class="shrink-0 text-[#999]">收货人：</text>{{ detailData.order.receiverName }}</view>
+            <view><text class="shrink-0 text-[#999]">手机号：</text>{{ detailData.order.receiverMobile }}</view>
+            <view><text class="shrink-0 text-[#999]">买家留言：</text>{{ detailData.order.userRemark }}</view>
           </view>
         </view>
 
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             申请信息
           </view>
           <view class="text-26rpx space-y-10rpx">
-            <view><text class="text-[#999]">申请原因：</text>{{ detailData.applyReason }}</view>
-            <view><text class="text-[#999]">补充描述：</text>{{ detailData.applyDescription }}</view>
+            <view><text class="shrink-0 text-[#999]">申请原因：</text>{{ detailData.applyReason }}</view>
+            <view><text class="shrink-0 text-[#999]">补充描述：</text>{{ detailData.applyDescription }}</view>
             <view v-if="detailData.applyPicUrls?.length">
-              <text class="text-[#999]">申请图片：</text>
+              <text class="shrink-0 text-[#999]">申请图片：</text>
               <view class="mt-12rpx flex flex-wrap gap-12rpx">
                 <wd-img
                   v-for="url in detailData.applyPicUrls"
@@ -272,21 +272,21 @@ onMounted(loadDetail)
           </view>
         </view>
 
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             处理信息
           </view>
           <view class="text-26rpx space-y-10rpx">
-            <view><text class="text-[#999]">审核备注：</text>{{ detailData.auditReason }}</view>
-            <view><text class="text-[#999]">审核时间：</text>{{ formatDateTime(detailData.auditTime) }}</view>
-            <view><text class="text-[#999]">退货物流：</text>{{ detailData.logisticsNo }}</view>
-            <view><text class="text-[#999]">收货时间：</text>{{ formatDateTime(detailData.receiveTime) }}</view>
-            <view><text class="text-[#999]">退款时间：</text>{{ formatDateTime(detailData.refundTime) }}</view>
+            <view><text class="shrink-0 text-[#999]">审核备注：</text>{{ detailData.auditReason }}</view>
+            <view><text class="shrink-0 text-[#999]">审核时间：</text>{{ formatDateTime(detailData.auditTime) }}</view>
+            <view><text class="shrink-0 text-[#999]">退货物流：</text>{{ detailData.logisticsNo }}</view>
+            <view><text class="shrink-0 text-[#999]">收货时间：</text>{{ formatDateTime(detailData.receiveTime) }}</view>
+            <view><text class="shrink-0 text-[#999]">退款时间：</text>{{ formatDateTime(detailData.refundTime) }}</view>
           </view>
         </view>
 
         <!-- 售后日志 -->
-        <view v-if="detailData.logs?.length" class="mb-160rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-if="detailData.logs?.length" class="mb-160rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             售后日志
           </view>
@@ -321,13 +321,13 @@ onMounted(loadDetail)
     <!-- 底部操作按钮：按售后状态 + 权限显式展示，每个动作各自的按钮 + 处理函数 -->
     <view v-if="detailData && (canDisagree || canAgree || canReceive || canRefund)" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="canDisagree" class="flex-1" type="danger" @click="openReject('disagree')">
+        <wd-button v-if="canDisagree" class="flex-1" type="danger" variant="soft" @click="openReject('disagree')">
           拒绝售后
         </wd-button>
         <wd-button v-if="canAgree" class="flex-1" type="primary" :loading="submitting" @click="handleAgree">
           同意售后
         </wd-button>
-        <wd-button v-if="canReceive" class="flex-1" type="danger" @click="openReject('refuse')">
+        <wd-button v-if="canReceive" class="flex-1" type="danger" variant="soft" @click="openReject('refuse')">
           拒绝收货
         </wd-button>
         <wd-button v-if="canReceive" class="flex-1" type="primary" :loading="submitting" @click="handleReceive">

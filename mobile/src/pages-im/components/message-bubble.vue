@@ -209,8 +209,8 @@ onUnmounted(() => voicePlayer.stop(voiceKey))
 }
 
 .im-message-bubble--self {
-  background: #95ec69;
-  color: #1f1f1f;
+  background: var(--app-link-tint);
+  color: var(--app-text-color-primary);
 
   &::after {
     position: absolute;
@@ -218,13 +218,13 @@ onUnmounted(() => voicePlayer.stop(voiceKey))
     right: -8rpx;
     content: '';
     border: 9rpx solid transparent;
-    border-left-color: #95ec69;
+    border-left-color: var(--app-link-tint);
   }
 }
 
 .im-message-bubble--other {
-  background: #fff;
-  color: #333;
+  background: var(--app-surface-color);
+  color: var(--app-text-color-primary);
 
   &::after {
     position: absolute;
@@ -232,13 +232,13 @@ onUnmounted(() => voicePlayer.stop(voiceKey))
     left: -8rpx;
     content: '';
     border: 9rpx solid transparent;
-    border-right-color: #fff;
+    border-right-color: var(--app-surface-color);
   }
 }
 
 .im-message-bubble--centered {
-  background: #fff;
-  color: #333;
+  background: var(--app-surface-color);
+  color: var(--app-text-color-primary);
 }
 
 .im-message-bubble--plain,

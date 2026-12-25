@@ -110,7 +110,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="p-24rpx">
@@ -125,19 +125,19 @@ onUnload(() => {
               <text class="min-w-0 flex-1 truncate">{{ item.category }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">参数键名：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">参数键名：</text>
               <text class="min-w-0 flex-1 truncate">{{ item.key }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">参数键值：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">参数键值：</text>
               <text class="min-w-0 flex-1 truncate">{{ item.value }}</text>
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">是否可见：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">是否可见：</text>
               <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="item.visible" />
             </view>
             <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">创建时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">创建时间：</text>
               <text>{{ formatDateTime(item.createTime) }}</text>
             </view>
           </view>

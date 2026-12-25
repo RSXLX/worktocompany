@@ -208,7 +208,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 公文正文：富文本消毒后渲染；纯文本（移动端自产）用 pre-wrap 保留换行 -->
-      <view class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           公文正文
         </view>
@@ -228,7 +228,7 @@ onUnload(() => {
       </view>
 
       <!-- 附件 -->
-      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-if="detailData?.fileUrls?.length" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-16rpx text-28rpx text-[#333] font-semibold">
           附件（{{ detailData.fileUrls.length }}）
         </view>
@@ -246,11 +246,11 @@ onUnload(() => {
       <!-- 正式公文 -->
       <view
         v-if="detailData?.formalFileUrl"
-        class="mt-20rpx flex items-center justify-between rounded-12rpx bg-white p-24rpx"
+        class="mt-20rpx flex items-center justify-between bg-white p-24rpx rounded-12rpx"
         @click="openAttachment(detailData.formalFileUrl)"
       >
         <text class="text-28rpx text-[#333]">正式公文</text>
-        <wd-icon name="arrow-right" size="28rpx" color="#999" />
+        <wd-icon name="arrow-right" size="28rpx" color="var(--app-text-color-secondary)" />
       </view>
     </view>
 
@@ -260,7 +260,7 @@ onUnload(() => {
         <template v-if="detailData?.status === BpmProcessInstanceStatus.NOT_START">
           <wd-button
             v-if="hasAccessByCodes(['oa:officialdoc-send:update'])"
-            class="flex-1" type="warning" @click="handleEdit"
+            class="flex-1" type="info" variant="soft" @click="handleEdit"
           >
             编辑
           </wd-button>
@@ -274,13 +274,13 @@ onUnload(() => {
         <!-- 未提交、审批不通过和已取消的发文允许删除 -->
         <wd-button
           v-if="isDeletableStatus && hasAccessByCodes(['oa:officialdoc-send:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>
         <wd-button
           v-if="detailData?.status === BpmProcessInstanceStatus.RUNNING && hasAccessByCodes(['oa:officialdoc-send:update'])"
-          class="flex-1" type="danger" :loading="cancelling" @click="handleCancel"
+          class="flex-1" type="danger" variant="soft" :loading="cancelling" @click="handleCancel"
         >
           撤销发文
         </wd-button>

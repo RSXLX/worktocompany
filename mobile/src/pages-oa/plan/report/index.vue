@@ -185,16 +185,16 @@ async function handleSubmitComment() {
     <!-- 统计周期：上一期 / 当前期（点击选择日期） / 下一期 -->
     <view class="flex items-center justify-between bg-white px-24rpx py-16rpx">
       <view class="flex items-center gap-8rpx text-28rpx text-[#1677ff]" @click="handlePeriodChange(-1)">
-        <wd-icon name="arrow-left" size="28rpx" color="#1677ff" />
+        <wd-icon name="arrow-left" size="28rpx" color="var(--app-link-color)" />
         <text>上一期</text>
       </view>
       <view class="flex items-center gap-8rpx text-28rpx text-[#333] font-semibold" @click="periodPickerVisible = true">
         <text>{{ periodText }}</text>
-        <wd-icon name="arrow-down" size="28rpx" color="#999" />
+        <wd-icon name="arrow-down" size="28rpx" color="var(--app-text-color-secondary)" />
       </view>
       <view class="flex items-center gap-8rpx text-28rpx text-[#1677ff]" @click="handlePeriodChange(1)">
         <text>下一期</text>
-        <wd-icon name="arrow-right" size="28rpx" color="#1677ff" />
+        <wd-icon name="arrow-right" size="28rpx" color="var(--app-link-color)" />
       </view>
     </view>
 
@@ -220,7 +220,7 @@ async function handleSubmitComment() {
         <view
           v-for="item in list"
           :key="item.userId"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-24rpx bg-white p-24rpx rounded-12rpx"
           @click="handleView(item)"
         >
           <view class="mb-12rpx flex items-center justify-between gap-12rpx">

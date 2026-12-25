@@ -90,7 +90,7 @@ defineExpose({ loadStatistics })
           <text class="text-30rpx text-[#333] font-semibold">
             {{ formatHrmYearMonth(yearMonth.year, yearMonth.month) }}
           </text>
-          <wd-icon name="arrow-down" size="28rpx" color="#666" />
+          <wd-icon name="arrow-down" size="28rpx" color="var(--app-text-color-regular)" />
         </view>
         <wd-datetime-picker
           v-model="selectedMonth"
@@ -125,14 +125,14 @@ defineExpose({ loadStatistics })
             异常
           </view>
           <view class="flex items-center gap-8rpx">
-            <view class="h-10rpx w-10rpx rounded-full bg-[#d9d9d9]" />
+            <view class="h-10rpx w-10rpx rounded-full bg-[var(--app-border-color)]" />
             休息
           </view>
         </view>
       </view>
 
       <!-- 选日详情 -->
-      <view class="mx-24rpx mt-20rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+      <view class="mx-24rpx mt-20rpx bg-white p-24rpx shadow-sm rounded-16rpx">
         <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
           {{ formatDate(selectedDate, "MM月DD日") }} 打卡详情
         </view>
@@ -183,13 +183,13 @@ defineExpose({ loadStatistics })
       </view>
 
       <!-- 月汇总 -->
-      <view class="mx-24rpx mt-20rpx rounded-16rpx bg-white p-24rpx shadow-sm">
+      <view class="mx-24rpx mt-20rpx bg-white p-24rpx shadow-sm rounded-16rpx">
         <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
           {{ String(yearMonth.month).padStart(2, "0") }}月汇总
         </view>
         <view class="grid grid-cols-3 gap-16rpx">
           <view
-            class="rounded-12rpx bg-[#f7f8fa] px-12rpx py-20rpx text-center"
+            class="bg-[#f7f8fa] px-12rpx py-20rpx text-center rounded-12rpx"
           >
             <view class="text-22rpx text-[#999]">
               应出勤(天)
@@ -199,7 +199,7 @@ defineExpose({ loadStatistics })
             </view>
           </view>
           <view
-            class="rounded-12rpx bg-[#f7f8fa] px-12rpx py-20rpx text-center"
+            class="bg-[#f7f8fa] px-12rpx py-20rpx text-center rounded-12rpx"
           >
             <view class="text-22rpx text-[#999]">
               实出勤(天)
@@ -209,7 +209,7 @@ defineExpose({ loadStatistics })
             </view>
           </view>
           <view
-            class="rounded-12rpx bg-[#f7f8fa] px-12rpx py-20rpx text-center"
+            class="bg-[#f7f8fa] px-12rpx py-20rpx text-center rounded-12rpx"
           >
             <view class="text-22rpx text-[#999]">
               迟到(次)
@@ -219,7 +219,7 @@ defineExpose({ loadStatistics })
             </view>
           </view>
           <view
-            class="rounded-12rpx bg-[#f7f8fa] px-12rpx py-20rpx text-center"
+            class="bg-[#f7f8fa] px-12rpx py-20rpx text-center rounded-12rpx"
           >
             <view class="text-22rpx text-[#999]">
               早退(次)
@@ -229,7 +229,7 @@ defineExpose({ loadStatistics })
             </view>
           </view>
           <view
-            class="rounded-12rpx bg-[#f7f8fa] px-12rpx py-20rpx text-center"
+            class="bg-[#f7f8fa] px-12rpx py-20rpx text-center rounded-12rpx"
           >
             <view class="text-22rpx text-[#999]">
               缺卡(次)
@@ -239,7 +239,7 @@ defineExpose({ loadStatistics })
             </view>
           </view>
           <view
-            class="rounded-12rpx bg-[#f7f8fa] px-12rpx py-20rpx text-center"
+            class="bg-[#f7f8fa] px-12rpx py-20rpx text-center rounded-12rpx"
           >
             <view class="text-22rpx text-[#999]">
               请假(天)
@@ -257,15 +257,15 @@ defineExpose({ loadStatistics })
 <style lang="scss" scoped>
 .statistics-calendar {
   :deep(.attendance-day-normal .wd-month__day-bottom) {
-    color: #52c41a;
+    color: var(--app-color-success);
   }
 
   :deep(.attendance-day-abnormal .wd-month__day-bottom) {
-    color: #ff4d4f;
+    color: var(--app-color-danger);
   }
 
   :deep(.attendance-day-rest .wd-month__day-bottom) {
-    color: #d9d9d9;
+    color: var(--app-border-color);
   }
 }
 </style>

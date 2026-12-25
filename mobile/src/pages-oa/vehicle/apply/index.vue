@@ -113,7 +113,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx"
+          class="mb-24rpx bg-white p-24rpx rounded-12rpx"
           @click="handleDetail(item)"
         >
           <view class="mb-16rpx flex items-center justify-between gap-12rpx">
@@ -122,22 +122,22 @@ onUnload(() => {
             <dict-tag v-else :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="item.status" />
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">用车事由：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">用车事由：</text>
             <text class="line-clamp-1 min-w-0 flex-1">{{ item.reason }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">车牌号：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">车牌号：</text>
             <text>{{ item.vehicleNo }}</text>
             <text v-if="item.returnStatus != null" class="ml-16rpx">
               <dict-tag :type="DICT_TYPE.OA_VEHICLE_RETURN_STATUS" :value="item.returnStatus" />
             </text>
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">预计出车：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">预计出车：</text>
             <text>{{ formatDateTime(item.startTime) }}</text>
           </view>
           <view class="mb-12rpx flex items-center text-28rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">预计回车：</text>
+            <text class="mr-8rpx shrink-0 text-[#999]">预计回车：</text>
             <text>{{ formatDateTime(item.endTime) }}</text>
           </view>
           <view class="flex items-center justify-between text-24rpx text-[#999]">

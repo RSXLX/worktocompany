@@ -188,7 +188,7 @@ defineExpose({ validate })
       </wd-form-item>
     </wd-cell-group>
 
-    <view class="mx-24rpx mt-16rpx rounded-12rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff]">
+    <view class="mx-24rpx mt-16rpx bg-[#e6f4ff] px-24rpx py-20rpx text-24rpx text-[#1677ff] rounded-12rpx">
       总分 = 评分 × 维度权重 × 指标权重，再累加；维度权重合计须为 100%，不可编辑维度的指标权重合计须为 100%，可编辑维度不可超过 100%。
     </view>
 
@@ -225,7 +225,7 @@ defineExpose({ validate })
 
       <view
         v-if="!model.dimensions?.length"
-        class="mx-24rpx rounded-12rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm"
+        class="mx-24rpx bg-white py-60rpx text-center text-28rpx text-[#999] shadow-sm rounded-12rpx"
       >
         暂无考核维度
       </view>
@@ -233,7 +233,7 @@ defineExpose({ validate })
       <view
         v-for="(dimension, dimensionIndex) in model.dimensions"
         :key="dimensionIndex"
-        class="mx-24rpx mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+        class="mx-24rpx mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
       >
         <view class="border-b border-[#f0f0f0] px-24rpx py-20rpx">
           <view class="mb-8rpx flex items-start justify-between gap-16rpx">

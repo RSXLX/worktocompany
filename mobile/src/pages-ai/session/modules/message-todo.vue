@@ -27,20 +27,20 @@ function getIcon(status: string) {
 function getColor(status: string) {
   switch (status) {
     case AiSessionMessageTodoStatusEnum.COMPLETED:
-      return '#bbb'
+      return 'var(--app-text-color-disabled)'
     case AiSessionMessageTodoStatusEnum.IN_PROGRESS:
-      return '#1677ff'
+      return 'var(--app-link-color)'
     default:
-      return '#666'
+      return 'var(--app-text-color-regular)'
   }
 }
 </script>
 
 <template>
   <!-- 任务进度：本条回复里最新一份 todo_write 清单 -->
-  <view class="my-8rpx border border-[#eee] rounded-16rpx border-solid bg-[#fafafa] px-24rpx py-18rpx">
+  <view class="my-8rpx border border-[#eee] border-solid bg-[#fafafa] px-24rpx py-18rpx rounded-16rpx">
     <view class="mb-8rpx flex items-center gap-8rpx text-24rpx text-[#999]">
-      <wd-icon name="list" size="24rpx" color="#999" />
+      <wd-icon name="list" size="24rpx" color="var(--app-text-color-secondary)" />
       <text>任务</text>
       <text>{{ completedCount }}/{{ todos.length }}</text>
     </view>

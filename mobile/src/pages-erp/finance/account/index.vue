@@ -115,7 +115,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="erp-list-card relative mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="erp-list-card relative mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
           @click="handleDetail(item.id)"
         >
           <view class="p-24rpx">
@@ -132,18 +132,18 @@ onUnload(() => {
             </view>
             <view class="mb-12rpx flex text-28rpx text-[#666]">
               <view class="min-w-0 flex-1">
-                <text class="mr-8rpx text-[#999]">编码：</text>{{ item.no }}
+                <text class="mr-8rpx shrink-0 text-[#999]">编码：</text>{{ item.no }}
               </view>
               <view class="w-180rpx text-right">
-                <text class="mr-8rpx text-[#999]">排序：</text>{{ item.sort }}
+                <text class="mr-8rpx shrink-0 text-[#999]">排序：</text>{{ item.sort }}
               </view>
             </view>
             <view v-if="item.remark" class="mb-12rpx flex text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">备注：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">备注：</text>
               <text class="line-clamp-1 min-w-0 flex-1">{{ item.remark }}</text>
             </view>
             <view v-if="item.createTime" class="text-28rpx text-[#666]">
-              <text class="mr-8rpx text-[#999]">创建时间：</text>
+              <text class="mr-8rpx shrink-0 text-[#999]">创建时间：</text>
               <text>{{ formatDateTime(item.createTime) }}</text>
             </view>
           </view>

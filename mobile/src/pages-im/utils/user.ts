@@ -12,7 +12,7 @@ import {
 } from '@/utils/constants'
 
 const EMPTY_MENTIONS: MentionCandidate[] = [] // 无 @ 场景复用稳定空数组
-const AVATAR_BG_COLORS = ['#07C160', '#1A95FF', '#FA9D3B', '#9163E0', '#F76760', '#1ABC9C'] // 头像色卡底色调色板（参考微信）
+const AVATAR_TONE_COUNT = 6 // 点缀色数量，见 src/style/tokens.scss 的 --app-tone-*
 
 /** 判断当前用户是否已退出群聊 */
 export function isGroupQuit(group?: Group | null): boolean {
@@ -217,14 +217,9 @@ export function getAvatarText(name?: string): string {
   return letters.slice(0, 2).join('').toUpperCase()
 }
 
-/** 获取头像色卡底色 */
-export function getAvatarBgColor(name?: string): string {
-  if (!name) {
-    return '#909399'
-  }
-  let hash = 0
-  for (let i = 0; i < name.length; i++) {
-    hash += name.charCodeAt(i)
-  }
-  return AVATAR_BG_COLORS[hash % AVATAR_BG_COLORS.length]
+/** 获取文字头像的配色：同一个名字始终是同一种点缀色，算法与 yd-avatar 一致 */
+export function getAvatarToneStyle(name?: string) {
+  const sum = Array.from(name || '').reduce((total, char) => total + char.codePointAt(0)!, 0)
+  const tone = (sum % AVATAR_TONE_COUNT) + 1
+  return { color: `var(--app-tone-${tone})`, backgroundColor: `var(--app-tone-${tone}-tint)` }
 }

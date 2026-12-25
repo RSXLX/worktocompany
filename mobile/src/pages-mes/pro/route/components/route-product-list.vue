@@ -197,7 +197,7 @@ onUnmounted(() => {
       暂无关联产品
     </view>
     <view v-else class="px-24rpx pb-8rpx">
-      <view v-for="item in list" :key="item.id" class="mb-20rpx rounded-12rpx bg-[#f8fafc] p-20rpx">
+      <view v-for="item in list" :key="item.id" class="mb-20rpx bg-[#f8fafc] p-20rpx rounded-12rpx">
         <view class="mb-12rpx flex items-start justify-between gap-16rpx">
           <view class="min-w-0 flex-1">
             <view class="truncate text-30rpx text-[#333] font-semibold">

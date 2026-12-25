@@ -75,7 +75,7 @@ onMounted(getSummary)
 
     <scroll-view class="min-h-0 flex-1" scroll-y scroll-with-animation>
       <view class="p-24rpx space-y-24rpx">
-        <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="flex items-center justify-between border-b border-b-[#f0f0f0] px-24rpx py-20rpx">
             <text class="text-30rpx text-[#333] font-semibold">
               HR 统计
@@ -86,7 +86,7 @@ onMounted(getSummary)
           </view>
         </view>
 
-        <view v-if="loading && !summary" class="rounded-12rpx bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm">
+        <view v-if="loading && !summary" class="bg-white py-64rpx text-center text-26rpx text-[#999] shadow-sm rounded-12rpx">
           <wd-loading size="32rpx" />
           <view class="mt-12rpx">
             正在加载工作台数据

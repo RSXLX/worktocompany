@@ -219,22 +219,22 @@ onUnmounted(closeSource)
     />
 
     <!-- 连接状态卡片 -->
-    <view class="mx-24rpx mt-24rpx rounded-16rpx bg-white p-32rpx shadow-sm">
+    <view class="mx-24rpx mt-24rpx bg-white p-32rpx shadow-sm rounded-16rpx">
       <view class="mb-24rpx flex items-center">
         <view class="mr-16rpx h-20rpx w-20rpx rounded-full" :class="connected ? 'bg-[#07c160]' : 'bg-[#fa5151]'" />
         <text class="text-32rpx font-semibold">连接管理</text>
       </view>
-      <view class="mb-24rpx flex items-center rounded-12rpx bg-[#f7f8fa] p-24rpx">
+      <view class="mb-24rpx flex items-center bg-[#f7f8fa] p-24rpx rounded-12rpx">
         <text class="mr-16rpx text-28rpx text-[#666]">连接状态:</text>
         <wd-tag :type="connected ? 'success' : 'danger'">
           {{ status }}
         </wd-tag>
       </view>
-      <view class="mb-24rpx rounded-12rpx bg-[#f7f8fa] p-24rpx">
+      <view class="mb-24rpx bg-[#f7f8fa] p-24rpx rounded-12rpx">
         <text class="break-all text-24rpx text-[#666]">{{ maskedServerUrl }}</text>
       </view>
       <!-- 连接操作：左侧状态说明，右侧操作按钮 -->
-      <view class="flex items-center justify-between gap-16rpx rounded-12rpx bg-[#f7f8fa] px-24rpx py-16rpx">
+      <view class="flex items-center justify-between gap-16rpx bg-[#f7f8fa] px-24rpx py-16rpx rounded-12rpx">
         <text class="text-24rpx text-[#999]">{{ statusHint }}</text>
         <view class="flex shrink-0 gap-16rpx">
           <wd-button size="small" type="primary" :disabled="!!source" @click="connect">
@@ -248,11 +248,11 @@ onUnmounted(closeSource)
     </view>
 
     <!-- 发送测试事件卡片 -->
-    <view class="mx-24rpx mt-24rpx rounded-16rpx bg-white p-32rpx shadow-sm">
+    <view class="mx-24rpx mt-24rpx bg-white p-32rpx shadow-sm rounded-16rpx">
       <view class="mb-24rpx">
         <text class="text-32rpx font-semibold">发送测试事件</text>
       </view>
-      <view class="mb-24rpx rounded-12rpx bg-[#f7f8fa] p-24rpx">
+      <view class="mb-24rpx bg-[#f7f8fa] p-24rpx rounded-12rpx">
         <wd-textarea v-model="sendText" placeholder="SSE 没有上行通道，通过 HTTP 发布测试事件" :maxlength="500" />
       </view>
       <wd-button
@@ -264,7 +264,7 @@ onUnmounted(closeSource)
     </view>
 
     <!-- 事件流卡片 -->
-    <view class="mx-24rpx mb-24rpx mt-24rpx rounded-16rpx bg-white p-32rpx shadow-sm">
+    <view class="mx-24rpx mb-24rpx mt-24rpx bg-white p-32rpx shadow-sm rounded-16rpx">
       <view class="mb-20rpx flex items-center justify-between">
         <view class="flex items-center">
           <text class="text-32rpx font-semibold">事件流</text>
@@ -282,7 +282,7 @@ onUnmounted(closeSource)
         业务事件 {{ businessCount }} · 系统事件 {{ events.length - businessCount }}
       </text>
       <view v-if="filteredEvents.length">
-        <view v-for="item in filteredEvents" :key="item.id" class="mb-16rpx rounded-12rpx bg-[#f7f8fa] p-20rpx">
+        <view v-for="item in filteredEvents" :key="item.id" class="mb-16rpx bg-[#f7f8fa] p-20rpx rounded-12rpx">
           <view class="flex justify-between">
             <wd-tag size="small">
               {{ item.kind }}

@@ -156,7 +156,7 @@ onUnload(() => {
         <view
           v-for="item in currentList"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx"
         >
           <!-- 主内容区域：点击进入详情 -->
           <view class="p-24rpx" @click="handleDetail(item)">
@@ -184,7 +184,7 @@ onUnload(() => {
                 @click.stop="handleEnterChildren(item)"
               >
                 <text class="text-24rpx text-[#1890ff]">子科目 ({{ item.children.length }})</text>
-                <wd-icon name="arrow-right" size="12px" color="#1890ff" />
+                <wd-icon name="arrow-right" size="12px" color="var(--app-link-color)" />
               </view>
             </view>
           </view>

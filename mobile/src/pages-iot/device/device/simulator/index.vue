@@ -294,8 +294,8 @@ onMounted(getDetail)
     <wd-navbar title="模拟设备" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-26rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
-          <wd-icon name="list" size="40rpx" color="#333" @click="handleDeviceMessage" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
+          <wd-icon name="list" size="40rpx" color="var(--app-text-color-primary)" @click="handleDeviceMessage" />
         </view>
       </template>
     </wd-navbar>
@@ -338,7 +338,7 @@ onMounted(getDetail)
 
       <view v-else-if="tabType === 'raw'">
         <!-- 透传下发 -->
-        <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
             透传下发
           </view>
@@ -371,7 +371,7 @@ onMounted(getDetail)
           暂无物模型属性
         </view>
         <view v-else>
-          <view v-for="item in propertyList" :key="item.identifier" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view v-for="item in propertyList" :key="item.identifier" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-12rpx flex items-center justify-between gap-16rpx">
               <view class="min-w-0 flex-1 text-30rpx text-[#333] font-semibold">
                 {{ item.name || item.identifier }}
@@ -399,7 +399,7 @@ onMounted(getDetail)
           暂无物模型事件
         </view>
         <view v-else>
-          <view v-for="item in eventList" :key="item.identifier" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view v-for="item in eventList" :key="item.identifier" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
               {{ item.name || item.identifier }}
             </view>
@@ -422,7 +422,7 @@ onMounted(getDetail)
 
       <view v-else-if="upstreamMethod === IotDeviceMessageMethodEnum.STATE_UPDATE.method && tabType === 'upstream'">
         <!-- 状态变更 -->
-        <view class="rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-24rpx text-28rpx text-[#666]">
             模拟设备上线或离线状态变更。
           </view>
@@ -430,7 +430,7 @@ onMounted(getDetail)
             <wd-button class="flex-1" type="primary" :loading="sending" @click="handleDeviceState(DeviceStateEnum.ONLINE)">
               设备上线
             </wd-button>
-            <wd-button class="flex-1" type="danger" :loading="sending" @click="handleDeviceState(DeviceStateEnum.OFFLINE)">
+            <wd-button class="flex-1" type="danger" variant="soft" :loading="sending" @click="handleDeviceState(DeviceStateEnum.OFFLINE)">
               设备离线
             </wd-button>
           </view>
@@ -443,7 +443,7 @@ onMounted(getDetail)
           暂无物模型服务
         </view>
         <view v-else>
-          <view v-for="item in serviceList" :key="item.identifier" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+          <view v-for="item in serviceList" :key="item.identifier" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
             <view class="mb-12rpx text-30rpx text-[#333] font-semibold">
               {{ item.name || item.identifier }}
             </view>

@@ -74,7 +74,7 @@ defineExpose({ enter, back, reset })
           <text>顶级分类</text>
         </view>
         <template v-for="(item, index) in breadcrumbList" :key="item.id">
-          <wd-icon name="arrow-right" size="12px" color="#999" custom-class="mx-8rpx" />
+          <wd-icon name="arrow-right" size="12px" color="var(--app-text-color-secondary)" custom-class="mx-8rpx" />
           <view
             class="flex items-center text-28rpx"
             :class="index < breadcrumbList.length - 1 ? 'text-[#fa8c16]' : 'text-[#333]'"

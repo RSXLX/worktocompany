@@ -479,13 +479,13 @@ async function handleRemoveActive() {
       <view class="flex gap-16rpx">
         <wd-button
           v-if="hasAccessByCodes(['mp:menu:save'])"
-          class="flex-1" type="success" :loading="saving" @click="handleSave"
+          class="flex-1" type="success" variant="soft" :loading="saving" @click="handleSave"
         >
           保存发布
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['mp:menu:delete'])"
-          class="flex-1" type="danger" :loading="clearing" @click="handleClear"
+          class="flex-1" type="danger" variant="soft" :loading="clearing" @click="handleClear"
         >
           清空菜单
         </wd-button>
@@ -502,7 +502,7 @@ async function handleRemoveActive() {
           <view
             v-for="(parent, parentIndex) in menuList"
             :key="parent.id || `parent-${parentIndex}`"
-            class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="mb-16rpx flex items-center justify-between">
               <view class="text-32rpx text-[#333] font-semibold">

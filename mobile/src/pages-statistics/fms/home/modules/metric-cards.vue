@@ -17,7 +17,7 @@ const emit = defineEmits<{
 
 <template>
   <!-- 财务指标卡片：横向滚动，点击选中指标联动图表 -->
-  <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+  <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
     <view class="flex items-center justify-between border-b border-b-[#f0f0f0] px-24rpx py-20rpx">
       <text class="text-30rpx text-[#333] font-semibold">
         财务指标
@@ -31,7 +31,7 @@ const emit = defineEmits<{
         <view
           v-for="(metric, index) in home?.metrics || []"
           :key="metric.key"
-          class="w-300rpx flex-shrink-0 border rounded-12rpx px-20rpx py-24rpx"
+          class="w-300rpx flex-shrink-0 border px-20rpx py-24rpx rounded-12rpx"
           :class="selectedMetricKey === metric.key
             ? 'border-[#1677ff] bg-[#e6f0ff]'
             : 'border-[#f0f0f0] bg-[#f7f8fa]'"

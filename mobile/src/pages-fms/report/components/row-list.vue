@@ -21,7 +21,7 @@ defineProps<{
 
 <template>
   <!-- 报表行列表：项目 / 行次 / 双金额列，小计合计行加粗 -->
-  <view class="overflow-hidden rounded-12rpx bg-white shadow-sm">
+  <view class="overflow-hidden bg-white shadow-sm rounded-12rpx">
     <!-- 表头 -->
     <view class="flex items-center border-b border-[#f0f0f0] px-24rpx py-16rpx text-24rpx text-[#999]">
       <text class="min-w-0 flex-1">项目</text>

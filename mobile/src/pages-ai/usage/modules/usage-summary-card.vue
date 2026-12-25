@@ -138,7 +138,7 @@ defineExpose({ loadData, loading })
   </view>
   <view
     v-else-if="error"
-    class="mb-20rpx rounded-12rpx bg-[#fffbe6] px-24rpx py-18rpx text-24rpx text-[#d48806]"
+    class="mb-20rpx bg-[#fffbe6] px-24rpx py-18rpx text-24rpx text-[#d48806] rounded-12rpx"
     @click="reload"
   >
     汇总暂不可用，请点击稍后重试
@@ -147,7 +147,7 @@ defineExpose({ loadData, loading })
     <view
       v-for="card in cards"
       :key="card.label"
-      class="rounded-12rpx bg-white p-20rpx shadow-sm"
+      class="bg-white p-20rpx shadow-sm rounded-12rpx"
     >
       <view class="text-22rpx text-[#999]">
         {{ card.label }}

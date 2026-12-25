@@ -280,17 +280,17 @@ defineExpose({ reload: getGanttData })
       </view>
       <view class="flex items-center gap-16rpx">
         <view class="flex-1" @click="rangeVisible = true">
-          <view class="flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-20rpx">
+          <view class="flex items-center justify-between bg-[#f7f8fa] p-20rpx rounded-12rpx">
             <text class="text-26rpx" :class="dateRangeText ? 'text-[#333]' : 'text-[#999]'">
               {{ dateRangeText || '自定义时间轴范围' }}
             </text>
-            <wd-icon name="arrow-right" size="28rpx" color="#666" />
+            <wd-icon name="arrow-right" size="28rpx" color="var(--app-text-color-regular)" />
           </view>
         </view>
         <view class="w-200rpx shrink-0" @click="viewModeVisible = true">
-          <view class="flex items-center justify-between rounded-12rpx bg-[#f7f8fa] p-20rpx">
+          <view class="flex items-center justify-between bg-[#f7f8fa] p-20rpx rounded-12rpx">
             <text class="text-26rpx text-[#333]">{{ viewModeLabel }}</text>
-            <wd-icon name="arrow-right" size="28rpx" color="#666" />
+            <wd-icon name="arrow-right" size="28rpx" color="var(--app-text-color-regular)" />
           </view>
         </view>
         <wd-button size="small" variant="plain" @click="resetRange">
@@ -337,7 +337,7 @@ defineExpose({ reload: getGanttData })
                 <wd-icon
                   v-if="hasChildren(row.key)"
                   :name="collapsedKeys.has(row.key) ? 'arrow-right' : 'arrow-down'"
-                  size="28rpx" color="#666"
+                  size="28rpx" color="var(--app-text-color-regular)"
                   class="mr-8rpx shrink-0"
                   @click.stop="toggleRow(row.key)"
                 />
@@ -404,22 +404,22 @@ defineExpose({ reload: getGanttData })
 }
 
 .gantt-row {
-  border-bottom: 2rpx solid #f0f0f0;
-  background: #fff;
+  border-bottom: 2rpx solid var(--app-border-color-lighter);
+  background: var(--app-surface-color);
 }
 
 .gantt-left {
   position: sticky;
   left: 0;
   z-index: 2;
-  border-right: 2rpx solid #f0f0f0;
+  border-right: 2rpx solid var(--app-border-color-lighter);
 }
 
 .gantt-cell-name {
   width: 260rpx;
   padding: 20rpx 16rpx;
   font-size: 26rpx;
-  color: #333;
+  color: var(--app-text-color-primary);
   overflow: hidden;
 }
 
@@ -427,13 +427,13 @@ defineExpose({ reload: getGanttData })
   width: 130rpx;
   padding: 20rpx 8rpx;
   font-size: 22rpx;
-  color: #666;
-  border-left: 2rpx solid #f0f0f0;
+  color: var(--app-text-color-regular);
+  border-left: 2rpx solid var(--app-border-color-lighter);
 }
 
 .gantt-timeline {
   height: 88rpx;
-  background-image: linear-gradient(to right, #f7f7f7 2rpx, transparent 2rpx);
+  background-image: linear-gradient(to right, var(--app-fill-color-lighter) 2rpx, transparent 2rpx);
   background-size: 10% 100%;
 }
 </style>

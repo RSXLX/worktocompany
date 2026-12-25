@@ -106,7 +106,7 @@ defineExpose({ open })
           <view
             v-for="item in filteredList"
             :key="item.id"
-            class="mb-20rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-20rpx bg-white p-24rpx shadow-sm rounded-12rpx"
             :class="[selected?.id === item.id ? 'ring-2 ring-[#1677ff]' : '', item.disabled ? 'opacity-50' : '']"
             @click="handleSelect(item)"
           >
@@ -122,7 +122,7 @@ defineExpose({ open })
               <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="item.status" />
             </view>
             <view class="text-26rpx text-[#666]">
-              <text class="text-[#999]">主单位：</text>{{ item.primaryFlag ? '是' : '否' }}
+              <text class="shrink-0 text-[#999]">主单位：</text>{{ item.primaryFlag ? '是' : '否' }}
             </view>
           </view>
           <view v-if="filteredList.length === 0 && !loading" class="py-100rpx text-center">

@@ -138,7 +138,8 @@ onUnload(() => {
         <wd-button
           v-if="hasAccessByCodes(['hrm:recruit:channel:update'])"
           class="flex-1"
-          type="warning"
+          type="info"
+          variant="soft"
           @click="handleEdit"
         >
           编辑
@@ -147,6 +148,7 @@ onUnload(() => {
           v-if="canDelete"
           class="flex-1"
           type="danger"
+          variant="soft"
           @click="deleteFormVisible = true"
         >
           删除

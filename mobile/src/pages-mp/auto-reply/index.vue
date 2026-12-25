@@ -162,7 +162,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view v-if="currentType === MpAutoReplyTypeEnum.MESSAGE" class="mb-12rpx text-28rpx text-[#666]">
             请求类型：<dict-tag :type="DICT_TYPE.MP_MESSAGE_TYPE" :value="item.requestMessageType" />
@@ -195,13 +195,13 @@ onUnload(() => {
           <view class="flex gap-16rpx">
             <wd-button
               v-if="hasAccessByCodes(['mp:auto-reply:update'])"
-              class="flex-1" size="small" type="warning" @click="handleEdit(item)"
+              class="flex-1" size="small" type="info" variant="soft" @click="handleEdit(item)"
             >
               修改
             </wd-button>
             <wd-button
               v-if="hasAccessByCodes(['mp:auto-reply:delete'])"
-              class="flex-1" size="small" type="danger" @click="handleDelete(item)"
+              class="flex-1" size="small" type="danger" variant="soft" @click="handleDelete(item)"
             >
               删除
             </wd-button>

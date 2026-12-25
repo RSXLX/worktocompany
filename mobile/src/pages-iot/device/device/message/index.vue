@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
 
     <!-- 刷新工具栏 -->
     <view class="mx-24rpx mt-16rpx flex justify-end">
-      <view class="flex items-center gap-8rpx rounded-12rpx bg-white px-20rpx py-12rpx">
+      <view class="flex items-center gap-8rpx bg-white px-20rpx py-12rpx rounded-12rpx">
         <text class="text-24rpx text-[#666]">定时刷新</text>
         <wd-switch v-model="autoRefresh" size="20px" />
       </view>
@@ -260,7 +260,7 @@ onBeforeUnmount(() => {
       @query="queryList"
     >
       <view class="p-24rpx">
-        <view v-for="item in list" :key="item.id || item.requestId" class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-for="item in list" :key="item.id || item.requestId" class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-16rpx flex items-center justify-between gap-16rpx">
             <view class="min-w-0 flex-1 text-30rpx text-[#333] font-semibold">
               {{ getDeviceMessageMethodLabel(item.method) }}
@@ -270,10 +270,10 @@ onBeforeUnmount(() => {
             </view>
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">请求编号：</text>{{ item.requestId }}
+            <text class="mr-8rpx shrink-0 text-[#999]">请求编号：</text>{{ item.requestId }}
           </view>
           <view class="mb-12rpx text-26rpx text-[#666]">
-            <text class="mr-8rpx text-[#999]">是否回复：</text>{{ item.reply ? '是' : '否' }}
+            <text class="mr-8rpx shrink-0 text-[#999]">是否回复：</text>{{ item.reply ? '是' : '否' }}
           </view>
           <view class="mb-12rpx break-all rounded-8rpx bg-[#f7f8fa] p-16rpx text-24rpx text-[#666]">
             {{ formatPayload(item) }}

@@ -204,12 +204,12 @@ onUnload(() => {
     <wd-navbar :title="document?.title || '文档详情'" placeholder safe-area-inset-top fixed>
       <template #left>
         <view class="flex items-center gap-24rpx pl-4rpx">
-          <wd-icon name="arrow-left" size="38rpx" color="#333" @click="handleBack" />
+          <wd-icon name="arrow-left" size="38rpx" color="var(--app-text-color-primary)" @click="handleBack" />
           <wd-icon
             v-if="document"
             :name="document.favoriteStatus ? 'star-fill' : 'star'"
             size="38rpx"
-            :color="document.favoriteStatus ? '#fa8c16' : '#333'"
+            :color="document.favoriteStatus ? 'var(--app-color-warning)' : 'var(--app-text-color-primary)'"
             @click="handleCollect"
           />
         </view>
@@ -219,7 +219,7 @@ onUnload(() => {
     <scroll-view v-if="document" scroll-y class="min-h-0 flex-1">
       <view class="p-24rpx pb-200rpx">
         <!-- 文档信息 -->
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="mb-8rpx text-36rpx text-[#333] font-semibold leading-48rpx">
             {{ document.title }}
           </view>
@@ -243,7 +243,7 @@ onUnload(() => {
         </view>
 
         <!-- 文档正文或文件预览 -->
-        <view class="mb-24rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view class="mb-24rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <template v-if="document.type === PmsKnowledgeDocumentType.RICH_TEXT">
             <!-- 富文本消毒后渲染；纯文本（移动端自产）用 pre-wrap 保留换行 -->
             <rich-text v-if="document.content && isHtmlContent(document.content)" :nodes="sanitizeRichText(document.content)" />
@@ -285,12 +285,12 @@ onUnload(() => {
         </view>
 
         <!-- 点赞（仅富文本文档支持互动） -->
-        <view v-if="document.type === PmsKnowledgeDocumentType.RICH_TEXT" class="mb-24rpx flex items-center gap-16rpx rounded-12rpx bg-white p-24rpx shadow-sm">
+        <view v-if="document.type === PmsKnowledgeDocumentType.RICH_TEXT" class="mb-24rpx flex items-center gap-16rpx bg-white p-24rpx shadow-sm rounded-12rpx">
           <view class="flex items-center gap-8rpx" @click="handleLike">
             <wd-icon
               :name="document.likeStatus ? 'thumb-up-fill' : 'thumb-up'"
               size="36rpx"
-              :color="document.likeStatus ? '#1677ff' : '#999'"
+              :color="document.likeStatus ? 'var(--app-link-color)' : 'var(--app-text-color-secondary)'"
             />
             <text class="text-26rpx" :class="document.likeStatus ? 'text-[#1677ff]' : 'text-[#999]'">
               {{ document.likeStatus ? '取消点赞' : '点赞' }}
@@ -304,7 +304,7 @@ onUnload(() => {
         </view>
 
         <!-- 文档评论 -->
-        <view v-if="document.type === PmsKnowledgeDocumentType.RICH_TEXT" class="rounded-12rpx bg-[#f7f8fa] p-24rpx">
+        <view v-if="document.type === PmsKnowledgeDocumentType.RICH_TEXT" class="bg-[#f7f8fa] p-24rpx rounded-12rpx">
           <view class="mb-16rpx text-30rpx text-[#333] font-semibold">
             评论
           </view>

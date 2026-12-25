@@ -141,7 +141,7 @@ onUnload(() => {
       </wd-cell-group>
 
       <!-- 试用期总结 -->
-      <view v-for="section in sections" :key="section.label" class="mt-20rpx rounded-12rpx bg-white p-24rpx">
+      <view v-for="section in sections" :key="section.label" class="mt-20rpx bg-white p-24rpx rounded-12rpx">
         <view class="mb-8rpx text-26rpx text-[#999]">
           {{ section.label }}
         </view>
@@ -160,7 +160,7 @@ onUnload(() => {
         <template v-if="detailData?.status === BpmProcessInstanceStatus.NOT_START">
           <wd-button
             v-if="hasAccessByCodes(['oa:regular-apply:create'])"
-            class="flex-1" type="warning" @click="handleEdit"
+            class="flex-1" type="info" variant="soft" @click="handleEdit"
           >
             编辑
           </wd-button>

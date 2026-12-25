@@ -236,7 +236,7 @@ onShow(getDetail)
           <view
             v-for="course in courses"
             :key="course.id"
-            class="mb-16rpx flex items-center gap-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+            class="mb-16rpx flex items-center gap-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
           >
             <view class="min-w-0 flex-1">
               <text class="text-30rpx text-[#333]">{{ course.name }}</text>
@@ -269,13 +269,13 @@ onShow(getDetail)
         </wd-button>
       </view>
       <view class="px-24rpx">
-        <view v-if="!grades.length" class="rounded-12rpx bg-white py-40rpx text-center text-26rpx text-[#999]">
+        <view v-if="!grades.length" class="bg-white py-40rpx text-center text-26rpx text-[#999] rounded-12rpx">
           暂无班级
         </view>
         <view
           v-for="item in grades"
           :key="item.id"
-          class="mb-16rpx flex items-center gap-16rpx rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-16rpx flex items-center gap-16rpx bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="min-w-0 flex-1">
             <text class="text-30rpx text-[#333]">{{ item.name }}</text>
@@ -302,13 +302,13 @@ onShow(getDetail)
       <view class="yd-detail-footer-actions">
         <wd-button
           v-if="hasAccessByCodes(['infra:demo03-student:update'])"
-          class="flex-1" type="warning" @click="handleEdit"
+          class="flex-1" type="info" variant="soft" @click="handleEdit"
         >
           编辑
         </wd-button>
         <wd-button
           v-if="hasAccessByCodes(['infra:demo03-student:delete'])"
-          class="flex-1" type="danger" :loading="deleting" @click="handleDelete"
+          class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete"
         >
           删除
         </wd-button>

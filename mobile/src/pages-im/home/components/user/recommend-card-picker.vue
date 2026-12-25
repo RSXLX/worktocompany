@@ -120,8 +120,8 @@ watch(visible, (value) => {
   >
     <template #footer>
       <view class="shrink-0 border-t border-t-[#e5e7eb] bg-white px-24rpx pb-[calc(16rpx+env(safe-area-inset-bottom))] pt-16rpx">
-        <view class="flex items-center gap-12rpx rounded-12rpx bg-[#f5f6f7] px-20rpx py-16rpx">
-          <wd-icon name="edit" size="30rpx" color="#9ca3af" />
+        <view class="flex items-center gap-12rpx bg-[#f5f6f7] px-20rpx py-16rpx rounded-12rpx">
+          <wd-icon name="edit" size="30rpx" color="var(--app-text-color-secondary)" />
           <wd-input
             v-model="leaveMessage"
             custom-class="min-w-0 flex-1"

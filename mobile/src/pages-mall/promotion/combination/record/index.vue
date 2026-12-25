@@ -82,7 +82,7 @@ onUnload(() => {
     />
 
     <view class="grid grid-cols-3 gap-12rpx px-24rpx py-20rpx">
-      <view class="rounded-12rpx bg-white p-16rpx text-center">
+      <view class="bg-white p-16rpx text-center rounded-12rpx">
         <view class="text-36rpx font-semibold">
           {{ summary.userCount }}
         </view>
@@ -90,7 +90,7 @@ onUnload(() => {
           参与人数
         </view>
       </view>
-      <view class="rounded-12rpx bg-white p-16rpx text-center">
+      <view class="bg-white p-16rpx text-center rounded-12rpx">
         <view class="text-36rpx font-semibold">
           {{ summary.successCount }}
         </view>
@@ -98,7 +98,7 @@ onUnload(() => {
           成团数量
         </view>
       </view>
-      <view class="rounded-12rpx bg-white p-16rpx text-center">
+      <view class="bg-white p-16rpx text-center rounded-12rpx">
         <view class="text-36rpx font-semibold">
           {{ summary.virtualGroupCount }}
         </view>
@@ -128,7 +128,7 @@ onUnload(() => {
         <view
           v-for="item in list"
           :key="item.id"
-          class="mb-24rpx overflow-hidden rounded-12rpx bg-white p-24rpx shadow-sm"
+          class="mb-24rpx overflow-hidden bg-white p-24rpx shadow-sm rounded-12rpx"
         >
           <view class="mb-16rpx flex items-start gap-16rpx">
             <view v-if="item.picUrl || item.avatar" class="shrink-0">

@@ -139,7 +139,7 @@ onUnload(() => {
     <!-- 详情内容 -->
     <scroll-view class="min-h-0 flex-1" scroll-y>
       <view class="p-24rpx">
-        <view class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
           <wd-cell-group border>
             <wd-cell title="排序" :value="detailData.sort" />
             <wd-cell title="备注" :value="detailData.remark" />
@@ -148,7 +148,7 @@ onUnload(() => {
         </view>
 
         <!-- 积分商品 -->
-        <view v-if="detailData.products?.length" class="mb-24rpx overflow-hidden rounded-12rpx bg-white shadow-sm">
+        <view v-if="detailData.products?.length" class="mb-24rpx overflow-hidden bg-white shadow-sm rounded-12rpx">
           <view class="border-b border-[#f0f0f0] px-24rpx py-18rpx text-30rpx text-[#333] font-semibold">
             兑换商品
           </view>
@@ -162,13 +162,13 @@ onUnload(() => {
     <!-- 底部操作 -->
     <view v-if="detailData.id && hasAccessByCodes(['promotion:point-activity:update', 'promotion:point-activity:delete', 'promotion:point-activity:close'])" class="yd-detail-footer">
       <view class="yd-detail-footer-actions">
-        <wd-button v-if="hasAccessByCodes(['promotion:point-activity:update'])" class="flex-1" type="warning" @click="handleEdit">
+        <wd-button v-if="hasAccessByCodes(['promotion:point-activity:update'])" class="flex-1" type="info" variant="soft" @click="handleEdit">
           编辑
         </wd-button>
         <wd-button v-if="hasAccessByCodes(['promotion:point-activity:close'])" class="flex-1" type="info" :loading="closing" @click="handleClose">
           关闭活动
         </wd-button>
-        <wd-button v-if="hasAccessByCodes(['promotion:point-activity:delete'])" class="flex-1" type="danger" :loading="deleting" @click="handleDelete">
+        <wd-button v-if="hasAccessByCodes(['promotion:point-activity:delete'])" class="flex-1" type="danger" variant="soft" :loading="deleting" @click="handleDelete">
           删除
         </wd-button>
       </view>
